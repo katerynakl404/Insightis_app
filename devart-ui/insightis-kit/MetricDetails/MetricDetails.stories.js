@@ -10,7 +10,7 @@
     onConnect: toast('Connect'), onOpenConnection: toast('Connection details opens over it') };
   function Panel(m, o) { return h(IK.MetricDetails, Object.assign({ metric: m, inline: true, style: { width: '26.25rem', maxWidth: '100%', height: '34rem' } }, OPTS, o)); }
 
-  IK.story('MetricDetails', { title: 'A custom metric of one’s own', description: 'Active in the head; Definition, Linked to; Workspaces — “Goes with its connection, Skyvia Jira”, the name a link to Connection details, where it is shared. Delete · Duplicate · Edit.', render: function () {
+  IK.story('MetricDetails', { title: 'A custom metric of one’s own', description: 'Active in the head; Definition, Linked to — Skyvia Jira a link, underlined on hover; Workspaces — “Goes with its connection, Skyvia Jira”, both names a link to Connection details, where it is shared. Delete · Duplicate · Edit.', render: function () {
     return Panel(CUSTOM);
   } });
   IK.story('MetricDetails', { title: 'A built-in metric, not shared — Duplicate', description: 'Not shared: the note and its link only — no “Not shared yet”, no Share of its own.', render: function () {

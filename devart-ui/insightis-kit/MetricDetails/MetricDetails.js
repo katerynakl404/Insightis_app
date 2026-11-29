@@ -1,5 +1,6 @@
 /* MetricDetails — Metric details: IK.DetailsPanel filled from a metric — Active, the mark, name, alias and type, its
-   definition, Linked to, Workspaces ("Goes with its connection, <name>" — the name opening Connection details over it),
+   definition, Linked to (the connection's name a link, where Connection details can open), Workspaces ("Goes with its
+   connection, <name>" — the name opening Connection details over it),
    Edit · Duplicate · Delete (custom) or Duplicate (built-in — user, 2026-10-22: "Duplicate звучить краще"); a library metric: Connect; a shared one:
    read-only, who shared it and where. One panel on Metrics and a workspace's Metrics tab. */
 (function () {
@@ -37,7 +38,14 @@
         h(D.Badge, { variant: m.custom ? 'primary' : 'secondary', size: 'sm' }, m.custom ? 'Custom' : 'Built-in')),
       after: off ? h(IK.WsUnavailableMark, { by: by, locked: !m.muted, noun: 'metrics', feature: 'metrics', renewal: o.renewal, withAction: true }) : null,
       description: m.desc ? { label: 'Definition', text: m.desc } : null,
-      rows: [{ label: 'Linked to', value: m.connector ? m.connector + ' \u00b7 ' + m.provider : m.provider }],
+      /* one's own, where Connection details can open: the connection's name is a link \u2014 the secondary LinkButton, the
+         row's ink with a rule on hover, not the highlight (user, 2026-11-30: "\u043b\u0456\u043d\u043a\u043e\u043c \u0437 \u043f\u0456\u0434\u043a\u0440\u0435\u0441\u043b\u0435\u043d\u043d\u044f\u043c \u043d\u0430 \u0445\u043e\u0432\u0435\u0440"); the
+         connector type after it stays text, nothing to open */
+      rows: [{ label: 'Linked to', value: own && m.connector && o.onOpenConnection
+        ? h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'primary', className: 'min-w-0 break-words' },
+            h(D.LinkButton, { href: '#', variant: 'secondary', onClick: function (e) { e.preventDefault(); o.onOpenConnection(); } }, m.connector),
+            ' \u00b7 ' + m.provider)
+        : m.connector ? m.connector + ' \u00b7 ' + m.provider : m.provider }],
       access: kind === 'readonly' ? (names.length ? { names: names, links: m.links } : null)
         /* Link: no "Not shared yet" — the note and its link say it (user, 2026-10-22: "забери текст нот шерд") */
         : own && (o.workspaces || names.length) ? { names: names, links: m.links, empty: o.onOpenConnection ? false : 'Not shared yet',
