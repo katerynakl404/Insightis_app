@@ -23,6 +23,7 @@ interface FileProps {
   variant?: "default" | "tertiary";
   size?: "sm" | "md" | "lg" | "xl" | "xs";
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "rounded" | "full";
+  interactive?: boolean;
 }
 ```
 

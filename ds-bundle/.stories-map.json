@@ -126,6 +126,7 @@
     "RowMenuButton",
     "ScrollShadow",
     "SearchInput",
+    "SearchInputWithResults",
     "SegmentedControl",
     "SegmentedControlContent",
     "SegmentedControlList",
@@ -1089,8 +1090,8 @@
     {
       "name": "CodeBlock",
       "group": "compositions",
-      "srcSha": "5021d06ecf54",
-      "sourceKey": "2986fba5cfd83a83",
+      "srcSha": "c84e7a40c1d9",
+      "sourceKey": "b249caec31c4451d",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -1152,6 +1153,18 @@
           "name": "Code Run",
           "exportKey": "CodeRun",
           "emitted": "CodeRun"
+        },
+        {
+          "id": "compositions-codeblock--long-line",
+          "name": "Long Line",
+          "exportKey": "LongLine",
+          "emitted": "LongLine"
+        },
+        {
+          "id": "compositions-codeblock--long-line-dark",
+          "name": "Long Line Dark",
+          "exportKey": "LongLineDark",
+          "emitted": "LongLineDark"
         }
       ]
     },
@@ -1179,8 +1192,8 @@
     {
       "name": "Colors",
       "group": "foundations",
-      "srcSha": "63a10476d27d",
-      "sourceKey": "8257ecb14a5c00ec",
+      "srcSha": "a085dfb8f7a7",
+      "sourceKey": "54baa3ca24471216",
       "cfgSlice": "c78bc5c3dc2ecc69329335bfc1433eaa62e0b6b4ab765441b2a9ad6eb22701fc",
       "stories": [
         {
@@ -1896,8 +1909,8 @@
     {
       "name": "LinkButton",
       "group": "components",
-      "srcSha": "358d210ada8e",
-      "sourceKey": "c7a576ab8db85030",
+      "srcSha": "0eec05b16728",
+      "sourceKey": "08ae73a37931a264",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -1917,6 +1930,12 @@
           "name": "Variants",
           "exportKey": "Variants",
           "emitted": "Variants"
+        },
+        {
+          "id": "components-linkbutton--secondary-inherits",
+          "name": "Secondary Inherits",
+          "exportKey": "SecondaryInherits",
+          "emitted": "SecondaryInherits"
         },
         {
           "id": "components-linkbutton--with-trailing-glyph",
@@ -2175,8 +2194,8 @@
     {
       "name": "Motion",
       "group": "foundations",
-      "srcSha": "d290ab1d35ff",
-      "sourceKey": "c68a51f7b79c1695",
+      "srcSha": "6e7ef46884ec",
+      "sourceKey": "cf09f9092c32767e",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -2670,8 +2689,8 @@
     {
       "name": "Radius",
       "group": "foundations",
-      "srcSha": "7cc14667d7c0",
-      "sourceKey": "673a838ca09e60f7",
+      "srcSha": "cc1b9829555c",
+      "sourceKey": "907373ba88d5b451",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -2799,8 +2818,8 @@
     {
       "name": "SearchInput",
       "group": "components",
-      "srcSha": "fe3ae5215798",
-      "sourceKey": "1e0cb00dff25f3e9",
+      "srcSha": "79de4c93bc09",
+      "sourceKey": "1f7d5ca58584154e",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -2826,12 +2845,45 @@
           "name": "Sizes",
           "exportKey": "Sizes",
           "emitted": "Sizes"
+        }
+      ]
+    },
+    {
+      "name": "SearchInputWithResults",
+      "group": "compositions",
+      "srcSha": "dc829a8faa15",
+      "sourceKey": "26828f1b9961fa09",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": [
+        {
+          "id": "compositions-searchinputwithresults--default",
+          "name": "Default",
+          "exportKey": "Default",
+          "emitted": "Default"
         },
         {
-          "id": "compositions-searchinput--with-results",
-          "name": "With Results",
-          "exportKey": "WithResults",
-          "emitted": "WithResults"
+          "id": "compositions-searchinputwithresults--keeps-text",
+          "name": "Keeps Text",
+          "exportKey": "KeepsText",
+          "emitted": "KeepsText"
+        },
+        {
+          "id": "compositions-searchinputwithresults--reset-from-outside",
+          "name": "Reset From Outside",
+          "exportKey": "ResetFromOutside",
+          "emitted": "ResetFromOutside"
+        },
+        {
+          "id": "compositions-searchinputwithresults--outside-value",
+          "name": "Outside Value",
+          "exportKey": "OutsideValue",
+          "emitted": "OutsideValue"
+        },
+        {
+          "id": "compositions-searchinputwithresults--submits-form",
+          "name": "Submits Form",
+          "exportKey": "SubmitsForm",
+          "emitted": "SubmitsForm"
         }
       ]
     },
@@ -3072,8 +3124,8 @@
     {
       "name": "Shadows",
       "group": "foundations",
-      "srcSha": "9d30d3220759",
-      "sourceKey": "003fc3759c3e0100",
+      "srcSha": "c2f604145d45",
+      "sourceKey": "b7b7c6280f2431c6",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -3468,8 +3520,8 @@
     {
       "name": "Spacing",
       "group": "foundations",
-      "srcSha": "3711a014f1e4",
-      "sourceKey": "0104c66e19f12c37",
+      "srcSha": "b59e60a8d8b1",
+      "sourceKey": "f361acdf7c4fe56f",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {

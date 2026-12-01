@@ -1,6 +1,6 @@
 LinkButton from @devart/ui-react. Use via `window.DevartUI.LinkButton` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `LinkButton.html`): Primary, In Text, Variants, With Trailing Glyph, Disabled, Inline, As Button.
+Variants (see `LinkButton.html`): Primary, In Text, Variants, Secondary Inherits, With Trailing Glyph, Disabled, Inline, As Button.
 
 ## Props
 
@@ -45,7 +45,7 @@ export const Variants: Story = {
     <div className="flex flex-col gap-3">
       <LinkButton href="#">Primary — the default</LinkButton>
       <LinkButton href="#" variant="secondary">
-        Secondary — inside copy it must not outshout the sentence
+        Secondary — the quiet one: it takes the colour around it
       </LinkButton>
       <div className="rounded-md bg-brand-primary p-3">
         <LinkButton href="#" variant="white">
@@ -55,6 +55,12 @@ export const Variants: Story = {
     </div>
   ),
 };
+
+/** `secondary` has no colour of its own. It is the link for a name that is read
+ *  far more often than it is followed — a row's name, a source in a cell, a
+ *  crumb — so it reads as the text around it and says it is a link with the
+ *  rule on hover alone. Put it in four surroundings and it is four colours;
+ *  `primary` beside it is the brand ink in all four, which is the difference. */
 ```
 
 ### Primary
@@ -73,6 +79,12 @@ export const Variants: Story = {
 
 ```jsx
 /* Variants */ compose(S, "Variants")
+```
+
+### SecondaryInherits
+
+```jsx
+/* Secondary Inherits */ compose(S, "SecondaryInherits")
 ```
 
 ### WithTrailingGlyph

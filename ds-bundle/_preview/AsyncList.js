@@ -3622,6 +3622,57 @@ var __dsPreview = (() => {
   };
   var extendTailwindMerge = (configExtension, ...createConfig) => typeof configExtension === "function" ? createTailwindMerge(getDefaultConfig, configExtension, ...createConfig) : createTailwindMerge(() => mergeConfigs(getDefaultConfig(), configExtension), ...createConfig);
 
+  // src/lib/cva.ts
+  init_define_import_meta_env();
+
+  // node_modules/.pnpm/class-variance-authority@0.7.1/node_modules/class-variance-authority/dist/index.mjs
+  init_define_import_meta_env();
+  var falsyToString = (value) => typeof value === "boolean" ? `${value}` : value === 0 ? "0" : value;
+  var cx = clsx;
+  var cva = (base, config) => (props) => {
+    var _config_compoundVariants;
+    if ((config === null || config === void 0 ? void 0 : config.variants) == null) return cx(base, props === null || props === void 0 ? void 0 : props.class, props === null || props === void 0 ? void 0 : props.className);
+    const { variants, defaultVariants } = config;
+    const getVariantClassNames = Object.keys(variants).map((variant) => {
+      const variantProp = props === null || props === void 0 ? void 0 : props[variant];
+      const defaultVariantProp = defaultVariants === null || defaultVariants === void 0 ? void 0 : defaultVariants[variant];
+      if (variantProp === null) return null;
+      const variantKey = falsyToString(variantProp) || falsyToString(defaultVariantProp);
+      return variants[variant][variantKey];
+    });
+    const propsWithoutUndefined = props && Object.entries(props).reduce((acc, param) => {
+      let [key, value] = param;
+      if (value === void 0) {
+        return acc;
+      }
+      acc[key] = value;
+      return acc;
+    }, {});
+    const getCompoundVariantClassNames = config === null || config === void 0 ? void 0 : (_config_compoundVariants = config.compoundVariants) === null || _config_compoundVariants === void 0 ? void 0 : _config_compoundVariants.reduce((acc, param) => {
+      let { class: cvClass, className: cvClassName, ...compoundVariantOptions } = param;
+      return Object.entries(compoundVariantOptions).every((param2) => {
+        let [key, value] = param2;
+        return Array.isArray(value) ? value.includes({
+          ...defaultVariants,
+          ...propsWithoutUndefined
+        }[key]) : {
+          ...defaultVariants,
+          ...propsWithoutUndefined
+        }[key] === value;
+      }) ? [
+        ...acc,
+        cvClass,
+        cvClassName
+      ] : acc;
+    }, []);
+    return cx(base, getVariantClassNames, getCompoundVariantClassNames, props === null || props === void 0 ? void 0 : props.class, props === null || props === void 0 ? void 0 : props.className);
+  };
+
+  // src/lib/cva.ts
+  var cva2 = (...args) => Object.assign(cva(...args), {
+    config: args[1]
+  });
+
   // src/lib/utils.ts
   var twMerge = extendTailwindMerge({
     extend: {
@@ -3653,6 +3704,21 @@ var __dsPreview = (() => {
     "aria-disabled:bg-transparent aria-disabled:text-ink-body aria-disabled:opacity-disabled",
     "aria-disabled:hover:bg-transparent aria-disabled:hover:text-ink-body",
     "aria-disabled:pressed:bg-transparent aria-disabled:pressed:text-ink-body"
+  );
+  var liftOnHoverVariants = cva2(
+    cn(
+      "transition-[box-shadow,border-color,transform] duration-base",
+      "hover:border-card-lift-border hover:shadow-lift-hover"
+    ),
+    {
+      variants: {
+        distance: {
+          1: "hover:-translate-y-px",
+          2: "hover:-translate-y-0.5"
+        }
+      },
+      defaultVariants: { distance: 1 }
+    }
   );
 
   // ds-shim:ds:DropdownMenu

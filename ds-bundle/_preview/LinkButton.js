@@ -127,6 +127,7 @@ var __dsPreview = (() => {
     InText: () => InText2,
     Inline: () => Inline2,
     Primary: () => Primary2,
+    SecondaryInherits: () => SecondaryInherits2,
     Variants: () => Variants2,
     WithTrailingGlyph: () => WithTrailingGlyph2
   });
@@ -141,6 +142,7 @@ var __dsPreview = (() => {
     InText: () => InText,
     Inline: () => Inline,
     Primary: () => Primary,
+    SecondaryInherits: () => SecondaryInherits,
     Variants: () => Variants,
     WithTrailingGlyph: () => WithTrailingGlyph,
     default: () => LinkButton_stories_default
@@ -310,9 +312,20 @@ var __dsPreview = (() => {
   var Variants = {
     render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex flex-col gap-3", children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_LinkButton_exports.LinkButton, { href: "#", children: "Primary — the default" }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_LinkButton_exports.LinkButton, { href: "#", variant: "secondary", children: "Secondary — inside copy it must not outshout the sentence" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_LinkButton_exports.LinkButton, { href: "#", variant: "secondary", children: "Secondary — the quiet one: it takes the colour around it" }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "rounded-md bg-brand-primary p-3", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_LinkButton_exports.LinkButton, { href: "#", variant: "white", children: "White — on a solid fill" }) })
     ] })
+  };
+  var SecondaryInherits = {
+    render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flex flex-col gap-2", children: ["primary", "body", "secondary", "accent"].map((tone) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ds_Typography_exports.Typography, { textColor: tone, textStyle: "body14", children: [
+      "Marketing Analytics —",
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_LinkButton_exports.LinkButton, { href: "#", variant: "secondary", children: "Campaign Performance" }),
+      " ",
+      '(textColor="',
+      tone,
+      '")'
+    ] }, tone)) })
   };
   var WithTrailingGlyph = {
     args: { rightSlot: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, {}) }
@@ -419,6 +432,10 @@ var __dsPreview = (() => {
   var Variants2 = (
     /* Variants */
     compose(LinkButton_stories_exports, "Variants")
+  );
+  var SecondaryInherits2 = (
+    /* Secondary Inherits */
+    compose(LinkButton_stories_exports, "SecondaryInherits")
   );
   var WithTrailingGlyph2 = (
     /* With Trailing Glyph */

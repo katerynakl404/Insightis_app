@@ -12,6 +12,7 @@ export interface ConfirmationDialogProps {
   cancelLabel: string;
   icon?: React.ReactNode;
   bodySlot?: React.ReactNode;
+  isConfirmDisabled?: boolean;
   isLoading?: boolean;
   variant?: "primary" | "destructive";
   isCloseButtonVisible?: boolean;

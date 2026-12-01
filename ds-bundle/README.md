@@ -340,7 +340,7 @@ Library components carry the design language; the agent's own glue (`flex`,
 # DevartUI (@devart/ui-react@1.0.0)
 
 This design system is the published @devart/ui-react React library, bundled as a single
-browser global. All 91 components are the real upstream code.
+browser global. All 92 components are the real upstream code.
 
 ## Where things are
 
@@ -456,11 +456,11 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 ### compositions
 - `AlertStack` — Several notices as one group. Folded, it is a deck: the first notice on top, the
 - `Annotation` — One label inside an AnnotationGroup. Renders nothing by itself.
-- `CodeBlock` — A block of code with the one control it always needs.
+- `CodeBlock`
 - `CtaBanner` — A Banner with a single call-to-action button in its action slot. On the
 - `File`
 - `FilterChips` — A single-select filter strip: one scrolling row on narrow screens, wrapping
-- `FilterMenu` — A filter as a pill  Type: All , Provider: Main CRM    and its menu:
+- `FilterMenu`
 - `GuideCard`
 - `IconCard` — A square icon + caption card with an action revealed on hover. The card
 - `InlineRename` — A title that turns into a field where it stands  rename in a list row, a
@@ -469,6 +469,7 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - `PasswordInput` — Password field using link InputGroup + addons: lock icon, input, visibility toggle.
 - `PinToggle` — Pins a thing to the top of its list  a chat, a report, a query.
 - `RowMenuButton` — The  at the end of a list row, and the menu it opens.
+- `SearchInputWithResults` — SearchInput that lists the matches under the field while something is
 - `Select` — Picks one value from a short, known list nothing is typed. Use
 - `Spotlight` — Dims and blurs the area around one or more targets. The cutout stays sharp
 - `StatTile` — One number and what it counts.

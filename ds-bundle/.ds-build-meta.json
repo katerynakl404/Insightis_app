@@ -3,7 +3,7 @@
   "source": "@devart/ui-react@1.0.0",
   "shape": "storybook",
   "provider": "TooltipProvider",
-  "componentCount": 91,
+  "componentCount": 92,
   "skippedStoryIds": [],
   "runtimeFontPrefixes": []
 }

@@ -1,6 +1,6 @@
 SearchInput from @devart/ui-react. Use via `window.DevartUI.SearchInput` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `SearchInput.html`): SearchInput, Default, With Value, Sizes, With Results.
+Variants (see `SearchInput.html`): SearchInput, Default, With Value, Sizes.
 
 ## Props
 
@@ -17,16 +17,6 @@ interface SearchInputProps {
   autoFocus?: boolean;
   onValueChange?: (value: string) => void;
   onClear?: () => void;
-  /** The matches, already filtered by the caller; listed while something is typed. */
-  results?: readonly T[];
-  /** Defaults to the result's `label`. */
-  getResultLabel?: (result: T) => string;
-  /** The row; the label alone when omitted. */
-  renderResult?: (result: T) => ReactNode;
-  /** A result was picked; its label is now in the field. */
-  onSelect?: (result: T) => void;
-  /** Defaults to `No matches`. */
-  emptyText?: React.ReactNode;
 }
 ```
 
@@ -161,8 +151,6 @@ const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 /* Sizes */ compose(S2, "Sizes")
 ```
 
-### WithResults
+## Related
 
-```jsx
-/* With Results */ compose(S2, "WithResults")
-```
+`SearchInputWithResults`

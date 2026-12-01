@@ -78,6 +78,39 @@ var __dsPreview = (() => {
     }
   });
 
+  // sb-stub:storybook/test
+  var require_test = __commonJS({
+    "sb-stub:storybook/test"(exports, module) {
+      init_define_import_meta_env();
+      var inert = new Proxy(function() {
+      }, { get: function(t, k) {
+        if (k === "then") return void 0;
+        if (k === "prototype") return t.prototype;
+        if (k === "valueOf" || k === "toString" || k === Symbol.toPrimitive) return function() {
+          return "";
+        };
+        return inert;
+      }, apply: function() {
+        return inert;
+      }, construct: function() {
+        return {};
+      } });
+      var m = {};
+      "fn action actions expect userEvent within waitFor screen fireEvent spyOn mocked jest vi configureActions decorateAction setupWorker http HttpResponse graphql rest".split(" ").forEach(function(k) {
+        m[k] = inert;
+      });
+      var def = function(p) {
+        return p && p.children !== void 0 ? p.children : null;
+      };
+      Object.assign(def, m);
+      module.exports = new Proxy(def, { get: function(t, k) {
+        if (k === "then") return void 0;
+        if (k === "prototype") return t.prototype;
+        return k in m ? m[k] : k === "__esModule" ? void 0 : inert;
+      } });
+    }
+  });
+
   // ds-raw:__ds_raw__
   var require_ds_raw = __commonJS({
     "ds-raw:__ds_raw__"(exports, module) {
@@ -95,6 +128,8 @@ var __dsPreview = (() => {
     HighlightedPython: () => HighlightedPython2,
     Inline: () => Inline2,
     LineNumbers: () => LineNumbers2,
+    LongLine: () => LongLine2,
+    LongLineDark: () => LongLineDark2,
     MaxHeight: () => MaxHeight2,
     NotCopyable: () => NotCopyable2,
     WithHeader: () => WithHeader2,
@@ -112,6 +147,8 @@ var __dsPreview = (() => {
     HighlightedPython: () => HighlightedPython,
     Inline: () => Inline,
     LineNumbers: () => LineNumbers,
+    LongLine: () => LongLine,
+    LongLineDark: () => LongLineDark,
     MaxHeight: () => MaxHeight,
     NotCopyable: () => NotCopyable,
     WithHeader: () => WithHeader,
@@ -241,6 +278,9 @@ var __dsPreview = (() => {
   ];
   var SquareTerminal = createLucideIcon("square-terminal", __iconNode2);
 
+  // src/components/CodeBlock/CodeBlock.stories.tsx
+  var import_test = __toESM(require_test());
+
   // ds-shim:ds:Badge
   var ds_Badge_exports = {};
   __export(ds_Badge_exports, {
@@ -329,6 +369,7 @@ South 154.9`;
   File "<cell>", line 4, in <module>
     df = pd.read_csv('sales.csv')
 FileNotFoundError: [Errno 2] No such file or directory: 'sales.csv' — the workspace has no file by that name; upload it, or choose one from Files.`;
+  var WIDE_SQL = "SELECT r.region, count(*) AS runs, round(avg(r.duration_ms), 1) AS avg_ms FROM pipeline_runs r JOIN regions g ON g.id = r.region_id WHERE r.started_at > now() - interval '30 days' GROUP BY r.region ORDER BY runs DESC LIMIT 20;";
   var LONG_SQL = Array.from(
     { length: 40 },
     (_, i) => `SELECT ${i + 1} AS step, 'stage ${i + 1}' AS label FROM pipeline_runs;`
@@ -441,6 +482,29 @@ FileNotFoundError: [Errno 2] No such file or directory: 'sales.csv' — the work
       )
     ] })
   };
+  var LongLine = {
+    args: { code: WIDE_SQL, size: "sm" },
+    play: async ({ canvas }) => {
+      const body = canvas.getByText(WIDE_SQL).closest("pre");
+      const copy = canvas.getByRole("button", { name: "Copy" });
+      await (0, import_test.expect)(body.scrollWidth).toBeGreaterThan(body.clientWidth);
+      const port = body.getBoundingClientRect().right - Number.parseFloat(getComputedStyle(body).borderInlineEndWidth);
+      await (0, import_test.expect)(port).toBeLessThanOrEqual(copy.getBoundingClientRect().left);
+      body.scrollLeft = body.scrollWidth;
+      const text = body.querySelector("code")?.firstChild;
+      const range = document.createRange();
+      range.setStart(text, text.data.length - 1);
+      range.setEnd(text, text.data.length);
+      await (0, import_test.expect)(range.getBoundingClientRect().right).toBeLessThanOrEqual(
+        copy.getBoundingClientRect().left
+      );
+    }
+  };
+  var LongLineDark = {
+    args: LongLine.args,
+    globals: { theme: "dark" },
+    play: LongLine.play
+  };
 
   // .design-sync/.cache/previews/CodeBlock.tsx
   function compose(S, key) {
@@ -518,6 +582,14 @@ FileNotFoundError: [Errno 2] No such file or directory: 'sales.csv' — the work
   var CodeRun2 = (
     /* Code Run */
     compose(CodeBlock_stories_exports, "CodeRun")
+  );
+  var LongLine2 = (
+    /* Long Line */
+    compose(CodeBlock_stories_exports, "LongLine")
+  );
+  var LongLineDark2 = (
+    /* Long Line Dark */
+    compose(CodeBlock_stories_exports, "LongLineDark")
   );
   return __toCommonJS(CodeBlock_exports);
 })();
