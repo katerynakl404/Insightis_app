@@ -54,7 +54,8 @@ devart-ui/
                                  primaryTertiary / Spotlight / Alert / disabled-secondary §165 fixes, the
                                  2026-11-12 one dark --ink-inactive Grey-400 §174, ModalBody / SheetBody
                                  scrolling in the padding §176 / §178 and the tooltip above a dialog §177,
-                                 so the folder is gone):
+                                 and the 2026-12-01 one LinkButton `secondary` taking the colour of the
+                                 text it sits in, so the folder is gone):
                                  components or fixes of дизайн DevartUI the vendored ds-bundle/ lacks,
                                  as JS ports of the same API (D.<Name>, each skipped once the bundle has
                                  it) and CSS rules with a "ships-when:" comment, loaded first by
