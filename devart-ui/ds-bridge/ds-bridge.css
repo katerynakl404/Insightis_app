@@ -1,0 +1,27 @@
+/* ds-bridge (TEMPORARY) — the two classes CountDisclosure carries in дизайн DevartUI that the vendored bundle does
+   not compile: the start pulled back by the button's own padding (-ms-2), so the label stands on the column
+   header's text edge; and inside a table cell the label truncating at the cell's width plus that pull.
+   ships-when-js: [td_&]:max-w-[calc(100%+0.5rem)] */
+.ik-bridge-count { margin-inline-start: -.5rem; }
+td .ik-bridge-count { max-width: calc(100% + .5rem); }
+
+/* ds-bridge (TEMPORARY) — Counter is a circle at one digit and widens sideways from there in
+   дизайн DevartUI (§213, owner's call 2026-12-07). The vendored bundle still carries the old
+   recipe: a fixed 1:1 box at any value, so one digit reads right and the content runs out of the
+   box from three digits up. The utility classes themselves ARE in the vendored CSS — what is old
+   here is the compiled JS — so this only has to unpin the width and put the sides back, and it
+   needs no change at the call sites.
+   Why these selectors and not a class of our own: Counter carries no data-slot, and
+   rounded-full + tabular-nums + the size step is the component and nothing else in the bundle.
+   Specificity (0,3,0) beats the single .size-5, so load order does not matter either.
+   ships-when-js: h-5 min-w-5 px-1.5 (md) and h-4 min-w-4 px-1 (sm), in place of size-5 / size-4 */
+.rounded-full.tabular-nums.size-5 {
+  width: auto;
+  min-width: 1.25rem;
+  padding-inline: 0.375rem;
+}
+.rounded-full.tabular-nums.size-4 {
+  width: auto;
+  min-width: 1rem;
+  padding-inline: 0.25rem;
+}
