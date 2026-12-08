@@ -6,7 +6,9 @@ dist/
 .env
 
 # Local IDE / Claude Code session files
-.claude/
+.claude/*
+!.claude/launch.json
+!.claude/static-server.ps1
 
 # Build-prompt task files (not part of the handoff artifact)
 legacy-html/claude-code/task-*.md
