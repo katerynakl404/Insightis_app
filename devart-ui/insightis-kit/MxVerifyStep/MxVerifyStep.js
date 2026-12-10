@@ -73,7 +73,10 @@
       icon: h(IK.Icon, { name: 'sparkles' }),
       title: 'Numbers don’t match yours?',   /* says what to check against: the figures the person knows (user, 2026-12-10: «перепиши тайтл») */
       description: 'Tell the chat what is wrong or attach a report, and it fixes the metric',
-      action: p.onChat ? h(D.Button, { variant: 'secondary', size: 'sm', leftSlot: h(IK.Icon, { name: 'sparkles', size: 14 }), onClick: function () { p.onChat(); } }, 'Fix in Chat') : null });
+      /* in the page's rail Fix in Chat runs across the card (user, 2026-12-10: «може кнопку на всю все-таки») — the Banner's own
+         actionClassName names its slot; the width rule is in the CSS (rail and phone only) */
+      actionClassName: p.stack ? 'ik-mxv-ask-act' : undefined,
+      action: p.onChat ? h(D.Button, { variant: 'secondary', size: 'sm', fullWidth: !!p.stack, leftSlot: h(IK.Icon, { name: 'sparkles', size: 14 }), onClick: function () { p.onChat(); } }, 'Fix in Chat') : null });
   }
   /* what it reads: one quiet line, open for the whole list (user, 2026-12-10: «деталі про метрику можна заховати») */
   /* the query in its own window: DevartUI Modal lg, the CodeBlock with its copy */

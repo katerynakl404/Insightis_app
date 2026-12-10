@@ -16,6 +16,9 @@
 @media (min-width: 1024px) { .ik-mxv-pagegrid { grid-template-columns: minmax(0, 1fr) 20rem; } }
 /* the way to the chat (Ask) is DevartUI's Banner; in the narrow rail its action drops under the text */
 .ik-mxv-ask.is-stack { flex-direction: column; align-items: flex-start; }
+/* Fix in Chat across the card in the 20rem rail and on a phone, as Verify and Save under it; where the rail lies under the
+   trend (640–1023px) the Banner's own action width */
+@media (min-width: 1024px), (max-width: 639.98px) { .ik-mxv-ask-act { align-self: stretch; } }
 /* How it's counted: the accordion closes the check with a hairline over it */
 .ik-mxv-how { border-top: 1px solid hsl(var(--stroke-border)); }
 /* the page's right rail: the status, the question, the decision, the details */
