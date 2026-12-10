@@ -1,0 +1,8 @@
+/* MxChatFix — see MxChatFix.js */
+.ik-mcf-cmp { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: .75rem; }
+.ik-mcf-side { display: flex; flex-direction: column; gap: .25rem; padding: 1rem; }
+.ik-mcf-side.is-yours { border: 1px dashed hsl(var(--stroke)); border-radius: .5rem; cursor: pointer; }
+.ik-mcf-side.is-yours:hover { background: var(--state-hover); border-color: color-mix(in srgb, hsl(var(--brand-primary)) 25%, transparent); }
+.ik-mcf-vs { align-self: center; font-size: .75rem; color: hsl(var(--ink-secondary)); }
+.ik-mcf-note { display: flex; flex-direction: column; gap: .5rem; padding: 0 .25rem; }
+.ik-mcf-list { margin: 0; padding-inline-start: 1.25rem; display: flex; flex-direction: column; gap: .25rem; list-style: disc; }

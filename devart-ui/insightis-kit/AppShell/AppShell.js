@@ -65,7 +65,7 @@
       h(IK.Providers, null,
         h(IK.AppSidebar, {
           nav: p.nav, currentChat: p.currentChat, chats: p.chats, plan: p.plan, user: p.user,
-          credits: p.credits, trialDays: p.trialDays, promo: p.promo, badges: p.badges, classic: p.classic,
+          credits: p.credits, trialDays: p.trialDays, promo: p.promo, badges: p.badges, navLabels: p.navLabels, classic: p.classic,
           brandLink: p.brandLink, accountIcons: p.accountIcons, dailySuffix: p.dailySuffix,
           workspaces: p.workspaces
         }),

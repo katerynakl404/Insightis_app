@@ -31,6 +31,12 @@ Table, the default, is the page as approved.
 - Favourites in the chat (the composer's metric suggestions).
 | 9 | **Deleting a metric asks first** — the row's ⋮ and Metric details alike (and a workspace's Metrics tab): D.ConfirmationDialog "Delete <name>?" · "This action can't be undone. The metric will be permanently removed." · Cancel · Delete, then "<name> deleted" (IK.useMxDeleteConfirm; user, 2026-10-23: "видалення метрик через підтвердження"). |
 
+## Where a metric sits
+
+| # | Rule |
+|---|---|
+| 11 | **Built-in metrics are only ever on a source** (user, 2026-12-02: "built-in метрики можуть бути тільки на сорсі"; the locked ownership model, `legacy-html/page-changes/metrics-landing.md` rule 3). They sit under the source's heading, before its connections — never under a connection's sub-header, which holds the custom metrics made on it only; a connection with none shows no sub-header (it is still in the Provider filter). One set per source: a shared connection of a source the person has brings no second copy of its built-in metrics. Metric details' **Linked to** names the source alone for a built-in metric. A connection's "12 metrics" and the Provider filter on it still count the built-in metrics it brings. The same on Metrics, a workspace's Metrics tab (Owner and Member) and in the chat's @-list. |
+
 ## Create metric
 
 | # | Rule |

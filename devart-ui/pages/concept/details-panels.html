@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Details panels</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b80c3fdf5c">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b80c3fdf5c">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=da37092474">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=da37092474">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=b80c3fdf5c"></script>
-<script src="../../review-kit/review-kit.js?v=b80c3fdf5c"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=da37092474"></script>
+<script src="../../review-kit/review-kit.js?v=da37092474"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -170,7 +170,8 @@
         p = Object.assign({ title: 'Metric details', control: activeSwitch(free), mark: h(IK.ConnectorMark, { connector: 'Salesforce', size: 'md' }),
           name: builtin ? 'Win rate' : 'MRR growth', meta: badges(builtin ? '@win_rate' : '@mrr_growth', !builtin),
           description: about('Definition', builtin ? 'win' : 'def'),
-          rows: [{ label: 'Linked to', value: 'Main CRM · Salesforce' }],
+          /* a built-in metric is only on its source (user, 2026-12-02) */
+          rows: [{ label: 'Linked to', value: builtin ? 'Salesforce' : 'Main CRM · Salesforce' }],
           access: { items: s === 'inws' || s === 'wspage' ? MINE : [], empty: 'Not shared yet',
             note: { label: 'Goes with its connection, Main CRM', text: 'Every workspace Main CRM is in sees this metric — share or remove the connection to change that' },
             action: share(free, 'Share Main CRM') } },

@@ -66,14 +66,14 @@
   function disclosure(label, rows, foot) {
     return h(D.DropdownMenu, null,
       h(D.DropdownMenuTrigger, { asChild: true },
-        h(D.Button, { variant: 'tertiary', size: 'xs', type: 'button', className: '-mx-2', onClick: stop,
-          rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }) }, label)),
+        h(D.Button, D.flush({ variant: 'tertiary', size: 'xs', type: 'button', flush: true, onClick: stop,
+          rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }) }), label)),
       h(D.DropdownMenuContent, { align: 'start', className: 'w-72', onClick: stop },
         rows, foot ? h(D.DropdownMenuSeparator, null) : null, foot || null));
   }
   function cellAction(label, onClick, blocked) {
-    var b = h(D.Button, { variant: 'primaryTertiary', size: 'xs', type: 'button', className: '-mx-2', onClick: function (e) { e.stopPropagation(); onClick(); },
-      leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }, label);
+    var b = h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, onClick: function (e) { e.stopPropagation(); onClick(); },
+      leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }), label);
     return blocked ? h(IK.Locked, { feature: 'workspaces', locked: true, surface: 'modal', tip: 'Available on Pro' }, b) : b;
   }
   function footItem(label, icon, onSelect, blocked) {

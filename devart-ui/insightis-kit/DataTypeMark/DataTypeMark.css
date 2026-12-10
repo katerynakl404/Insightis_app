@@ -1,0 +1,13 @@
+/* DataTypeMark — a square box (1:1 at every size), the glyph centred in it, drawn as the secondary Badge
+   beside it (its border and surface), so it holds on any row — on the brand wash of a chosen card a bare
+   chip surface vanished (user, 2026-12-08: «мало бути як бейдж — бо інакше губиться»). Neutral ink, the
+   same for every type: the glyph tells them apart. sm is the sm Badge's height. */
+.ik-dtm {
+  display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm, .25rem);
+  border: 1px solid hsl(var(--stroke-border));
+  background: hsl(var(--surface-card));
+  color: hsl(var(--ink-secondary));
+}
+.ik-dtm-sm { width: 1.25rem; height: 1.25rem; }
+.ik-dtm-md { width: 1.5rem; height: 1.5rem; }

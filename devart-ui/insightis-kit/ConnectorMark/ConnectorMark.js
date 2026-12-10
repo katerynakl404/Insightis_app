@@ -65,6 +65,46 @@
     /* AI assistants (Settings → Authorized apps, the consent screen): ChatGPT wears the OpenAI mark */
     chatgpt: 'openai', anthropic: 'claude'
   };
+  /* optical balance of the logo files (user, 2026-12-09: «іконки якось все ще погано збалансовуються — наче не зовсім вірно
+     вирізаються»): each file carries its own padding, so in one frame a solid tile (Stripe) reads heavier and a wide
+     cloud (Salesforce) wider than an outline mark. Measured from the files' ink (2026-12-09): each glyph is scaled so its
+     longest side is at most 70% of the frame and a solid one covers no more than ~24% of it, and its ink centred —
+     [scale, x %, y %]; a file not listed is balanced as it is. Re-measure when a file is added. */
+  var MARK_FIT = {
+    'actito': [1.05,0,0], 'activecampaign': [0.88,0,0], 'acuityscheduling': [1.14,0,0], 'acumatica': [0.95,0,0],
+    'airtable': [1.11,0,0], 'alloydb': [1.06,0,0], 'amazonrds': [0.81,0,0], 'amplitude': [0.88,0,0],
+    'asana': [1.08,0,1.8], 'avalara': [1.12,0,0], 'azureblobstorage': [0.85,0,0], 'azuredatalakestorage': [0.91,0,0],
+    'azuredwh': [1.08,0,0], 'azurefilestorage': [0.94,0,0], 'backup': [0.89,0,0], 'bamboohr': [0.94,3.1,0],
+    'bigcommerce': [1.06,3.5,3.5], 'bigquery': [0.85,0,0], 'bitbucket': [0.96,0,-1.6], 'box': [0.92,0,3],
+    'constantcontact': [1.11,0,2.3], 'csv': [0.98,0,2.1], 'd365businesscentral': [0.88,0,0], 'databricks': [1.05,0,0],
+    'dbt-streamline': [0.80,0,0], 'dearinventory': [1.11,0,0], 'demo': [0.83,-3.5,-3.5], 'drip': [1.12,0,0],
+    'dropbox': [1.00,0,-1.7], 'dynamics': [1.09,-1.9,0], 'dynamics365finops': [0.88,0,0], 'dynamicscrm': [1.09,-1.9,0],
+    'exactonline': [1.13,0,0], 'exacttarget': [0.99,0,-2.5], 'excelonline': [0.96,2.8,0], 'facebookads': [0.88,0,0],
+    'facebookpages': [0.88,0,0], 'firefliesai': [1.18,0,0], 'freshbooks': [0.89,0,0], 'freshcaller': [0.92,0,0],
+    'freshdesk': [0.86,0,0], 'freshsales': [0.86,0,0], 'ftp': [0.96,0,2.4], 'gemini': [1.08,0,0], 'github': [0.88,0,0],
+    'gitlab': [1.04,0,0], 'google': [1.20,0,0], 'googleads': [1.14,0,0], 'googleanalytics': [1.11,0,0],
+    'googleanalytics_v4': [1.11,0,0], 'googleapps': [1.11,0,0], 'googlecloudsqlmysql': [1.09,0,0],
+    'googlecloudsqlpostgresql': [0.90,0,0], 'googlecloudsqlserver': [0.85,0,0], 'googledrive': [0.93,0,0],
+    'googlesheets': [0.94,0,0], 'graphql': [0.89,0,0], 'grok': [0.85,0,0], 'heymarket': [0.90,0,0],
+    'hubdb': [1.09,0,0], 'hubspot': [1.09,0,0], 'insightly': [0.88,0,0], 'jira': [1.15,0,0], 'jira_new': [1.15,0,0],
+    'keap': [0.80,0,0], 'linkedinads': [0.87,0,0], 'logger': [0.87,0,0], 'looker-studio': [1.11,0,0],
+    'mailjet': [0.87,0,-1.8], 'mariadb': [0.95,0,1.6], 'marketo': [1.08,0,0], 'mcp': [0.89,0,0],
+    'microsoft': [0.92,0,0], 'microsoftads': [0.92,0,0], 'mondaycom': [1.08,0,0], 'mongodb': [0.80,0,-1.7],
+    'myob': [0.80,0,0], 'mysql': [1.09,0,0], 'netsuite': [1.04,0,0], 'netsuite_v2': [1.04,0,0], 'notion': [0.80,0,0],
+    'odata': [0.87,0,0], 'onedrive': [1.00,0,2.1], 'pinterest': [0.95,0,0], 'pipedrive': [0.88,0,0],
+    'postgresql': [0.92,0,-4.6], 'quickbooks': [0.89,0,0], 'quickbooksdesktop': [0.89,0,0], 'redshift': [0.86,0,0],
+    'rest': [0.89,0,0], 'rocketchat': [0.90,0,0], 'sageaccounting': [0.80,0,0], 'salesforce': [0.89,0,0],
+    'scoro': [1.17,0,0], 'sdk': [0.89,0,0], 'sendpulse': [1.12,0,0], 'servicenow': [1.10,0,0], 'sftp': [0.95,2,2.4],
+    'sharepointfiles': [0.90,0,0], 'sharepointlists': [0.81,0,0], 'shiphero': [0.80,0,0], 'shipstation': [1.11,0,0],
+    'shopify': [0.93,0,2.3], 'shopify_v2': [0.93,0,2.3], 'slack': [1.24,0,0], 'smartsuite': [1.14,0,0],
+    'snowflake': [1.17,0,0], 'sql-api': [0.89,0,0], 'sqlazure': [1.00,-1.7,0], 'sqlserver': [1.00,-1.7,0],
+    'stripe': [0.87,0,0], 'sugar': [1.04,0,0], 'surveymonkey': [0.82,0,2.4], 'tiktokads': [1.17,0,0],
+    'timely': [0.88,0,0], 'twitterads': [1.20,0,0], 'upload': [0.89,0,1.5], 'woocommerce': [1.00,0,-1.7],
+    'wordpress': [1.11,0,0], 'xero': [0.89,0,0], 'yammer': [1.25,-3.1,0], 'zendesk': [1.20,0,0],
+    'zohoanalytics': [1.11,0,0], 'zohobooks': [1.31,0,0], 'zohocreator': [1.05,0,0], 'zohoinventory': [1.14,0,0],
+    'zohoinvoice': [1.27,0,0], 'zohopeople': [1.20,0,0], 'zohosprints': [1.09,0,0], 'zohoworkdrive': [1.08,0,0],
+    'zoom': [0.91,0,0], 'zuora': [1.27,0,0]
+  };
   /* logo files drawn in black: in the dark theme they invert (hue kept), as the sprite's .is-dark ones do */
   var INK_ASSETS = { openai: true };
   /* product names the pages use for a connector whose mark is filed under a shorter name — resolved
@@ -122,7 +162,8 @@
       className: (D.cn || IK.cx)(D.connectorLogoVariants({ size: p.size }), file && INK_ASSETS[file] && 'ik-mark-ink', p.className),
       style: mono ? { background: mono.bg, color: MONO_INK, fontSize: '.5625rem', fontWeight: 700 } : undefined
     }, p.label ? { role: 'img', 'aria-label': p.label } : { 'aria-hidden': true }, rest),
-      mono ? mono.text : h('img', { alt: '', className: 'h-full w-full object-contain', src: BASE + 'assets/' + file + '.svg' }));
+      mono ? mono.text : h('img', { alt: '', className: 'h-full w-full object-contain', src: BASE + 'assets/' + file + '.svg',
+        style: MARK_FIT[file] ? { transform: 'translate(' + MARK_FIT[file][1] + '%, ' + MARK_FIT[file][2] + '%) scale(' + MARK_FIT[file][0] + ')' } : undefined }));
   };
   IK.connectorAsset = function (connector, slug) { var f = assetFor(canon(connector), slug); return f ? BASE + 'assets/' + f + '.svg' : null; };
   IK.connectorHasDsMark = function (connector) { return dsHas(canon(connector)); };

@@ -44,3 +44,11 @@ Insightis web/
 
 # Retired Claude Code commands and skills of the HTML/CSS approach (local-only, like .claude/)
 legacy-html/claude-tooling/
+
+# Work parked locally at the user's request — never committed, never pushed.
+# Workspaces on the Datasets + Metrics redesign (2026-12-10): taken out of the redesign,
+# kept here for the separate workspace task. See _local/<folder>/README.md.
+_local/
+
+# Retired component versions kept locally for recovery (same rule as archive/ above).
+_archive/

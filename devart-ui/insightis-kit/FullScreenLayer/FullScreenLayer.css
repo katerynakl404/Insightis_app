@@ -1,0 +1,30 @@
+/* FullScreenLayer — DevartUI's ModalContent stretched to the window: no centring translate, no width
+   or height cap, no radius, no frame, no padding; the zoom-in of a dialog is dropped for a plain fade.
+   Doubled class: the Modal's own utilities sit at the same specificity, and this must win. */
+.ik-fsl.ik-fsl {
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  transform: none; border: 0; border-radius: 0; padding: 0;
+  box-shadow: none; gap: 0;
+  background: hsl(var(--surface-page));
+  animation-name: ik-fsl-in;
+}
+.ik-fsl.ik-fsl[data-state=closed] { animation-name: ik-fsl-out; }
+@keyframes ik-fsl-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ik-fsl-out { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ik-fsl.ik-fsl { animation: none; } }
+
+.ik-fsl-head {
+  display: flex; align-items: center; gap: .75rem; min-width: 0; flex-shrink: 0;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid hsl(var(--stroke-border));
+  background: hsl(var(--surface-card));
+}
+.ik-fsl-actions { display: flex; align-items: center; gap: .5rem; margin-left: auto; flex-shrink: 0; }
+.ik-fsl-body { display: flex; flex: 1 1 auto; min-height: 0; }
+/* a phone: the title gives way first (ellipsis), the badge folds away — the action and Close always show */
+.ik-fsl-head > h1 { flex: 0 1 auto; }   /* shrinks (ellipsis), never grows: the badge stays beside it */
+@media (max-width: 639px) {
+  .ik-fsl-head { gap: .5rem; padding: .5rem .75rem; }
+  .ik-fsl-badge { display: none; }
+}

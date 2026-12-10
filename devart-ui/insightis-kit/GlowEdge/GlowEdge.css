@@ -1,0 +1,44 @@
+/* GlowEdge — see GlowEdge.js. The ring sits on the border, the top light runs along it; the halo sits BEHIND the card
+   (z-index -1 under the card's own opaque background), so its light shows only around the card and follows the
+   card's radius — no mask with square corners, nothing cut at the sides (user, 2026-12-10: «виглядає зарізаним, з білими
+   кутами по боках … бракує нормального вау-ефекту»). The card's middle stays clean: its own background covers the halo; only a soft inner glow lines the edge.
+   Needs: the card position: relative, an opaque background, no z-index and no overflow: hidden of its own. */
+@property --ik-ge-a { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+/* no opacity and no z-index on the wrapper: either would make it a stacking context and lift the halo over the card */
+.ik-glow-edge { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
+  --ik-ge-ring: conic-gradient(from var(--ik-ge-a), hsl(var(--brand-300)), hsl(var(--tertiary-400)), hsl(var(--brand-600)), hsl(var(--brand-700)), hsl(var(--brand-400)), hsl(var(--brand-300)));
+  animation: ik-ge-turn 4.5s linear infinite; }
+.ik-glow-edge > span { opacity: 0; transition: opacity .3s ease; }
+.ik-glow-edge[data-active="true"] > span { opacity: 1; }
+@keyframes ik-ge-turn { 100% { --ik-ge-a: 360deg; } }
+
+/* the ring: 1.5px on the border, the conic seen through a mask that keeps only the band */
+.ik-glow-edge-ring { position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 1.5px; background: var(--ik-ge-ring);
+  -webkit-mask: linear-gradient(hsl(var(--ink-primary)) 0 0) content-box, linear-gradient(hsl(var(--ink-primary)) 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* the light: an even, soft brand glow — shadows, not a blurred conic (that one read as muddy patches and its blur ran
+   into whatever sat above the card; user, 2026-12-10: «сама тінь виглядає дуже погано», «ріже верхній край»). It falls
+   mostly sideways and down (~14px), barely up; it breathes. The turning colour stays on the ring. */
+.ik-glow-edge-halo { position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  box-shadow: 0 0 0 1px hsl(var(--brand-500) / .12), 0 6px 20px -6px hsl(var(--brand-500) / .45), 0 2px 12px -2px hsl(var(--tertiary-400) / .35); }
+.ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: ik-ge-pulse 2.4s ease-in-out infinite; }
+@keyframes ik-ge-pulse { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+
+/* the light inside: a soft brand glow along the inner edge, fading in ~12px — the light reads as coming FROM the ring, the
+   middle stays white (user, 2026-12-10: «бракує внутрішньої тіні, щоб вона створювала цей ефект») */
+.ik-glow-edge-inner { position: absolute; inset: 1px; border-radius: inherit;
+  box-shadow: inset 0 0 12px 0 hsl(var(--brand-400) / .22), inset 0 1px 6px 0 hsl(var(--tertiary-300) / .3); }
+.dark .ik-glow-edge-inner { box-shadow: inset 0 0 12px 0 hsl(var(--brand-400) / .28), inset 0 1px 6px 0 hsl(var(--tertiary-400) / .3); }
+
+/* the 1px light running along the top edge */
+.ik-glow-edge-top { position: absolute; z-index: 1; top: 0; left: 12px; right: 12px; height: 1px; overflow: hidden; }
+.ik-glow-edge-top::before { content: ''; position: absolute; top: 0; bottom: 0; width: 45%; left: -45%;
+  background: linear-gradient(90deg, transparent, hsl(var(--brand-200)), hsl(var(--white)), hsl(var(--brand-200)), transparent);
+  animation: ik-ge-top 2.2s ease-in-out .3s infinite; }
+.dark .ik-glow-edge-top::before { background: linear-gradient(90deg, transparent, hsl(var(--brand-300)), hsl(var(--brand-100)), hsl(var(--brand-300)), transparent); }
+@keyframes ik-ge-top { 0% { left: -45%; } 100% { left: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-glow-edge, .ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: none; }
+  .ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { opacity: .7; }
+  .ik-glow-edge-top::before { animation: none; left: 27%; }
+}

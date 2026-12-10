@@ -45,6 +45,9 @@
   }
 
   RK.ReviewBar = function ReviewBar(p) {
+    /* the app-wide nav names of the build being shown — the bar renders before the shell, so the sidebar reads them
+       this pass: the redesign titles Data Sources "Datasets" (user, 2026-12-09), the approved app does not */
+    IK.NAV_LABELS = RK.redesign() ? { 'data-sources': 'Datasets' } : null;
     var th = IK.useTheme(), theme = th[0], setTheme = th[1];
     var st = STATUS[p.status] || null;
     var pl = IK.usePlan(), plan = pl[0], setPlan = pl[1];
@@ -57,6 +60,8 @@
       label: 'Theme', value: theme, onChange: setTheme,
       options: [{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]
     }]);
+    /* Version first, wherever a page has it (RK.useVersion): which build the rest of the switches belong to */
+    controls = controls.filter(function (c) { return c.label === 'Version'; }).concat(controls.filter(function (c) { return c.label !== 'Version'; }));
 
     var sm = p.size === 'sm';
     /* the bar's height as --rk-bar-h on the root: overlays and side panels start under it (review-kit.css), so nothing

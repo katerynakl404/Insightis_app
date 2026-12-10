@@ -1,5 +1,6 @@
 /* MetricDetails — Metric details: IK.DetailsPanel filled from a metric — Active, the mark, name, alias and type, its
-   definition, Linked to (the connection's name a link, where Connection details can open), Workspaces ("Goes with its
+   definition, Linked to (a built-in one: its source alone; a custom one on a connection: the connection's name a link,
+   where Connection details can open), Workspaces ("Goes with its
    connection, <name>" — the name opening Connection details over it),
    Edit · Duplicate · Delete (custom) or Duplicate (built-in — user, 2026-10-22: "Duplicate звучить краще"); a library metric: Connect; a shared one:
    read-only, who shared it and where. One panel on Metrics and a workspace's Metrics tab. */
@@ -10,7 +11,7 @@
   function k(n) { return function () { return IK.detailsKit[n].apply(null, arguments); }; }
   var act = k('act'), shareBtn = k('shareBtn');
 
-  /* a metric — o: { free, renewal, onActive(on), onEdit, onDuplicate, onDelete, onConnect, workspaces, onShare, shareLocked,
+  /* a metric — o: { free, renewal, onActive(on), noActive, onEdit, onDuplicate, onDelete, deleteLabel ('Delete'; 'Remove' where it goes back to a library), onConnect, workspaces, onShare, shareLocked,
                       onOpenConnection }
      onOpenConnection  the other way (user, 2026-10-22: "метрики не можна видаляти напряму з воркспейсу а в тексті пояснення
                  сам конекшн клікабельний і відкриватиме поверх конекшн превью"): no Share here — a metric is not added to or
@@ -24,7 +25,8 @@
     o = o || {};
     var kind = m.kind || (m.custom ? 'custom' : 'builtin'), free = !!o.free;
     var off = kind === 'readonly' && !!(m.locked || m.muted), by = m.by || (m.ws && m.ws.owner && m.ws.owner.name);
-    var control = kind === 'library' || kind === 'readonly' ? null : h('div', { className: 'flex items-center gap-1.5' },
+    /* o.noActive: a product with no inactive metrics (the Metrics redesign, user 2026-12-09) — no Active switch */
+    var control = o.noActive || kind === 'library' || kind === 'readonly' ? null : h('div', { className: 'flex items-center gap-1.5' },
       h(IK.Locked, { feature: 'metrics', marker: 'none' },
         h('span', { className: 'inline-flex items-center' }, h(D.Switch, { size: 'sm', checked: !!m.active, 'aria-label': m.name + ' — toggle active', onCheckedChange: o.onActive }))),
       h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary' }, m.active ? 'Active' : 'Inactive'));
@@ -35,17 +37,20 @@
       mark: h(IK.ConnectorMark, { connector: m.logo || m.provider, size: 'md' }), name: m.name,
       meta: h('span', { className: 'flex flex-wrap items-center gap-2' },
         h(D.Badge, { variant: 'secondary', size: 'sm' }, m.alias || '—'),
-        h(D.Badge, { variant: m.custom ? 'primary' : 'secondary', size: 'sm' }, m.custom ? 'Custom' : 'Built-in')),
+        h(D.Badge, { variant: m.custom ? 'brand' : 'secondary', size: 'sm' }, m.custom ? 'Custom' : 'Built-in')),
       after: off ? h(IK.WsUnavailableMark, { by: by, locked: !m.muted, noun: 'metrics', feature: 'metrics', renewal: o.renewal, withAction: true }) : null,
       description: m.desc ? { label: 'Definition', text: m.desc } : null,
-      /* one's own, where Connection details can open: the connection's name is a link \u2014 the secondary LinkButton, the
-         row's ink with a rule on hover, not the highlight (user, 2026-11-30: "\u043b\u0456\u043d\u043a\u043e\u043c \u0437 \u043f\u0456\u0434\u043a\u0440\u0435\u0441\u043b\u0435\u043d\u043d\u044f\u043c \u043d\u0430 \u0445\u043e\u0432\u0435\u0440"); the
+      /* a built-in metric is only ever on its source (user, 2026-12-02: "built-in \u043c\u0435\u0442\u0440\u0438\u043a\u0438 \u043c\u043e\u0436\u0443\u0442\u044c \u0431\u0443\u0442\u0438 \u0442\u0456\u043b\u044c\u043a\u0438
+         \u043d\u0430 \u0441\u043e\u0440\u0441\u0456"): Linked to names the source alone, whichever connection brings it. A custom one on a connection, one's
+         own, where Connection details can open: the connection's name is a link \u2014 the secondary LinkButton, the row's
+         ink with a rule on hover, not the highlight (user, 2026-11-30: "\u043b\u0456\u043d\u043a\u043e\u043c \u0437 \u043f\u0456\u0434\u043a\u0440\u0435\u0441\u043b\u0435\u043d\u043d\u044f\u043c \u043d\u0430 \u0445\u043e\u0432\u0435\u0440"); the
          connector type after it stays text, nothing to open */
-      rows: [{ label: 'Linked to', value: own && m.connector && o.onOpenConnection
+      rows: [{ label: 'Linked to', value: !m.custom || !m.connector ? m.provider
+        : own && o.onOpenConnection
         ? h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'primary', className: 'min-w-0 break-words' },
             h(D.LinkButton, { href: '#', variant: 'secondary', onClick: function (e) { e.preventDefault(); o.onOpenConnection(); } }, m.connector),
             ' \u00b7 ' + m.provider)
-        : m.connector ? m.connector + ' \u00b7 ' + m.provider : m.provider }],
+        : m.connector + ' \u00b7 ' + m.provider }],
       access: kind === 'readonly' ? (names.length ? { names: names, links: m.links } : null)
         /* Link: no "Not shared yet" — the note and its link say it (user, 2026-10-22: "забери текст нот шерд") */
         : own && (o.workspaces || names.length) ? { names: names, links: m.links, empty: o.onOpenConnection ? false : 'Not shared yet',
@@ -54,8 +59,8 @@
                   text: 'Every workspace ' + conn + ' is in sees this metric — open the connection to share it or take it out of a workspace' }
               : { label: 'Goes with its connection' + (conn ? ', ' + conn : ''), text: 'Every workspace ' + (conn || 'its connection') + ' is in sees this metric — share or remove the connection to change that' },
             action: o.onShare && !o.onOpenConnection ? shareBtn('Share ' + (conn || 'Connection'), o.shareLocked, o.onShare) : null } : null,
-      acts: kind === 'custom' ? { main: [act('Edit', 'rename', { feature: 'metrics', locked: free, onClick: o.onEdit })], more: [act('Duplicate', 'copy', { feature: 'metrics', locked: free, onClick: o.onDuplicate })], danger: [act('Delete', 'delete', { onClick: o.onDelete })] }
-        : kind === 'builtin' ? { specific: [act('Duplicate', 'copy', { feature: 'metrics', locked: free, onClick: o.onDuplicate })], mainVariant: 'secondary',
+      acts: kind === 'custom' ? { main: [act('Edit', 'rename', { feature: 'metrics', locked: free, onClick: o.onEdit })], more: [act('Duplicate', 'duplicate', { feature: 'metrics', locked: free, onClick: o.onDuplicate })].concat(o.onVerify ? [act(o.verified ? 'Remove Verification' : 'Verify Metric', 'mxr-verified', { onClick: o.onVerify })] : []) /* o.onVerify + o.verified: verify it or take the mark off (user, 2026-12-09) */, danger: [act(o.deleteLabel || 'Delete', 'delete', { onClick: o.onDelete })] }
+        : kind === 'builtin' ? { specific: [act('Duplicate', 'duplicate', { feature: 'metrics', locked: free, onClick: o.onDuplicate })], mainVariant: 'secondary',
             note: h('div', { className: 'flex min-w-0 flex-col' },
               h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary' }, 'Duplicate'),
               h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Your own copy with a custom formula')) } : null,
@@ -65,9 +70,9 @@
           h(IK.Icon, { name: 'info', size: 16, className: 'ik-mx-connect-ic' }),
           h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'body', className: 'ik-mx-connect-copy m-0 min-w-0 flex-1' },
             'This metric is designed for ', h('strong', { className: 'font-semibold text-ink-primary' }, m.provider),
-            '. Adding a connection activates all its metrics at once — no manual setup needed.')),
+            o.connectText || '. Adding a connection activates all its metrics at once — no manual setup needed.')),
         h(IK.Locked, { feature: 'metrics', surface: 'modal' },
-          h(D.Button, { variant: 'primary', size: 'md', className: 'w-full', type: 'button', onClick: o.onConnect }, 'Connect ' + m.provider))) } : null
+          h(D.Button, { variant: 'primary', size: 'md', className: 'w-full', type: 'button', onClick: o.onConnect }, o.connectLabel || 'Connect ' + m.provider))) } : null   /* connectLabel / connectText: a page whose Connect also adds the metric says so (MxRedesign) */
     };
   };
 

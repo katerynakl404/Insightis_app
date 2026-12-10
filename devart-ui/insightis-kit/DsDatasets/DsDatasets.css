@@ -1,0 +1,26 @@
+/* DsDatasets — the dataset id in the mono face, as it is queried (prep.<id>); a nested row's content one toggle
+   step in (the 24px disclosure and its 8px gap), so a dataset reads as its connection's child; the chevron turns
+   while its datasets show. The connection's head row is DevartUI's table-header fill (bg-table-header-bg). */
+.ik-dsd-indent { padding-left: 2rem; display: block; }
+.ik-dsd-toggle .ik-icon { transition: transform var(--duration-fast, 150ms); }
+.ik-dsd-toggle.is-open .ik-icon { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .ik-dsd-toggle .ik-icon { transition: none; } }
+/* the card's columns; Last load and Actions are sized by what they hold (the widest status, a time and its mark;
+   ⋮ or Delete), the name takes what is left; on a phone the dataset, its last load and ⋮ only — Created, Rows and
+   Metrics fold away; Created holds the widest kind badge ("Manual", 54px) and the cell's 16px sides */
+.ik-dsd-c-name { width: auto; } .ik-dsd-c-made { width: 6rem; } .ik-dsd-c-cols { width: 12%; } .ik-dsd-c-met { width: 16%; } .ik-dsd-c-last { width: 10.5rem; } .ik-dsd-c-act { width: 5.5rem; }
+@media (max-width: 639px) {
+  .ik-dsd-c-opt { visibility: collapse; width: 0; }
+  .ik-dsd-c-act { width: 3.5rem; }
+  .ik-dsd-c-last { width: 7rem; }   /* a time ("32 min ago") and its mark — the name keeps the rest */
+  .ik-dsd-card tr > :nth-child(2):not(:last-child), .ik-dsd-card tr > :nth-child(3):not(:last-child), .ik-dsd-card tr > :nth-child(4):not(:last-child) { visibility: hidden; overflow: hidden; padding-inline: 0; }
+}
+/* the datasets inside a connection's card (a phone): under a divider, each line a tap target */
+/* a line of the card's own (DsConnections' .ik-dscn-sub — the card's 12px gap above it), full width; each line's wash
+   is its own 8px padding, so the datasets sit one step in from the card's name — its children — no pulled margins */
+.ik-dsd-lines { display: flex; flex-direction: column; gap: .25rem; padding-top: .5rem; border-top: 1px solid hsl(var(--stroke-border)); cursor: default; }
+.ik-dsd-line { display: flex; align-items: center; gap: .75rem; padding: .5rem; border-radius: var(--radius-md, .5rem); cursor: pointer; }
+.ik-dsd-line:hover, .ik-dsd-line:focus-visible { background: var(--tbl-row-hover); }   /* the row wash, not the control one (MISSES: a head row on dark) */
+.ik-dsd-line.is-selected { background: var(--tbl-row-pressed); }
+/* the chevron's place on a row that has none (a shared connection in the rows layout): names line up */
+.ik-dsd-toggle-space { display: inline-block; flex: none; width: 1.25rem; height: 1.25rem; }

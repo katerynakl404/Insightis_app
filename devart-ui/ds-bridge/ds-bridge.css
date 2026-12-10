@@ -18,10 +18,92 @@ td .ik-bridge-count { max-width: calc(100% + .5rem); }
 .rounded-full.tabular-nums.size-5 {
   width: auto;
   min-width: 1.25rem;
-  padding-inline: 0.375rem;
+  padding-inline: .375rem;
 }
 .rounded-full.tabular-nums.size-4 {
   width: auto;
   min-width: 1rem;
-  padding-inline: 0.25rem;
+  padding-inline: .25rem;
 }
+
+/* ds-bridge (TEMPORARY) — Counter's hairline and centred digit (дизайн DevartUI 01ea9c7, 2026-12-08): the grey fill
+   stays, the edge is its own ink at 14% (--counter-border), so it reads on the page, a card and a grey group head alike;
+   the digit is trimmed to its capitals. One Counter in the tabs and in the table heads.
+   ships-when-js: border border-counter-border, leading-none */
+.rounded-full.tabular-nums.bg-surface-card2,
+.rounded-full.tabular-nums.bg-btn-primary-bg {
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  text-box: trim-both cap alphabetic;
+  /* leading-none, as дизайн DevartUI's Counter: the bundle's 20px line box, wider than the 16px pill, centred the
+     digits by the font's ascent and descent, not by the digits — less room above than below (user, 2026-12-08: «знов
+     відстань зверху менша, ніж відстань знизу») */
+  line-height: 1;
+  /* the trim above does not reach the digit: Counter is a flex box, and text-box trims a block's own lines, not its
+     anonymous flex item's — so the figures stay centred on the em, 1px high (measured, 2026-12-08: ink 3.05px from the
+     top, 4.05px from the bottom at sm; 4.4 / 5.45 at md). One pixel on top moves the centred line down half of it, onto
+     the digits' centre (user, 2026-12-08: «знов відстань зверху менша, ніж відстань знизу»). Same in дизайн DevartUI
+     01ea9c7 — its fix wants the trim on a span round the digit, as ButtonLabel has. */
+  padding-top: 1px;
+}
+
+/* ListPageLayout pinnedHeader (§224) — D.usePinnedHeader: the header stays from lg too, and condensed its inset
+   tightens to 6px as below lg (data-[condensed]:py-1.5) */
+@media (min-width: 1024px) {
+  [data-slot="list-page-layout-header"].ds-pinned-head { position: sticky; top: 0; }
+  /* condensed as LinkAI's object-page band: 10px above and below the 20px title (84 → 52), stepping rather than
+     gliding (LinkAI cl-condense-step: a padding that animates on a sticky header drops frames) — user, 2026-12-08:
+     «мав працювати як на LinkAI» */
+  [data-slot="list-page-layout-header"].ds-pinned-head { transition: none; }
+  [data-slot="list-page-layout-header"].ds-pinned-head.is-condensed { padding-top: .625rem; padding-bottom: .625rem; }
+}
+/* the title and the back button step too, at every width: their 0.24s size glide made the header shrink over several
+   frames, and the scroll container's anchoring moved the page on each one — the page twitched on scroll (user,
+   2026-12-08: «сторінка при скролі весь час стрибає») */
+[data-slot="list-page-layout-header"].ds-pinned-head :is(h1, h2, button, svg) { transition: none; }
+
+
+/* ds-bridge (TEMPORARY, NOT yet in дизайн DevartUI) — ListPageLayout's pinned header draws a 12px fade of the page
+   colour over what scrolls under it; on a form page it smears the card's edge (user, 2026-12-09: «що це за розмиття —
+   подивись на лінк аі, там нема такого», «зайве зглажування»). LinkAI's pinned band has none. The fade is the header's
+   only gradient child, so the selector is the component and nothing else.
+   ships-when-js: list-page-layout-header-no-fade */
+[data-slot="list-page-layout-header"] > .bg-gradient-to-b { display: none; }
+
+/* Checkbox size 'sm' (16px box, 10px tick) — дизайн DevartUI's Checkbox ships md (18px) only, and the bundle's
+   namespace cannot be wrapped: a call asks for it with 'data-bridge-size': 'sm' (its props reach the box), to become
+   size: 'sm' once the library has it (user, 2026-12-09: «чекбокс мав бути меншим»).
+   ships-when-js: size-4 [&>svg]:size-2.5 (a 'sm' in checkboxVariants) */
+[data-bridge-size="sm"] { width: 1rem; height: 1rem; }
+
+/* Tooltip text never leaves one word alone on its last line (README rule 12; user, 2026-12-09: «вже ж не раз
+   домовлялись щоб тексти в дефолтних тултіпах не переносились одним словом на нову строку»): DevartUI
+   TooltipContent's own box (w-max max-w-72, the dark fill) — text-wrap: pretty moves a word down to the last line.
+   ships-when-js: text-pretty (on TooltipContent) */
+.w-max.max-w-72.whitespace-normal.bg-ink-primary { text-wrap: pretty; }
+
+/* ds-bridge (TEMPORARY) — DropdownMenuSeparator runs edge to edge. In дизайн DevartUI it is Separator's horizontal
+   `w-full` plus the menu's own `-mx-1`: 100% wide and pulled 4px left, so it meets the menu's left edge and stops 8px
+   short of the right one (user, 2026-12-09: «чому десь дівайдер дотягнувся, а десь не дотягнувся»). width: auto lets
+   the negative margins stretch it across the 4px padding on both sides.
+   ships-when-js: w-auto on DropdownMenuSeparator (in place of Separator's w-full) */
+[role="menu"] > [data-orientation="horizontal"].border-t { width: auto; }
+
+
+/* ds-bridge (TEMPORARY) — the list's action row ("+ Create New Connection", §223 in дизайн DevartUI): an option with
+   variant 'accent' in DropdownMenuItem's accent ink — Text/Highlight (the link colour), medium weight — over the
+   option row's own Text/Primary. Drawn by D.actionOptions (ds-bridge.js) until the bundle reads option.variant.
+   ships-when-js: font-medium text-ink-highlight (optionItemVariants / selectItemVariants variant=accent) */
+[role="option"][data-variant="accent"] { color: hsl(var(--ink-highlight)); font-weight: 500; }
+
+/* D.filterMenu searchable (ds-bridge.js): the field sticks at the top while the rows scroll under it, flush with the
+   menu's edges and its 4px given back as padding; a flat list gets a width of its own (FilterMenuOptions there) */
+/* room round the field: 8px from the menu's edges, a rule under it and 4px before the first row (user, 2026-12-09: «пошук точно мав мати кращі падінги») */
+.ik-bridge-fm-search { position: sticky; top: -.25rem; z-index: 10; margin: -.25rem -.25rem .25rem; padding: .5rem; border-bottom: 1px solid hsl(var(--stroke-border)); background: hsl(var(--surface-card)); }
+.ik-bridge-fm-w { width: 16rem; }
+/* D.filterMenu multiple: the row's checkbox mark — DevartUI Checkbox's box (16px, its border and checked fill), a mark not a control */
+.ik-bridge-fm-box { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1rem; height: 1rem; border-radius: var(--radius-sm, .125rem);
+  border: 1px solid hsl(var(--btn-secondary-border)); background: hsl(var(--surface-card)); color: hsl(var(--content-on-solid)); }
+.ik-bridge-fm-box[data-state=checked] { border-color: hsl(var(--brand-primary)); background: hsl(var(--brand-primary)); }
+.ik-bridge-fm-box > .ik-bridge-fm-tick { width: .625rem; height: .625rem; stroke-width: 3.6; }
+/* Autocomplete error (bridge 'autocomplete', дизайн DevartUI claude/autocomplete-invalid): InputGroup's red border in every state */
+.ds-ac-invalid [data-slot="input-group"] { border-color: hsl(var(--input-error)) !important; }

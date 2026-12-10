@@ -1,0 +1,12 @@
+/* DataPreviewGrid — the row number column narrow and quiet; its type mark (sm) before its name, on one line;
+   cells on one line (the grid scrolls sideways instead of wrapping a value); numbers on the right in
+   tabular figures. Fading an out-of-date preview keeps it readable behind the warning. */
+.ik-dpg { min-width: 0; transition: opacity var(--duration-base, 200ms); }
+.ik-dpg-dim { opacity: .5; }
+.ik-dpg .ik-dpg-num { width: 2.5rem; text-align: right; font-size: .75rem; color: hsl(var(--ink-inactive)); }
+.ik-dpg-head { display: inline-flex; align-items: center; gap: .5rem; }
+.ik-dpg-head-right { justify-content: flex-end; }
+.ik-dpg-name { font-family: inherit; font-size: .75rem; font-weight: 500; color: hsl(var(--ink-primary)); white-space: nowrap; }
+.ik-dpg-cell { white-space: nowrap; }
+.ik-dpg .ik-dpg-right { text-align: right; font-variant-numeric: tabular-nums; }
+.ik-dpg .ik-dpg-empty { padding: 1.75rem 0; text-align: center; color: hsl(var(--ink-secondary)); }

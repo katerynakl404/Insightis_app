@@ -16,13 +16,16 @@
     m('b3', 'github', 'Pull requests opened', '@prs_opened', 'Number of pull requests opened in the selected period.'),
     m('b4', 'github', 'Commits per day', '@commits_per_day', 'Average number of commits pushed per calendar day in the selected period.', { active: false })
   ];
-  /* a shared connection and its metrics, as IK.wsMetricRows gives them (Owner: the switch on, disabled) */
+  /* shared connections and their metrics, as IK.wsMetricRows gives them (Owner: the switch on, disabled): the built-in
+     ones on the source (via the connection that brings them), a connection's custom ones under its sub-header */
   var SHARED = [
     { kind: 'group', prov: 'hubspot', name: 'HubSpot', connector: 'HubSpot', readOnly: true },
+    m('s1', 'hubspot', 'Email open rate', '@email_open_rate', 'Opened emails as a share of sent', { readOnly: true, switchOn: true, by: 'Olena Petrenko', provider: 'HubSpot', wsNames: 'Marketing', via: ['ws-a3f9c1'] }),
     { kind: 'conn', id: 'ws-a3f9c1', name: 'Campaigns HubSpot', ownerMark: true, shared: { by: 'Olena Petrenko', names: ['Marketing'] } },
-    m('s1', 'hubspot', 'Deals won', '@deals_won', 'Closed-won deals in the period', { readOnly: true, switchOn: true, by: 'Olena Petrenko', provider: 'HubSpot', wsNames: 'Marketing' }),
-    { kind: 'conn', id: 'ws-7b21e0', name: 'Website analytics', ownerMark: true, muted: true, shared: { by: 'Mark Shevchenko', names: ['Finance'] } },
-    m('s2', 'hubspot', 'Sessions', '@sessions', 'Visits to the website', { readOnly: true, switchOn: true, muted: true, by: 'Mark Shevchenko', provider: 'Google Analytics' })
+    m('s3', 'hubspot', 'Revenue', '@revenue__a3f9c1', 'Closed-won amount, net of refunds', { custom: true, readOnly: true, switchOn: true, conn: 'ws-a3f9c1', by: 'Olena Petrenko', provider: 'HubSpot', wsNames: 'Marketing' }),
+    { kind: 'group', prov: 'ga', name: 'Google Analytics', connector: 'Google Analytics', readOnly: true, muted: true },
+    m('s2', 'ga', 'Sessions', '@sessions', 'Visits to the website', { readOnly: true, switchOn: true, muted: true, by: 'Mark Shevchenko', provider: 'Google Analytics', via: ['ws-7b21e0'] }),
+    { kind: 'conn', id: 'ws-7b21e0', name: 'Website analytics', ownerMark: true, muted: true, shared: { by: 'Mark Shevchenko', names: ['Finance'] } }
   ];
 
   /* A live list: switches, collapse, the star, ⋮ (Favorites · Edit · Duplicate · Delete) all work. */
@@ -68,7 +71,7 @@
   IK.story('MxMetricList', { wide: true, title: 'Filtered — "issues"', render: function () {
     return h(Live, { filter: { query: 'issues' } });
   } });
-  IK.story('MxMetricList', { wide: true, title: 'Shared — a connection shared with you, one unavailable', description: 'Shared rows: the switch on and disabled (only the owner turns it off), no ⋮ (its room kept), the star still works. Unavailable: the warning after the name.', render: function () {
+  IK.story('MxMetricList', { wide: true, title: 'Shared — a connection shared with you, one unavailable', description: 'Shared rows: the switch on and disabled (only the owner turns it off), no ⋮ (its room kept), the star still works. Unavailable: the warning after the name. Built-in metrics sit on their source, a connection’s sub-header holds its custom ones only.', render: function () {
     return h(Live, { rows: SHARED, favorites: { s1: true } });
   } });
   IK.story('MxMetricList', { wide: true, title: 'Free plan — locked switch, Add Metric, ⋮ Edit / Duplicate', description: 'Switch the plan to Free in the review bar. The star is never gated.', render: function () {

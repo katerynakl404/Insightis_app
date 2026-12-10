@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Chat landing</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b80c3fdf5c">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b80c3fdf5c">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=da37092474">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=da37092474">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=b80c3fdf5c"></script>
-<script src="../../review-kit/review-kit.js?v=b80c3fdf5c"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=da37092474"></script>
+<script src="../../review-kit/review-kit.js?v=da37092474"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -25,6 +25,9 @@
    one for one): Plan Paid / Free · Popover state Loading / Empty / Filled / Scrolling (what the
    composer's Recent files + Connections lists resolve to when opened) · Light / Dark.
    ?attach=<file> pre-fills the composer's file chip (Files → "Add to Chat").
+   ?ask=<text> starts the composer's text (Metrics → Create Metric → Create in Chat).
+   ?fix=1 with ?attach=@<alias>: the chat opened to fix a metric (Verify → Fix in Chat): the title names it, IK.MxChatFix
+   says what to give (ReviewBar Fix entry: Cards / Compare / Text); Send carries ?fix=<alias> on to the chat page.
    Onboarding mode (?onb=chat|done&path=conn|files|skip&source=<id>&role=<id>): the new user's first
    chat — the composer offers only what step 3 brought (the connected source, switched on, or the
    uploaded files; otherwise "No connections yet"); onb=chat lays step 5 of the tour over it
@@ -35,16 +38,29 @@
 (function () {
   var IK = window.InsightisKit, RK = window.ReviewKit, D = window.DevartUI, R = window.React, h = IK.h;
 
+  /* the page has the two builds (RK.useVersion): Approved, the one on GitHub, and Redesigned — where a metric is
+     fixed in the chat (?fix=1). The redesign carries no workspaces (user, 2026-12-10). */
+  RK.versionPage();
+
   function App() {
     /* shared workspaces (approved/workspace.rules.md): on unless ?ws=0 */
     var wsq = RK.useWsQuery(), ws = IK.useWorkspaces(RK.wsStore(wsq)), wsOn = wsq.on;
     var pop = RK.useQueryState('pop', 'filled');
     var t = R.useState(''), text = t[0], setText = t[1];
+    /* ?ask=<text>: the composer started (Metrics' Create in Chat) — set once the composer is up, the caret at its end */
+    R.useEffect(function () { var ask = new URLSearchParams(location.search).get('ask'); if (!ask) return; var id = setTimeout(function () { setText(ask); if (promptRef.current) promptRef.current.focus(); }, 0); return function () { clearTimeout(id); }; }, []);
     var promptRef = R.useRef(null);
     /* @ lists the metrics here too — the person's own, then those shared from workspaces (user, 2026-10-28: 'так, додай
        список метрик через @ і на екран нового чату') */
     var metrics = R.useMemo(function () { return wsOn ? IK.wsChatMetrics(ws.list) : IK.CHAT_METRICS; }, [wsOn, ws.list]);
     var attach = R.useMemo(function () { return new URLSearchParams(location.search).get('attach'); }, []);
+    var ver = RK.useVersion();
+    /* Fix in Chat comes with the Metrics redesign — on Approved the page is the approved chat landing */
+    var askedFix = R.useMemo(function () { return new URLSearchParams(location.search).get('fix') === '1' && attach && attach.charAt(0) === '@'; }, []);
+    var fixing = ver.redesign && askedFix;
+    var fixQ = RK.useQueryState('fixv', 'cards');
+    var fixM = R.useMemo(function () { if (!fixing) return null; var al = attach.slice(1); return (IK.MXR_METRICS || []).filter(function (m) { return m.alias === al; })[0] || { name: al, alias: al }; }, []);
+    function pick(v) { setText(v); if (promptRef.current) promptRef.current.focus(); }
     /* This page's sidebar marks "Jira · first 5 AIINS issues" with the new-activity dot. */
     var chats = IK.useChats({ initial: IK.chatsWith({ 'jira-aiins': { status: 'new' } }) });
     var onbQ = RK.useQueryState('onb', ''), mode = onbQ[0], oq = RK.onbQuery();
@@ -88,25 +104,26 @@
       h(RK.ReviewBar, {
         /* onboarding mode: no Plan (a new account is on the free trial) and, while the tour runs, no
            Popover state (no menu opens under it) — only the switches that change this screen */
-        title: 'Chat landing', status: 'approved', size: 'sm', plan: onb || RK.wsOwnsPlan(wsq) ? false : { showLabel: true },
-        controls: [touring ? null : {
+        title: 'Chat landing', status: ver.redesign ? 'wip' : 'approved', size: 'sm', plan: onb || RK.wsOwnsPlan(wsq) ? false : { showLabel: true },
+        controls: [ver.control, touring ? null : {
           label: 'Popover state', showLabel: true, value: pop[0], onChange: pop[1],
           options: [{ value: 'loading', label: 'Loading' }, { value: 'empty', label: 'Empty' },
                     { value: 'filled', label: 'Filled' }, { value: 'scroll', label: 'Scrolling' }]
-        }].concat(mode ? RK.onboardingControls({ here: 'chat', step: mode }) : RK.workspaceControls({ here: 'chat' }))
+        }, fixing ? { label: 'Fix entry', showLabel: true, value: fixQ[0], onChange: fixQ[1], options: [{ value: 'cards', label: 'Cards' }, { value: 'compare', label: 'Compare' }, { value: 'text', label: 'Text' }] } : null].concat(mode ? RK.onboardingControls({ here: 'chat', step: mode }) : RK.workspaceControls({ here: 'chat' }))
       }),
       h(IK.AppShell, { glow: true, scroll: false, chats: chats, workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
-        h(IK.ChatHero, null,
+        h(IK.ChatHero, fixing ? { title: IK.mxChatFixTitle(fixM) } : null,
           h(IK.Composer, {
             /* the first thing typed under the tour ends it (it fades out) and stays in the prompt */
             prompt: 'rich', rows: 2, metrics: metrics,
             value: text, onValueChange: function (v) { setText(v); if (touring && v) endTour('finish', true); },
             promptRef: promptRef, popState: pop[0],
-            attachment: attach || null, sendHref: IK.pageHref('approved/chat_page-landing.html'),
-            files: files, connections: conns, placeholder: touring && typed ? typed : undefined
+            attachment: attach || null, sendHref: IK.pageHref('approved/chat_page-landing.html' + (fixing ? '?fix=' + encodeURIComponent(fixM.alias) : '')),
+            placeholder: fixing ? 'Say what is off, or attach the report it should match' : touring && typed ? typed : undefined,
+            files: files, connections: conns
           }),
           /* under the tour the suggestions keep their room but step aside: the annotations sit there */
-          h('div', { className: touring ? 'invisible' : undefined, 'aria-hidden': touring ? 'true' : undefined },
+          fixing ? (fixQ[0] === 'text' ? h(IK.MxChatFixNote) : h(IK.MxChatFix, { concept: fixQ[0], metric: fixM, onPick: pick })) : h('div', { className: touring ? 'invisible' : undefined, 'aria-hidden': touring ? 'true' : undefined },
             h(IK.ChatSuggestions, {
               onPick: function (label) { if (touring) return; setText(label); if (promptRef.current) promptRef.current.focus(); }
             })))),

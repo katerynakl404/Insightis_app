@@ -26,9 +26,10 @@
      mark, name, after, meta, notice, preview,
      description: { label, text }, foldDetails (a file: the preview takes the room, previewBanner a strip on top of it, the
      properties and Access folded under it in an Accordion "Details"),
-     rows: [{ label, value, action: { label, icon, onClick, locked, lockFeature }, hint }],   icon → a glyph after the value
+     rows: [{ label, value, action: { label, icon, onClick, locked, lockFeature }, hint, half }],   icon → a glyph after the value;
+           half → stacked, two consecutive half rows share one line (short values)
      access: { items: [{ name, href, owner, members }], empty, action: node, note: string | { label, text }, notice: node },
-     extra: node (after Access), foot: { start: node, end: node } | { block: node }
+     extra: node (after Access), foot: { start: node, end: node } | { block: node }, footNotice: node (over the foot's actions)
    })                                                                                              */
 (function () {
   'use strict';
@@ -39,7 +40,10 @@
   function link(a) {
     if (!a) return null;
     if (a.icon) {
-      var ib = h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': a.label, onClick: function () { if (a.onClick && !a.locked) a.onClick(); } }, h(IK.Icon, { name: a.icon, size: 14 }));
+      var ib = h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': a.label, onClick: a.menu ? undefined : function () { if (a.onClick && !a.locked) a.onClick(); } }, h(IK.Icon, { name: a.icon, size: 14 }));
+      /* a.menu: the glyph opens a DropdownMenu of these items (Add Metric's fork) */
+      if (a.menu && !a.locked) return h(D.DropdownMenu, { modal: false }, h(D.DropdownMenuTrigger, { asChild: true }, ib),
+        h(D.DropdownMenuContent, { side: 'bottom', align: 'start', sideOffset: 4, className: 'min-w-48' }, a.menu));
       /* locked: the glyph stays, the upgrade popover explains it — never a padlock in its place */
       return a.lockFeature && a.locked ? h(IK.Locked, { feature: a.lockFeature, locked: true, marker: 'none' }, ib) : h(IK.Tip, { tip: a.label }, ib);
     }
@@ -89,9 +93,9 @@
     var long = over || open;
     return h('div', { className: 'flex min-w-0 flex-col gap-1' },
       d.label ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, d.label) : null,
-      h(D.Typography, { ref: ref, element: 'p', textStyle: 'body14', textColor: 'body', className: IK.cx('m-0 break-words', !open && 'line-clamp-5') }, text),
+      h(D.Typography, { ref: ref, element: 'p', textStyle: 'body14', textColor: 'primary', className: IK.cx('m-0 break-words', !open && 'line-clamp-5') }, text),
       long ? h('span', { className: 'flex text-sm' },
-        h(D.LinkButton, { asChild: true }, h('button', { type: 'button', onClick: function () { setOpen(!open); } }, open ? 'Show Less' : 'Show More'))) : null);
+        h(D.LinkButton, { asChild: true }, h('button', { type: 'button', onClick: function () { setOpen(!open); } }, open ? 'Show less' : 'Show more'))) : null);
   }
 
   var ROW_GAP = { rows: 'gap-3', cards: 'gap-3', stacked: 'gap-4' };
@@ -144,13 +148,28 @@
       p.notice || null);
   }
 
+  /* half: a short value (a number, one word, a name) — stacked, two such rows in a row share it (two columns, the row
+     gap between them too); a long one (a list, a sentence) keeps the full width (user, 2026-12-08: «можна зробити
+     раціональніше групування полів — відштовхуйся від логіки і потенційних довжин») */
+  function groupHalves(rows, layout) {
+    var out = [], i = 0;
+    while (i < rows.length) {
+      var r = rows[i];
+      if (layout === 'stacked' && r.half) {
+        var pair = [r]; if (rows[i + 1] && rows[i + 1].half) pair.push(rows[i + 1]);
+        out.push(h('div', { key: 'p' + i, className: 'grid grid-cols-2 gap-x-4 gap-y-4' }, pair.map(function (x, k) { return h(Row, Object.assign({ key: k, layout: layout }, x)); })));
+        i += pair.length;
+      } else { out.push(h(Row, Object.assign({ key: i, layout: layout }, r))); i += 1; }
+    }
+    return out;
+  }
   function parts(p) {
     /* stacked by default — label above the value (user, 2026-10-21: "цей варіант панелі" — Stacked) */
     var a = p.access, layout = p.layout || 'stacked';
     var rows = (p.rows || []).filter(Boolean);
     var note = a && a.note ? (typeof a.note === 'string' ? { label: 'How it is shared', text: a.note } : a.note) : null;
     var rowsNode = rows.length ? section(layout, layout === 'cards' ? 'Details' : null,
-      h('div', { className: IK.cx('flex flex-col', ROW_GAP[layout] || ROW_GAP.rows) }, rows.map(function (r, i) { return h(Row, Object.assign({ key: i, layout: layout }, r)); }))) : null;
+      h('div', { className: IK.cx('flex flex-col', ROW_GAP[layout] || ROW_GAP.rows) }, groupHalves(rows, layout))) : null;
     /* titled by what it lists — the workspaces (user, 2026-10-20: "може воркспейси?") */
     var accessNode = a ? section(layout, 'Workspaces', h('div', { className: 'flex flex-col gap-3' },
         a.notice || null,
@@ -164,6 +183,8 @@
     var q = parts(p), rowsNode = q.rows, accessNode = q.access;
     return h('div', { className: 'flex flex-col gap-5 py-5' },
       hero(p),
+      /* top: what the item is about at a glance, right under its name (a metric's value and its months) */
+      p.top || null,
       h(About, { description: p.description }),
       p.preview || null,
       rowsNode,
@@ -185,7 +206,15 @@
             : h(D.SheetClose, { asChild: true }, h(D.IconButton, { variant: 'tertiary', size: 'xs', type: 'button', 'aria-label': 'Close panel' }, h(IK.Icon, { name: 'x' }))))));
   }
   function Foot(p) {
-    var f = p.foot;
+    var f = p.foot, n = p.footNotice;
+    /* footNotice — what is wrong with the item, said right over its actions, pinned with them (a failed load: user,
+       2026-12-08: «може зробити такі меседжі частиною футеру?»); a DevartUI StatusLine */
+    /* a full-bleed band flush with the panel's bottom edge, under the actions — as the file preview's band sits flush
+       with its top (user, 2026-12-08: «дай просто впритик червоний меседж»): a DevartUI Alert, bleed */
+    if (n) return h('div', { className: 'flex flex-none flex-col border-t border-stroke' },
+      f && (f.start || f.end) ? h('div', { className: 'flex flex-wrap items-center gap-2 px-6 py-4' },
+        f.start ? h('div', { className: 'me-auto flex items-center gap-2' }, f.start) : null,
+        f.end ? h('div', { className: 'ms-auto flex items-center gap-2' }, f.end) : null) : f && f.block ? h('div', { className: 'px-6 py-4' }, f.block) : null, n);
     if (!f || (!f.start && !f.end && !f.block)) return null;
     /* block — one full-width piece pinned at the bottom (the library metric's Connect: its why + the button), so it
        stays put whatever the body holds (user, 2026-10-20: "чому алерт не фіксувати внизу, щоб не стрибав") */
@@ -232,6 +261,7 @@
     var b = h(D.IconButton, { key: a.label, variant: a.variant || 'tertiary', size: 'xs', type: 'button', 'aria-label': a.label, onClick: a.locked ? undefined : a.onClick }, h(IK.Icon, { name: a.icon }));
     return a.feature && a.locked ? h(IK.Locked, { key: a.label, feature: a.feature, locked: true, marker: 'none' }, b) : h(IK.Tip, { key: a.label, tip: a.tip || a.label }, b);
   }
+  var KEBAB = '<circle cx="12" cy="12" r="1"/><circle cx="12" cy="5" r="1"/><circle cx="12" cy="19" r="1"/>';   /* lucide ellipsis-vertical, as RowMenuButton draws it */
   function actBtn(variant, a, label) {
     return h(R.Fragment, { key: a.label }, lockBtn(a, h(D.Button, { variant: variant, size: 'sm', type: 'button', leftSlot: a.icon ? h(IK.Icon, { name: a.icon, size: 16 }) : undefined, onClick: a.onClick }, label || a.label)));
   }
@@ -295,7 +325,19 @@
     return { foot: {
       start: danger.length ? h(IK.Fragment, null, danger.map(function (a) { return actBtn('destructiveOutline', a); })) : (acts.note || null),
       end: more.length || main.length ? h(IK.Fragment, null,
-        more.map(function (a) { return actBtn('secondary', a); }),
+        /* one extra is its own button; two or more go into a ⋮ beside the main one — the foot's buttons always fit its row
+           (user, 2026-12-09: «так немає бути, щоб у футері не поміщались кнопки») */
+        /* the ⋮ is a button of the row it sits in — secondary, sm, like its neighbours (user, 2026-12-09: «в … меню можна
+           поставити secondary кнопкою»); RowMenuButton's own recipe (tooltip → trigger → IconButton), its tertiary 2xs swapped */
+        more.length > 1 ? h(D.DropdownMenu, null,
+          h(D.Tooltip, null,
+            h(D.TooltipTrigger, { asChild: true }, h(D.DropdownMenuTrigger, { asChild: true },
+              h(D.IconButton, { variant: 'secondary', size: 'sm', type: 'button', 'aria-label': 'More actions' }, h(IK.Icon, { inner: KEBAB, size: 16 })))),
+            h(D.TooltipContent, null, 'More actions')),
+          h(D.DropdownMenuContent, { align: 'end' }, more.map(function (a) {
+            var it = h(D.DropdownMenuItem, { key: a.label, onSelect: a.locked ? undefined : a.onClick }, h(IK.Icon, { name: a.icon, size: 16 }), a.label);
+            return a.feature && a.locked ? h(IK.Locked, { key: a.label, feature: a.feature, locked: true, surface: 'modal' }, it) : it;
+          }))) : more.map(function (a) { return actBtn('secondary', a); }),
         main.map(function (a) { return actBtn(acts.mainVariant || 'primary', a, a.short); })) : null } };
   };
   function act(label, icon, o) { return Object.assign({ label: label, icon: icon }, o || {}); }

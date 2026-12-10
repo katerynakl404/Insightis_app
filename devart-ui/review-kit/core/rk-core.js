@@ -8,6 +8,7 @@
    window.ReviewKit (alias RK in page code) holds:
      ReviewBar, AuthReviewNav, AuthScreenSwitch — one per folder next to this one
      useQueryState  — a review state seeded from the URL, so a link opens the page in it
+     versionPage / useVersion / version — Approved · Redesigned, the page's two builds
      story          — IK.story tagged kit: 'review', so the storybook lists these apart
    ============================================================================================ */
 (function () {
@@ -29,5 +30,73 @@
       history.replaceState(null, '', u);
     }, [key, fallback]);
     return [v, update];
+  };
+
+  /* How datasets show, one switch for Data Sources and a workspace (user, 2026-12-08: «сегмент контрол, який дає 2 опції
+     візуалізації — окремі таби на конекшени і датасети, чи одна сторінка з конекшенами-акордеонами»): tab — Connections
+     and Datasets each a tab; rows — one Connections tab, a connection unfolds into its datasets. The choice carries from
+     page to page. There is no "off" any more: the datasets ARE the redesign, so the Version switch turns them on and off.
+       var dl = RK.useDatasetsLayout();  dl.on · dl.tab · dl.rows · dl.control (a ReviewBar control) */
+  /* VERSION — which build of the app a page shows (user, 2026-12-10: "кожна сторінка, яку ми зачіпали, має сегмент
+     контрол зараз redesigned і approved"):
+       approved   the page as it is on GitHub, the one the developers have — workspaces on, no datasets, the
+                  approved Metrics
+       redesign   the Datasets + new Metrics work in progress (default). It has NO workspaces at all: no Workspaces
+                  item in the sidebar, nothing shared, nowhere to share (user, 2026-12-10: "весь функціонал, який
+                  стосується воркспейсів … на редизайненій версії не було") — workspaces on the redesign are a task
+                  of their own.
+     A page that calls RK.versionPage() (at the top of its script, before render) carries the switch and opens on the
+     redesign. Every other page follows the choice made on one of those — so the redesign's app has no Workspaces item
+     anywhere — and, with no choice made in this tab yet, is the approved page, workspaces and all. The workspace pages
+     themselves call RK.approvedPage(): they are the approved feature, whatever is chosen elsewhere. The choice carries
+     from page to page (sessionStorage, ?version=).
+       RK.versionPage()      declares the page; RK.version() → 'approved' | 'redesign' anywhere, RK.redesign() → bool
+       RK.approvedPage()     the page is the approved app, always
+       var ver = RK.useVersion();   ver.redesign · ver.set(v) · ver.control (a ReviewBar control) */
+  var VKEY = 'rk-version', vsubs = [];
+  function vnorm(v) { return v === 'approved' || v === 'redesign' ? v : null; }
+  function vstore(v) { try { if (v) sessionStorage.setItem(VKEY, v); return v; } catch (e) { return v; } }
+  function vread() {
+    if (RK.APPROVED_ONLY) return 'approved';
+    var stored;
+    try { stored = vnorm(sessionStorage.getItem(VKEY)); } catch (e) { stored = null; }
+    if (!RK.VERSIONED) return stored || 'approved';
+    return vnorm(new URLSearchParams(location.search).get('version')) || stored || 'redesign';
+  }
+  RK.versionPage = function () { RK.VERSIONED = true; vstore(vread()); };
+  RK.approvedPage = function () { RK.APPROVED_ONLY = true; };
+  RK.version = vread;
+  RK.redesign = function () { return vread() === 'redesign'; };
+  RK.useVersion = function () {
+    var s = R.useState(vread), v = s[0], set = s[1];
+    R.useEffect(function () { vsubs.push(set); return function () { vsubs = vsubs.filter(function (f) { return f !== set; }); }; }, []);
+    var update = R.useCallback(function (next) {
+      sessionStorage.setItem(VKEY, next);
+      var u = new URL(location.href);
+      if (next === 'redesign') u.searchParams.delete('version'); else u.searchParams.set('version', next);
+      history.replaceState(null, '', u);
+      vsubs.slice().forEach(function (fn) { fn(next); });
+      /* the workspaces follow the version — their own subscribers re-read it (RK.setWs re-renders them) */
+      if (RK.setWs) RK.setWs({});
+    }, []);
+    return { value: v, redesign: v === 'redesign', approved: v === 'approved', set: update,
+      control: { label: 'Version', value: v, onChange: update,
+        options: [{ value: 'redesign', label: 'Redesigned' }, { value: 'approved', label: 'Approved' }] } };
+  };
+
+  RK.useDatasetsLayout = function () {
+    var KEY = 'rk-datasets', norm = function (v) { return v === 'on' || v === 'cards' || v === 'rows' ? 'rows' : v ? 'tab' : null; };
+    var q = new URLSearchParams(location.search).get('datasets');
+    var s = R.useState(norm(q) || norm(sessionStorage.getItem(KEY)) || 'tab'), v = s[0], set = s[1];
+    var update = R.useCallback(function (next) {
+      set(next); sessionStorage.setItem(KEY, next);
+      var u = new URL(location.href);
+      if (next === 'tab') u.searchParams.delete('datasets'); else u.searchParams.set('datasets', next);
+      history.replaceState(null, '', u);
+    }, []);
+    var on = RK.redesign();   /* the approved build has no datasets at all */
+    return { value: v, on: on, tab: on && v === 'tab', rows: on && v === 'rows', set: update,
+      control: { label: 'Datasets', value: v, onChange: update,
+        options: [{ value: 'tab', label: 'Tabs' }, { value: 'rows', label: 'Accordion' }] } };
   };
 })();

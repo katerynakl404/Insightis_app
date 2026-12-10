@@ -1,0 +1,3 @@
+/* the refresh errors: one block each, a rule between them (none after the last) */
+.ik-dsd-err { display: flex; flex-direction: column; gap: .375rem; padding-bottom: .75rem; border-bottom: 1px solid hsl(var(--stroke-border)); }
+.ik-dsd-err:last-child { padding-bottom: 0; border-bottom: 0; }

@@ -1,0 +1,52 @@
+/* Library as cards (the mockup's CardGrid): as many 16rem columns as fit; a card is DevartUI Card elevated (the
+   clickable card), its foot pinned down so a row of cards (one height, the grid's) lines them up; no min-height — it left a hole once the eyebrow went. */
+.ik-mxr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
+/* the tables' columns; a phone keeps the metric, its value and ⋮ (My metrics) or the metric and Add (Library) —
+   Last load and Kind fold away (visibility: collapse); what is not Current shows under the name */
+/* Last load and Actions are sized by what they hold, never a share: a "Needs data" badge with its 24px fix button,
+   and ⋮ (user, 2026-12-08: «кнопки не ріжем»); the name takes what is left */
+.ik-mxr-c-name { width: auto; } .ik-mxr-c-alias { width: var(--mxr-alias-w, 10rem); }   /* an alias whole, its Copy beside it (user, 2026-12-09: «розшир колонку для еліасів, щоб воно не обрізалось»); the longest few still cut, the full one on hover */ .ik-mxr-c-val { width: 13rem; }   /* number + 12 + the 96px trend + the cell's sides: a share cut the number at narrow widths */ .ik-mxr-c-last { width: 8.5rem; }   /* the widest pill (18 hours ago, 100px) + the cell's sides; no fix button there any more (user, 2026-12-09: «тут не могло бути вужче?») */ .ik-mxr-c-act { width: 5.5rem; }   /* "Actions" whole: 5.5rem (user, 2026-12-09: «чому троеточить») */
+.ik-mxr-phone { display: none; }
+/* tablet: Alias folds away before the name is squeezed — it is in Metric details; the chart stays (user, 2026-12-09: «дуже затиснуто», «куди дівся графік?») */
+@media (max-width: 1023px) {
+  .ik-mxr-c-alias { visibility: collapse; width: 0; }
+  .ik-mxr-my tr > :nth-child(2):not(:last-child) { visibility: hidden; overflow: hidden; padding-inline: 0; }
+}
+@media (max-width: 639px) {
+  .ik-mxr-c-opt { visibility: collapse; width: 0; }
+  .ik-mxr-c-name { width: auto; } .ik-mxr-c-val { width: 24%; } .ik-mxr-c-act { width: 3.5rem; }   /* ⋮ is 24px + the cell's 16px sides */
+  .ik-mxr-spark { display: none; }
+  /* a collapsed column keeps its cells: their content hides too (a badge would spill past the card) */
+  .ik-mxr-my tr > :nth-child(2):not(:last-child),
+  .ik-mxr-my tr > :nth-child(4):not(:last-child),
+  .ik-mxr-my tr > :nth-child(5):not(:last-child) { visibility: hidden; overflow: hidden; padding-inline: 0; }
+  .ik-mxr-phone { display: block; }
+}
+
+/* My metrics: the alias's Copy shows on the alias's own hover, not the row's (user, 2026-12-09: «іконку копіювання показуй тільки на ховер аліаса») */
+.ik-mxr-alias:hover .ik-mxr-alias-copy { opacity: 1; }
+/* the name wraps to two lines in a narrow table, then cuts (user, 2026-12-09: «при респонсиві якось дивно різати саме гілку назв»); the cell is nowrap, Typography is flow-root */
+.ik-mxr-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; overflow-wrap: break-word; }
+/* the alias's Copy takes no room until the row is hovered or it has the focus: no gap between the cut alias and Value (user, 2026-12-09: «величезний геп між транкейтом та значенням») */
+@media (hover: hover) {
+  .ik-mxr-alias:not(:hover):not(:focus-within) { gap: 0; }
+  .ik-mxr-alias:not(:hover):not(:focus-within) .ik-mxr-alias-copy { width: 0; min-width: 0; padding: 0; border-width: 0; overflow: hidden; }
+}
+
+/* Status (verified or not) sized by its badge; the mark by the name only where the column folds away (a phone) */
+.ik-mxr-c-ver { width: 8.5rem; }
+@media (min-width: 640px) { .ik-mxr-vmark { display: none; } }
+/* the trend-led check's four figures (Start · Now · Lowest · Highest): one row, hairlines between, two by two on a phone */
+.ik-mxr-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid hsl(var(--stroke-border)); border-radius: .5rem; background: hsl(var(--surface-card)); }   /* the card surface, standing alone over the page (user, 2026-12-10: «фон зникає дивно виглядає») */
+.ik-mxr-stats.is-inset { border: 0; border-radius: 0; border-bottom: 1px solid hsl(var(--stroke-border)); }   /* heading the chart's card */
+.ik-mxr-stat { display: flex; min-width: 0; flex-direction: column; gap: .125rem; padding: .75rem 1rem; }
+.ik-mxr-stat + .ik-mxr-stat { border-inline-start: 1px solid hsl(var(--stroke-border)); }
+@media (max-width: 639px) { .ik-mxr-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ik-mxr-stat:nth-child(3) { border-inline-start: 0; } .ik-mxr-stat:nth-child(n+3) { border-top: 1px solid hsl(var(--stroke-border)); } }
+
+/* the points table sits in a Card: its last row keeps no rule of its own — the card's edge is the one (user, 2026-12-10: «що за подвійний бордер в таблиці?») */
+.ik-mxr-pts tbody tr:last-child { border-bottom-width: 0; }
+/* Not verified as the way to verify: the badge in a bare button — the row's hover ink on the pill, the focus ring */
+.ik-mxr-verbtn { display: inline-flex; border-radius: 999px; cursor: pointer; }
+.ik-mxr-verbtn:hover > * { border-color: hsl(var(--brand-500) / .5); color: hsl(var(--ink-primary)); }
+.ik-mxr-verbtn:focus-visible { outline: 2px solid hsl(var(--focus-ring-brand)); outline-offset: 2px; }

@@ -1,6 +1,7 @@
-/* WsMetrics — a workspace's metrics, in IK.MxMetricsTable groups — one per source, each connection a sub-header
-   with its workspaces — under the Metrics page's own toolbar (user, 2026-10-22: "як на власних сторінках"): the
-   search ("Search metrics...", by name — IK.mxFilterMetrics), FilterChips All · Built-in · Custom, the Provider
+/* WsMetrics — a workspace's metrics, in IK.MxMetricsTable groups — one per source, its built-in metrics on it (never
+   under a connection — user, 2026-12-02), each connection a sub-header with its workspaces and its custom metrics —
+   under the Metrics page's own toolbar (user, 2026-10-22: "як на власних сторінках"): the
+   search ("Search metrics…", by name — IK.mxFilterMetrics), FilterChips All · Built-in · Custom, the Provider
    pill (DevartUI FilterMenu on IK.mxSourceOptions), Active only (the Owner's — a Member's are all on), and the Metrics
    page's "No matches found". A collided alias reads in its long form (@revenue__a3f9c1).
 
@@ -60,18 +61,20 @@
       var on = active[r.id] != null ? active[r.id] : r.active !== false;
       return Object.assign({}, r, p.owner ? { active: on } : { switchOn: true, active: on });
     });
-    /* a member sees only what is switched on — a group or a connection left with nothing goes too */
+    /* a member sees only what is switched on — a group or a connection left with nothing goes too (a built-in on the
+       source keeps the connections that bring it, its via) */
     if (!p.owner) {
       var keep = {}, keepC = {};
       rows = rows.filter(function (r) { return r.kind !== 'metric' || r.active; });
-      rows.forEach(function (r) { if (r.kind === 'metric') { keep[r.prov] = true; if (r.conn) keepC[r.conn] = true; } });
+      rows.forEach(function (r) { if (r.kind === 'metric') { keep[r.prov] = true; (r.conn ? [r.conn] : r.via || []).forEach(function (c) { keepC[c] = true; }); } });
       rows = rows.filter(function (r) { return r.kind === 'group' ? keep[r.prov] : r.kind === 'conn' ? keepC[r.id] : true; });
     }
     function toggle(r, v) { var x = Object.assign({}, active); x[r.id] = v; setActive(x); }
     function change(fn) { setMine(function (m) { var x = { edits: Object.assign({}, m.edits), gone: Object.assign({}, m.gone), copies: Object.assign({}, m.copies), made: m.made.slice() }; fn(x); return x; }); }
     function rowOf(id) { return rows.filter(function (r) { return r.kind === 'metric' && r.id === id; })[0] || null; }
-    /* the connection a metric goes with: its sub-header's (own-<connection id>) */
-    function connId(r) { return r && r.conn ? String(r.conn).replace(/^own-/, '') : null; }
+    /* the connection a metric goes with: its sub-header's (own-<connection id>), or — a built-in, on its source — the
+       first that brings it */
+    function connId(r) { var c = r && (r.conn || (r.via && r.via[0])); return c ? String(c).replace(/^own-/, '') : null; }
 
     /* the Metrics page's filters: the search, the type, Active only, then the Provider */
     var f = IK.mxFilterMetrics(rows, { query: q, type: type, activeOnly: !!p.owner && activeOnly });
@@ -116,7 +119,9 @@
     /* a metric goes under its connection's sub-header, after the ones there, as a copy goes under its source */
     function placeUnder(x, made, c) {
       var lastOf = c ? rows.filter(function (r) { return r.kind === 'metric' && r.conn === c.id && r.id !== made.movedFrom; }).pop() : null;
-      if (lastOf) { var after = lastOf.copyOf || lastOf.id; x.copies[after] = (x.copies[after] || []).concat([Object.assign(made, { copyOf: after })]); }
+      /* nothing under it yet (its built-in metrics are on the source): right under the sub-header itself */
+      var after = lastOf ? lastOf.copyOf || lastOf.id : c ? c.id : null;
+      if (after) x.copies[after] = (x.copies[after] || []).concat([Object.assign(made, { copyOf: after })]);
       else x.made.push(made);
     }
     function save(v) {
@@ -158,7 +163,7 @@
     /* the Metrics page's toolbar: the search over the filters' row — the chips and the Provider, Active only at its end */
     return h('div', { className: 'flex flex-col gap-4' },
       h('div', { className: 'flex flex-col gap-4' },
-        h(D.SearchInput, { value: q, onValueChange: setQ, onClear: function () { setQ(''); }, placeholder: 'Search metrics...', 'aria-label': 'Search metrics' }),
+        h(D.SearchInput, { size: 'md', value: q, onValueChange: setQ, onClear: function () { setQ(''); }, placeholder: 'Search metrics…', 'aria-label': 'Search metrics' }),
         h('div', { className: 'flex flex-wrap items-center gap-x-1.5 gap-y-2' },
           h('div', { className: 'flex min-w-0 flex-1 items-center gap-2' },
             h('div', { className: 'min-w-0 flex-1' }, h(D.FilterChips, {

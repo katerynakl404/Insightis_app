@@ -24,6 +24,8 @@
      leaving: 'Stripe',                     // a row fading out after Disconnect
      loading: false,                        // skeleton table (3 ghost rows)
      onOpen, onEdit, onTest, onDisconnect, onDetails, onAddMetric,  // each (name)
+     onAddDataset,                          // concept: Create Dataset in the ⋮, where IK.dsCatalogOf(name) has tables — (name, label)
+     sub: function (c) → { open, onToggle, rows, lines }  // concept: a chevron before the name; rows nest in the table, lines sit in the card (phone)
      onAddToWorkspace, wsLocked,            // Share via Workspace in the ⋮ (locked while wsLocked — Free)
      metricsHref: function (c) → href,      // "12 metrics" links to Metrics with that connection chosen (IK.wsMetricsHref)
      layout: 'table' | 'cards',             // optional — default follows the viewport (< 768px = cards)
@@ -55,7 +57,7 @@
    Kept, unused by the pages since 2026-10-20: tag (the Shared tag, IK.SharedBadge), wsCol (a Workspaces column),
    ownerCol (an Owner column) — where an item is shared lives in its details panel.
    Below 768px both are the card stack: label · logo + connector, the caption, the metric count.
-   IK.DsConnectionMenu { name, onEdit, onTest, onDisconnect, onAddMetric, locked, defaultOpen, onAddToWorkspace,
+   IK.DsConnectionMenu { name, onEdit, onTest, onDisconnect, onAddMetric, onAddDataset, locked, defaultOpen, onAddToWorkspace,
      wsLocked, onRemoveHere } — the ⋮ and its menu alone (DevartUI RowMenuButton).                         */
 (function () {
   'use strict';
@@ -91,6 +93,17 @@
   /* a workspace's connection carries no check time of its own in the sample: an hour and a half ago */
   var LAST_CHECK_FALLBACK = Date.now() - 95 * 60e3;
   /* none: a quiet dash, as every empty cell (user, 2026-10-19: "використовуємо прочерк") */
+  /* concept (datasets): the count column says DATASETS, not metrics, where the page gives p.datasetsOf(c) (user,
+     2026-12-09: «замість метрики в конекшенах показуй датасети») — "N datasets", the secondary link that opens them
+     (p.onDatasets), as the panel's row; none: the dash */
+  function colLabel(l, p) { return p.datasetsOf && l === 'Metrics' ? 'Datasets' : l; }
+  function dsCell(c, p, cls) {
+    var n = (p.datasetsOf(c) || []).length;
+    if (!n) return h('span', { className: 'text-ink-inactive' }, '\u2014');
+    var t = n === 1 ? '1 dataset' : n + ' datasets';
+    return p.onDatasets ? h(D.LinkButton, { href: '#', variant: 'secondary', className: IK.cx('tabular-nums', cls),
+      onClick: function (e) { e.preventDefault(); e.stopPropagation(); p.onDatasets(c); } }, t) : h('span', { className: IK.cx('tabular-nums text-ink-secondary', cls) }, t);
+  }
   function metricsText(n) { return !n ? h('span', { className: 'text-ink-inactive' }, '\u2014') : n === 1 ? '1 metric' : n + ' metrics'; }
   function count(c) { return Array.isArray(c.metrics) ? c.metrics.length : (c.metrics || 0); }
   /* Last check stays the check; a shared row that can't be used says so at its end (IK.WsUnavailableMark) */
@@ -113,18 +126,22 @@
     var cols = VARIANT_COLS[p.variant].filter(function (c) { return !(p.noWs && c.key === 'by'); });
     return h(D.Table, { layout: 'fixed', 'aria-label': p['aria-label'] || 'Connections', wrapperClassName: 'ik-dscn-tbl' },
       h(D.TableHeader, null, h(D.TableRow, null, cols.map(function (c) {
-        return h(D.TableHead, { key: c.key, style: { width: c.w }, className: c.end ? 'text-right' : null }, c.label);
+        return h(D.TableHead, { key: c.key, style: { width: c.w }, className: c.end ? 'text-right' : null }, colLabel(c.label, p));
       }))),
       h(D.TableBody, null, p.connections.map(function (c) {
-        return h(D.TableRow, {
+        /* concept: a connection unfolding into its datasets, read-only here (IK.dsDatasetLines) */
+        var sub = p.sub ? p.sub(c, cols.length) : null;
+        return [h(D.TableRow, {
           key: c.id || c.name, 'data-name': c.name, 'data-interactive': p.onOpen ? '' : undefined,
-          className: p.selected && p.selected === (c.id || c.name) ? 'is-selected' : undefined,
+          className: IK.cx(p.selected && p.selected === (c.id || c.name) && 'is-selected', sub && 'bg-table-header-bg'),   /* a connection over its datasets: the group head's fill, as My metrics' groups (user, 2026-12-09: «чіткіше розмежування конекшенів від датасетів») */
           onClick: p.onOpen ? function (e) { if (!fromMenu(e) && !(e.target.closest && e.target.closest('button'))) p.onOpen(c); } : undefined
         }, cols.map(function (col) {
           /* the tag right after the name: the tooltip's box (w-full) sits in one sized by the name */
           if (col.key === 'name') return h(D.TableCell, { key: 'n' }, h('div', { className: 'flex min-w-0 items-center gap-2' },
+            sub ? h(IK.DsDatasetToggle, { open: sub.open, name: c.label || c.name, onToggle: sub.onToggle }) : null,
             h('span', { className: 'flex min-w-0' }, h(D.TruncatedTitleTooltip, { title: c.label || c.name, getTruncationTarget: function (t) { return t; } },
-              h('span', { className: 'min-w-0 truncate font-medium text-ink-body' }, c.label || c.name))),
+              h(D.TableRowName, { name: c.label || c.name }))),
+            subCount(sub),
             p.tag ? h(IK.SharedBadge, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName }) : p.ownerMark ? h(IK.WsOwnerMark, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName }) : null,
             mark(c)));
           if (col.key === 'source') return h(D.TableCell, { key: 's' },
@@ -133,31 +150,33 @@
               h('span', { className: 'min-w-0 truncate text-ink-secondary' }, c.name)));
           if (col.key === 'by') return h(D.TableCell, { key: 'b' }, h(IK.WsNames, { names: c.wsNames || [c.wsName], links: c.links, className: 'text-sm text-ink-secondary' }));
           if (col.key === 'check') return h(D.TableCell, { key: 'c' }, status(c, lastCheck(c, hd)));
-          if (col.key === 'metrics') return h(D.TableCell, { key: 'm', className: 'whitespace-nowrap' },
+          if (col.key === 'metrics') return h(D.TableCell, { key: 'm', className: 'whitespace-nowrap' }, p.datasetsOf ? dsCell(c, p) :
             hd && hd.onAddMetric && !count(c) ? addMetricCell(c, hd, c.id || c.name)
               : (p.metricsHref && count(c) ? metricsLink(c, p.metricsHref(c), metricsText(count(c))) : h('span', { className: 'tabular-nums text-ink-secondary' }, metricsText(count(c)))));
           return h(D.TableActionsCell, { key: 'a', onClick: hd ? stop : undefined }, unusable(c) ? null
             : hd ? h(IK.DsConnectionMenu, Object.assign({ name: c.id || c.name }, hd)) : p.menu ? p.menu(c) : null);
-        }));
+        })), sub && sub.open ? sub.rows : null];
       })));
   }
   function VariantCards(p) {
     return h('div', { className: 'ik-dscn-list', role: 'list' }, p.connections.map(function (c) {
+      var sub = p.sub && !c.shared ? p.sub(c) : null;
       return h('div', { key: c.id || c.name, role: 'listitem', 'data-name': c.name, className: 'ik-dscn-row',
           onClick: p.onOpen ? function (e) { if (!fromMenu(e) && !(e.target.closest && e.target.closest('button'))) p.onOpen(c); } : undefined },
         h('div', { className: 'flex min-w-0 flex-1 flex-col gap-1' },
           h('div', { className: 'flex min-w-0 items-center gap-1 overflow-hidden whitespace-nowrap' },
             h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, c.label || c.name),
+            subCount(sub),
             mark(c),
             h('span', { className: 'flex-none text-sm text-ink-inactive', 'aria-hidden': 'true' }, '·'),
             h('span', { className: 'flex min-w-0 items-center gap-1 overflow-hidden text-sm text-ink-secondary' },
               h(IK.ConnectorMark, { connector: c.connector || c.name, size: 'xs', label: c.name + ' logo', className: 'size-3.5' }),
               h('span', { className: 'truncate' }, c.name))),
           p.variant === 'shared' && !p.noWs ? h(IK.WsNames, { names: c.wsNames || [c.wsName], links: c.links, className: 'text-xs text-ink-secondary' }) : null,
-          h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'tabular-nums' }, metricsText(count(c))),
+          h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'tabular-nums' }, p.datasetsOf ? dsCell(c, p, 'text-xs') : metricsLink(c, p.metricsHref ? p.metricsHref(c) : null, metricsText(count(c)), 'text-xs')),
           p.tag ? h('div', null, h(IK.SharedBadge, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName })) : null,
           h('div', { className: 'mt-0.5' }, status(c, lastCheck(c, p.handlers)))),
-        unusable(c) ? null : p.handlers ? h('div', { className: 'ik-dscn-act', onClick: stop }, h(IK.DsConnectionMenu, Object.assign({ name: c.id || c.name }, p.handlers)))
+        unusable(c) ? null : p.handlers ? h('div', { className: 'ik-dscn-act', onClick: stop }, h(IK.DsConnectionMenu, Object.assign({ name: c.id || c.name, label: c.label || c.name }, p.handlers)))
           : p.menu ? h('div', { className: 'ik-dscn-act' }, p.menu(c)) : null);
     }));
   }
@@ -175,7 +194,10 @@
         h(IK.Locked, { feature: 'connection-test', locked: p.locked },
           h(D.DropdownMenuItem, { onSelect: run(p.onTest) }, h(IK.Icon, { name: 'test-conn', size: 16 }), 'Test Connection')),
         p.onAddMetric ? h(IK.Locked, { feature: 'metrics', surface: 'modal' },
-          h(D.DropdownMenuItem, { onSelect: run(p.onAddMetric) }, h(IK.Icon, { name: 'plus', size: 16 }), 'Add Metric')) : null,
+          h(IK.Fragment, null, IK.mxAddItems(function () { p.onAddMetric(name, 'library'); }, function () { p.onAddMetric(name, 'custom'); }, true))) : null,
+        /* concept (review switch "Create Dataset", 2026-12-06): only where the connector has tables to offer */
+        p.onAddDataset && IK.dsCatalogOf && IK.dsCatalogOf(name).length
+          ? h(IK.Locked, { feature: 'connections', locked: p.locked }, h(D.DropdownMenuItem, { onSelect: function () { p.onAddDataset(name, p.label || name); } }, h(IK.Icon, { name: 'dsd-dataset', size: 16 }), 'Create Dataset')) : null,
         p.onAddToWorkspace ? h(D.DropdownMenuSeparator, null) : null,
         p.onAddToWorkspace ? h(IK.Locked, { feature: 'workspaces', locked: !!p.wsLocked, surface: 'modal', tip: 'Available on Pro' },
           h(D.DropdownMenuItem, { onSelect: run(p.onAddToWorkspace) }, h(IK.Icon, { name: 'ws-share', size: 16 }), 'Share via Workspace')) : null,
@@ -189,14 +211,18 @@
   function sharedTag(c) {
     return h(IK.SharedBadge, { by: c.shared.by, ws: c.wsNames ? IK.wsJoin(c.wsNames) : c.shared.ws });
   }
-  function keyOf(c) { return c.shared ? c.id : c.name; }
+  /* a connection's handle: its connector, or c.key where one person has two of a source (two HubSpot accounts) */
+  function keyOf(c) { return c.shared ? c.id : c.key || c.name; }
 
   /* metricsHref(c) → the count is a link to Metrics with that connection chosen (a click never opens the row) */
   function metricsLink(c, href, text, cls) {
     var n = count(c);
     if (!n || !href) return text;
-    /* DevartUI LinkButton — the product's link (user, 2026-10-20: "на них є ж компонент") */
-    return h(D.LinkButton, { href: href, className: IK.cx('tabular-nums', cls), onClick: function (e) { e.stopPropagation(); } }, text);
+    /* DevartUI LinkButton — the product's link (user, 2026-10-20: "на них є ж компонент"); secondary, the metric names in
+       its tooltip — the one look of a metric count, as a dataset's (IK.DsDatasetMetrics) and in the cards too (audit, 2026-12-08) */
+    var names = Array.isArray(c.metrics) ? c.metrics.map(function (m) { return typeof m === 'string' ? m : m && m.name; }).filter(Boolean) : [];
+    var link = h(D.LinkButton, { href: href, variant: 'secondary', className: IK.cx('tabular-nums', cls), onClick: function (e) { e.stopPropagation(); } }, text);
+    return names.length ? h(IK.Tip, { tip: names.join(', ') }, link) : link;
   }
   function stop(e) { e.stopPropagation(); }
   /* + Add Metric where a connection has none (as the Workspaces list's "+ Add Connection"); locked on Free */
@@ -204,8 +230,16 @@
     return h(IK.Locked, { feature: 'metrics', surface: 'modal' },
       /* xs, as the LinkAI list's CellAction and the Workspaces list's cells — a button, not a link
          (user, 2026-10-20: "чому ти змінив розмір і кнопку") */
-      h(D.Button, { variant: 'primaryTertiary', size: 'xs', type: 'button', className: '-mx-2', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }),
-        onClick: function (e) { e.stopPropagation(); hd.onAddMetric(key != null ? key : c.name); } }, 'Add Metric'));
+      h('span', { className: 'flex', onClick: stop }, h(IK.MxAddMenu, { menu: true, source: c.name,
+        onLibrary: function () { hd.onAddMetric(key != null ? key : c.key || c.name, 'library'); }, onCustom: function () { hd.onAddMetric(key != null ? key : c.key || c.name, 'custom'); } },
+        h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }), 'Add Metric'))));
+  }
+  /* a connection that unfolds into its datasets says how many, as a group head does (DevartUI TableGroupTitle's Counter;
+     user, 2026-12-08: «бракує каунтерів») */
+  function subCount(sub) {
+    if (!sub || sub.count === undefined) return null;
+    return [h(D.Counter, { key: 'cn', 'aria-hidden': true, className: 'shrink-0' }, sub.count),
+      h('span', { key: 'cl', className: 'sr-only' }, sub.count === 1 ? '1 dataset' : sub.count + ' datasets')];
   }
   function fromMenu(e) { return e.target.closest && e.target.closest('[data-slot="table-actions-cell"],.ik-dscn-act,[role="menu"]'); }
 
@@ -234,20 +268,27 @@
     return h(D.Table, { layout: 'fixed', 'aria-label': 'Connected data sources', wrapperClassName: 'ik-dscn-tbl' },
       h(D.TableHeader, null,
         h(D.TableRow, null, (own ? WS_OWNER_COLS : oc ? WS_COLS : COLS).map(function (c) {
-          return h(D.TableHead, { key: c.label, style: { width: c.w }, className: c.end ? 'text-right' : null }, c.label);
+          return h(D.TableHead, { key: c.label, style: { width: c.w }, className: c.end ? 'text-right' : null }, colLabel(c.label, p));
         }))),
       h(D.TableBody, null, p.connections.map(function (c) {
-        var k = keyOf(c), sh = !!c.shared, off = sh && (c.locked || c.muted), tag = sh && !!p.tag;
-        return h(D.TableRow, {
-          key: k, 'data-interactive': '', 'data-name': c.name,
-          className: IK.cx(p.selected === k && 'is-selected', p.leaving === c.name && 'ik-dscn-leaving'),
-          onClick: function (e) { if (!fromMenu(e) && p.onOpen) p.onOpen(k); }
+        var k = keyOf(c), sh = !!c.shared, off = sh && (c.locked || c.muted), tag = sh && !!p.tag, gone = !!c.removed;
+        /* concept: a connection unfolding into its datasets (IK.DsDatasets, rows layout); a removed one (its datasets
+           kept) is a row like the rest — Connection removed where its check was, no menu, nothing to open */
+        var sub = p.sub && !sh ? p.sub(c) : null;
+        return [h(D.TableRow, {
+          key: k + '|' + (c.label || ''), 'data-interactive': '', 'data-name': c.name,
+          className: IK.cx(p.selected === k && 'is-selected', p.leaving === keyOf(c) && 'ik-dscn-leaving'),
+          onClick: function (e) { if (gone) { if (sub) sub.onToggle(); return; } if (!fromMenu(e) && p.onOpen) p.onOpen(k); }
         },
           h(D.TableCell, null, sh
             ? h('div', { className: 'flex min-w-0 items-center gap-2' },
-                h('span', { className: 'min-w-0 truncate font-medium text-ink-body' }, c.label || c.name), tag ? sharedTag(c) : sh && p.ownerMark ? h(IK.WsOwnerMark, { by: c.shared.by, ws: c.wsNames || c.shared.ws }) : null,
+                /* where the rows unfold, a shared one keeps the chevron's place: the names line up */
+                p.sub ? h('span', { className: 'ik-dsd-toggle-space', 'aria-hidden': 'true' }) : null,
+                h(D.TableRowName, { name: c.label || c.name }), tag ? sharedTag(c) : sh && p.ownerMark ? h(IK.WsOwnerMark, { by: c.shared.by, ws: c.wsNames || c.shared.ws }) : null,
                 mark(c))
-            : h('div', { className: 'flex min-w-0 items-center gap-2' }, h('span', { className: 'min-w-0 truncate font-medium text-ink-body' }, c.label || c.name), mark(c))),
+            : h('div', { className: 'flex min-w-0 items-center gap-2' },
+                sub ? h(IK.DsDatasetToggle, { open: sub.open, name: c.label || c.name, onToggle: sub.onToggle }) : null,
+                h(D.TableRowName, { name: c.label || c.name }), subCount(sub), mark(c))),
           h(D.TableCell, null,
             h('div', { className: 'flex min-w-0 items-center gap-1.5' },
               h(IK.ConnectorMark, { connector: c.connector || c.name, size: 'xs', label: c.name + ' logo' }),
@@ -261,26 +302,29 @@
               : h('span', { className: 'text-ink-inactive' }, '—'); /* in no workspace: a quiet dash */
           })()) : null,
           h(D.TableCell, { className: 'whitespace-nowrap tabular-nums text-ink-secondary' },
-            !sh && !count(c) && p.handlers.onAddMetric ? addMetricCell(c, p.handlers) : p.metricsHref ? metricsLink(c, p.metricsHref(c), metricsText(count(c))) : metricsText(count(c))),
-          h(D.TableCell, null,
-            status(c, h(IK.DsLastCheck, { lastSync: c.lastSync, status: c.status, error: c.error, busy: c.busy, onDetails: function () { if (p.onDetails) p.onDetails(c.name); },
+            gone ? h('span', { className: 'text-ink-inactive' }, '—') : p.datasetsOf ? dsCell(c, p) : !sh && !count(c) && p.handlers.onAddMetric ? addMetricCell(c, p.handlers) : p.metricsHref ? metricsLink(c, p.metricsHref(c), metricsText(count(c))) : metricsText(count(c))),
+          h(D.TableCell, null, gone ? h(D.Badge, { variant: 'secondary', size: 'sm', rounded: 'full', tooltip: 'Its datasets keep their last data and do not update' }, 'Connection removed') :
+            status(c, h(IK.DsLastCheck, { lastSync: c.lastSync, status: c.status, error: c.error, busy: c.busy, onDetails: function () { if (p.onDetails) p.onDetails(keyOf(c)); },
               /* the re-test icon on one's own rows; not on a shared one (no menu either) nor on Free */
-              onTest: sh || p.handlers.locked || !p.handlers.onTest ? undefined : function () { p.handlers.onTest(c.name); } }))),
-          h(D.TableActionsCell, { onClick: stop }, sh ? null :
-            h(IK.DsConnectionMenu, Object.assign({ name: c.name }, p.handlers))));
+              onTest: sh || p.handlers.locked || !p.handlers.onTest ? undefined : function () { p.handlers.onTest(keyOf(c)); } }))),
+          h(D.TableActionsCell, { onClick: stop }, sh || gone ? null :
+            h(IK.DsConnectionMenu, Object.assign({ name: keyOf(c), label: c.label || c.name }, p.handlers)))), sub && sub.open ? sub.rows : null];
       })));
   }
 
   function CardView(p) {
     return h('div', { className: 'ik-dscn-list', role: 'list' }, p.connections.map(function (c) {
       var k = keyOf(c), sh = !!c.shared;
+      /* concept: its datasets inside the card (p.sub(c).lines — the rows layout on a phone) */
+      var sub = p.sub && !sh ? p.sub(c) : null;
       return h('div', {
-        key: k, role: 'listitem', 'data-name': c.name,
-        className: IK.cx('ik-dscn-row', p.selected === k && 'is-selected', p.leaving === c.name && 'ik-dscn-leaving'),
+        key: k + '|' + (c.label || ''), role: 'listitem', 'data-name': c.name,
+        className: IK.cx('ik-dscn-row', p.selected === k && 'is-selected', p.leaving === keyOf(c) && 'ik-dscn-leaving'),
         onClick: function (e) { if (!fromMenu(e) && p.onOpen) p.onOpen(k); }
       },
         h('div', { className: 'flex min-w-0 flex-1 flex-col gap-1' },
           h('div', { className: 'flex min-w-0 items-center gap-1 overflow-hidden whitespace-nowrap' },
+            sub ? h('span', { className: 'inline-flex', onClick: stop }, h(IK.DsDatasetToggle, { open: sub.open, name: c.label || c.name, onToggle: sub.onToggle })) : null,
             h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, c.label || c.name),
             /* Owner: the people glyph after a shared one's name, as in the table (user, 2026-10-20) */
             sh && p.ownerMark ? h(IK.WsOwnerMark, { by: c.shared.by, ws: c.wsNames || c.shared.ws }) : null,
@@ -289,18 +333,21 @@
             h('span', { className: 'flex flex-none items-center gap-1 overflow-hidden text-sm text-ink-secondary' },
               h(IK.ConnectorMark, { connector: c.connector || c.name, size: 'xs', label: c.name + ' logo', className: 'size-3.5' }),
               c.name)),
-          h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'tabular-nums' }, metricsText(count(c))),
+          h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'tabular-nums' }, p.datasetsOf ? dsCell(c, p, 'text-xs') : metricsLink(c, p.metricsHref ? p.metricsHref(c) : null, metricsText(count(c)), 'text-xs')),
           /* the workspaces on a phone too — where one's own is shared, where a shared one comes from (the table's
              Workspaces column; user, 2026-10-19: the phone lost it) */
           p.wsCol && (sh ? (c.wsNames || [c.shared.ws]) : (c.sharedWith || [])).length ? h(IK.WsNames, { names: sh ? (c.wsNames || [c.shared.ws]) : c.sharedWith, links: c.links, className: 'text-xs text-ink-secondary' }) : null,
           /* Tabs / no owner glyph: the shared tag on the card, as before (Owner has its glyph by the name) */
           sh && !p.ownerMark ? h('div', null, sharedTag(c)) : null,
-          h('div', { className: 'mt-0.5' },
-            status(c, h(IK.DsLastCheck, { lastSync: c.lastSync, status: c.status, error: c.error, busy: c.busy, onDetails: function () { if (p.onDetails) p.onDetails(c.name); },
+          h('div', { className: 'mt-0.5' }, c.removed ? h(D.Badge, { variant: 'secondary', size: 'sm', rounded: 'full', tooltip: 'Its datasets keep their last data and do not update' }, 'Connection removed') :
+            status(c, h(IK.DsLastCheck, { lastSync: c.lastSync, status: c.status, error: c.error, busy: c.busy, onDetails: function () { if (p.onDetails) p.onDetails(keyOf(c)); },
               /* the re-test icon on one's own rows; not on a shared one (no menu either) nor on Free */
-              onTest: sh || p.handlers.locked || !p.handlers.onTest ? undefined : function () { p.handlers.onTest(c.name); } })))),
-        sh ? null : h('div', { className: 'ik-dscn-act', onClick: stop },
-          h(IK.DsConnectionMenu, Object.assign({ name: c.name }, p.handlers))));
+              onTest: sh || p.handlers.locked || !p.handlers.onTest ? undefined : function () { p.handlers.onTest(keyOf(c)); } })))),
+        sh || c.removed ? null : h('div', { className: 'ik-dscn-act', onClick: stop },
+          h(IK.DsConnectionMenu, Object.assign({ name: keyOf(c), label: c.label || c.name }, p.handlers))),
+        /* its datasets: a line of the card's own, the card's full width (the row wraps), so each dataset's ⋮ stands
+           under the card's without a pulled margin (user, 2026-12-08: «від'ємні відступи — це теж оверрайди») */
+        sub && sub.open && sub.lines ? h('div', { className: 'ik-dscn-sub' }, sub.lines) : null);
     }));
   }
 
@@ -333,7 +380,7 @@
     return h('div', { 'aria-hidden': 'true' },
       h(D.Table, { layout: 'fixed' },
         h(D.TableHeader, null, h(D.TableRow, null, COLS.map(function (c) {
-          return h(D.TableHead, { key: c.label, style: { width: c.w } }, c.label);
+          return h(D.TableHead, { key: c.label, style: { width: c.w } }, colLabel(c.label, p));
         }))),
         h(D.TableBody, null, SKEL.map(function (r, i) {
           return h(D.TableRow, { key: i }, ghostCells(r).map(function (c, j) { return h(D.TableCell, { key: j }, c); }));
@@ -351,7 +398,7 @@
       return phone ? h(VariantCards, v) : h(VariantTable, v);
     }
     var handlers = { onEdit: p.onEdit, onTest: p.onTest, onDisconnect: p.onDisconnect, locked: p.locked != null ? p.locked : IK.getPlan() === 'free',
-                     onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked, onAddMetric: p.onAddMetric };
+                     onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked, onAddMetric: p.onAddMetric, onAddDataset: p.onAddDataset };
     var q = Object.assign({}, p, { connections: p.connections || [], handlers: handlers });
     return phone ? h(CardView, q) : h(TableView, q);
   };

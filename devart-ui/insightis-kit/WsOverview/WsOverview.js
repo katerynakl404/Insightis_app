@@ -28,10 +28,11 @@
      налаштувань") — locked while Blocked */
   function tileAction(label, onClick, icon, locked) {
     var add = icon === 'plus';
-    var btn = h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': label, onClick: onClick }, h(IK.Icon, { name: icon }));
+    var btn = h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': label, onClick: onClick, className: '-my-1 -mr-1' /* the glyph as far from the right edge as from the top: 18 and 18 (user, 2026-12-09: «до права більше ніж до верху») */ }, h(IK.Icon, { name: icon }));
     /* locked, the + stays a + — an icon-only button that turned into a padlock no longer says what it does (user,
        2026-10-21: 'якщо іконка була - вона не мала змінитись на замок'); its tooltip and the upgrade popover say why */
-    return add && locked ? h(IK.Locked, { feature: 'workspaces', locked: true, surface: 'modal', tip: 'Available on Pro', marker: 'none' }, btn) : h(IK.Tip, { tip: label }, btn);
+    /* the 24px button in a box the label's 16px tall, centred on it — LinkAI's tile action (workspaces.jsx), so the + stands on the label's line and the tile does not grow (user, 2026-12-09: «іконка чомусь не вирівняна з тайтлом») */
+    return h('span', { className: 'flex h-4 items-center' }, add && locked ? h(IK.Locked, { feature: 'workspaces', locked: true, surface: 'modal', tip: 'Available on Pro', marker: 'none' }, btn) : h(IK.Tip, { tip: label }, btn));
   }
 
   IK.WsOverview = function WsOverview(p) {

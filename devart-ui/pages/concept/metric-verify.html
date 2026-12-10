@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insightis · Check metric</title>
+<link rel="stylesheet" href="../../../ds-bundle/styles.css">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=da37092474">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=da37092474">
+<script src="../../../ds-bundle/_vendor/react.js"></script>
+<script src="../../../ds-bundle/_ds_bundle.js"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=da37092474"></script>
+<script src="../../review-kit/review-kit.js?v=da37092474"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* Check metric — the metric check as a page of its own address (Metrics redesign, concept; user, 2026-12-10:
+   «верифікаційне вікно … окремою сторінкою», «окремий URL, щоб можна було оновлювати нормально»).
+   Reached from Create / Edit metric → Continue when the ReviewBar's Verify step is Page: the draft rides in
+   sessionStorage (insightis.mxverify), so a reload keeps it. Without one, ?m=<alias> opens a catalog metric
+   (default pipeline_value). The body is IK.MxVerifyCheck (layout 'page'): the trend leads, the rows under it; on
+   the right the question with Fix in Chat, the decision (Verify and Save · Save Without Verifying), Definition.
+   Back returns to where it came from (the form, its draft kept); a decision returns to Metrics. */
+(function () {
+  var IK = window.InsightisKit, RK = window.ReviewKit, D = window.DevartUI, R = window.React, h = IK.h;
+
+  function load() {
+    var q = new URLSearchParams(location.search), al = q.get('m') || 'pipeline_value', saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('insightis.mxverify') || 'null'); } catch (e) {}
+    if (saved && saved.metric && (saved.metric.alias === al || saved.metric.id === al)) return saved;
+    var m = (IK.MXR_METRICS || []).filter(function (x) { return x.alias === al; })[0] || IK.MXR_METRICS[0];
+    var cat = m.tables && m.tables[0] ? IK.dsTable(m.tables[0]) : null, cols = cat ? cat.cols : [];
+    var date = (cols.filter(function (c) { return IK.dsRoleOf(c) === 'time'; })[0] || {}).n;
+    return { metric: m, back: null, ctx: { dataset: m.tables && m.tables[0], measure: m.kind === 'Count' ? 'Number of rows' : 'amount', dims: [], date: date, cols: cols.slice(0, 6) } };
+  }
+
+  function App() {
+    var st = R.useState(load)[0], m = st.metric;
+    var sqlQ = RK.useQueryState('sql', 'popup');   /* review: the query under How this metric is counted — right there, or behind View SQL */
+    var chats = IK.useChats();
+    function back() { if (st.saved) { try { sessionStorage.setItem('insightis.mxback', '1'); } catch (e) {} } location.assign(st.back || IK.pageHref('approved/metrics-landing.html?version=redesign')); }
+    /* a saved metric (Metrics → Verify Metric, st.saved): back to Metrics with the answer — no save, it is saved already */
+    function answer(key, val) { try { sessionStorage.setItem(key, val); sessionStorage.removeItem('insightis.mxverify'); } catch (e) {} back(); }
+    function done(how) {
+      if (st.saved && how === 'chat') { try { sessionStorage.removeItem('insightis.mxverify'); } catch (e) {} location.assign(IK.mxFixChatHref(m)); return; }
+      if (st.saved) { answer('insightis.mxverified', JSON.stringify({ id: m.id, verified: { by: 'Kateryna K.', at: 'Today' } })); return; }
+      /* decided: the check and the form's kept draft go (MxMetricEditor keeps it under insightis.mxdraft:<id|new>) */
+      try { sessionStorage.removeItem('insightis.mxverify'); Object.keys(sessionStorage).forEach(function (k) { if (k.indexOf('insightis.mxdraft:') === 0) sessionStorage.removeItem(k); }); } catch (e) {}
+      if (how === 'chat') { location.assign(IK.mxFixChatHref(m)); return; }
+      D.toast.success(how === 'verify' ? 'Metric verified and saved' : 'Metric saved', { description: m.name });
+      setTimeout(function () { location.assign(IK.pageHref('approved/metrics-landing.html?version=redesign')); }, 900);
+    }
+    return h(IK.Fragment, null,
+      h(RK.ReviewBar, { title: 'Check metric', status: 'concept', size: 'sm', plan: false, controls: [{ label: 'SQL', showLabel: true, value: sqlQ[0], onChange: sqlQ[1], options: [{ value: 'inline', label: 'Inline' }, { value: 'popup', label: 'Popup' }] }] }),
+      h(IK.AppShell, { chats: chats, scroll: false },
+        /* the kit's page frame — its column, gutters and title row with Back, as every page (user, 2026-12-10: «леяут зламаний»
+           about a hand-built header with no gutters) */
+        h(IK.ListPage, { title: m.name, after: h(IK.MxVerifyBadge, { verified: null }), onBack: back, backLabel: st.back && !st.saved ? 'Back to Edit' : 'Back to Metrics', fixedHead: true /* pinned, as Create metric's head the person came from (user, 2026-12-10: «занадто сильний стрибок між двома сторінками») */ },
+          h(IK.MxVerifyCheck, { layout: 'page', metric: m, ctx: st.ctx, sqlAs: sqlQ[0], onChat: function () { done('chat'); }, onEdit: st.back && !st.saved ? back /* from the editor: back into it, the draft kept */ : function () { answer('insightis.mxedit', m.id || m.alias); }   /* Edit opens the metric's editor (user, 2026-12-10: «кнопка едіт веде на едіт») */,
+            status: st.existing ? h(IK.MxVerifyStatus, { existing: st.existing, changed: true }) : null,
+            decide: h('div', { className: 'ik-mxv-decide' },
+              h('div', null, h(D.Button, { variant: 'primary', size: 'md', fullWidth: true, leftSlot: h(IK.Icon, { name: 'mxv-check', size: 16 }), onClick: function () { done('verify'); } }, st.saved ? 'Verify Metric' : 'Verify and Save')),
+              st.saved ? null : h('div', null, h(D.Button, { variant: 'tertiary', size: 'md', fullWidth: true, onClick: function () { done('plain'); } }, 'Save Without Verifying'))   /* tertiary under the primary (user, 2026-12-10: «верні тертіарі кнопку») */) }))),
+      h(D.Toaster));
+  }
+  IK.mount(App);
+})();
+</script>
+</body>
+</html>

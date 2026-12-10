@@ -1,0 +1,35 @@
+/* MxVerifyStep — what the metric reads (label · value), the check (Ask, How it's counted, the page grid), Verify metric's footer */
+.ik-mxv-reads { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .5rem 1rem; margin: 0; }
+.ik-mxv-reads.is-stacked { grid-template-columns: minmax(0, 1fr); gap: .25rem; }   /* label over value; the pair after it a step apart */
+.ik-mxv-reads.is-stacked dd + dt { margin-top: .75rem; }
+/* Verify metric (IK.MxVerifyDialog): its footer's two layouts — side by side from 640px, the combo button below it */
+.ik-mxv-wide, .ik-mxv-narrow { display: contents; }
+.ik-mxv-narrow { display: none; }
+@media (max-width: 639px) {
+  .ik-mxv-wide { display: none; }
+  .ik-mxv-narrow { display: contents; }
+}
+
+/* the check as a page: the value and rows, what it reads beside them from 1024px */
+/* 12px under the pinned head: the head's own background ended flush on the content and cut the card's light (user, 2026-12-10) */
+.ik-mxv-pagegrid { display: grid; align-items: start; gap: 1.25rem; }   /* no top padding: the page head already spaces it (user, 2026-12-10: «зайвий простір») */
+@media (min-width: 1024px) { .ik-mxv-pagegrid { grid-template-columns: minmax(0, 1fr) 20rem; } }
+/* the way to the chat (Ask) is DevartUI's Banner; in the narrow rail its action drops under the text */
+.ik-mxv-ask.is-stack { flex-direction: column; align-items: flex-start; }
+/* How it's counted: the accordion closes the check with a hairline over it */
+.ik-mxv-how { border-top: 1px solid hsl(var(--stroke-border)); }
+/* the page's right rail: the status, the question, the decision, the details */
+.ik-mxv-rail { display: flex; flex-direction: column; gap: 1rem; }
+/* sticks 24px under the scroller's top, not flush with it: room for the card's glow (user, 2026-12-10: «прилипання може бути прямо в хедер») */
+/* under the page's pinned head (ListPage fixedHead, 52px condensed) and 24px more — room for the card's glow */
+@media (min-width: 1024px) { .ik-mxv-rail { position: sticky; top: 4.75rem; } }
+/* narrow: the rail under the data — check the numbers first, decide after (user, 2026-12-10: «кнопка Verify знаходиться до даних») */
+/* the page rail's banner: the 40px icon (size sm) with the title one step up — the DS text-lg tokens (user, 2026-12-10: «іконку меншу а тайтл більший»); sm sets its title through a slot selector no utility class outranks */
+.ik-mxv-ask.is-stack [data-slot=banner-title] { font-size: var(--font-size-lg); line-height: var(--line-height-lg); }
+
+/* the decision: full width, stacked, in the 20rem rail and on a phone; between (the rail moved under the trend, 640–1023px) a
+   row on the right at the buttons' own width, primary last — never a page-wide bar (user, 2026-12-10: «погано виглядає»,
+   «коли вузенький проміжок кнопки можуть займати всю ширину … в якийсь момент занадто велику ширину»). Each button sits in
+   a neutral wrapper with fullWidth: the wrapper decides its width */
+.ik-mxv-decide { display: flex; flex-direction: column; gap: .5rem; }
+@media (min-width: 640px) and (max-width: 1023.98px) { .ik-mxv-decide { flex-direction: row-reverse; justify-content: flex-start; } }

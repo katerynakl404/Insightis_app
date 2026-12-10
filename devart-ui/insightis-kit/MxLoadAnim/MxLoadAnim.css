@@ -1,0 +1,500 @@
+/* MxLoadAnim — the load's and the add's moments (concepts). Restored 2026-12-09 from the browser's parsed copy after a bad
+   edit: every rule is whole, the old explanatory comments are gone. Tokens only; all of it off under prefers-reduced-motion. */
+.ik-mla-pend, .ik-mla-in, .ik-mla-rowsfig, .ik-mla-flip, .ik-mla-stage2, .ik-mla-aglow, .ik-mla-gstepline, .ik-mla-gridfx, .ik-mla-mosfx { --mla-brand: hsl(var(--brand-primary)); --mla-quiet: color-mix(in srgb, hsl(var(--ink-inactive)) var(--tint-25), transparent); --mla-soft: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-30), transparent); --mla-glow: color-mix(in srgb, hsl(var(--brand-tertiary)) var(--tint-20), transparent); }
+.dark .ik-mla-pend, .dark .ik-mla-in { --mla-glow: color-mix(in srgb, hsl(var(--brand-tertiary)) var(--tint-30), transparent); }
+.ik-mla-pend.is-cell { display: flex; align-items: center; justify-content: flex-end; row-gap: 0.75rem; column-gap: 0.75rem; }
+.ik-mla-pend.is-cell .ik-mla-stage { position: relative; width: 6rem; height: 1.5rem; flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
+.ik-mla-pend .ik-mla-num { display: block; width: 2.5rem; height: 0.75rem; border-top-left-radius: 0.25rem; border-top-right-radius: 0.25rem; border-bottom-right-radius: 0.25rem; border-bottom-left-radius: 0.25rem; background: var(--mla-quiet); flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
+.ik-mla-pend.is-details { display: flex; flex-direction: column; row-gap: 0.25rem; column-gap: 0.25rem; }
+.ik-mla-pend.is-details .ik-mla-num { width: 6rem; height: 2rem; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; border-bottom-right-radius: 0.5rem; border-bottom-left-radius: 0.5rem; }
+.ik-mla-pend.is-details .ik-mla-cap { display: block; width: 2.5rem; height: 0.75rem; border-top-left-radius: 0.25rem; border-top-right-radius: 0.25rem; border-bottom-right-radius: 0.25rem; border-bottom-left-radius: 0.25rem; background: var(--mla-quiet); }
+.ik-mla-pend.is-details .ik-mla-stage { display: block; position: relative; height: 10rem; margin-top: 0.5rem; border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; border-bottom-right-radius: 0.5rem; border-bottom-left-radius: 0.5rem; overflow-x: hidden; overflow-y: hidden; }
+.ik-mla-pend .ik-mla-num, .ik-mla-pend .ik-mla-cap { animation-duration: 1.6s; animation-timing-function: ease-in-out; animation-delay: 0s; animation-iteration-count: infinite; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-breathe; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+.ik-mla-rows { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; display: flex; flex-direction: column; justify-content: center; row-gap: 0.125rem; column-gap: 0.125rem; }
+.is-details .ik-mla-rows { row-gap: 0.5rem; column-gap: 0.5rem; padding-top: 0.5rem; padding-right: 0px; padding-bottom: 0.5rem; padding-left: 0px; }
+.ik-mla-row { display: flex; row-gap: 0.25rem; column-gap: 0.25rem; height: 0.25rem; animation-duration: 1.8s; animation-timing-function: ease-out; animation-iteration-count: infinite; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-row; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; animation-delay: calc(var(--i) * 140ms); opacity: 0; }
+.is-details .ik-mla-row { height: 0.75rem; row-gap: 0.5rem; column-gap: 0.5rem; }
+.ik-mla-row i { display: block; border-top-left-radius: 9999px; border-top-right-radius: 9999px; border-bottom-right-radius: 9999px; border-bottom-left-radius: 9999px; flex-grow: 3; flex-shrink: 1; flex-basis: 0%; background: linear-gradient(90deg, var(--mla-quiet) 0%, var(--mla-soft) 50%, var(--mla-quiet) 100%) 0 0 / 300% 100%; animation-duration: 1.8s; animation-timing-function: linear; animation-iteration-count: infinite; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-shimmer; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; animation-delay: calc(var(--i) * 140ms); }
+.ik-mla-row i:nth-child(2) { flex-grow: 4; flex-shrink: 1; flex-basis: 0%; }
+.ik-mla-row i:nth-child(3) { flex-grow: 2; flex-shrink: 1; flex-basis: 0%; }
+@keyframes ik-mla-row {
+  0% { opacity: 0; transform: translateX(-0.75rem); }
+  18% { opacity: 1; transform: none; }
+  72% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: scaleX(0.2); transform-origin: right center; }
+}
+@keyframes ik-mla-shimmer {
+  0% { background-position-x: 100%; background-position-y: 0px; }
+  100% { background-position-x: -50%; background-position-y: 0px; }
+}
+.ik-mla-search { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; }
+.ik-mla-search svg { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; width: 100%; height: 100%; overflow-x: visible; overflow-y: visible; }
+.ik-mla-search path { fill: none; stroke: hsl(var(--ink-inactive)); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 3, 4; animation-duration: 1.2s, 2.4s; animation-timing-function: linear, ease-in-out; animation-delay: 0s, 0s; animation-iteration-count: infinite, infinite; animation-direction: normal, normal; animation-fill-mode: none, none; animation-play-state: running, running; animation-name: ik-mla-dash, ik-mla-search; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+.ik-mla-glow { position: absolute; top: -50%; bottom: -50%; left: 0px; width: 60%; border-top-left-radius: 9999px; border-top-right-radius: 9999px; border-bottom-right-radius: 9999px; border-bottom-left-radius: 9999px; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, var(--mla-glow), transparent 65%); filter: blur(0.5rem); animation-duration: 2.4s; animation-timing-function: ease-in-out; animation-delay: 0s; animation-iteration-count: infinite; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-sweep; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+.is-details .ik-mla-glow { filter: blur(1.5rem); }
+@keyframes ik-mla-dash {
+  100% { stroke-dashoffset: -14; }
+}
+@keyframes ik-mla-search {
+  0%, 100% { transform: translateY(0px) scaleY(1); }
+  50% { transform: translateY(-8%) scaleY(0.7); }
+}
+@keyframes ik-mla-sweep {
+  0% { transform: translateX(-60%); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(160%); opacity: 0; }
+}
+.ik-mla-forge { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; display: flex; align-items: center; justify-content: center; }
+.ik-mla-g { width: 0.75rem; height: 0.75rem; fill: none; stroke: hsl(var(--ink-inactive)); stroke-width: 1.25; flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
+.is-details .ik-mla-g { width: 2rem; height: 2rem; stroke-width: 0.75; }
+.ik-mla-forge .ik-mla-g { position: absolute; left: calc(50% - 0.375rem); top: calc(50% - 0.375rem); }
+.is-details .ik-mla-forge .ik-mla-g { left: calc(50% - 1rem); top: calc(50% - 1rem); }
+.ik-mla-pend .ik-mla-g0 { --from: -1.75rem; animation-duration: 1.8s; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); animation-delay: 0s; animation-iteration-count: infinite; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-merge; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+.ik-mla-pend .ik-mla-g2 { --from: 1.75rem; animation-duration: 1.8s; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); animation-delay: 0s; animation-iteration-count: infinite; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-merge; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+.is-details.ik-mla-pend .ik-mla-g0 { --from: -4rem; }
+.is-details.ik-mla-pend .ik-mla-g2 { --from: 4rem; }
+.ik-mla-pend .ik-mla-g1 { animation-duration: 1.8s; animation-timing-function: ease-in-out; animation-delay: 0s; animation-iteration-count: infinite; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-core; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+@keyframes ik-mla-merge {
+  0% { transform: translateX(var(--from)); opacity: 0; }
+  15% { opacity: 1; }
+  55% { transform: none; opacity: 1; }
+  70%, 100% { transform: none; opacity: 0; }
+}
+@keyframes ik-mla-core {
+  0%, 50% { stroke: hsl(var(--ink-inactive)); transform: scale(1); }
+  62% { stroke: var(--mla-brand); transform: scale(1.35); }
+  85% { stroke: var(--mla-brand); transform: scale(1); }
+  100% { stroke: hsl(var(--ink-inactive)); }
+}
+@keyframes ik-mla-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.ik-mla-in { display: block; position: relative; }
+.ik-mla-over { position: absolute; pointer-events: none; }
+.ik-mla-in.is-arrive [data-slot="sparkline"], .ik-mla-in.is-arrive [data-slot="line-chart-plot"] { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: backwards; animation-play-state: running; animation-name: ik-mla-draw; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+.ik-mla--a.is-arrive [data-slot="sparkline"] { animation-delay: 0.55s; }
+.ik-mla--c.is-arrive [data-slot="sparkline"], .ik-mla--c.is-arrive [data-slot="line-chart-plot"] { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); animation-delay: 0.35s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: backwards; animation-play-state: running; animation-name: ik-mla-rise; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+.ik-mla-in.is-arrive .tabular-nums { animation-duration: 0.4s; animation-timing-function: ease-out; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: backwards; animation-play-state: running; animation-name: ik-mla-num; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+@keyframes ik-mla-draw {
+  0% { clip-path: inset(-25% 100% -25% 0px); }
+  100% { clip-path: inset(-25% -10% -25% 0px); }
+}
+@keyframes ik-mla-rise {
+  0% { opacity: 0; transform: translateY(0.25rem) scale(0.96); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes ik-mla-num {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.ik-mla-pts { overflow-x: visible; overflow-y: visible; }
+.ik-mla-pts circle { fill: var(--mla-brand); transform-box: fill-box; transform-origin: center center; animation-duration: 0.55s, 0.35s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1), ease-in; animation-iteration-count: 1, 1; animation-direction: normal, normal; animation-fill-mode: backwards, forwards; animation-play-state: running, running; animation-name: ik-mla-fly, ik-mla-out; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; animation-delay: calc(var(--i) * 35ms), 1.15s; }
+@keyframes ik-mla-fly {
+  0% { transform: translate(var(--dx), var(--dy)) scale(.5); opacity: 0; }
+  40% { opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes ik-mla-out {
+  100% { opacity: 0; transform: scale(0.3); }
+}
+.ik-mla-glow.is-out { animation-duration: 0.9s; animation-timing-function: ease-out; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: forwards; animation-play-state: running; animation-name: ik-mla-sweep; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+.ik-mla--b.is-arrive [data-slot="sparkline-dot"] { transform-box: fill-box; transform-origin: center center; animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1); animation-delay: 0.65s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: backwards; animation-play-state: running; animation-name: ik-mla-pop; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+@keyframes ik-mla-pop {
+  0% { transform: scale(0); filter: none; }
+  50% { transform: scale(1.6); filter: drop-shadow(0 0 .25rem var(--mla-brand)); }
+  100% { transform: scale(1); filter: none; }
+}
+.ik-mla-forge.is-out .ik-mla-g { stroke: var(--mla-brand); animation-duration: 0.6s; animation-timing-function: ease-in; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: forwards; animation-play-state: running; animation-name: ik-mla-settle; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+.ik-mla-forge.is-out .ik-mla-g0, .ik-mla-forge.is-out .ik-mla-g2 { display: none; }
+@keyframes ik-mla-settle {
+  0% { transform: scale(1.35); opacity: 1; }
+  100% { transform: scale(0.4); opacity: 0; }
+}
+.ik-mla-rowsfig { display: inline-flex; align-items: center; row-gap: 0.375rem; column-gap: 0.375rem; }
+@keyframes ik-mla-flash {
+  0%, 30% { color: var(--mla-brand); }
+  100% { color: inherit; }
+}
+.ik-mla-addslot { position: relative; z-index: 2; display: inline-flex; border-radius: var(--radius-md); background: hsl(var(--btn-secondary-bg)); }
+.ik-mla-turn { animation-duration: 10s; animation-timing-function: linear; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-turn; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+@keyframes ik-mla-turn {
+  0% { transform: perspective(60rem) rotateY(0deg); animation-timing-function: ease-in; }
+  3.5% { transform: perspective(60rem) rotateY(90deg); }
+  3.51% { transform: perspective(60rem) rotateY(-90deg); animation-timing-function: ease-out; }
+  7% { transform: perspective(60rem) rotateY(0deg); }
+  92% { transform: perspective(60rem) rotateY(0deg); animation-timing-function: ease-in; }
+  95.5% { transform: perspective(60rem) rotateY(90deg); }
+  95.51% { transform: perspective(60rem) rotateY(-90deg); animation-timing-function: ease-out; }
+  100% { transform: perspective(60rem) rotateY(0deg); }
+}
+.ik-mla-flip { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; z-index: 3; border-top-left-radius: inherit; border-top-right-radius: inherit; border-bottom-right-radius: inherit; border-bottom-left-radius: inherit; pointer-events: none; opacity: 0; animation: ik-mla-backon var(--add-ms) step-end forwards; }
+@keyframes ik-mla-backon {
+  0% { opacity: 0; }
+  3.5% { opacity: 1; }
+  95.5% { opacity: 0; }
+  100% { opacity: 0; }
+}
+.ik-mla-back { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; display: flex; flex-direction: column; row-gap: 0.25rem; column-gap: 0.25rem; padding-top: 1rem; padding-right: 1rem; padding-bottom: 1rem; padding-left: 1rem; overflow-x: hidden; overflow-y: hidden; border-top-left-radius: inherit; border-top-right-radius: inherit; border-bottom-right-radius: inherit; border-bottom-left-radius: inherit; background: hsl(var(--surface-card)); }
+.ik-mla-back-src { display: flex; align-items: center; row-gap: 0.5rem; column-gap: 0.5rem; font-size: 0.75rem; line-height: 1rem; color: hsl(var(--ink-secondary)); }
+.ik-mla-back-name { font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: hsl(var(--ink-primary)); overflow-x: hidden; overflow-y: hidden; text-overflow: ellipsis; white-space-collapse: collapse; text-wrap-mode: nowrap; }
+.ik-mla-back-viz { position: relative; display: flex; align-items: center; justify-content: center; flex-grow: 1; flex-shrink: 1; flex-basis: 0%; min-height: 0px; padding-top: 0.25rem; padding-right: 0px; padding-bottom: 0.25rem; padding-left: 0px; }
+.ik-mla-viz { display: block; width: 100%; height: 100%; max-height: 4rem; overflow-x: visible; overflow-y: visible; }
+.ik-mla-back-foot { position: relative; display: flex; align-items: center; justify-content: space-between; row-gap: 0.75rem; column-gap: 0.75rem; height: 1.5rem; flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
+.ik-mla-steps { position: relative; flex-grow: 1; flex-shrink: 1; flex-basis: 0%; min-width: 0px; height: 1rem; }
+.ik-mla-steps > span { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; font-size: 0.75rem; line-height: 1rem; color: hsl(var(--ink-secondary)); white-space-collapse: collapse; text-wrap-mode: nowrap; overflow-x: hidden; overflow-y: hidden; text-overflow: ellipsis; opacity: 0; animation: ik-mla-step calc(var(--add-ms) * .29) ease-in-out forwards; animation-delay: calc(var(--add-ms) * .07 + var(--i) * var(--add-ms) * .285); }
+/* a step: the phrase slides up into place, holds, and lifts away; while it holds a soft light sweeps across the words —
+   the shimmer text of AI status lines (user, 2026-12-09: «погана анімація» for the letter-by-letter one) */
+/* the three steps go round for as long as it runs, 1.8s each — the line never stops on the last one (user, 2026-12-09:
+   «зміна має бути постійною») */
+@keyframes ik-mla-step { 0% { opacity: 0; transform: translateY(.375rem); } 4%, 29% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; transform: translateY(-.375rem); } }
+.ik-mla-steps > span { --steps-ink: color-mix(in srgb, hsl(var(--ink-secondary)) 55%, hsl(var(--ink-inactive)));   /* softer than body text, the sheen no darker than secondary (user, 2026-12-09: «менш контрастний текст») */
+  /* no colour of its own: grey words a narrow sheen of the ink passes over (user, 2026-12-09: the teal band «дивно анімується») */
+  background: linear-gradient(90deg, var(--steps-ink) 0%, var(--steps-ink) 42%, hsl(var(--ink-secondary)) 50%, var(--steps-ink) 58%, var(--steps-ink) 100%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.ik-mla-steps > span { animation: ik-mla-step 5.4s ease-in-out calc(var(--i) * 1.8s) infinite both, ik-mla-shimmer 2.2s ease-in-out infinite; }
+@keyframes ik-mla-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+@keyframes ik-mla-step-last {
+  0% { opacity: 0; transform: translateY(0.25rem); }
+  8%, 100% { opacity: 1; transform: none; }
+}
+.ik-mla-back-val { font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: hsl(var(--ink-primary)); opacity: 0; animation: ik-mla-show .4s ease-out calc(var(--add-ms) * .74) forwards; }
+@keyframes ik-mla-show {
+  100% { opacity: 1; }
+}
+.ik-mla-back { --scan-at: calc(var(--add-ms) * .15); --scan-for: calc(var(--add-ms) * .55); }
+.ik-mla-grid { position: absolute; top: 0.25rem; right: 0px; bottom: 0.25rem; left: 0px; display: flex; flex-direction: column; justify-content: space-between; }
+.ik-mla-grid i { display: block; height: 1px; background: hsl(var(--stroke-border)); transform: scaleX(0); transform-origin: left center; animation: ik-mla-widen .6s ease-out calc(var(--add-ms) * .06 + var(--i) * 120ms) forwards; }
+.ik-mla-back-viz > .ik-mla-viz { position: relative; }
+.ik-mla-reveal { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: ik-mla-widen var(--scan-for) cubic-bezier(.45, 0, .55, 1) var(--scan-at) forwards; }
+.ik-mla-back-line { fill: none; stroke: var(--mla-brand); stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.ik-mla-back-area { fill: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-10), transparent); }
+@keyframes ik-mla-pathdraw {
+  100% { stroke-dashoffset: 0; }
+}
+.ik-mla-bar { fill: var(--mla-soft); transform-box: fill-box; transform-origin: center bottom; transform: scaleY(0); animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 1.3, 0.5, 1); animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: forwards; animation-play-state: running; animation-name: ik-mla-grow; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; animation-delay: calc(var(--scan-at) + (var(--i) + .5) / 12 * var(--scan-for)); }
+.ik-mla-bar:last-child { fill: var(--mla-brand); }
+@keyframes ik-mla-grow {
+  100% { transform: scaleY(1); }
+}
+.ik-mla-part { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation-duration: 0.9s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: forwards; animation-play-state: running; animation-name: ik-mla-widen; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; animation-delay: calc(var(--scan-at) + var(--i) * var(--scan-for) / 4); }
+.ik-mla-part0 { fill: var(--mla-brand); }
+.ik-mla-part1 { fill: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-55), transparent); }
+.ik-mla-part2 { fill: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-30), transparent); }
+.ik-mla-part3 { fill: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-15), transparent); }
+@keyframes ik-mla-widen {
+  100% { transform: scaleX(1); }
+}
+.ik-mla-stage2 { position: absolute; left: 0px; right: 0px; bottom: 0px; top: 2.5rem; z-index: -1; display: flex; flex-direction: column; padding-top: 0px; padding-right: 1rem; padding-bottom: 1rem; padding-left: 1rem; pointer-events: none; animation: ik-mla-stagein .6s ease-out both, ik-mla-stageout .5s ease-in calc(var(--add-ms) * .88) forwards; }
+@keyframes ik-mla-stagein {
+  0% { opacity: 0; }
+}
+@keyframes ik-mla-stageout {
+  100% { opacity: 0; }
+}
+.ik-mla-pic { position: relative; flex-grow: 1; flex-shrink: 1; flex-basis: 0%; min-height: 0px; margin-bottom: 0.5rem; mask: linear-gradient(transparent 0, transparent calc(var(--clear, 0px) - .75rem), hsl(var(--ink-primary)) calc(var(--clear, 0px) + .75rem)); -webkit-mask: linear-gradient(transparent 0, transparent calc(var(--clear, 0px) - .75rem), hsl(var(--ink-primary)) calc(var(--clear, 0px) + .75rem)); }
+.ik-mla-pic > svg { position: absolute; left: 0px; right: 0px; top: calc(var(--clear, 0px) + .5rem); width: 100%; height: calc(100% - var(--clear, 0px) - .75rem); max-height: none; overflow-x: hidden; overflow-y: hidden; }
+.ik-mla-stagefoot { flex-grow: 0; flex-shrink: 0; flex-basis: auto; padding-right: 7rem; }
+.ik-mla-stagefoot .ik-mla-back-foot { height: var(--foot-h, 1.75rem); }
+.ik-mla-dissolve [data-mla-fade] { animation-duration: 10s; animation-timing-function: ease; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: forwards; animation-play-state: running; animation-name: ik-mla-away; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+/* the card's own words out before the steps come in, back only after they are gone — never both at once (user, 2026-12-09: «текст в якийсь момент додавання накладається») */
+@keyframes ik-mla-away {
+  0% { opacity: 1; }
+  1.5%, 98% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes ik-mla-gsl { 0%, 2% { opacity: 0; } 4%, 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+.ik-mla-dline { fill: none; stroke: var(--mla-brand); stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 100; stroke-dashoffset: 100; animation: ik-mla-pathdraw calc(var(--add-ms) * .55) cubic-bezier(.3, 0, .2, 1) calc(var(--add-ms) * .3) forwards; }
+.ik-mla-darea { fill: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-10), transparent); opacity: 0; animation: ik-mla-show 1.2s ease-out calc(var(--add-ms) * .6) forwards; }
+@keyframes ik-mla-recede {
+  100% { opacity: 0.25; }
+}
+.ik-mla-cell { opacity: 0.25; }
+.ik-mla-cell.is-off { fill: var(--mla-quiet); animation: ik-mla-flick 1.4s ease-in-out var(--d) 3, ik-mla-celloff .6s ease-out calc(var(--add-ms) * .45 + var(--s)) forwards; }
+.ik-mla-cell.is-on { fill: var(--mla-brand); opacity: 0.12; animation: ik-mla-flickon 1.4s ease-in-out var(--d) 3, ik-mla-cellon .5s cubic-bezier(.3, 1.4, .5, 1) calc(var(--add-ms) * .45 + var(--s)) forwards; }
+@keyframes ik-mla-flick {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.7; }
+}
+@keyframes ik-mla-flickon {
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 0.22; }
+}
+@keyframes ik-mla-cellon {
+  100% { opacity: 1; }
+}
+@keyframes ik-mla-celloff {
+  100% { opacity: 0.35; }
+}
+.ik-mla-pour { overflow-x: hidden; overflow-y: hidden; }
+.ik-mla-level { transform: translateY(60px); animation: ik-mla-fill calc(var(--add-ms) * .5) cubic-bezier(.35, 0, .25, 1) forwards, ik-mla-settle2 1.2s ease-in-out calc(var(--add-ms) * .6) forwards; }
+@keyframes ik-mla-fill {
+  100% { transform: translateY(14px); }
+}
+@keyframes ik-mla-settle2 {
+  0% { transform: translateY(14px); opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+.ik-mla-wave { fill: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-15), transparent); animation-duration: 3s; animation-timing-function: linear; animation-delay: 0s; animation-iteration-count: infinite; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-slosh; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+.ik-mla-wave2 { fill: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-8), transparent); transform: translateY(-3px); animation-duration: 4.5s; animation-direction: reverse; }
+@keyframes ik-mla-slosh {
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(-300px); }
+}
+.ik-mla-wave2 { animation-name: ik-mla-slosh2; }
+@keyframes ik-mla-slosh2 {
+  0% { transform: translate(-300px, -3px); }
+  100% { transform: translate(0px, -3px); }
+}
+.ik-mla-bubble { fill: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-30), transparent); opacity: 0; animation-duration: 2.6s; animation-timing-function: ease-in; animation-iteration-count: infinite; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-bubble; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; animation-delay: calc(var(--add-ms) * .1 + var(--i) * 420ms); }
+@keyframes ik-mla-bubble {
+  0% { transform: translateY(0px); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-40px); opacity: 0; }
+}
+.ik-mla-pourarea { fill: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-15), transparent); opacity: 0; animation: ik-mla-show 1.2s ease-in-out calc(var(--add-ms) * .6) forwards; }
+.ik-mla-pourline { fill: none; stroke: var(--mla-brand); stroke-width: 1.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 100; stroke-dashoffset: 100; animation: ik-mla-pathdraw calc(var(--add-ms) * .15) ease-out calc(var(--add-ms) * .66) forwards; }
+@property --mla-ga { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+.ik-mla-aglow { position: absolute; top: -1px; right: -1px; bottom: -1px; left: -1px; border-top-left-radius: 9px; border-top-right-radius: 9px; border-bottom-right-radius: 9px; border-bottom-left-radius: 9px; pointer-events: none; --mla-ga: 0deg; /* full-strength hues, no fade to grey — the saturated ring of iOS (user, 2026-12-09: «вищу сатурацію, більш айосівський вид») */ --mla-ring: conic-gradient(from var(--mla-ga), hsl(var(--chart-teal-500)), hsl(var(--blue-400)), hsl(var(--violet-400)), hsl(var(--chart-orange-600)), hsl(var(--chart-teal-500)));   /* the state the user brought back («верни попередній»); later tries — more saturation, a one-family palette — made it worse (2026-12-09: «глов стає тільки гіршим») */   /* the ring-only, three-hue try was «не цікаво» (user, 2026-12-09): back to this */ animation: ik-mla-gturn 4.5s linear infinite, ik-mla-gbreath var(--add-ms) ease-in-out forwards; }
+@keyframes ik-mla-gturn {
+  100% { --mla-ga: 360deg; }
+}
+@keyframes ik-mla-gbreath {
+  0% { opacity: 0; }
+  6% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.ik-mla-aglow-ring { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; z-index: 3; border-top-left-radius: inherit; border-top-right-radius: inherit; border-bottom-right-radius: inherit; border-bottom-left-radius: inherit; padding-top: 1.5px; padding-right: 1.5px; padding-bottom: 1.5px; padding-left: 1.5px; background: var(--mla-ring); -webkit-mask: linear-gradient(hsl(var(--ink-primary)) 0 0) content-box, linear-gradient(hsl(var(--ink-primary)) 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+/* the halo: the same ring's colours, blurred just past the edge and saturated, so the light keeps its hues instead of
+   greying (user, 2026-12-09: «збільшити … засвіт», «завеликий блюр - брудно», «свічення брудне», «вищу сатурацію, більш
+   айосівський вид»): a 4px band, a 6px blur, saturate — the iOS edge glow */
+.ik-mla-aglow-halo { position: absolute; inset: -3px; z-index: 2; border-radius: 12px; filter: blur(6px) saturate(1.3); opacity: .45; animation: ik-mla-gpulse 2.4s ease-in-out infinite; }
+@keyframes ik-mla-gpulse { 0%, 100% { opacity: .22; } 50% { opacity: .38; } }   /* quieter (user, 2026-12-09: «глов занадто яскравий») */
+.ik-mla-aglow-ring.is-wide { z-index: auto; padding: 4px; }
+.ik-mla-aglow > .ik-mla-aglow-ring { padding: 1.5px; opacity: .55; }   /* more saturated colour (user, 2026-12-09: «більш насичені кольори») */   /* softer against the card (user, 2026-12-09: «занадто контрастний глов») */
+.ik-mla-gridfx { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; z-index: -1; border-top-left-radius: inherit; border-top-right-radius: inherit; border-bottom-right-radius: inherit; border-bottom-left-radius: inherit; overflow-x: hidden; overflow-y: hidden; pointer-events: none; mask: radial-gradient(ellipse 170% 180% at 100% 100%, hsl(var(--ink-primary)) 45%, transparent 95%); -webkit-mask: radial-gradient(ellipse 170% 180% at 100% 100%, hsl(var(--ink-primary)) 45%, transparent 95%); animation: ik-mla-gbreath var(--add-ms) ease-in-out forwards; }
+.ik-mla-gridfx svg { width: 100%; height: 100%; display: block; }
+.ik-mla-gridfx .ik-mla-gline { fill: none; stroke: color-mix(in srgb, hsl(var(--stroke-border)) 70%, transparent); stroke-width: 1; }
+/* one after another, a soft blink each; hue and glow set per theme so both read alike (user, 2026-12-09: «квадратики мали
+   з'являтися по черзі … плавним і добре адаптованим під тему») */
+.ik-mla-gridfx .ik-mla-gsq { opacity: 0; --gsq-mix: 85%; --gsq-glow: 5px; /* brighter squares (user, 2026-12-09: «в гріді яскравіші мали бути квадратики») */
+  fill: color-mix(in srgb, hsl(var(--gsq)) var(--gsq-mix), transparent);
+  filter: drop-shadow(0 0 var(--gsq-glow) color-mix(in srgb, hsl(var(--gsq)) var(--tint-55), transparent));
+  animation: ik-mla-gsq 5.4s cubic-bezier(.45, 0, .55, 1) var(--d) infinite; }
+.dark .ik-mla-gridfx .ik-mla-gsq { --gsq-mix: 100%; --gsq-glow: 8px; }
+.ik-mla-gsq.is-a { --gsq: var(--chart-teal-500); }
+.ik-mla-gsq.is-b { --gsq: var(--blue-400); }
+.ik-mla-gsq.is-c { --gsq: var(--violet-400); }
+@keyframes ik-mla-gsq { 0% { opacity: 0; } 10%, 22% { opacity: 1; } 40%, 100% { opacity: 0; } }
+.ik-mla-gstepline { position: absolute; z-index: 1; display: flex; align-items: center; pointer-events: none; animation: ik-mla-gsl var(--add-ms, 10s) linear both; }
+.ik-mla-gstepline .ik-mla-back-foot { flex-grow: 1; flex-shrink: 1; flex-basis: 0%; min-width: 0px; }
+.ik-mla-gsteps span[data-mla-fade] { animation-duration: 10s; animation-timing-function: ease; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: forwards; animation-play-state: running; animation-name: ik-mla-away; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+/* mosaic: patches of tiny cells (user, 2026-12-09: «як плямами такими з мозаїки») */
+.ik-mla-mosfx { position: absolute; inset: 2px; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none;
+  animation: ik-mla-gbreath var(--add-ms) ease-in-out forwards; }
+.ik-mla-mosfx svg { position: absolute; inset: 0; display: block; }
+.ik-mla-mosfx .ik-mla-mcell { --mo: .5; fill: hsl(var(--gsq)); opacity: calc(var(--o) * var(--mo)); transform-box: fill-box; transform-origin: center;
+  animation: ik-mla-mgrow .5s cubic-bezier(.2, .7, .2, 1) var(--g) both, ik-mla-mtw 2.6s ease-in-out calc(var(--g) + .5s + var(--d)) infinite; }
+.dark .ik-mla-mosfx .ik-mla-mcell { --mo: .7; }
+.ik-mla-mcell.is-a { --gsq: var(--chart-teal-500); }
+.ik-mla-mcell.is-b { --gsq: var(--chart-blue-500); }
+.ik-mla-mcell.is-c { --gsq: var(--chart-violet-500); }
+@keyframes ik-mla-mgrow { from { transform: scale(0); } to { transform: none; } }
+@keyframes ik-mla-mtw { 0%, 100% { opacity: calc(var(--o) * var(--mo)); } 50% { opacity: calc(var(--o) * var(--mo) * .35); } }
+.ik-mla-pop { animation-duration: 0.5s; animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1); animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-popin; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
+@keyframes ik-mla-popin {
+  0% { transform: scale(0.6); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-mla-pend *, .ik-mla-in *, .ik-mla-rowsfig *, .ik-mla-dissolve [data-mla-fade], .ik-mla-turn, .ik-mla-flip, .ik-mla-flip *, .ik-mla-stage2, .ik-mla-stage2 *, .ik-mla-aglow, .ik-mla-aglow *, .ik-mla-mosfx, .ik-mla-mosfx *, .ik-mla-gstepline, .ik-mla-gstepline *, .ik-mla-gsteps span[data-mla-fade], .ik-mla-gridfx, .ik-mla-gridfx *, .ik-mla-pop { animation-duration: auto !important; animation-timing-function: ease !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-direction: normal !important; animation-fill-mode: none !important; animation-play-state: running !important; animation-name: none !important; animation-timeline: auto !important; animation-range-start: normal !important; animation-range-end: normal !important; }
+}
+/* glow: no wash over the card's ground — tried edge washes and a diagonal drift, both read dirty (user, 2026-12-09:
+   «стало гірше і брудніше»); the card stays clean, the light lives in the ring and the halo */
+/* Glow's two strengths (user, 2026-12-09: «2 варіанта — яскравий і з меншою сатурацією»).
+   bright: the ring at full strength and a saturated halo — the iOS edge light.
+   soft: the same hues mixed half with a neutral grey, the ring quieter and the halo faint. */
+.ik-mla-aglow.is-bright > .ik-mla-aglow-ring { opacity: .7; }   /* saturated, not hard: the brightness is in the halo (user, 2026-12-09: «занадто контрастно») */
+.ik-mla-aglow.is-bright .ik-mla-aglow-halo { filter: blur(6px) saturate(1.6); animation-name: ik-mla-gpulse-b; }
+@keyframes ik-mla-gpulse-b { 0%, 100% { opacity: .55; } 50% { opacity: .85; } }
+.ik-mla-aglow.is-soft { --mla-ring: conic-gradient(from var(--mla-ga),
+  color-mix(in oklab, hsl(var(--chart-teal-500)) 72%, hsl(var(--slate-400))), color-mix(in oklab, hsl(var(--blue-400)) 72%, hsl(var(--slate-400))),
+  color-mix(in oklab, hsl(var(--violet-400)) 72%, hsl(var(--slate-400))), color-mix(in oklab, hsl(var(--chart-orange-600)) 72%, hsl(var(--slate-400))),
+  color-mix(in oklab, hsl(var(--chart-teal-500)) 72%, hsl(var(--slate-400)))); }
+.ik-mla-aglow.is-soft > .ik-mla-aglow-ring { opacity: .8; }
+.ik-mla-aglow.is-soft .ik-mla-aglow-halo { filter: blur(6px); animation-name: ik-mla-gpulse-s; }
+@keyframes ik-mla-gpulse-s { 0%, 100% { opacity: .28; } 50% { opacity: .42; } }   /* a little brighter (user, 2026-12-09: «трохи яскравіші кольори») */
+/* the glow hugs the edge: the halo is the THIN ring itself, blurred, so its light spreads a few px both ways from the
+   frame and fades — no wide band thrown into the card (user, 2026-12-09: «в середині не фарбуй»), and no masked cut
+   that turned it into a frame with a coloured shadow (user: «не схоже на глов») */
+.ik-mla-aglow .ik-mla-aglow-halo { inset: 0; padding: 0; border-radius: inherit; filter: blur(5px) saturate(1.3); }
+.ik-mla-aglow .ik-mla-aglow-ring.is-wide { inset: 0; padding: 2.5px; border-radius: inherit; }
+.ik-mla-aglow.is-bright .ik-mla-aglow-halo { filter: blur(5px) saturate(1.6); }
+/* the glow is light AROUND the card (user, 2026-12-09: «геть не видно глоу»): the ring's colours in a 10px band just
+   outside the edge, blurred 10px outward — not a ring on the border, nothing painted inside the card («в середині не фарбуй») */
+.ik-mla-aglow .ik-mla-aglow-halo { inset: -10px; border-radius: 18px; filter: blur(10px) saturate(1.4); }
+.ik-mla-aglow .ik-mla-aglow-ring.is-wide { inset: 0; padding: 10px; border-radius: inherit; }
+.ik-mla-aglow.is-bright .ik-mla-aglow-halo { filter: blur(10px) saturate(1.6); animation-name: ik-mla-gpulse-b2; }
+@keyframes ik-mla-gpulse-b2 { 0%, 100% { opacity: .6; } 50% { opacity: .9; } }
+.ik-mla-aglow.is-soft .ik-mla-aglow-halo { filter: blur(10px); animation-name: ik-mla-gpulse-s2; }
+@keyframes ik-mla-gpulse-s2 { 0%, 100% { opacity: .45; } 50% { opacity: .65; } }
+/* grid: a 5×3-cell corner at the top right, clear of the logo, title and text, fading into the card; fewer, quieter
+   squares (user, 2026-12-09: «не треба … на всю картку», «точки … забагато … занадто контрастними») */
+.ik-mla-gridfx { left: auto; bottom: auto; width: 6.5rem; height: 4.25rem; border-radius: 0 inherit 0 0;
+  mask: radial-gradient(ellipse 100% 100% at 100% 0%, hsl(var(--ink-primary)) 30%, transparent 100%);
+  -webkit-mask: radial-gradient(ellipse 100% 100% at 100% 0%, hsl(var(--ink-primary)) 30%, transparent 100%); }
+.ik-mla-gridfx svg { position: absolute; top: 0; right: 0; width: 5rem; height: 3rem; }
+.ik-mla-gridfx .ik-mla-gsq { --gsq-mix: 45%; --gsq-glow: 3px; }
+.dark .ik-mla-gridfx .ik-mla-gsq { --gsq-mix: 60%; --gsq-glow: 4px; }
+/* flip without the turn (user, 2026-12-09: «забери насправді саме перегортання і спробуй просто промальовувати графік»):
+   the same header stays put, the body softly gives way to the chart drawing itself, and gives it back at the end */
+.ik-mla-flip { animation: ik-mla-backfade var(--add-ms) ease-in-out forwards; }
+@keyframes ik-mla-backfade { 0% { opacity: 0; } 4%, 94% { opacity: 1; } 100% { opacity: 0; } }
+/* data as records being read in, not grey skeleton bars (user, 2026-12-09: «дата виглядає як недопрацьований скелетон»):
+   each row a coloured key, a short label and a brand value bar that grows to its size as the row comes up */
+/* pour fills the trend's shape (user, 2026-12-09: «непонятно, що вона там робить»): a dashed mould of the chart, the
+   liquid rising inside it up past the top, staying as the chart's wash; then the line draws over it */
+.ik-mla-pourmould { fill: none; stroke: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-40), transparent); stroke-width: 1; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.ik-mla-level { transform: translateY(60px); animation: ik-mla-fill2 calc(var(--add-ms) * .55) cubic-bezier(.35, 0, .25, 1) forwards; }
+@keyframes ik-mla-fill2 { 100% { transform: translateY(-8px); } }
+/* Glow: the halo about half as strong (user, 2026-12-09: «глоу перший занадто сильні має тіні») */
+.ik-mla-aglow.is-bright .ik-mla-aglow-halo { inset: -8px; filter: blur(10px) saturate(1.3); animation-name: ik-mla-gpulse-b3; }
+@keyframes ik-mla-gpulse-b3 { 0%, 100% { opacity: .3; } 50% { opacity: .45; } }
+/* the glow lives ON the edge, not as a shadow around (user, 2026-12-09: «тіні навколо. Для чого ти це зробив?» after the
+   outward halo): a clearer 2px ring at full strength, its light a tight 3px band hugging the border */
+.ik-mla-aglow > .ik-mla-aglow-ring, .ik-mla-aglow.is-bright > .ik-mla-aglow-ring, .ik-mla-aglow.is-soft > .ik-mla-aglow-ring { padding: 2px; opacity: .9; }
+.ik-mla-aglow .ik-mla-aglow-halo, .ik-mla-aglow.is-bright .ik-mla-aglow-halo, .ik-mla-aglow.is-soft .ik-mla-aglow-halo { inset: -2px; border-radius: 10px; filter: blur(3px) saturate(1.3); animation-name: ik-mla-gpulse-e; }
+.ik-mla-aglow .ik-mla-aglow-ring.is-wide { padding: 3px; }
+@keyframes ik-mla-gpulse-e { 0%, 100% { opacity: .35; } 50% { opacity: .55; } }
+/* grid: the right half of the card, clearly ruled, fading toward the text (user, 2026-12-09: «лишив занадто мало гріда …
+   майже непомітно»); the squares stay few, in its top right, clear of the logo and text */
+.ik-mla-gridfx { left: 0; bottom: 0; width: auto; height: auto; border-radius: inherit;
+  mask: radial-gradient(ellipse 75% 120% at 100% 0%, hsl(var(--ink-primary)) 35%, transparent 100%);
+  -webkit-mask: radial-gradient(ellipse 75% 120% at 100% 0%, hsl(var(--ink-primary)) 35%, transparent 100%); }
+.ik-mla-gridfx svg { position: static; width: 100%; height: 100%; }
+.ik-mla-gridfx .ik-mla-gline { stroke: hsl(var(--stroke-border)); }
+/* data: one colour, quiet (user, 2026-12-09: «дата виглядає жахливо … кольорово, різнобарвно, непонятно»): a label line
+   and a value bar per row, the value in the brand's soft tint growing in as the row comes up */
+/* mosaic builds the trend: each tile flies in from a scatter, turning, and locks into its place; in flight it keeps its
+   own hue, set it takes the brand (user, 2026-12-09: «мала б … складатися … вибудувати метрику») */
+.ik-mla-mosfx .ik-mla-mcell { opacity: 0; transform-box: fill-box; transform-origin: center;
+  animation: ik-mla-mfly .9s cubic-bezier(.2, .8, .25, 1) var(--g) forwards, ik-mla-mset .6s ease-out calc(var(--g) + .9s) forwards; }
+@keyframes ik-mla-mfly { 0% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(.6); } 40% { opacity: .8; } 100% { opacity: .8; transform: none; } }
+@keyframes ik-mla-mset { to { fill: hsl(var(--brand-primary)); opacity: .55; } }
+.dark .ik-mla-mosfx .ik-mla-mcell { --mo: 1; }
+/* Glow lights INWARD again (user, 2026-12-09: «перший глоу чомусь втратив свічення всередину»), never outward («тіні
+   навколо»): the halo is a wider blurred band of the ring's colours, clipped at the card's edge so only its inner half shows */
+.ik-mla-aglow.is-bright .ik-mla-aglow-halo { inset: 0; border-radius: inherit; filter: blur(8px) saturate(1.4); clip-path: inset(0 round 9px); animation-name: ik-mla-gpulse-in; }
+.ik-mla-aglow.is-bright .ik-mla-aglow-ring.is-wide { padding: 6px; }
+@keyframes ik-mla-gpulse-in { 0%, 100% { opacity: .45; } 50% { opacity: .7; } }
+/* Glow soft keeps its own look, apart from Glow (user, 2026-12-09: «чому … Glow Soft майже таким самим, як Glow? там різні
+   кольори і контрасти мали бути»): its pale palette, a 1.5px ring at .8, a faint 5px inner light, no saturation boost */
+.ik-mla-aglow.is-soft > .ik-mla-aglow-ring { padding: 1.5px; opacity: .8; }
+.ik-mla-aglow.is-soft .ik-mla-aglow-halo { inset: 0; border-radius: inherit; filter: blur(5px); clip-path: inset(0 round 9px); animation-name: ik-mla-gpulse-s; }
+.ik-mla-aglow.is-soft .ik-mla-aglow-ring.is-wide { padding: 2.5px; }
+/* flip without its own copy of the header — the copy never sat exactly on the card's, so the title jumped (user,
+   2026-12-09: «тайтл стрибає»): the overlay is clear, the card's own source and title stay, its description and kind fade
+   (dissolve) and only the chart and the steps draw in their place */
+.ik-mla-flip .ik-mla-back { background: transparent; }
+.ik-mla-flip .ik-mla-back-src, .ik-mla-flip .ik-mla-back-name { visibility: hidden; }
+/* mosaic: the tiles build the trend in the description's place, then stream into the Add button, nearest first, and the
+   button turns Added (user, 2026-12-09: «підтягувалася в сторону кнопки, яка змінюється на додано»). The fx stays lit to
+   the end — the button takes the pieces, not a fade */
+.ik-mla-mosfx { z-index: 1; animation: none; }
+.ik-mla-mosfx .ik-mla-mcell { animation: ik-mla-mfly .9s cubic-bezier(.2, .8, .25, 1) var(--g) forwards, ik-mla-mset .6s ease-out calc(var(--g) + .9s) forwards,
+  ik-mla-mpull .7s cubic-bezier(.55, 0, .8, .4) var(--p) forwards; }
+@keyframes ik-mla-mpull { 0% { transform: none; opacity: .55; fill: hsl(var(--brand-primary)); } 100% { transform: translate(var(--px), var(--py)) scale(.2); opacity: 0; fill: hsl(var(--brand-primary)); } }
+/* Glow: a fine band of light straddling the edge — a little around, a little in (user, 2026-12-09: «кудись ділось свічення
+   навколо і занадто грубе свічення всередині»): a 3px band, 4px blur, unclipped */
+.ik-mla-aglow.is-bright .ik-mla-aglow-halo { inset: -2px; border-radius: 10px; filter: blur(4px) saturate(1.4); clip-path: none; animation-name: ik-mla-gpulse-f; }
+.ik-mla-aglow.is-bright .ik-mla-aglow-ring.is-wide { padding: 3px; }
+@keyframes ik-mla-gpulse-f { 0%, 100% { opacity: .5; } 50% { opacity: .75; } }
+/* Glow soft: its light around the edge too (user, 2026-12-09: «у другого теж кудись ділося свічення назовні») — its own
+   pale palette and pulse, a soft band straddling the edge */
+.ik-mla-aglow.is-soft .ik-mla-aglow-halo { inset: -3px; border-radius: 11px; filter: blur(6px); clip-path: none; }
+.ik-mla-aglow.is-soft .ik-mla-aglow-ring.is-wide { padding: 4px; }
+/* flip: the chart's rules barely there, and the steps line stops before the button (user, 2026-12-09: «занадто сильні
+   полоски … текст заходить на кнопку») */
+.ik-mla-flip .ik-mla-grid i { background: color-mix(in srgb, hsl(var(--stroke-border)) 45%, transparent); }
+.ik-mla-flip .ik-mla-steps { flex: none; max-width: calc(100% - 9.5rem); }
+/* data: streaming rows (the live-table pattern) — a row opens at the top, lit with the hover tint, then settles; the list
+   fades out at its foot. Quiet small type, the value right-aligned */
+/* mosaic tiles set askew (--tilt), each its own way — a laid mosaic, not a pixel grid */
+@keyframes ik-mla-mfly { 0% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(.6); } 40% { opacity: .85; } 100% { opacity: .85; transform: rotate(var(--tilt)); } }
+@keyframes ik-mla-mset { to { fill: hsl(var(--brand-primary)); opacity: .8; transform: rotate(var(--tilt)); } }
+@keyframes ik-mla-mpull { 0% { transform: rotate(var(--tilt)); opacity: .8; fill: hsl(var(--brand-primary)); } 100% { transform: translate(var(--px), var(--py)) scale(.2); opacity: 0; fill: hsl(var(--brand-primary)); } }
+/* the card's height is fractional (151.6px), so its bottom edge falls between pixels and the ring read thinner there
+   (user, 2026-12-09: «нижній бордер дуже тонкий, не такий, як зверху і з боків»): half a pixel more at the bottom */
+.ik-mla-aglow > .ik-mla-aglow-ring, .ik-mla-aglow.is-bright > .ik-mla-aglow-ring { padding-bottom: 2.5px; }
+.ik-mla-aglow.is-soft > .ik-mla-aglow-ring { padding-bottom: 2px; }
+/* data rows are abstract lines: a quiet label, a brand-soft value at the right */
+/* rosette: tiles keep their ring's hue (a harmonious figure, not one flat brand); in from just outside their place */
+@keyframes ik-mla-mfly { 0% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(calc(var(--tilt) + var(--rot))) scale(.4); } 100% { opacity: .8; transform: rotate(var(--tilt)); } }
+@keyframes ik-mla-mset { to { opacity: .8; transform: rotate(var(--tilt)); } }
+@keyframes ik-mla-mpull { 0% { transform: rotate(var(--tilt)); opacity: .8; } 100% { transform: translate(var(--px), var(--py)) rotate(calc(var(--tilt) + 180deg)) scale(.2); opacity: 0; } }
+/* beam (border beam): one short comet of light runs round the edge — a narrow bright arc, the rest of the ring clear */
+.ik-mla-aglow.is-beam { --mla-ring: conic-gradient(from var(--mla-ga), transparent 0 72%, color-mix(in srgb, hsl(var(--chart-teal-500)) 60%, transparent) 84%, hsl(var(--blue-400)) 93%, hsl(var(--violet-400)) 97%, transparent 100%);
+  animation: ik-mla-gturn 2.2s linear infinite, ik-mla-gbreath var(--add-ms) ease-in-out forwards; }
+.ik-mla-aglow.is-beam > .ik-mla-aglow-ring { padding: 1.5px; opacity: 1; }
+.ik-mla-aglow.is-beam .ik-mla-aglow-halo { inset: -2px; border-radius: 10px; filter: blur(5px) saturate(1.3); clip-path: none; animation: none; opacity: .7; }
+.ik-mla-aglow.is-beam .ik-mla-aglow-ring.is-wide { padding: 3px; }
+@media (prefers-reduced-motion: reduce) { .ik-mla-aglow.is-beam { display: none; } }
+/* a figure (mosaic rosette, the Insightis layers): built, it breathes while the data comes, then glides as one into the
+   button and shrinks away as the button turns Added (user, 2026-12-09: «пульсувала … перейшла в ту секцію … гармонійніше
+   вбудувалась») — the tiles no longer scatter into it one by one */
+.ik-mla-fig { transform-box: view-box; transform-origin: var(--ox) var(--oy);
+  animation: ik-mla-fpulse 1.6s ease-in-out calc(var(--add-ms) * .36) 3, ik-mla-fhome .85s cubic-bezier(.55, 0, .25, 1) calc(var(--add-ms) * .87) forwards; }
+@keyframes ik-mla-fpulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.07); opacity: .8; } }
+@keyframes ik-mla-fhome { 0% { transform: scale(1); opacity: 1; } 100% { transform: translate(var(--fx), var(--fy)) scale(.16); opacity: 0; } }
+.ik-mla-mosfx .ik-mla-mcell { animation: ik-mla-mfly .9s cubic-bezier(.2, .8, .25, 1) var(--g) forwards, ik-mla-mset .6s ease-out calc(var(--g) + .9s) forwards; }
+@media (prefers-reduced-motion: reduce) { .ik-mla-fig { animation: none; opacity: 0; } }
+/* mosaic: the tiles spin off into the button again, rim first (user, 2026-12-09: «коли вона розкручувалась, в кнопку було
+   значно цікавіше»); no pulse */
+.ik-mla-mosfx .ik-mla-mcell { animation: ik-mla-mfly .9s cubic-bezier(.2, .8, .25, 1) var(--g) forwards, ik-mla-mset .6s ease-out calc(var(--g) + .9s) forwards,
+  ik-mla-mpull .8s cubic-bezier(.55, 0, .8, .4) var(--p) forwards; }
+/* the pulse is short (user, 2026-12-09: «ця пульсація, вона занадто довга»): two soft beats of a second, right after the
+   figure is built; the mosaic then spins off tile by tile (is-spin: the group itself stays put), the layers glide home */
+.ik-mla-fig { animation: ik-mla-fpulse 1s ease-in-out 3.7s 2, ik-mla-fhome .85s cubic-bezier(.55, 0, .25, 1) 5.9s forwards; }
+.ik-mla-fig.is-spin { animation: ik-mla-fpulse 1s ease-in-out 3.7s 2; }
+/* mosaic: one brand hue, the heart full and each ring a step lighter (user, 2026-12-09: «не зовсім зрозумів вибір
+   кольорів»); it stands built only a moment — one beat, then it spins off into the button («занадто довго … стоїть у
+   цьому … зібраному стані») */
+.ik-mla-mosfx .ik-mla-mcell { fill: hsl(var(--brand-primary)); }
+.ik-mla-mosfx .ik-mla-mcell[data-ring="1"] { fill: color-mix(in srgb, hsl(var(--brand-primary)) 85%, hsl(var(--surface-card))); }
+.ik-mla-mosfx .ik-mla-mcell[data-ring="2"] { fill: color-mix(in srgb, hsl(var(--brand-primary)) 70%, hsl(var(--surface-card))); }
+.ik-mla-mosfx .ik-mla-mcell[data-ring="3"] { fill: color-mix(in srgb, hsl(var(--brand-primary)) 55%, hsl(var(--surface-card))); }
+.ik-mla-mosfx .ik-mla-mcell[data-ring="4"] { fill: color-mix(in srgb, hsl(var(--brand-primary)) 40%, hsl(var(--surface-card))); }
+.ik-mla-fig.is-spin { animation: ik-mla-fpulse .9s ease-in-out 3.5s 1; }
+/* mosaic, reworked (user, 2026-12-09: «більше кольору … в відтінках нашого бренду», «по формі … дивними», «тривалість …
+   порізана»): six brand shades mixed tile by tile; rounded squares kept upright; one continuous motion — the tiles land,
+   a short beat as the last arrive, and the rim already spins off into the button, Added right after */
+.ik-mla-mosfx .ik-mla-mcell[data-tone="0"] { fill: hsl(var(--brand-300)); }
+.ik-mla-mosfx .ik-mla-mcell[data-tone="1"] { fill: hsl(var(--brand-400)); }
+.ik-mla-mosfx .ik-mla-mcell[data-tone="2"] { fill: hsl(var(--brand-500)); }
+.ik-mla-mosfx .ik-mla-mcell[data-tone="3"] { fill: hsl(var(--brand-600)); }
+.ik-mla-mosfx .ik-mla-mcell[data-tone="4"] { fill: hsl(var(--tertiary-400)); }
+.ik-mla-mosfx .ik-mla-mcell[data-tone="5"] { fill: hsl(var(--tertiary-300)); }
+.ik-mla-mosfx .ik-mla-mcell { transform-box: fill-box; transform-origin: center;
+  animation: ik-mla-mfly2 .8s cubic-bezier(.2, .8, .25, 1) var(--g) backwards, ik-mla-mpull2 .8s cubic-bezier(.55, 0, .75, .5) var(--p) forwards; opacity: .9; }
+@keyframes ik-mla-mfly2 { 0% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(.3) rotate(-90deg); } 100% { opacity: .9; transform: none; } }
+@keyframes ik-mla-mpull2 { 0% { opacity: .9; transform: none; } 100% { opacity: 0; transform: translate(var(--px), var(--py)) rotate(200deg) scale(.15); } }
+.ik-mla-fig.is-spin { animation: ik-mla-fpulse .8s ease-in-out 2.9s 1; }
+/* calmer (user, 2026-12-09: «дуже кольорово непонятно»): three neighbouring brand shades only — no tertiary cyan, no pale 300 */
+.ik-mla-mosfx .ik-mla-mcell[data-tone="0"], .ik-mla-mosfx .ik-mla-mcell[data-tone="3"] { fill: hsl(var(--brand-500)); }
+.ik-mla-mosfx .ik-mla-mcell[data-tone="1"], .ik-mla-mosfx .ik-mla-mcell[data-tone="4"] { fill: hsl(var(--brand-600)); }
+.ik-mla-mosfx .ik-mla-mcell[data-tone="2"], .ik-mla-mosfx .ik-mla-mcell[data-tone="5"] { fill: hsl(var(--brand-400)); }
+/* Glow soft, more saturated (user, 2026-12-10: «занадто зараз блідий … більш насиченими кольорами»): the hues barely greyed, the rim and halo stronger */
+.ik-mla-aglow.is-soft { --mla-ring: conic-gradient(from var(--mla-ga),
+  color-mix(in oklab, hsl(var(--chart-teal-500)) 90%, hsl(var(--slate-400))), color-mix(in oklab, hsl(var(--blue-400)) 90%, hsl(var(--slate-400))),
+  color-mix(in oklab, hsl(var(--violet-400)) 90%, hsl(var(--slate-400))), color-mix(in oklab, hsl(var(--chart-orange-600)) 90%, hsl(var(--slate-400))),
+  color-mix(in oklab, hsl(var(--chart-teal-500)) 90%, hsl(var(--slate-400)))); }
+.ik-mla-aglow.is-soft > .ik-mla-aglow-ring { opacity: .95; }
+.ik-mla-aglow.is-soft .ik-mla-aglow-halo { animation-name: ik-mla-gpulse-s4; }
+@keyframes ik-mla-gpulse-s4 { 0%, 100% { opacity: .42; } 50% { opacity: .6; } }
+/* Glow brand (the site's .ins-card--glow--brand, moving): a rim of the brand's teals turning, a light running along the top edge,
+   a small soft glow, a faint wash from the top-left corner */
+/* Glow brand read pale: deeper teals in the rim, a stronger halo */
+
+/* Glow brand: the kit's GlowEdge (GlowEdge/GlowEdge.css) since 2026-12-10 */

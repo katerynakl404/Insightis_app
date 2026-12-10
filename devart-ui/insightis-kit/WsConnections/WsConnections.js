@@ -12,7 +12,7 @@
   var IK = window.InsightisKit, h = IK.h;
 
   IK.WsConnections = function WsConnections(p) {
-    return h(IK.DsConnections, { metricsHref: p.metricsHref || IK.wsMetricsHref, variant: p.variant, noWs: p.noWs, tag: p.tag, ownerMark: p.ownerMark, connections: p.connections || [], 'aria-label': p.label, onOpen: p.onOpen, selected: p.selected, menu: p.menu,
+    return h(IK.DsConnections, { metricsHref: p.metricsHref || IK.connMetricsHref, variant: p.variant, noWs: p.noWs, tag: p.tag, ownerMark: p.ownerMark, connections: p.connections || [], 'aria-label': p.label, onOpen: p.onOpen, selected: p.selected, menu: p.menu,
       onEdit: p.onEdit, onTest: p.onTest, onDetails: p.onDetails, onDisconnect: p.onDisconnect, onAddMetric: p.onAddMetric, onAddToWorkspace: p.onAddToWorkspace,
       wsLocked: p.wsLocked, locked: p.locked, onRemoveHere: p.onRemoveHere });
   };

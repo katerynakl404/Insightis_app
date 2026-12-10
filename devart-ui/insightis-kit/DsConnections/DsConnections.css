@@ -3,7 +3,7 @@
 .ik-dscn-list { display: grid; grid-template-columns: 1fr; gap: .5rem; padding-top: .25rem; }
 .ik-dscn-row {
   position: relative;
-  display: flex; align-items: center; gap: .75rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem;
   padding: 1rem 1.125rem;
   border: 1px solid hsl(var(--stroke-border));
   border-radius: .75rem;
@@ -21,6 +21,8 @@
 }
 /* The ⋮ sits in the top-right corner, always shown (no hover on touch). */
 .ik-dscn-act { align-self: flex-start; flex: none; display: inline-flex; }
+/* the datasets under the card's content and its ⋮ (DsDatasets' lines): a line of the card's own */
+.ik-dscn-sub { flex-basis: 100%; min-width: 0; }
 /* An open menu lifts its row above the next one. */
 .ik-dscn-row:has([aria-expanded="true"]) { z-index: 20; }
 

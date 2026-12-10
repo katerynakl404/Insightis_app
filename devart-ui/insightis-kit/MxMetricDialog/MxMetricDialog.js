@@ -164,13 +164,20 @@
 
   /* IK.useMxDeleteConfirm() — Delete a metric asks first, as a file's Delete does (user, 2026-10-23: "видалення метрик через
      підтвердження"): the Metrics page's ⋮ and its panel, a workspace's Metrics tab; then "<name> deleted" (IK.wsToast).
-       var del = IK.useMxDeleteConfirm();  del.ask(metric, run);  …  del.dialog */
+       var del = IK.useMxDeleteConfirm();  del.ask(metric, run, { remove });  …  del.dialog
+     remove — a built-in metric only leaves My metrics (the Library keeps it): the same dialog asks to remove it */
   IK.useMxDeleteConfirm = function () {
     var s = R.useState(null), q = s[0], set = s[1];
-    return { ask: function (m, run) { set({ m: m, run: run }); }, dialog: h(D.ConfirmationDialog, {
-      open: !!q, variant: 'destructive', cancelLabel: 'Cancel', confirmLabel: 'Delete',
-      title: q ? 'Delete ' + q.m.name + '?' : '', description: 'This action can’t be undone. The metric will be permanently removed.',
+    /* the words stay while it fades out (the closing dialog kept switching to Delete's) */
+    var last = R.useRef(null); if (q) last.current = q;
+    var w = last.current, rm = !!(w && w.o && w.o.remove);
+    return { ask: function (m, run, o) { set({ m: m, run: run, o: o }); }, dialog: h(D.ConfirmationDialog, {
+      open: !!q, variant: 'destructive', cancelLabel: 'Cancel', confirmLabel: rm ? 'Remove' : 'Delete',
+      title: w ? (rm ? 'Remove ' + w.m.name + ' from My metrics?' : 'Delete ' + w.m.name + '?') : '',
+      description: rm ? (w.m.edited ? 'It stays in the Library as it shipped — your changes to it are lost' : 'It stays in the Library — add it again any time')
+        : 'This action can’t be undone. The metric will be permanently removed.',
       onOpenChange: function (o) { if (!o) set(null); },
-      onConfirm: function () { var x = q; set(null); x.run(); IK.wsToast.deleted([x.m.name]); } }) };
+      onConfirm: function () { var x = q, r = rm; set(null); x.run();
+        if (r) D.toast.success(h(IK.Fragment, null, h('span', { className: 'font-medium' }, x.m.name), ' removed from My metrics')); else IK.wsToast.deleted([x.m.name]); } }) };
   };
 })();

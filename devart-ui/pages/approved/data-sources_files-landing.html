@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Data Sources (Files)</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b80c3fdf5c">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b80c3fdf5c">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=da37092474">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=da37092474">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=b80c3fdf5c"></script>
-<script src="../../review-kit/review-kit.js?v=b80c3fdf5c"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=da37092474"></script>
+<script src="../../review-kit/review-kit.js?v=da37092474"></script>
 <style>
   /* Page layout only. The list column (IK.ListPage — DevartUI ListPageLayout, its own scroller) and
      the preview split the main column side by side: the preview is a third column, so the list
@@ -40,6 +40,10 @@
    Reset Data. */
 (function () {
   var IK = window.InsightisKit, RK = window.ReviewKit, D = window.DevartUI, R = window.React, h = IK.h;
+
+  /* Files is the same on both builds; the switch is here so the whole app can be read on one of them — the redesign
+     has no workspaces, so nothing is shared here either (user, 2026-12-10) */
+  RK.versionPage();
 
   IK.defineIcons({
     'pg-download': '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="3" x2="12" y2="15"/>',
@@ -77,6 +81,7 @@
 
   function App() {
     /* shared workspaces (approved/workspace.rules.md): on unless ?ws=0 */
+    var ver = RK.useVersion();
     var wsq = RK.useWsQuery(), ws = IK.useWorkspaces(RK.wsStore(wsq)), wsOn = wsq.on;
     var plan = IK.usePlan(), free = plan[0] === 'free';
     var quota = RK.useQueryState('storage', 'within');
@@ -267,7 +272,8 @@
        selection ("N selected", Select all / Deselect all, the bulk actions, Exit selection) once a
        file is ticked. */
     var selecting = editing && selectedCount > 0;
-    var meta = noMatch && !editing ? null : h(D.ListSelectionBar, {
+    var meta = noMatch && !editing ? null : h(D.ListSelectionBar, { selectAllLabel: 'Select all', deselectAllLabel: 'Deselect all',  /* link-style: Sentence case (user, 2026-12-07) */
+     
       title: vis.length + ' ' + (vis.length === 1 ? 'file' : 'files'),
       selectedText: selectedCount + ' selected',
       selectedCount: selecting ? selectedCount : 0,
@@ -339,6 +345,7 @@
 
     return h(IK.Fragment, null,
       h(RK.ReviewBar, { title: 'Data Sources (Files)', status: 'approved', size: 'sm', autoHeight: true, controls: [
+        ver.control,
         { label: 'Storage state', value: quota[0], onChange: quota[1],
           options: [{ value: 'within', label: 'Within limit' }, { value: 'over', label: 'Over limit' }] },
         RK.wsOwnsPlan(wsq) ? null : { label: 'Plan', value: plan[0], onChange: plan[1],

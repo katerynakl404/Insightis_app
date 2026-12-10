@@ -1,0 +1,43 @@
+/* DatasetBuilder — the layout of its two steps: a side panel on the LEFT (the choices; on step 2 and Edit the
+   dataset's settings) beside a main pane that scrolls on its own. Names of tables and columns are set in the
+   product's face. The column cards are DevartUI ChoiceCards. */
+.ik-dsb-side {
+  display: flex; flex-direction: column; gap: 1.5rem; flex-shrink: 0;
+  width: 23.75rem; min-height: 0; overflow-y: auto; padding: 1.25rem;
+  border-right: 1px solid hsl(var(--stroke-border));
+  background: hsl(var(--surface-card));
+}
+/* step 2 and Edit: the settings on the LEFT too, at the choices' width — one place for the form in every step (user, 2026-12-07) */
+.ik-dsb-side-end { order: -1; }
+.ik-dsb-main {
+  display: flex; flex-direction: column; gap: 1rem; flex: 1 1 auto;
+  min-width: 0; min-height: 0; overflow: auto; padding: 1.5rem;
+}
+/* the tree variant: DevartUI's SplitPane fills the body — the list on the card, the preview on the page */
+.ik-dsb-split { flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; background: hsl(var(--surface-page)); }
+.ik-dsb-split > [data-slot="split-pane"] { min-height: 100%; border-top: 0; }
+.ik-dsb-split [data-slot="split-pane-list"] { background: hsl(var(--surface-card)); }
+.ik-dsb-split .ik-dsb-main { overflow: visible; }
+/* names of tables and columns: the product's own face (DM Sans), not a system mono — DevartUI has one typeface (user, 2026-12-07) */
+
+
+/* the two panes stack below lg: on a tablet the list beside the preview leaves neither room (user, 2026-12-07) */
+@media (max-width: 1023px) {
+  .ik-fsl-body:has(> .flex > .ik-dsb-side), .ik-fsl-body > .flex:has(> .ik-dsb-side) { flex-direction: column; overflow-y: auto; }
+  .ik-dsb-side, .ik-dsb-side-end { width: 100%; overflow: visible; border-right: 0; border-left: 0; border-bottom: 1px solid hsl(var(--stroke-border)); }
+  .ik-dsb-main { overflow: visible; }
+}
+/* step 1, List: the stage — the form on the left, the preview on the right; static (no centring, no slide); stacked below lg */
+.ik-dsb-stage { display: flex; flex: 1 1 auto; min-height: 0; }
+@media (max-width: 1023px) {
+  .ik-dsb-stage { flex-direction: column; overflow-y: auto; }
+}
+/* inline: one card in the page's column, its sections as bands under hairlines, the commit the last band (LinkAI's form) */
+.ik-dsb-inline-card.ik-dsb-inline-card { display: flex; flex-direction: column; gap: 0; padding: 0; overflow: clip; }
+.ik-dsb-inline { display: flex; flex: none; flex-direction: column; min-width: 0; }
+/* in a pinned pane (SplitPane pin both) the form is taller than the pane: its bands keep their height and the pane scrolls — never squeezed under one another (user, 2026-12-09: «датасет не дає можливості проскролити») */
+.ik-dsb-inline > * { flex-shrink: 0; }
+.ik-dsb-band { display: flex; flex-direction: column; gap: 1.25rem; padding: 1.25rem 1.5rem; }
+.ik-dsb-band + .ik-dsb-band { border-top: 1px solid hsl(var(--stroke-border)); }
+/* never shrinks below its content: the pane scrolls it, so the bottom padding stays under the last row as the top one over the first (user, 2026-12-09: «знизу превью мала б бути така ж дистанція як зверху») */
+.ik-dsb-inline-preview { display: flex; flex: 1 0 auto; flex-direction: column; min-width: 0; min-height: 24rem; }

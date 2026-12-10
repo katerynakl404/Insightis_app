@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b80c3fdf5c">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b80c3fdf5c">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=da37092474">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=da37092474">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=b80c3fdf5c"></script>
-<script src="../../review-kit/review-kit.js?v=b80c3fdf5c"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=da37092474"></script>
+<script src="../../review-kit/review-kit.js?v=da37092474"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -46,6 +46,9 @@
    Theme; a workspace — Plan · Role · Invited · Data · Reset Data · Theme. */
 (function () {
   var IK = window.InsightisKit, RK = window.ReviewKit, D = window.DevartUI, R = window.React, h = IK.h;
+
+  /* the workspaces are the approved app: this page never follows a Redesigned choice made elsewhere (user, 2026-12-10) */
+  RK.approvedPage();
 
   /* this page is the feature: it is always on */
   (function () {
@@ -171,7 +174,7 @@
         h(IK.ListPage, { title: 'Workspaces', actions: all.length ? headerAction : null /* empty: the empty state's Create Workspace is the one */ },
           notices.length ? IK.wsAlertStack(notices) : null,
           /* the Insightis search (Metrics, Catalog, Chats): DevartUI SearchInput */
-          all.length ? h(D.SearchInput, { value: query, onValueChange: setQuery, onClear: function () { setQuery(''); }, placeholder: 'Search workspaces…', 'aria-label': 'Search workspaces' }) : null,
+          all.length ? h(D.SearchInput, { size: 'md', value: query, onValueChange: setQuery, onClear: function () { setQuery(''); }, placeholder: 'Search workspaces…', 'aria-label': 'Search workspaces' }) : null,
           h('div', { className: 'flex flex-col gap-2' },
             /* only when there are both: with one kind the chips would filter nothing */
             both ? h('div', { className: 'flex' }, h(D.FilterMenu, {

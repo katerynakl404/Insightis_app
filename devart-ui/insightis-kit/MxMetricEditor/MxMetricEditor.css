@@ -1,0 +1,32 @@
+/* MxMetricEditor — About and Data on a 380px panel on the LEFT (the dataset builder's side panel: width and padding), the preview on the right (the dataset builder's order;
+   panel scrolls on its own); stacked on a phone. The
+   picker's library rows are DevartUI Cards laid out as a row. */
+.ik-mxe-body { display: flex; flex: 1 1 auto; min-height: 0; }
+.ik-mxe-side {
+  display: flex; flex-direction: column; gap: 1.5rem; flex-shrink: 0;
+  width: 23.75rem; min-height: 0; overflow-y: auto; padding: 1.25rem;
+  border-right: 1px solid hsl(var(--stroke-border)); background: hsl(var(--surface-card));
+  order: -1;   /* the form on the LEFT, the preview on the right — as the dataset builder (user, 2026-12-07) */
+}
+/* Create your own metric: the clickable card as a row; the illustration's slot is a square (marks stay 1:1) */
+.ik-mxe-own-art {
+  display: flex; flex: none; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem;
+  border-radius: var(--radius-lg); color: hsl(var(--brand-primary));
+  background: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-10), transparent);
+}
+.ik-mxe-own-art > img, .ik-mxe-own-art > svg:not([data-icon]) { width: 100%; height: 100%; }
+.ik-mxe-row.ik-mxe-row { flex-direction: row; align-items: center; gap: .75rem; padding: .625rem .75rem; }
+@media (max-width: 1023px) {
+  .ik-mxe-body { flex-direction: column; overflow-y: auto; }
+  /* the fields first — that is where a metric starts; the preview follows them */
+  .ik-mxe-side { order: -1; width: 100%; overflow: visible; border-left: 0; border-right: 0; border-bottom: 1px solid hsl(var(--stroke-border)); }
+}
+/* asPage: the editor in the page's column — the two panes in one card (the Metrics tables' frame), as tall as the
+   window leaves under the page head; stacked below lg like the full-screen one */
+.ik-mxe-page { display: flex; min-height: calc(100dvh - 11rem); border: 1px solid hsl(var(--stroke-border)); border-radius: var(--radius-lg, .75rem); overflow: hidden; background: hsl(var(--surface-page)); }
+.ik-mxe-page > .ik-mxe-body { flex: 1 1 auto; }
+.ik-mxe-page .ik-mxe-side { border-radius: 0; }
+@media (max-width: 1023px) {
+  .ik-mxe-page { min-height: 0; }
+  .ik-mxe-page > .ik-mxe-body { overflow: visible; }   /* the page scrolls, not the card */
+}

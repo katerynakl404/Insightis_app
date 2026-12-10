@@ -46,3 +46,5 @@
 
 /* scroll: 'inner' — the grid scrolls inside its own box; 4px of room keeps a lifted tile and its focus ring unclipped. */
 .ik-dsc-scroll { max-height: 26rem; overflow-y: auto; margin: -.25rem; padding: .25rem; scrollbar-width: thin; scrollbar-color: hsl(var(--stroke-border)) transparent; }
+/* the "New connection" page's form (Data Sources, Catalog: Page): the connect wizard's step on the page — one card,
+   the source over its form, then the name and the description */

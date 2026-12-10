@@ -178,7 +178,7 @@
     return h(D.ModalHeader, { className: HEAD },
       h('div', { className: 'flex flex-col gap-1' },
         back ? h('div', { className: 'flex min-w-0 items-center gap-1' },
-          h(IK.Tip, { tip: 'Back' }, h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Back', onClick: back }, h(IK.Icon, { name: 'chevron-left' }))),
+          h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Back', tooltip: true, onClick: back }, h(IK.Icon, { name: 'chevron-left' })),
           h(D.ModalTitle, { className: 'break-words' }, title))
           : h(D.ModalTitle, { className: 'break-words' }, title),
         sub ? h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', className: 'm-0 break-words' }, sub) : null));
@@ -375,8 +375,9 @@
      its page, and the Overview's last row (IK.wsDeleteText / IK.wsLeaveText, without the full stop a description drops)
        h(IK.WsDeleteConfirm, { open, onOpenChange, list: [w], onConfirm }) · h(IK.WsLeaveConfirm, { … }) */
   IK.wsDeleteText = function (n) {
-    return (n > 1 ? 'Members lose access to everything shared in them, and their pending invitations stop working'
-                  : 'Members lose access to everything shared in it, and its pending invitations stop working') + '. Your connections, metrics and files stay yours';
+    /* one line in the Overview's row (user, 2026-12-08: «текст скороти в один рядок»); invitations go with the
+       workspace, "your data" covers connections, metrics and files alike */
+    return 'Members lose access to what is shared in ' + (n > 1 ? 'them' : 'it') + '. Your data stays yours';
   };
   IK.wsLeaveText = function (list) {
     return list.length > 1 ? 'You’ll lose access to everything in them. To rejoin, ask their owners to invite you'

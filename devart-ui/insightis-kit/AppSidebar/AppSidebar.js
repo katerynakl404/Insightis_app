@@ -61,8 +61,11 @@
 
   IK.APP_NAV = [
     { key: 'new-chat', label: 'New Chat', icon: 'nav-new-chat', href: 'approved/chat-landing.html' },
-    { key: 'data-sources', label: 'Data Sources', icon: 'nav-data-sources', href: 'approved/data-sources_connections-landing.html' },
+    /* Metrics above Data Sources (user, 2026-12-09: «метрики підніми вище») */
     { key: 'metrics', label: 'Metrics', icon: 'metrics', href: 'approved/metrics-landing.html' },
+    /* Data Sources, as the approved app names it; the redesign, where the page is titled Datasets, renames it through
+       navLabels (user, 2026-12-09: «оновив назву сторінки і не оновив в сайдбарі») */
+    { key: 'data-sources', label: 'Data Sources', icon: 'nav-data-sources', href: 'approved/data-sources_connections-landing.html' },
     { key: 'files', label: 'Files', icon: 'nav-files', href: 'approved/data-sources_files-landing.html' }
   ];
 
@@ -130,6 +133,10 @@
         h(D.SidebarGroup, null,
           h(D.SidebarMenu, null,
             nav.map(function (it) {
+              /* navLabels: { key: label } — the page's own first, else the app-wide one (IK.NAV_LABELS: the review
+                 kit sets it from the build being shown, so the item is named the same on every page of it) */
+              var ovr = (p.navLabels && p.navLabels[it.key]) || (IK.NAV_LABELS && IK.NAV_LABELS[it.key]);
+              if (ovr) it = Object.assign({}, it, { label: ovr });
               return h(NavRow, { key: it.key, item: it, ws: !!ws, active: p.nav === it.key, collapsed: collapsed, badge: p.badges ? p.badges[it.key] : null });
             }))),
         collapsed

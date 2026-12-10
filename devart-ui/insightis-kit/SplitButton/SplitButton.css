@@ -1,0 +1,3 @@
+/* SplitButton — the two DevartUI buttons as one: no gap, a hairline in the button's own ink between them */
+.ik-split { display: inline-flex; align-items: stretch; flex: none; }
+.ik-split > .ik-split-more.ik-split-more { border-inline-start: 1px solid color-mix(in srgb, currentColor 35%, transparent); }

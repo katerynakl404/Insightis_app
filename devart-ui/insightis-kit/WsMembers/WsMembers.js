@@ -144,7 +144,7 @@
     var left2 = rows.length - page.length;
     return h('div', { className: 'flex flex-col gap-3' },
       /* the Insightis list toolbar: DevartUI SearchInput (Metrics, Catalog), FilterChips (Files), the count */
-      h(D.SearchInput, { value: q, onValueChange: setQ, onClear: function () { setQ(''); }, placeholder: 'Search members…', 'aria-label': 'Search members' }),
+      h(D.SearchInput, { size: 'md', value: q, onValueChange: setQ, onClear: function () { setQ(''); }, placeholder: 'Search members…', 'aria-label': 'Search members' }),
       h('div', { className: 'flex flex-col gap-2' },
         w.invites.length ? h(D.FilterChips, {
           value: filter, onValueChange: function (v) { if (v) setFilter(v); },

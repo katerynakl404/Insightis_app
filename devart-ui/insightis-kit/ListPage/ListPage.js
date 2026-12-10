@@ -21,6 +21,8 @@
      wrap           true: the row wraps (actions drop under the title) and on desktop the title
                     keeps 4px under it — the Metrics original (.mx-page-head + .cl-page-title's own
                     margin).
+     fixedHead      true: the head stays in view on desktop too (a form page — New dataset); list pages let it
+                    scroll away from lg.
 
    ListPageLayout scrolls itself, so the page sits in IK.AppShell with scroll: false and
    burger: false (the row carries the drawer trigger). The originals of Data Sources, Files and
@@ -31,6 +33,7 @@
    h(IK.ListPage, {
      title: 'Data Sources',
      after: node,      // PageHeader's titleRight, 12px after the title
+     badge, badgeIcon, // PageHeader's titleBadge / titleBadgeIcon — the title's chip, sized by DevartUI
      actions: node,    // PageHeader's actions, the right edge
      wrap: false,
      onBack, backLabel, // PageHeader's back button before the title — a page one level down
@@ -43,13 +46,15 @@
 
   IK.ListPage = function ListPage(p) {
     var drawer = D.useSidebar().openMobile;
-    return h(D.ListPageLayout, {
+    /* fixedHead: DevartUI ListPageLayout pinnedHeader (§224) — sticky and condensing at every width */
+    return h(D.ListPageLayout, D.usePinnedHeader({
+      pinnedHeader: !!p.fixedHead,
       condenseAfter: 60,
       contentClassName: IK.cx('ik-list-page', p.className),
       bodyClassName: 'pb-16',
       stickyHeaderClassName: IK.cx('ik-list-page-head', p.wrap && 'is-wrap', drawer && 'invisible'),
       stickyHeader: function (s) {
-        return h(D.PageHeader, {
+        return h(D.PageHeader, D.titleBadge({
           title: p.title,
           onBack: p.onBack || undefined,
           backLabel: p.backLabel || undefined,
@@ -60,11 +65,13 @@
              flex:none) */
           titleLeft: h(IK.SidebarBurger, { className: 'flex-none' }),
           titleRight: p.after || undefined,
+          titleBadge: p.badge || undefined,
+          titleBadgeIcon: p.badgeIcon || undefined,
           actions: p.actions || undefined,
           condensed: s.condensed,
           className: p.wrap ? 'flex-wrap' : undefined
-        });
+        }));
       }
-    }, p.children);
+    }), p.children);
   };
 })();

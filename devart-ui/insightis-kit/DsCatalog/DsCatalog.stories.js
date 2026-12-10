@@ -10,6 +10,13 @@
   ];
   function onConnect(n) { console.log('[story] connect', n); }
 
+  IK.story('DsConnectFirst', { title: 'Nothing connected — search the catalog, popular sources first', wide: true,
+    description: 'Data Sources while nothing is connected. A tile opens its source\'s form; Enter or Browse all opens the catalog with the query.',
+    render: function () { return h(IK.DsConnectFirst, { description: 'Its tables come in as datasets you can ask about', locked: false, onConnect: onConnect, onBrowse: function (q) { console.log('[story] browse', q); } }); } });
+  IK.story('DsConnectFirst', { title: 'Searching — matches across the whole catalog', wide: true,
+    render: function () { return h(IK.DsConnectFirst, { defaultQuery: 'sql', locked: false, onConnect: onConnect, onBrowse: function () {} }); } });
+  IK.story('DsConnectFirst', { title: 'No matches', wide: true,
+    render: function () { return h(IK.DsConnectFirst, { defaultQuery: 'zzz', locked: false, onConnect: onConnect, onBrowse: function () {} }); } });
   IK.story('DsCatalog', { title: 'Catalog — search, live category counts, tiles', wide: true,
     description: 'Type in the search: every chip count follows it, 0-count chips stay, an emptied active chip falls back to All.',
     render: function () { return h(IK.DsCatalog, { connectors: SAMPLE, categories: CATS, onConnect: onConnect, locked: false }); } });

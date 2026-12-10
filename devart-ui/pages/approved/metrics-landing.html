@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b80c3fdf5c">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b80c3fdf5c">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=da37092474">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=da37092474">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=b80c3fdf5c"></script>
-<script src="../../review-kit/review-kit.js?v=b80c3fdf5c"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=da37092474"></script>
+<script src="../../review-kit/review-kit.js?v=da37092474"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -58,6 +58,10 @@
    Plan is RK.workspaceControls' (Paid · Trial · Free), + Invited · Reset Data. */
 (function () {
   var IK = window.InsightisKit, RK = window.ReviewKit, D = window.DevartUI, R = window.React, h = IK.h;
+
+  /* the page has the two builds — Redesigned (default) and Approved, the one on GitHub (RK.useVersion); the
+     redesign carries no workspaces (user, 2026-12-10) */
+  RK.versionPage();
 
   IK.defineIcons({
     /* verbatim from pages/approved/metrics-landing.html */
@@ -368,6 +372,56 @@
        gone (user, 2026-10-22: "лишаєм нову панель всюди") */
     /* List: Table (as approved) · Rows (the concept with Favorites) */
     var listQ = RK.useQueryState('list', 'table'), rowsView = listQ[0] === 'rows';
+    /* CONCEPT, 2026-12-06 — the Metrics redesign from Pavel Shytkov's Datasets + Metrics mockup (IK.MxRedesign): it
+       replaces the approved page (user: "вона змінює апрувд і при цьому отримує бейдж в процесі") — ReviewBar "Version"
+       Redesign (default, status In redesign) · Approved (the page as approved, its own switches). Its "Data" switch:
+       Filled · Nothing connected; "Builder" List · Tree — the dataset builder a metric's New Dataset opens. */
+    var ver = RK.useVersion(), redesign = ver.redesign;
+    var mxdQ = RK.useQueryState('mxdata', 'filled');
+    var mxbQ = RK.useQueryState('builder', 'list');
+    var mlaV = IK.mxLoadAnim.use(), mlaA = IK.mxAddAnim.use();   /* + the add's moment: Off · Orbit · Fly · Flip · Sparks */   /* concept: the load's magic moment (IK.MxLoadAnim) — Off · Rows · Line · Dataset */
+    /* the dataset builder as Data Sources has it: Full screen or In page, and the List's columns (the same query keys) */
+    var mxeQ = RK.useQueryState('mxform', 'empty'); R.useEffect(function () { IK.setMxEditorFill(mxeQ[0]); }, [mxeQ[0]]);   /* a new metric's form: Empty · Filled (IK.setMxEditorFill) */
+    var mxfQ = RK.useQueryState('dsform', 'page'), mxcQ = RK.useQueryState('dscols', 'table');   /* defaults: In page · Table, as Data Sources (user, 2026-12-08: «дефолт») */
+    var mxgQ = RK.useQueryState('group', 'connection' /* metrics are grouped by connection (user, 2026-12-10: «метрики групуємо по конекшенах») */);
+    /* the metric editor as a page of its own (user, 2026-12-07: «Редактор — сторінкою») or over the page, full screen */
+    var mxh = R.useState(null), mxHead = mxh[0], setMxHead = mxh[1];   /* the editor's head while it is the page */
+    var mxvw = R.useState({ tab: 'mine' }), mxView = mxvw[0], setMxView = mxvw[1];   /* what MxRedesign shows */
+    /* the same stored datasets as Data Sources (IK.useShared) */
+    var mxConnsS = IK.useConnections(), mxConns = mxConnsS[0];   /* the stored connections: a Reauthorize on Data Sources is a working account here */
+    var mxds = IK.useShared('datasets', IK.dsSeedDatasets), mxDatasets = mxds[0], setMxDatasets = mxds[1];
+    var mxct = R.useState(0), mxCreate = mxct[0], setMxCreate = mxct[1];
+    /* Add Metric: the window (library + Your own) or a menu that forks into the two (user, 2026-12-08: «дай опцію попапа») */
+    var mxaQ = RK.useQueryState('mxadd', 'menu' /* default: Menu (user, 2026-12-09: «дефолт») */);
+    var mxcu = R.useState(new URLSearchParams(location.search).get('mxnew') ? 1 : 0),   /* ?mxnew: arrive in Create Metric (a workspace's title action) */
+      mxCustom = mxcu[0], setMxCustom = mxcu[1];
+    var mxtr = R.useState([]), mxTray = mxtr[0], setMxTray = mxtr[1];
+    /* the loads tray starts collapsed, and a new load does not open it (user, 2026-12-08: «по дефолту нехай з'являється сховнутим») */
+    var mxto = R.useState(false), mxTrayOpen = mxto[0], setMxTrayOpen = mxto[1];
+    /* First load: the source just connected — its tables load for the first time (each at its own point), so its metrics have no values yet */
+    var mxShown = mxdQ[0] === 'first' ? mxDatasets.map(function (d, i) { return d.connector === 'HubSpot' && d.status !== 'loading' ? Object.assign({}, d, { status: 'loading', last: 'Never', pct: [14, 46, 72, 31, 58][i % 5] }) : d; }) : mxDatasets;
+    var mxLive = mxDatasets.some(function (d) { return d.status === 'loading'; });
+    R.useEffect(function () {
+      if (!mxLive) return;
+      var t = setInterval(function () {
+        setMxDatasets(function (l) { return l.map(function (d) {
+          if (d.status !== 'loading') return d;
+          var pct = Math.min(100, (d.pct || 0) + Math.max(3, Math.min(25, Math.round(300000 / Math.max(d.rows, 1)))));
+          /* a connection whose last check failed fails its loads at 40%, as on Data Sources */
+          var cn = IK.ownConnectionByLabel(d.connection);
+          if (cn && cn.status === 'error' && pct >= 40) return Object.assign({}, d, { pct: 40, status: 'failed', lastAt: Date.now(), last: 'Just now', error: d.connector + ' rejected the request: ' + cn.error + '.' });
+          return pct >= 100 ? Object.assign({}, d, { pct: 100, status: 'ready', last: 'just now', lastAt: Date.now() }) : Object.assign({}, d, { pct: pct });
+        }); });
+      }, 300);
+      return function () { clearInterval(t); };
+    }, [mxLive]);
+    function mxSaveDataset(d) {
+      d = Object.assign({}, d, { id: IK.dsUniqueId(d.id, d.connection, mxDatasets) });
+      setMxDatasets(function (l) { return l.filter(function (x) { return x.id !== d.id || x.connection !== d.connection; }).concat([{ id: d.id, tableId: d.table.id !== d.id ? d.table.id : undefined, connection: d.connection, connector: d.connector,
+        origin: d.table.src, rows: d.rows, cols: d.columns.length, colList: d.columns, mode: 'manual', status: d.runNow ? 'loading' : 'queued', pct: 0, last: 'Never', rate: d.rate, hist: d.hist, metrics: [] }]); });
+      D.toast.success('Dataset created', { description: d.id + (d.runNow ? ' — the first load has started' : ' loads on the next scheduled run') });
+      if (d.runNow) { setMxTray(function (t) { return t.concat([d.id]); }); }
+    }
     IK.wsMarks = { popover: true, renewal: function (by) {
       return IK.wsRenewal(ws, ws.list.filter(function (x) { return x.role === 'member' && x.owner.name === by; }).map(function (x) { return x.id; }));
     } };
@@ -376,6 +430,9 @@
     /* the page opens Filled (user, 2026-10-19: "дефолтне філд"); Empty is a review state */
     var stQ = RK.useQueryState('state', 'filled'), state = stQ[0], setState = stQ[1];
     var plan = IK.usePlan()[0], free = plan === 'free';
+    /* nothing here is shared: a dataset in a workspace — Share via Workspace, its Workspaces row, taking it out of one —
+       is parked with the rest of the workspace work (user, 2026-12-10: "забрати це звідти"), to be picked up as a task
+       of its own; the datasets live on the redesign, and the redesign has no workspaces. */
 
     /* with workspaces, the person's own connections the workspaces know (Main CRM, Stripe Payments, Marketing Hub)
        join the library after the original's */
@@ -454,6 +511,22 @@
         IK.wsToast.checked(Object.assign({}, c, next), next.status === 'active');
       }, 1500);
     }
+    /* the redesign's Connection details (a group head's connection) is this page's panel: its last check, Test
+       Connection, where it is shared and its plan — the acts below; Edit, Disconnect and its metrics stay MxRedesign's */
+    function mxConnPanel(dc) {
+      var known = (IK.WS_CONNECTIONS || []).filter(function (x) { return x.label === (dc.label || dc.name); })[0];
+      var base = known || { id: 'c-' + String(dc.label || dc.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'), lastSync: T0 - 2 * 3600e3 };
+      var c = Object.assign({}, base, dc, cx[base.id]);
+      var w = wsOn ? IK.wsWhereShared(ws.list, c.id) : [];
+      return { connection: Object.assign({}, c, { sharedWith: w.map(function (x) { return x.name; }), links: IK.wsLinks(w) }),
+        free: free, wsLocked: free,
+        onTest: function () { connTest(c); },
+        onDetails: function () { IK.wsToast.checkFailed(c); },
+        onAddToWorkspace: wsOn ? function () { setShareFor(c); } : undefined,
+        onRemoveFromWorkspace: wsOn ? function (it) {
+          rm.ask({ kind: 'connection', name: c.label, metrics: c.metrics, wsName: it.name, run: function () { ws.removeConnection(it.id, c.id); } });
+        } : undefined };
+    }
     /* Edit: the new name is the connection's everywhere in the library — what its metrics are linked to */
     function connRename(c, v) {
       setRows(function (list) { return list.map(function (r) {
@@ -476,6 +549,8 @@
           return false;
         });
       });
+      /* its datasets go with it (the concept's shared world — Data Sources sees the same) */
+      if (redesign) setMxDatasets(function (l) { return l.filter(function (d) { return d.connection !== c.label; }); });
       setConnPrev(null); closeSheet();
       IK.wsToast.disconnected(c.label, c.metrics);
     }
@@ -497,21 +572,13 @@
       return wsOn ? IK.wsSharedAlias(ws)(a) : null;
     }
 
-    /* from Data Sources' Add Metric (?create=<connection>): Create metric, linked to that connection, once */
-    R.useEffect(function () {
-      var qs = new URLSearchParams(location.search), c = qs.get('create');
-      if (!c || touring) return;
-      setState('filled');
-      setDlg({ open: true, mode: 'create', initial: {}, target: { kind: 'connection', name: c } });
-      qs.delete('create'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash);
-    }, []);
 
     /* onboarding: "{name} connected" on arrival, once; the tour ends in the new chat */
     R.useEffect(function () {
       var just = IK.onboarding.get().justConnected;
       if (!touring || !just) return;
       IK.onboarding.set({ justConnected: null, step: 'tour_metrics' });
-      D.toast.success(h(IK.Fragment, null, h('strong', null, just), ' connected.'), {
+      D.toast.success(h(IK.Fragment, null, h('span', { className: 'font-medium' }, just), ' connected.'), {
         description: h('a', { href: IK.pageHref(CATALOG), className: 'text-ink-primary underline' }, 'Manage in My Connections')
       });
     }, []);
@@ -534,7 +601,8 @@
       var copy = {
         kind: 'metric', id: 'custom-' + (counter.current++), prov: src.prov, conn: src.conn,
         name: src.name + ' (Copy)', alias: alias ? '@' + alias : '', provider: src.provider,
-        connector: src.connector || src.provider, desc: src.desc, summary: src.desc, custom: true, active: false
+        /* it stays where its original is: a built-in one's copy on the source (built-in metrics are only on a source) */
+        connector: src.conn ? src.connector : undefined, desc: src.desc, summary: src.desc, custom: true, active: false
       };
       setRows(function (list) {
         var i = list.indexOf(list.filter(function (r) { return r.kind === 'metric' && r.id === src.id; })[0]);
@@ -608,10 +676,11 @@
       setSheet(function (s) { return Object.assign({}, s, { open: false }); });
       setDlg({ open: true, mode: 'edit', editId: r.id, initial: Object.assign({ name: r.name, alias: (r.alias || '').replace(/^@/, ''), def: r.desc }, linkOf(r)) });
     }
-    function openConnect(source) { setConn({ open: true, source: source }); }
+    function openConnect(source, note, after) { setConn({ open: true, source: source, note: note, after: after }); }
     function connected(label) {
-      D.toast.success(h(IK.Fragment, null, h('strong', null, label), ' connected successfully'), { id: 'mx-conn' });
+      D.toast.success(h(IK.Fragment, null, h('span', { className: 'font-medium' }, label), ' connected successfully'), { id: 'mx-conn' });
       setState('filled');
+      if (mxdQ[0] === 'none') mxdQ[1]('filled');   /* the first connection: the page is no longer empty */
     }
 
     var sheetRow = sheet.rowId ? rowById(sheet.rowId) : null;
@@ -702,7 +771,7 @@
       })(),
       h('div', { className: 'pg-toolbar' },
         /* DevartUI SearchInput (user, 2026-10-22: "треба по максимуму з деварт юа") */
-        h(D.SearchInput, { value: query, placeholder: 'Search metrics...', 'aria-label': 'Search metrics',
+        h(D.SearchInput, { size: 'md', value: query, placeholder: 'Search metrics…', 'aria-label': 'Search metrics',
           onValueChange: function (v) { setApplied(true); setQuery(v); }, onClear: function () { setApplied(true); setQuery(''); } }),
         h('div', { className: 'pg-filters' },
           /* FilterChips' root is w-full: the wrapper keeps the chips and "Active only" on one row */
@@ -756,7 +825,26 @@
 
     return h(IK.Fragment, null,
       /* onboarding mode: no Plan (the free trial) and no Demo state (the library of the source just connected) */
-      h(RK.ReviewBar, { title: 'Metrics', status: 'approved', plan: !onbQ[0] && !RK.wsOwnsPlan(wsq), size: 'sm', controls: [
+      h(RK.ReviewBar, { title: 'Metrics', status: redesign ? 'wip' : 'approved', plan: !onbQ[0] && !RK.wsOwnsPlan(wsq), size: 'sm', controls: redesign ? [
+        ver.control,
+        mxView.editor || mxView.builder || mxView.data ? null : { label: 'Data', value: mxdQ[0], onChange: mxdQ[1], options: [{ value: 'filled', label: 'Filled' }, { value: 'first', label: 'First load' }, { value: 'none', label: 'Nothing connected' }] },
+        /* each only where it acts (user, 2026-12-07): Group by on My metrics, Library on the Library, Builder while the dataset
+           builder is open, Editor while the metric editor is */
+        mxView.tab === 'mine' && !mxView.editor && !mxView.data && mxdQ[0] !== 'none' ? { label: 'Group by', value: mxgQ[0], onChange: mxgQ[1], options: [{ value: 'source', label: 'Source' }, { value: 'connection', label: 'Connection' }] } : null,
+        mxView.tab === 'mine' && !mxView.editor && !mxView.data && mxdQ[0] !== 'none' ? { label: 'Add Metric', value: mxaQ[0], onChange: mxaQ[1], options: [{ value: 'dialog', label: 'Window' }, { value: 'menu', label: 'Menu' }] } : null,
+        /* a switch only where it changes something (user, 2026-12-09: «пам'ятай що додаємо тільки там де міняє щось»): the load plays in
+           My metrics' cells while a dataset loads; the add's moment on the Library's cards and in the Add a metric picker */
+        !mxView.editor && !mxView.builder && !mxView.data && mxView.tab === 'mine' && (mxdQ[0] === 'first' || mxView.loading) ? { label: 'Load animation', value: mlaV, onChange: IK.mxLoadAnim.set, options: IK.mxLoadAnim.options } : null,
+        !mxView.editor && !mxView.builder && !mxView.data && (mxView.tab === 'library' || mxView.picker) ? { label: 'Add animation',   /* Nothing connected too: every card's Add plays it */ value: mlaA, onChange: IK.mxAddAnim.set, options: IK.mxAddAnim.options } : null,
+        /* one switch for every view that opens over the list — the metric editor, Create Dataset, Open Data: all full screen
+           or all in the page (user, 2026-12-08: «це мав бути спільний сегмент») */
+        mxView.editor && !mxView.editing ? { label: 'Form', value: mxeQ[0], onChange: mxeQ[1], options: [{ value: 'empty', label: 'Empty' }, { value: 'filled', label: 'Filled' }] } : null,
+        mxView.builder || mxView.editor || mxView.data ? { label: 'Opens', value: mxfQ[0], onChange: mxfQ[1], options: [{ value: 'screen', label: 'Full screen' }, { value: 'page', label: 'In page' }] } : null,
+        mxView.builder && mxfQ[0] !== 'page' ? { label: 'Builder', value: mxbQ[0], onChange: mxbQ[1], options: [{ value: 'list', label: 'List' }, { value: 'tree', label: 'Tree' }] } : null,
+        mxView.builder && (mxfQ[0] === 'page' || mxbQ[0] === 'list') ? { label: 'Columns', value: mxcQ[0], onChange: mxcQ[1], options: [{ value: 'cards', label: 'Cards' }, { value: 'table', label: 'Table' }] } : null
+        /* Plan · Invited · Reset Data, as on the approved Version — the plan still gates Add Metric here */
+      ].concat(RK.workspaceControls({ here: 'metrics' })).filter(Boolean) : [
+        ver.control,
         onbQ[0] ? null : { label: 'Demo state', value: state, onChange: changeState,
           options: [{ value: 'empty', label: 'Empty' }, { value: 'filled', label: 'Filled' }] },
         onbQ[0] ? null : { label: 'List', showLabel: true, value: listQ[0], onChange: function (v) { listQ[1](v); setFavOnly(false); }, options: [{ value: 'table', label: 'Table' }, { value: 'rows', label: 'Rows' }] },
@@ -764,11 +852,37 @@
         onbQ[0] || !rowsView ? null : { label: 'Favorites', showLabel: true, value: favQ[0], onChange: setFavState, options: [{ value: 'some', label: 'Some' }, { value: 'none', label: 'None' }] }].concat(onbQ[0] ? RK.onboardingControls({ here: 'metrics', step: onbQ[0] }) : RK.workspaceControls({ here: 'metrics' })) }),
       h(IK.AppShell, { nav: 'metrics', burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
         h(IK.ListPage, {
-            title: 'Metrics', wrap: true,
-            actions: showList ? h(IK.Locked, { feature: 'metrics', surface: 'modal' },
-              h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }), onClick: openCreate }, 'Create Metric')) : null
+            title: redesign && mxHead ? mxHead.title : 'Metrics', wrap: true,
+            /* the editor as a page: its name and Back to metrics before it; Save Metric is in the editor card's footer */
+            onBack: redesign && mxHead ? mxHead.onBack : undefined, backLabel: 'Back to metrics',
+            badge: redesign && mxHead && mxHead.badge ? mxHead.badge : undefined,
+            badgeIcon: redesign && mxHead && mxHead.badgeIcon ? mxHead.badgeIcon : undefined, fixedHead: !!(redesign && mxHead && mxHead.fixedHead),   /* the title's chip: DevartUI PageHeader titleBadge */
+            /* Add Metric on My metrics only — the Library adds from each card (user, 2026-12-08: «на бібліотеці зайва») */
+            actions: redesign && mxHead ? mxHead.actions : (redesign ? mxdQ[0] !== 'none' && mxView.tab === 'mine' : showList) ? h(IK.Locked, { feature: 'metrics', surface: 'modal' },
+              redesign ? h(IK.MxAddMenu, { menu: mxaQ[0] === 'menu', onLibrary: function () { setMxCreate(function (n) { return n + 1; }); }, onCustom: function () { setMxCustom(function (n) { return n + 1; }); } },
+                h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }) }, 'Add Metric'))
+              : h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }), onClick: openCreate }, 'Create Metric'))
+              /* the Library: Create Metric, one's own — its cards add the library's (user, 2026-12-09: «додай кнопку створити метрику») */
+              : redesign && mxView.tab === 'library' && !mxView.editor && !mxView.data ? h(IK.Locked, { feature: 'metrics', surface: 'modal' },
+                h(IK.MxCreateMenu, { onManual: function () { setMxCustom(function (n) { return n + 1; }); } },   /* Manually or In Chat (user, 2026-12-10) */
+                  h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }) }, 'Create Metric'))) : null
           },
-          showList ? filledView : empty)),
+          redesign ? h(IK.Fragment, null,
+            h(IK.MxRedesign, { mode: mxdQ[0] === 'none' ? 'none' : 'filled', onConnectSource: openConnect,
+              /* what others shared with the person (workspaces on): read-only groups after their own, the Owner filter */
+              shared: wsOn ? IK.mxrSharedOf(ws.list) : undefined,
+              /* a dataset's Add Metric (Data Sources) lands here with the library narrowed to it */
+              /* a "N metrics" link elsewhere lands here searched (IK.mxMetricsHref: a dataset, a connection, a metric) */
+              find: new URLSearchParams(location.search).get('mxfind') || undefined,
+              libraryTable: new URLSearchParams(location.search).get('mxtable') || undefined, librarySource: new URLSearchParams(location.search).get('mxnew') ? undefined : new URLSearchParams(location.search).get('mxsource') || undefined, connections: mxConns, builder: mxbQ[0], builderAs: mxfQ[0], columnsAs: mxcQ[0], groupBy: mxgQ[0], editorAs: mxfQ[0] === 'page' ? 'page' : 'overlay', onHead: setMxHead, onView: setMxView,
+              datasets: mxShown, createTick: mxCreate, customTick: mxCustom, customSource: new URLSearchParams(location.search).get('mxnew') ? new URLSearchParams(location.search).get('mxsource') || undefined : undefined, addAs: mxaQ[0], onSaveDataset: mxSaveDataset, connectionPanel: mxConnPanel,
+              onDatasets: setMxDatasets, onLoads: function (ids) { setMxTray(function (t) { return t.concat(ids.filter(function (x) { return t.indexOf(x) === -1; })); }); } }),
+            /* every load in the corner, as a file's upload: its name, the bar under it, the percent — First load's loads too */
+            h(IK.DsLoadTray, { items: (mxdQ[0] === 'first' ? mxShown.filter(function (d) { return d.status === 'loading'; }).map(function (d) { return d.id; }) : []).concat(mxTray.filter(function (id) { return mxdQ[0] !== 'first' || !mxShown.some(function (d) { return d.id === id && d.status === 'loading'; }); }))
+              .map(function (id) { return mxShown.filter(function (d) { return d.id === id; })[0]; }).filter(Boolean).map(function (d) {
+                return { id: d.id, title: d.id, pct: d.pct || 0, state: d.status === 'loading' ? 'loading' : d.status === 'failed' ? 'failed' : 'done', error: d.error }; }),
+              open: mxTrayOpen, onOpenChange: setMxTrayOpen, label: 'Dataset loads', onDismiss: function () { setMxTray([]); } }))
+          : showList ? filledView : empty)),
       (function () {
         var m = sheetOpen && sheetMetric && sheetMetric.name ? sheetMetric : null;
         return h(IK.MetricDetails, { metric: m,
@@ -789,8 +903,10 @@
       wsOn ? (function () {
           var c = connPrev ? Object.assign({}, connPrev, cx[connPrev.id]) : null;
           var w = c ? IK.wsWhereShared(ws.list, c.id) : [];
+          var dso = IK.dsConnectionOpts(mxDatasets, c, { own: true });   /* its Datasets row, as on Data Sources */
           return h(IK.ConnectionDetails, { connection: c ? Object.assign({}, c, { sharedWith: w.map(function (x) { return x.name; }), links: IK.wsLinks(w) }) : null,
             onOpenChange: function (o) { if (!o) setConnPrev(null); },
+            datasets: dso.datasets, onDatasets: dso.onDatasets, onAddDataset: dso.onAddDataset,
             free: free, wsLocked: free,
             onEdit: function () { setEditC(c); },
             onTest: function () { connTest(c); },
@@ -818,6 +934,7 @@
       wsOn ? h(IK.DsDisconnectDialog, {
         open: !!discC, label: discC && discC.label,
         sharedIn: discC ? IK.wsWhereShared(ws.list, discC.id).map(function (x) { return x.name; }) : [],
+        datasets: redesign && discC ? mxDatasets.filter(function (d) { return d.connection === discC.label; }).length : 0,
         onOpenChange: function (o) { if (!o) setDiscC(null); },
         onConfirm: function () { var c = discC; setDiscC(null); connRemove(c); }
       }) : null,
@@ -831,9 +948,16 @@
           IK.wsToast.added(ws, ids, { kind: 'connection', name: c.label, metrics: c.metrics });
         } }) : null,
       h(IK.ConnectDialog, {
-        open: conn.open, connector: conn.source || 'New Connection', mark: 'letter',
+        open: conn.open, connector: conn.source || 'New Connection', mark: 'logo' /* the logo, as on Data Sources — one popup */, note: conn.note,
         onOpenChange: function (v) { setConn(function (c) { return Object.assign({}, c, { open: v }); }); },
-        onCreate: function (r) { connected(r.label); }
+        /* connected for a metric (after): stored, so the metric adds on it — its toast says all of it, not this one */
+        onCreate: function (r) {
+          if (!conn.after) { connected(r.label); return; }
+          var lbl = r.label || r.connector;
+          mxConnsS[1](function (l) { return l.some(function (c) { return (c.label || c.name) === lbl; }) ? l : l.concat([{ name: r.connector, label: lbl, status: 'active', desc: r.desc, metrics: 0, lastSync: Date.now() }]); });
+          if (mxdQ[0] === 'none') mxdQ[1]('filled');
+          conn.after(lbl);
+        }
       }),
       h(IK.MxMetricDialog, {
         /* the person's connections from Data Sources too, with workspaces on (they are in the library) */

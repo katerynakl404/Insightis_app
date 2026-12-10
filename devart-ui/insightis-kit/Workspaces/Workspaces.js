@@ -27,7 +27,8 @@
 
    Data and helpers
      IK.WS_CONNECTIONS · IK.WS_FILES     the person's own connections (the Data Sources seed) and files (Files' first ten)
-     IK.WS_METRIC_DEFS · IK.wsOwnMetricRows(w) · IK.wsMyMetricRows()   the metrics the connections carry
+     IK.WS_METRIC_DEFS · IK.wsOwnMetricRows(w) · IK.wsMyMetricRows()   the metrics the connections carry — built-in
+                                ones on their source, never a connection (user, 2026-12-02) · IK.wsMySources()
      IK.WS_NAME_MAX                      50 — a workspace name stops there (user, 2026-10-19)
      IK.wsNameTaken(list, name, exceptId)   duplicate among the person's OWN workspaces
      IK.wsWhereShared(list, connId)         owned workspaces a connection is in
@@ -136,9 +137,15 @@
     { id: 'c-st', name: 'Stripe', label: 'Stripe Payments', desc: 'Revenue and subscription data', metrics: 8, lastSync: NOW - 26 * 3600e3, status: 'error', error: 'API key expired or revoked (HTTP 401)', willFail: true },
     { id: 'c-hs', name: 'HubSpot', label: 'Marketing Hub', desc: 'Campaign performance & lead scoring', metrics: 3, lastSync: NOW - 5 * 3600e3, status: 'active' }
   ];
+  /* the seed's numbers above are only a fallback: the count is the stored metrics' (IK.ownMetricCount) */
+  IK.WS_CONNECTIONS.forEach(function (c) {
+    var fallback = c.metrics;
+    Object.defineProperty(c, 'metrics', { enumerable: true, configurable: true,
+      get: function () { return IK.ownMetricCount ? IK.ownMetricCount(c.label) : fallback; }, set: function (v) { fallback = v; } });
+  });
   function myConn(id) { return IK.WS_CONNECTIONS.filter(function (c) { return c.id === id; })[0]; }
-  /* the metric definitions each of the person's connections brings — what a workspace they share it
-     into shows on its Metrics tab ([name, alias, definition]; counts match WS_CONNECTIONS) */
+  /* the built-in metrics each of the person's connections brings — its source's, shown under the source — what a
+     workspace they share it into shows on its Metrics tab ([name, alias, definition]; counts match WS_CONNECTIONS) */
   IK.WS_METRIC_DEFS = {
     'c-sf': [['Pipeline value', '@pipeline_value', 'Open opportunity amount'], ['Deals won', '@deals_won', 'Closed-won deals in the period'],
              ['Win rate', '@win_rate', 'Won deals as a share of closed deals'], ['Average deal size', '@avg_deal_size', 'Mean amount of won deals'],
@@ -156,24 +163,37 @@
      rows — read-only here (they are managed on the Metrics page), no Add Metric */
   /* the Owner's metrics on a workspace page, in the Metrics page's own hierarchy — the source, its connections as
      sub-headers, their metrics (user, 2026-10-21: "а де тут ділась ієрархія?"); switched on and off as on Metrics */
-  /* a connection's metrics: what it brings, then the ones made on it (Create metric — custom, off until switched on) */
-  function defsOf(c) { return (IK.WS_METRIC_DEFS[c.id] || []).concat((c.made || []).map(function (m) { return [m.name, m.alias, m.desc, true]; })); }
+  /* Built-in metrics are only ever on a source (user, 2026-12-02: "built-in метрики можуть бути тільки на сорсі"; the
+     locked ownership model, legacy-html/page-changes/metrics-landing.md rule 3): one set per source, under the source's
+     heading — `via` names the connections that bring them (the Provider filter and "12 metrics" find them by it) — and
+     a connection's sub-header holds only the custom metrics made on it (Create metric — off until switched on). With
+     none, the list does not show the sub-header (IK.mxFilterMetrics); the row stays here for the pickers and filters. */
+  function madeOf(c) { return (c.made || []).map(function (m) { return [m.name, m.alias, m.desc]; }); }
   IK.wsOwnMetricRows = function (w) {
     var rows = [], bySrc = {}, order = [];
     w.connections.forEach(function (c) {
-      if (!defsOf(c).length) return;
+      if (!(IK.WS_METRIC_DEFS[c.id] || []).length && !madeOf(c).length) return;
       if (!bySrc[c.name]) { bySrc[c.name] = []; order.push(c.name); }
       bySrc[c.name].push(c);
     });
     order.forEach(function (src) {
-      var prov = 'own-' + bySrc[src][0].id;
+      var cs = bySrc[src], prov = 'own-' + cs[0].id, at = {};
       rows.push({ kind: 'group', prov: prov, name: src, connector: src, readOnly: true });
-      bySrc[src].forEach(function (c) {
+      cs.forEach(function (c) {
         var cid = 'own-' + c.id;
+        (IK.WS_METRIC_DEFS[c.id] || []).forEach(function (d, i) {
+          var k = norm(d[1]);
+          if (at[k]) { at[k].via.push(cid); return; }
+          rows.push(at[k] = { kind: 'metric', id: cid + '-' + i, prov: prov, via: [cid], name: d[0], alias: d[1], desc: d[2], summary: d[2],
+                              readOnly: true, active: i % 4 !== 3, provider: c.name, connector: c.label });
+        });
+      });
+      cs.forEach(function (c) {
+        var cid = 'own-' + c.id, n = (IK.WS_METRIC_DEFS[c.id] || []).length;
         rows.push({ kind: 'conn', id: cid, prov: prov, name: c.label, wsConn: c.id });
-        defsOf(c).forEach(function (d, i) {
-          rows.push({ kind: 'metric', id: cid + '-' + i, prov: prov, conn: cid, name: d[0], alias: d[1], desc: d[2], summary: d[2],
-                      readOnly: true, active: d[3] ? false : i % 4 !== 3, custom: !!d[3], provider: c.name, connector: c.label });
+        madeOf(c).forEach(function (d, i) {
+          rows.push({ kind: 'metric', id: cid + '-' + (n + i), prov: prov, conn: cid, name: d[0], alias: d[1], desc: d[2], summary: d[2],
+                      readOnly: true, active: false, custom: true, provider: c.name, connector: c.label });
         });
       });
     });
@@ -182,21 +202,29 @@
 
 
   /* the person's own connections on the Metrics page (the Data Sources seed that brings metrics): a group per
-     source, the connection a sub-header — wsConn: the page looks up which workspaces it is in — and its
-     metrics, the person's own (switch, ⋮) */
+     source, its built-in metrics, the person's own (switch, ⋮), then the connection a sub-header — wsConn: the page
+     looks up which workspaces it is in */
   IK.wsMyMetricRows = function () {
     var rows = [];
     IK.WS_CONNECTIONS.forEach(function (c) {
       var defs = IK.WS_METRIC_DEFS[c.id] || [], cid = 'own-' + c.id;
       if (!defs.length) return;
       rows.push({ kind: 'group', prov: cid, name: c.name, connector: c.name });
-      rows.push({ kind: 'conn', id: cid, prov: cid, name: c.label, wsConn: c.id });
       defs.forEach(function (d, i) {
-        rows.push({ kind: 'metric', id: cid + '-' + i, prov: cid, conn: cid, wsConn: c.id, name: d[0], alias: d[1], desc: d[2], summary: d[2],
+        rows.push({ kind: 'metric', id: cid + '-' + i, prov: cid, via: [cid], wsConn: c.id, name: d[0], alias: d[1], desc: d[2], summary: d[2],
                     active: i % 4 !== 3, provider: c.name, connector: c.label });
       });
+      rows.push({ kind: 'conn', id: cid, prov: cid, name: c.label, wsConn: c.id });
     });
     return rows;
+  };
+  /* the sources the person has built-in metrics of — a shared built-in of one of them is the very metric they have */
+  IK.wsMySources = function () {
+    var out = [];
+    IK.MY_LIB_METRICS.map(function (m) { return m[2]; })
+      .concat(IK.WS_CONNECTIONS.filter(function (c) { return (IK.WS_METRIC_DEFS[c.id] || []).length; }).map(function (c) { return c.name; }))
+      .forEach(function (s) { if (out.indexOf(s) < 0) out.push(s); });
+    return out;
   };
 
   /* The person's own files — the Files page's first ten (same ids), what they can share */
@@ -242,7 +270,8 @@
       connections: [
         /* lastSync: each its own check time, read the same on Data Sources, a workspace and the details panel */
         { id: 'a3f9c1', name: 'HubSpot', label: 'Campaigns HubSpot', desc: 'Campaign performance and leads for the EMEA team', lastSync: NOW - 40 * 60e3, metrics: [
-          { name: 'Deals won', alias: '@deals_won', desc: 'Closed-won deals in the period' },
+          /* HubSpot's built-in set is the one the person's Marketing Hub brings (one set per source) */
+          { name: 'Email open rate', alias: '@email_open_rate', desc: 'Opened emails as a share of sent' },
           { name: 'New contacts', alias: '@new_contacts', desc: 'Contacts created in the period', active: false },
           { name: 'Revenue', alias: '@revenue', custom: true, desc: 'Closed-won amount, net of refunds' },
           { name: 'MRR growth', alias: '@mrr_growth', custom: true, desc: 'Month-over-month change in MRR' }] },
@@ -410,8 +439,10 @@
       .concat(IK.wsMyMetricRows().filter(function (r) { return r.kind === 'metric' && r.active; }).map(function (r) {
         return { name: r.name, alias: r.alias.replace(/^@/, ''), source: r.provider, desc: r.desc };
       }));
+    /* a shared built-in of a source the person has is the one they list already (one set per source) */
+    var mine = IK.wsMySources();
     return own.concat(IK.wsMetricRows(list, { own: IK.wsMyAliases() })
-      .filter(function (r) { return r.kind === 'metric' && !r.muted; })
+      .filter(function (r) { return r.kind === 'metric' && !r.muted && (r.custom || mine.indexOf(r.provider) < 0); })
       .map(function (r) { return { name: r.name, alias: r.alias.replace(/^@/, ''), source: r.provider, desc: r.desc, shared: { by: r.by, ws: r.wsNames, links: r.links } }; }));
   };
   IK.wsSharedItems = function (list, kind) {
@@ -430,16 +461,20 @@
 
   /* A Member's shared metrics as IK.MxMetricsTable rows, grouped as the person's own are: one group per
      source, each shared connection a sub-header in it (its name, who shared it, from which workspaces),
-     its metrics under it, every one read-only. What is shared is a connection, so one source can hold the
-     person's own connections and shared ones (user, 2026-10-19): IK.mxMergeShared puts these into the
-     person's own groups. An alias the person already
-     uses — or another shared connection uses too — is namespaced: alias + "__" + the connection's
-     6-character id (@revenue → @revenue__a3f9c1); the person's own keeps the short form.
-     own: the person's aliases ['@mrr_growth', …] · locked: unavailable on their plan (greyed + the
-     plan's badge) · a Blocked workspace's rows are muted: greyed, no badge — the plan is the Owner's */
+     every row read-only. What is shared is a connection, so one source can hold the person's own connections
+     and shared ones (user, 2026-10-19): IK.mxMergeShared puts these into the person's own groups. Built-in
+     metrics are the source's, never a connection's (user, 2026-12-02): one set per source under its heading,
+     `via` the shared connections that bring them; a sub-header holds that connection's custom metrics only.
+     An alias the person already uses — or another shared connection uses too — is namespaced: alias + "__" +
+     the connection's 6-character id (@revenue → @revenue__a3f9c1); the person's own keeps the short form, and
+     so does a built-in of a source the person has (it is the very metric they have; `aliasKey` the short form).
+     own: the person's aliases ['@mrr_growth', …] · ownSources: the sources the person has (IK.wsMySources()
+     by default) · locked: unavailable on their plan (greyed + the plan's badge) · a Blocked workspace's rows
+     are muted: greyed, no badge — the plan is the Owner's */
   IK.wsMetricRows = function (list, o) {
     o = o || {};
-    var seen = {};
+    var seen = {}, once = {}, mine = {};
+    (o.ownSources || IK.wsMySources()).forEach(function (s) { mine[s] = true; });
     (o.own || []).forEach(function (a) { seen[norm(a)] = (seen[norm(a)] || 0) + 2; });
     var conns = [], at = {};
     list.forEach(function (w) {
@@ -449,7 +484,12 @@
         if (at[k]) { at[k].names.push(w.name); at[k].links[w.name] = IK.wsHrefFor(w); at[k].muted = at[k].muted && w.status === 'blocked'; return; }
         var lk = {}; lk[w.name] = IK.wsHrefFor(w);
         conns.push(at[k] = { w: w, c: c, names: [w.name], links: lk, muted: w.status === 'blocked' });
-        c.metrics.forEach(function (m) { seen[norm(m.alias)] = (seen[norm(m.alias)] || 0) + 1; });
+        c.metrics.forEach(function (m) {
+          var a = norm(m.alias), b = m.custom ? null : c.name + '/' + a;
+          if (b && once[b]) return;   /* a source's built-in counts once, however many connections bring it */
+          if (b) once[b] = true;
+          seen[a] = (seen[a] || 0) + 1;
+        });
       });
     });
     var rows = [], groups = [], bySrc = {}, locked = !!o.locked;
@@ -459,19 +499,32 @@
       g.conns.push(x);
     });
     groups.forEach(function (g) {
-      var prov = 'ws-' + g.conns[0].c.id;
+      var prov = 'ws-' + g.conns[0].c.id, bi = {};
       rows.push({ kind: 'group', prov: prov, name: g.name, connector: g.name, readOnly: true, locked: locked,
                   muted: g.conns.every(function (x) { return x.muted; }) });
+      function row(x, m, i, conn) {
+        var w = x.w, c = x.c, cid = 'ws-' + c.id;
+        var alias = seen[norm(m.alias)] > 1 && (m.custom || !mine[c.name]) ? m.alias + '__' + c.id : m.alias;
+        return { kind: 'metric', id: cid + '-' + i, prov: prov, conn: conn, via: conn ? undefined : [cid], aliasKey: norm(m.alias),
+                 name: m.name, alias: alias, summary: m.desc, desc: m.desc,
+                 custom: !!m.custom, readOnly: true, locked: locked, muted: x.muted, active: m.active !== false, provider: c.name, connector: c.label, ws: w,
+                 by: w.owner.name, wsNames: x.names.slice(), links: Object.assign({}, x.links) };
+      }
+      /* the source's built-in metrics first, one set: a second connection that brings one only adds itself and its workspaces */
       g.conns.forEach(function (x) {
-        var w = x.w, c = x.c, cid = 'ws-' + c.id, muted = x.muted;
-        rows.push({ kind: 'conn', id: cid, prov: prov, name: c.label, by: w.owner.name,
-                    shared: { by: w.owner.name, ws: IK.wsJoin(x.names), names: x.names, links: x.links }, locked: locked, muted: muted });
-        c.metrics.forEach(function (m, i) {
-          var alias = seen[norm(m.alias)] > 1 ? m.alias + '__' + c.id : m.alias;
-          rows.push({ kind: 'metric', id: cid + '-' + i, prov: prov, conn: cid, name: m.name, alias: alias, summary: m.desc, desc: m.desc,
-                      custom: !!m.custom, readOnly: true, locked: locked, muted: muted, active: m.active !== false, provider: c.name, connector: c.label, ws: w,
-                      by: w.owner.name, wsNames: x.names, links: x.links });
+        x.c.metrics.forEach(function (m, i) {
+          if (m.custom) return;
+          var k = norm(m.alias), r = bi[k];
+          if (!r) { rows.push(bi[k] = row(x, m, i)); return; }
+          r.via.push('ws-' + x.c.id); r.muted = r.muted && x.muted;
+          x.names.forEach(function (n) { if (r.wsNames.indexOf(n) < 0) { r.wsNames.push(n); r.links[n] = x.links[n]; } });
         });
+      });
+      g.conns.forEach(function (x) {
+        var w = x.w, c = x.c, cid = 'ws-' + c.id;
+        rows.push({ kind: 'conn', id: cid, prov: prov, name: c.label, by: w.owner.name,
+                    shared: { by: w.owner.name, ws: IK.wsJoin(x.names), names: x.names, links: x.links }, locked: locked, muted: x.muted });
+        c.metrics.forEach(function (m, i) { if (m.custom) rows.push(row(x, m, i, cid)); });
       });
     });
     return rows;
@@ -515,7 +568,16 @@
       remove: function (id) { var s = load(world); write(world, Object.assign({}, s, { list: s.list.filter(function (w) { return w.id !== id; }) })); },
       /* a Member leaves a workspace they were invited to: it is gone from their list (the Owner's stays) */
       leave: function (id) { var s = load(world); write(world, Object.assign({}, s, { list: s.list.filter(function (w) { return w.id !== id; }) })); },
-      addConnections: function (id, conns) { patch(id, function (w) { return { connections: w.connections.concat(conns) }; }); },
+      /* a dataset added on its own (user, 2026-12-09: «датасети можна шерити напряму» — «мала бути опція адд датасет»):
+         its id; its connection need not be in the workspace */
+      addDatasets: function (id, ids) { patch(id, function (w) { return { datasets: (w.datasets || []).concat(ids.filter(function (x) { return (w.datasets || []).indexOf(x) < 0; })) }; }); },
+      removeDataset: function (id, did) { patch(id, function (w) { return { datasets: (w.datasets || []).filter(function (x) { return x !== did; }) }; }); },
+      /* a dataset that came with its connection taken out (user, 2026-12-09: «якщо можна додавати напряму то і видаляти
+         теж»): the connection keeps the rest — its pick becomes those left (all: the ids it had) */
+      dropFromPick: function (id, conn, had, did) { patch(id, function (w) { var p = Object.assign({}, w.dsPick); p[conn] = ((w.dsPick || {})[conn] || had).filter(function (x) { return x !== did; }); return { dsPick: p }; }); },
+      /* pick: { <connection label>: [dataset ids] } — only those of its datasets go with it (user, 2026-12-09: «при додаванні
+         з'єднання можна буде обирати які датасети з ним ідуть»); a connection not in pick takes them all */
+      addConnections: function (id, conns, pick) { patch(id, function (w) { return { connections: w.connections.concat(conns), dsPick: Object.assign({}, w.dsPick, pick || {}) }; }); },
       removeConnection: function (id, cid) { patch(id, function (w) { return { connections: w.connections.filter(function (c) { return c.id !== cid; }) }; }); },
       invite: function (id, email) { patch(id, function (w) { return { invites: [{ email: email, sent: Date.now() }].concat(w.invites) }; }); },
       resend: function (id, email) { patch(id, function (w) { return { invites: w.invites.map(function (i) { return i.email === email ? { email: email, sent: Date.now() } : i; }) }; }); },
@@ -558,46 +620,46 @@
        checked(c, ok) · checkFailed(c)   a connection's test and its failed check's Details — Data Sources' words
      o: { kind: 'connection' | 'file', name, count (several), metrics, wsName } ── */
   function severalOf(o) { return (o.count || 1) > 1; }
-  function itemOf(o) { return severalOf(o) ? o.count + (o.kind === 'connection' ? ' connections' : ' files') : h('strong', null, o.name); }
+  function itemOf(o) { return severalOf(o) ? o.count + (o.kind === 'connection' ? ' connections' : o.kind === 'dataset' ? ' datasets' : ' files') : h('strong', null, o.name); }
   function metricsN(n) { return n + (n === 1 ? ' metric' : ' metrics'); }
   IK.wsToast = {
     added: function (ws, ids, o) {
       var it = severalOf(o) ? 'them' : 'it';
-      var line = o.kind === 'connection'
+      var line = o.kind === 'connection' || o.kind === 'dataset'
         ? 'Members can use ' + it + (o.metrics ? ' and ' + (severalOf(o) ? '' : 'its ') + metricsN(o.metrics) : '') + ' in their chats now'
         : 'Members can view, download and add ' + it + ' to their chats';
       var names = IK.wsJoin(ids.map(function (id) { var w = ws.find(id); return w ? w.name : ''; }));
-      D.toast.success(h(IK.Fragment, null, itemOf(o), ' added to ', h('strong', null, names)),
+      D.toast.success(h(IK.Fragment, null, itemOf(o), ' added to ', h('span', { className: 'font-medium' }, names)),
         { description: o.link === false ? line : h('span', { className: 'flex flex-col items-start gap-1' }, h('span', null, line), IK.wsGoLink(ws, ids)) });
     },
     removed: function (o) {
       var them = severalOf(o);
-      D.toast.success(h(IK.Fragment, null, itemOf(o), ' removed from ', h('strong', null, o.wsName)),
-        { description: o.kind === 'connection' ? 'Members can no longer use ' + (them ? 'them or their' : 'it or its') + ' metrics' : (them ? 'They stay' : 'It stays') + ' in your Files' });
+      D.toast.success(h(IK.Fragment, null, itemOf(o), ' removed from ', h('span', { className: 'font-medium' }, o.wsName)),
+        { description: o.kind === 'dataset' ? 'Members can no longer use it in their chats — it stays yours' : o.kind === 'connection' ? 'Members can no longer use ' + (them ? 'them or their' : 'it or its') + ' metrics' : (them ? 'They stay' : 'It stays') + ' in your Files' });
     },
     disconnected: function (label, metrics) {
-      D.toast.success(h(IK.Fragment, null, h('strong', null, label), ' disconnected'), { description: metrics ? 'Its ' + metricsN(metrics) + ' left the library' : undefined });
+      D.toast.success(h(IK.Fragment, null, h('span', { className: 'font-medium' }, label), ' disconnected'), { description: metrics ? 'Its ' + metricsN(metrics) + ' left the library' : undefined });
     },
     deleted: function (names) {
       if (!names.length) return;
-      D.toast.success(names.length === 1 ? h(IK.Fragment, null, h('strong', null, names[0]), ' deleted') : names.length + ' files deleted');
+      D.toast.success(names.length === 1 ? h(IK.Fragment, null, h('span', { className: 'font-medium' }, names[0]), ' deleted') : names.length + ' files deleted');
     },
     metricCreated: function (name, conn, see) {
-      D.toast.success(h(IK.Fragment, null, h('strong', null, name), ' added to ', h('strong', null, conn)), see ? {
+      D.toast.success(h(IK.Fragment, null, h('span', { className: 'font-medium' }, name), ' added to ', h('span', { className: 'font-medium' }, conn)), see ? {
         description: h(D.LinkButton, { href: see.href || '#', onClick: see.onClick ? function (e) { e.preventDefault(); see.onClick(); } : undefined }, 'See it in Metrics') } : undefined);
     },
     checked: function (c, ok) {
       var label = c.label || c.name;
-      if (ok) D.toast.success(h(IK.Fragment, null, h('strong', null, label), ' checked successfully'), { description: 'Last check just now', id: c.id || c.name });
-      else D.toast.error(h(IK.Fragment, null, 'Check failed for ', h('strong', null, label)), { description: 'Check failed: ' + IK.dsFailReason(c), id: c.id || c.name });
+      if (ok) D.toast.success(h(IK.Fragment, null, h('span', { className: 'font-medium' }, label), ' checked successfully'), { description: 'Last check just now', id: c.id || c.name });
+      else D.toast.error(h(IK.Fragment, null, 'Check failed for ', h('span', { className: 'font-medium' }, label)), { description: 'Check failed: ' + IK.dsFailReason(c), id: c.id || c.name });
     },
     checkFailed: function (c) {
-      D.toast.error(h(IK.Fragment, null, 'Last check failed — ', h('strong', null, c.label || c.name)), { description: 'Check failed: ' + IK.dsFailReason(c), id: c.id || c.name });
+      D.toast.error(h(IK.Fragment, null, 'Last check failed — ', h('span', { className: 'font-medium' }, c.label || c.name)), { description: 'Check failed: ' + IK.dsFailReason(c), id: c.id || c.name });
     }
   };
   /* an invitation sent (the Invite dialog, from the list or the workspace page) */
   IK.wsToast.invited = function (email) {
-    D.toast.success(h(IK.Fragment, null, 'Invitation sent to ', h('strong', null, email)), { description: 'They get an email with a link to join' });
+    D.toast.success(h(IK.Fragment, null, 'Invitation sent to ', h('span', { className: 'font-medium' }, email)), { description: 'They get an email with a link to join' });
   };
   /* IK.wsInviteCheck(w) — the Invite dialog's check: an address already a member or already invited */
   IK.wsInviteCheck = function (w) {
@@ -612,7 +674,7 @@
   IK.wsConnItem = function (ws, w, c, o) {
     if (!c) return null;
     var own = !!o.owner, where = IK.wsWhereShared(ws.list, c.id);
-    return { id: c.id, name: c.name, label: c.label, desc: c.desc, metrics: Array.isArray(c.metrics) ? c.metrics.length : c.metrics,
+    return { id: c.id, name: c.name, label: c.label, desc: c.desc, metrics: IK.connMetricN(c, own),
              lastSync: c.lastSync, status: c.status, error: c.error, busy: c.busy, willFail: c.willFail,
              locked: !own && !!o.free, muted: !own && !!o.blocked, by: w.owner.name, wsName: w.name, wsNames: [w.name],
              also: own ? where.filter(function (x) { return x.id !== w.id; }).map(function (x) { return x.name; }) : null, links: IK.wsLinks(where) };
@@ -632,7 +694,9 @@
     return { ask: set, dialog: h(D.ConfirmationDialog, {
       open: !!q, variant: 'destructive', cancelLabel: 'Cancel', confirmLabel: 'Remove from Workspace',
       title: q ? 'Remove ' + (them ? x.count + (x.kind === 'connection' ? ' connections' : ' files') : x.name) + ' from ' + x.wsName + '?' : '',
-      description: !q ? '' : x.kind === 'connection'
+      description: !q ? '' : x.kind === 'dataset'
+        ? 'Members lose this dataset' + (x.metrics ? ' and ' + metricsN(x.metrics) : '') + ' in their chats. The dataset stays yours — nothing is deleted.'
+        : x.kind === 'connection'
         ? 'Members lose ' + (them ? 'them' : 'this connection') + (x.metrics ? ' and ' + (them ? 'their ' : 'its ') + metricsN(x.metrics) : '') + ' in their chats. ' + (them ? 'The connections stay' : 'The connection stays') + ' yours — nothing is deleted.'
         : 'Members of ' + x.wsName + ' lose access to ' + (them ? 'them' : 'it') + '. ' + (them ? 'The files stay' : 'The file stays') + ' in your Files.',
       onOpenChange: function (o) { if (!o) set(null); },
@@ -681,7 +745,7 @@
       connection: function (c, close) {
         var inWs = connIn(c.id);
         return { item: Object.assign({}, c, { sharedWith: inWs.map(function (w) { return w.name; }), links: IK.wsLinks(inWs) }), opts: {
-          free: free, wsLocked: free, metricsHref: IK.wsMetricsHref,
+          free: free, wsLocked: free, metricsHref: IK.connMetricsHref,
           onEdit: function () { setEditC(c); },
           /* the test and the failed check's Details as on Data Sources: one that will fail fails */
           onTest: function () {
@@ -695,7 +759,8 @@
           onDetails: function () { IK.wsToast.checkFailed(c); },
           onDisconnect: function () { closeRef.current = close; setDiscC(c); },
           /* Create metric in place, as on Data Sources */
-          onAddMetric: function () { setMxFor({ c: c }); },
+          /* Add Metric: the Metrics library on this source, as from Data Sources — the old MxMetricDialog is gone */
+          onAddMetric: function (x, how) { location.href = IK.wsHref('approved/metrics-landing.html', how === 'custom' ? { mxnew: 1, mxsource: c.name, w: null, tab: null } : { mxsource: c.name, w: null, tab: null }); },
           /* the count, whatever form the store keeps its metrics in (a list on a workspace) */
           onAddToWorkspace: function () { setShareC(Object.assign({}, c, { metrics: Array.isArray(c.metrics) ? c.metrics.length : c.metrics })); },
           /* out of a workspace from its Workspaces list (×): asks first, as the row's ⋮ does */
@@ -718,7 +783,8 @@
       },
       shareFiles: function (list) { setShareF(list.map(stored)); },
       deleteFiles: function (list, close) { closeRef.current = close || null; setDelF(list); },
-      createMetric: function (c, w) { setMxFor({ c: c || null, w: w || null }); },
+      /* Create Metric: the Metrics page's own editor (?mxnew), as its title action opens it */
+      createMetric: function (c) { location.href = IK.wsHref('approved/metrics-landing.html', { mxnew: 1, mxsource: c ? c.name : null, w: null, tab: null }); },
       /* a row's ⋮ Remove from Workspace on the workspace page: the same confirm as the panel's × */
       askRemove: rm.ask,
       dialogs: h(IK.Fragment, null,
@@ -810,9 +876,11 @@
   };
   IK.wsMetricsHref = function (c) {
     if (!c) return null;
+    if (IK.inWorkspace && IK.inWorkspace()) return IK.mxMetricsHref(c.label || c.name);
     var mine = (IK.WS_CONNECTIONS || []).filter(function (x) { return x.id === c.id || x.label === (c.label || c.name); })[0];
     var key = c.cid ? 'ws-' + c.cid : mine ? 'own-' + mine.id : c.id ? 'ws-' + c.id : null;
-    return key ? IK.wsHref('approved/metrics-landing.html', { state: 'filled', provider: 'c:' + key, w: null, tab: null }) : null;
+    /* the approved page's Provider filter (provider) and the redesign's search (mxfind, IK.mxMetricsHref) — one link */
+    return key ? IK.wsHref('approved/metrics-landing.html', { state: 'filled', provider: 'c:' + key, mxfind: c.label || c.name, w: null, tab: null }) : null;
   };
   /* { name: href } for the panel's workspace links */
   IK.wsLinks = function (ws) { var o = {}; ws.forEach(function (w) { o[w.name] = IK.wsHrefFor(w); }); return o; };
@@ -925,7 +993,7 @@
           p.onRemove ? h(IK.Tip, { tip: 'Remove from Workspace' },
             /* destructive — DevartUI's red ghost (user, 2026-10-21: "дія деструктивна") */
             h(D.IconButton, { variant: 'destructiveTertiary', size: 'xs', type: 'button', 'aria-label': 'Remove from ' + it.name,
-              className: 'shrink-0 opacity-0 group-hover/row:opacity-100 group-focus-within/row:opacity-100 focus-visible:opacity-100 max-md:opacity-100 [@media(hover:none)]:opacity-100',
+              className: 'shrink-0 opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 max-md:opacity-100 [@media(hover:none)]:opacity-100',
               onClick: function (e) { e.stopPropagation(); p.onRemove(it); }, onKeyDown: function (e) { e.stopPropagation(); } },
               h(IK.Icon, { name: 'ws-remove' }))) : null));
     }));

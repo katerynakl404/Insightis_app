@@ -38,7 +38,13 @@
    connectors may carry sprite + dark (the app sprite id, IK.ConnectorMark's fallback).
    IK.DsCatalogTile { connector, name, sprite, spriteDark, popular, onConnect, locked, active, onActivate, className }
      one tile: D.IconCard (IK.ConnectorMark, the flame as its badge) + the touch reveal + the lock.
-   IK.DsFlame — the flame mark alone (18px disc, Surface/Card ring).                              */
+   IK.DsFlame — the flame mark alone (18px disc, Surface/Card ring).
+   IK.DS_CATEGORIES / IK.DS_CONNECTORS — Data Sources' catalog (categories, { name, cats, popular }).
+   IK.DsConnectFirst — the first state while nothing is connected (Data Sources): a search over the whole
+     catalog, popular sources first as tiles (18), Browse all. Not a placeholder (user, 2026-12-09: «емпті стейт має
+     бути краще - більш інтерактивно»;).
+     h(IK.DsConnectFirst, { connectors, query, onQueryChange, defaultQuery, title, description, locked,
+       onConnect(name), onBrowse(query), max: 18 })                                                 */
 (function () {
   'use strict';
   var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
@@ -46,10 +52,44 @@
   IK.defineIcons({
     'ds-search': '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
     'ds-clear': '<path d="M18 6 6 18M6 6l12 12"/>',
+    /* the link glyph Create Connection carries, for kit parts outside Data Sources (Metrics' Connect <Source>) */
+    /* a source that is connected (Metrics' library cards) — a plug, not the link glyph, which reads as a link */
+    'ds-plug': '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
+    'ds-link': '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
     'ds-flame': { fill: true, inner: '<path d="M12 2c0 0-5 4.5-5 9a5 5 0 0 0 10 0c0-2-1-3.5-2-4.5 0 2-1.5 3-1.5 3C13.5 8 12 5 12 2z"/>' },
     /* verbatim from the original's PLUS_SVG_SM (the tile's Connect action) */
     'ds-plus': '<path d="M5 12h14"/><path d="M12 5v14"/>'
   });
+
+  IK.DS_CATEGORIES = ['All', 'Business Intelligence', 'Commerce', 'Communication', 'IT Operations', 'Marketing', 'Productivity', 'Sales & CRM', 'Storage & Files', 'Support', 'Other'];
+  /* Data Sources' catalog — verbatim from the original's CONNECTORS (name, categories, popular). */
+  IK.DS_CONNECTORS = [
+    ['PostgreSQL', ['IT Operations'], true], ['MySQL', ['IT Operations'], true], ['Snowflake', ['IT Operations', 'Business Intelligence'], true],
+    ['BigQuery', ['IT Operations', 'Business Intelligence']], ['Redshift', ['IT Operations']], ['MongoDB', ['IT Operations']],
+    ['MariaDB', ['IT Operations']], ['Oracle', ['IT Operations']], ['SQL Server', ['IT Operations']],
+    ['Elasticsearch', ['IT Operations', 'Business Intelligence']], ['Databricks', ['IT Operations', 'Business Intelligence']],
+    ['GitHub', ['IT Operations'], true], ['GitLab', ['IT Operations']], ['Bitbucket', ['IT Operations']],
+    ['Salesforce', ['Sales & CRM', 'Business Intelligence'], true], ['HubSpot', ['Sales & CRM', 'Marketing'], true],
+    ['Pipedrive', ['Sales & CRM']], ['Zoho CRM', ['Sales & CRM']], ['Freshsales', ['Sales & CRM', 'Support']],
+    ['Insightly', ['Sales & CRM']], ['Keap', ['Sales & CRM', 'Marketing']], ['SugarCRM', ['Sales & CRM']],
+    ['Mailchimp', ['Marketing'], true], ['Marketo', ['Marketing']], ['ActiveCampaign', ['Marketing', 'Sales & CRM']],
+    ['Constant Contact', ['Marketing']], ['Google Ads', ['Marketing', 'Business Intelligence']], ['LinkedIn Ads', ['Marketing']],
+    ['TikTok Ads', ['Marketing']], ['Microsoft Ads', ['Marketing']], ['Pinterest', ['Marketing']], ['SendPulse', ['Marketing']],
+    ['Stripe', ['Commerce', 'Business Intelligence'], true], ['QuickBooks', ['Commerce']], ['Xero', ['Commerce']],
+    ['FreshBooks', ['Commerce']], ['Shopify', ['Commerce', 'Business Intelligence'], true], ['WooCommerce', ['Commerce']],
+    ['Magento', ['Commerce']], ['BigCommerce', ['Commerce']], ['NetSuite', ['Commerce']], ['Sage Accounting', ['Commerce']],
+    ['Google Analytics', ['Business Intelligence', 'Marketing'], true], ['Looker Studio', ['Business Intelligence']],
+    ['Amplitude', ['Business Intelligence']], ['Zoho Analytics', ['Business Intelligence']],
+    ['Zendesk', ['Support'], true], ['Intercom', ['Support', 'Sales & CRM']], ['Freshdesk', ['Support']], ['ServiceNow', ['Support', 'IT Operations']],
+    ['Jira', ['Productivity', 'IT Operations'], true], ['Asana', ['Productivity'], true], ['Monday.com', ['Productivity']],
+    ['Notion', ['Productivity']], ['SmartSuite', ['Productivity']], ['BambooHR', ['Productivity']], ['SurveyMonkey', ['Productivity']],
+    ['Slack', ['Communication'], true], ['Zoom', ['Communication'], true], ['Yammer', ['Communication']],
+    ['Amazon S3', ['Storage & Files'], true], ['Google Drive', ['Storage & Files']], ['OneDrive', ['Storage & Files']],
+    ['Dropbox', ['Storage & Files']], ['Box', ['Storage & Files']], ['SharePoint Files', ['Storage & Files']],
+    ['Google Sheets', ['Storage & Files', 'Business Intelligence']], ['Excel Online', ['Storage & Files']], ['Azure Blob Storage', ['Storage & Files']],
+    ['Airtable', ['Other', 'Productivity'], true], ['OpenAI', ['Other']], ['Gemini', ['Other']], ['WordPress', ['Other']],
+    ['REST API', ['Other']], ['GraphQL', ['Other']], ['OData', ['Other']]
+  ].map(function (r) { return { name: r[0], cats: r[1], popular: !!r[2] }; });
 
   var noHover = function () { return window.matchMedia && window.matchMedia('(hover: none)').matches; };
 
@@ -122,6 +162,41 @@
   /* scroll: 'inner' — the grid scrolls in its own box (the onboarding card); the search and the chips stay put */
   function wrapScroll(mode, grid) { return mode === 'inner' ? h('div', { className: 'ik-dsc-scroll' }, grid) : grid; }
 
+  IK.DsConnectFirst = function DsConnectFirst(p) {
+    var connectors = p.connectors || IK.DS_CONNECTORS || [], max = p.max || 18;
+    var qs = R.useState(p.defaultQuery || ''), qU = qs[0], setQU = qs[1];
+    var query = p.query != null ? p.query : qU;
+    function setQuery(v) { if (p.onQueryChange) p.onQueryChange(v); if (p.query == null) setQU(v); }
+    /* the category chips (user, 2026-12-10: «показували коннектори все-таки з чіпсами … кидати людину на ту категорію»): we know the
+       person's field before they land (sign-up), so the state opens on it — category / defaultCategory; All shows the popular ones */
+    var categories = p.categories || IK.DS_CATEGORIES || ['All'];
+    var cs = R.useState(p.defaultCategory || 'All'), catU = cs[0], setCatU = cs[1];
+    var cat = p.category != null ? p.category : catU;
+    function setCat(v) { if (p.onCategoryChange) p.onCategoryChange(v); if (p.category == null) setCatU(v); }
+    var q = query.trim().toLowerCase();
+    var n = counts(connectors, categories, q);
+    var effCat = cat !== 'All' && !n[cat] ? 'All' : cat;   /* rule 7, as the catalog: a category never hides the matches behind a zero */
+    var pool = effCat === 'All' ? connectors : connectors.filter(function (c) { return (c.cats || [c.cat]).indexOf(effCat) !== -1; });
+    var hits = q ? pool.filter(function (c) { return c.name.toLowerCase().indexOf(q) !== -1; })
+      : pool.filter(function (c) { return c.popular; }).concat(pool.filter(function (c) { return !c.popular; }));
+    function browse() { if (p.onBrowse) p.onBrowse(query.trim(), effCat); }
+    return h('div', { className: IK.cx('mx-auto flex w-full max-w-3xl flex-col items-center gap-4 py-8', p.className) },
+      h(D.StatusView, { surface: 'embedded', size: 'lg', className: 'p-0', title: p.title || 'Connect your first data source', description: p.description }),
+      h(D.InputGroup, { size: 'lg', role: 'search', className: 'w-full' },
+        h(D.InputGroupAddon, { align: 'inline-start' }, h(IK.Icon, { name: 'ds-search', size: 16 })),
+        h(D.InputGroupInput, { type: 'search', value: query, placeholder: 'Search ' + connectors.length + ' data sources…', 'aria-label': 'Search data sources',
+          onChange: function (e) { setQuery(e.target.value); }, onKeyDown: function (e) { if (e.key === 'Enter') browse(); } })),
+      h('div', { className: 'w-full min-w-0 pb-0.5' }, h(D.FilterChips, { value: effCat, onValueChange: function (v) { if (v) setCat(v); },
+        items: categories.map(function (c) { return { value: c, label: c, count: n[c] }; }) })),
+      hits.length ? h('div', { className: 'ik-dsc-grid w-full', role: 'list', 'aria-label': q ? 'Matching data sources' : effCat === 'All' ? 'Popular data sources' : effCat + ' data sources' },
+        hits.slice(0, max).map(function (c) {
+          return h(IK.DsCatalogTile, { key: c.name, name: c.name, connector: c.connector || c.name, sprite: c.sprite, spriteDark: c.dark, popular: c.popular, locked: p.locked, onConnect: p.onConnect });
+        }))
+        : h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary' }, 'No data sources match “' + query.trim() + '”'),
+      p.onBrowse ? h(D.Button, { variant: 'primaryTertiary', size: 'sm', type: 'button', onClick: browse },
+        hits.length > max ? 'See all ' + hits.length + (q ? ' matches' : effCat === 'All' ? ' sources' : ' in ' + effCat) : 'Browse all ' + connectors.length + ' sources') : null);
+  };
+
   IK.DsCatalog = function DsCatalog(p) {
     var categories = p.categories || ['All'];
     var connectors = p.connectors || [];
@@ -168,8 +243,8 @@
     }, [active]);
 
     return h('div', { className: IK.cx('flex flex-col gap-4', p.className) },
-      h(D.InputGroup, { size: 'lg', role: 'search' },
-        h(D.InputGroupAddon, { align: 'inline-start' }, h(IK.Icon, { name: 'ds-search', size: 20 })),
+      h(D.InputGroup, { size: 'md', role: 'search' },
+        h(D.InputGroupAddon, { align: 'inline-start' }, h(IK.Icon, { name: 'ds-search', size: 16 })),
         h(D.InputGroupInput, {
           type: 'search', value: query, placeholder: 'Search data sources…', 'aria-label': 'Search data sources',
           onChange: function (e) { setQuery(e.target.value); }

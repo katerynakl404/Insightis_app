@@ -103,8 +103,8 @@
       var el = inputRef.current; if (el) el.focus();
     }
 
-    var search = chats.length ? h(D.InputGroup, { size: 'lg', role: 'search' },
-      h(D.InputGroupAddon, null, h(IK.Icon, { name: 'clib-search', size: 20 })),
+    var search = chats.length ? h(D.InputGroup, { size: 'md', role: 'search' },
+      h(D.InputGroupAddon, null, h(IK.Icon, { name: 'clib-search', size: 16 })),
       h(D.InputGroupInput, {
         ref: inputRef, type: 'search', value: query, placeholder: 'Search conversations…', 'aria-label': 'Search conversations',
         onChange: function (e) { setQuery(e.target.value); }

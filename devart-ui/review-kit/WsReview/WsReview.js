@@ -3,6 +3,10 @@
    by address, and the page then renders exactly as approved. Every switch lives in the URL, so a link opens any
    state.
 
+   It is OFF on the redesign (user, 2026-12-10: "весь функціонал, який стосується воркспейсів … на редизайненій
+   версії не було"): a page with the Version switch (RK.versionPage) carries the workspaces on Approved only, and
+   the work that joined them to the datasets and the new Metrics is parked locally for a task of its own.
+
    The switches are INDEPENDENT and LIVE (user, 2026-10-19): flipping one changes only what it names,
    with no reload, and nothing made on the way is lost — the store keeps one world per Data state,
    and the rest are views over it. The set and its order stay put. One person, one world: they own
@@ -38,8 +42,10 @@
   function read() {
     var q = new URLSearchParams(location.search);
     return {
-      /* the feature is always on in this branch (user, 2026-10-19: the Off/On switch was noise); ?ws=0 still turns it off */
-      on: q.get('ws') !== '0',
+      /* on wherever the approved app is shown (user, 2026-10-19: the Off/On switch was noise); ?ws=0 still turns it off.
+         The redesign has none of it — no Workspaces item, nothing shared, nowhere to share (user, 2026-12-10): a page
+         that declares the two builds (RK.versionPage) has the workspaces only on Approved. */
+      on: q.get('ws') !== '0' && !RK.redesign(),
       others: q.get('wothers') === 'blocked' ? 'blocked' : 'active',
       names: q.get('names') || 'typical',
       trial: q.get('trial') === '1',
@@ -125,7 +131,8 @@
     /* Reset Data (user, 2026-10-19: 'має бути опція ресет дані'): back to the sample — what was created,
        renamed, deleted or left on any page goes; the page reloads with the switches it has */
     out.push({ label: 'Reset data', node: h(D.Button, { variant: 'tertiary', size: 'xs', type: 'button', className: 'shrink-0',
-      onClick: function () { IK.wsResetData(); location.reload(); } }, 'Reset Data') });
+      /* the datasets concept keeps its own world beside the workspaces' (IK.Datasets) — it goes back too */
+      onClick: function () { IK.wsResetData(); if (IK.dsResetData) IK.dsResetData(); location.reload(); } }, 'Reset Data') });
     /* no Invitation switch: no invitation banner anywhere (user, 2026-10-20: "банер запрошення ніде не треба") —
        the invitation is the email (approved/workspace-emails.html) */
     return out;

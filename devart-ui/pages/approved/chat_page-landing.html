@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Chat page</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b80c3fdf5c">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b80c3fdf5c">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=da37092474">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=da37092474">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=b80c3fdf5c"></script>
-<script src="../../review-kit/review-kit.js?v=b80c3fdf5c"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=da37092474"></script>
+<script src="../../review-kit/review-kit.js?v=da37092474"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -24,6 +24,10 @@
    not a file) carries the U6 notice under its answer; the composer's paid parts lock. */
 (function () {
   var IK = window.InsightisKit, RK = window.ReviewKit, D = window.DevartUI, R = window.React, h = IK.h;
+
+  /* the page has the two builds (RK.useVersion): Approved, the one on GitHub, and Redesigned — the answer that fixed
+     a metric (?fix=<alias>). The redesign carries no workspaces (user, 2026-12-10). */
+  RK.versionPage();
 
   var CHAT = new URLSearchParams(location.search).get('chat') || 'Jira · first 5 AIINS issues';
 
@@ -66,6 +70,11 @@
       onDeleted: function (c) { if (c.title === title) location.href = IK.pageHref('approved/chat-landing.html'); }
     });
     var open = chats.find(title);
+    /* ?fix=<alias>: the chat that fixed a metric (Metrics → Verify → Fix in Chat → Send) — its answer ends with the updated
+       metric and Verify Metric (IK.MxChatVerifyCard; user, 2026-12-10: «в чаті … пропозиція, типу verify цієї метрики») */
+    var ver = RK.useVersion();   /* Fix in Chat comes with the Metrics redesign — Approved is the approved chat page */
+    var fixAl = ver.redesign ? new URLSearchParams(location.search).get('fix') : null;
+    var fixM = fixAl ? (IK.MXR_METRICS || []).filter(function (m) { return m.alias === fixAl; })[0] || { name: fixAl, alias: fixAl, value: '—' } : null;
     /* the @-list: the person's own metrics, then those shared with them from workspaces — the people glyph after the
        alias, who shared it in the token's card; a Blocked workspace's are left out (user, 2026-10-28: 'де приклад
        метрик шерінгу в чаті?') */
@@ -80,8 +89,8 @@
     var usedConnections = !/\.(xlsx|csv|pdf|docx)\b/i.test(CHAT);
     return h(IK.Fragment, null,
       h(RK.ReviewBar, {
-        title: 'Chat page', status: 'approved', size: 'sm', plan: RK.wsOwnsPlan(wsq) ? false : { showLabel: true },
-        controls: [{
+        title: 'Chat page', status: ver.redesign ? 'wip' : 'approved', size: 'sm', plan: RK.wsOwnsPlan(wsq) ? false : { showLabel: true },
+        controls: [ver.control, {
           label: 'Popover state', showLabel: true, value: pop[0], onChange: pop[1],
           options: [{ value: 'loading', label: 'Loading' }, { value: 'empty', label: 'Empty' },
                     { value: 'filled', label: 'Filled' }, { value: 'scroll', label: 'Scrolling' }]
@@ -90,7 +99,16 @@
       h(IK.AppShell, { chats: chats, currentChat: open ? open.id : title, burger: false, scroll: false, classic: true, workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
         h(IK.ChatHeader, { title: title, chats: chats, id: open && open.id }),
         h(IK.ChatThread, { endKey: plan },
-          h(IK.ChatTurn, null,
+          fixM ? h(IK.ChatTurn, null,
+            h(IK.ChatUserMessage, { time: 'Today, 12:40 PM' }, '@' + fixM.alias + ' It should match the attached report: finance_close_november.xlsx'),
+            h(IK.ChatAnswer, { time: 'Today, 12:41 PM' },
+              h(IK.ChatAnswerGroup, null,
+                h(IK.ChatProse, null, 'I compared ' + fixM.name + ' with your report row by row. The difference comes from refunds and one-off charges: the report leaves them out, the metric counted them. I changed the definition to leave them out too — check the new value and verify it.'),
+                h(IK.MxChatVerifyCard, { metric: fixM, before: fixM.value, after: fixM.value && fixM.value !== '—' ? fixM.value.replace(/[0-9.]+/, function (n) { return (parseFloat(n) * 0.97).toFixed(n.indexOf('.') >= 0 ? n.split('.')[1].length : 0); }) : '—',
+                  change: 'Now leaves out refunds and one-off charges, as your report does',
+                  onVerify: function () { D.toast.success('Metric verified', { description: fixM.name }); },
+                  onOpen: function () { location.assign(IK.pageHref('approved/metrics-landing.html?version=redesign')); } })))) : null,
+          fixM ? null : h(IK.ChatTurn, null,
             h(IK.ChatUserMessage, { time: 'Jul 7, 3:14 PM' }, 'give me first 5 jira issues with prefix AIINS, no confirm needed, limit query by 5'),
             h(IK.ChatAnswer, { time: 'Jul 7, 3:15 PM' },
               h(IK.ChatAnswerGroup, null,

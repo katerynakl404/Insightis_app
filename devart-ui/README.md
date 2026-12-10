@@ -175,6 +175,16 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
 10. **Locked decisions in [`CLAUDE.md`](../CLAUDE.md) still bind the custom kit**: square
     type/icon marks, the card hover recipe, plan gating (locked ≠ disabled), the 4px grid,
     "visibility class never on a component — wrap it".
+11. **Filter chips only for a single filter** (locked 2026-12-08). A list whose ONLY filter is one set of values
+    (categories, sources) lays them out as DevartUI `FilterChips` with their counts. A list with two or more
+    filters puts them ALL in one row of DevartUI `FilterMenu`s (as My metrics: Type · Data source · Verification)
+    — no chips beside or under the menus, not even for the "main" one. User: «ми ж домовлялись що чіпсами окремо
+    тільки якщо один фільтр».
+12. **No lone word on a tooltip's last line** (locked 2026-12-09). The text of every default tooltip (DevartUI
+    `Tooltip`, `IK.Tip`, a field's `hint`) wraps so its last line holds at least two words. The bridge sets
+    `text-wrap: pretty` on DevartUI's TooltipContent; when a line still ends with one word, reword the tip. Check
+    every new tooltip by hovering it. User: «вже ж не раз домовлялись щоб тексти в дефолтних тултіпах не
+    переносились одним словом на нову строку!».
 
 ## Verifying a page
 
@@ -190,7 +200,12 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
    scripted scenarios in `tools/scenarios/<page path>.json` (open a menu, type a password,
    tick a box … then capture both sides). Every page ships its scenarios file covering every
    overlay and typed state it has. Report in `working/devart-interact/<stamp>/report.html`.
-5. In the browser: anything the scripts cannot reach (drag, timing), against the original.
+5. `node devart-ui/tools/bulk.mjs` — **bulk actions**, on a page or kit component with a
+   selection bar (it finds them itself and serves the repo on its own): ticks rows and checks the
+   bar against the rows' ⋮ — nothing that works one item at a time (Add to Chat, View, Rename …),
+   the rows' own names, nothing enabled that a ticked row cannot do, and lists of the same thing
+   (files, workspaces …) agreeing on what is bulk. `--verbose` prints what each list offers.
+6. In the browser: anything the scripts cannot reach (drag, timing), against the original.
 
 ## Kit → DevartUI
 

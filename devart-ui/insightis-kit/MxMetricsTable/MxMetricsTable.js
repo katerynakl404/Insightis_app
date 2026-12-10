@@ -6,8 +6,12 @@
    Rows — one flat, ordered list, exactly like the original <tbody> (a row added to the library
    is appended to the end, a duplicate goes right under its source):
      { kind: 'group', prov, name, connector }          header band: chevron · logo · name · Add Metric
-     { kind: 'metric', id, prov, name, alias, summary, custom, active, conn }
+     { kind: 'metric', id, prov, name, alias, summary, custom, active, conn, via }
                                                        switch · name · alias · definition · badge · ⋮
+       A built-in metric is only ever on its source (user, 2026-12-02): it sits under the group header, before the
+       connection sub-headers, and `via` [connection id, …] names the connections that bring it; a sub-header holds
+       custom metrics only — with none, it is not shown (mxFilterMetrics), and the connection stays in the Provider
+       filter with the built-in metrics it brings.
      { kind: 'conn', id, name }                        connection sub-header: link · name · Add Metric
      { kind: 'empty', prov, name }                     "No built-in metrics for <name>. Create a custom metric →"
    A new card starts at every group row.
@@ -55,7 +59,8 @@
      conn   { kind: 'conn', …, inWs: { names, links } }  one of the person's own, in their workspaces: the
             names stand before Add Metric
    IK.mxMergeShared(own, shared) → rows: a shared connection of a source the person has joins that
-   group, after its own rows; a source only shared is a group of its own, after the person's.
+   group, after its own rows; a source only shared is a group of its own, after the person's. The shared
+   source's built-in metrics are the person's own set: one they have only adds its connection to theirs (via).
      metric { kind: 'metric', …, readOnly: true, locked }     no switch, no ⋮ — absent, not
             disabled (a shared metric can't be hidden or turned off); the alias is the namespaced
             one when it collides with the person's own (@revenue__a3f9c1), truncated with a tooltip
@@ -73,9 +78,19 @@
 
   IK.mxRowKey = function (r) { return r.kind + ':' + (r.id || r.prov || r.name); };
 
+  /* a connection sub-header with no metric under it is never shown, filter or not: its built-in metrics are on the
+     source (user, 2026-12-02), so it has nothing of its own to head — it stays in the Provider filter (via) */
+  function emptyConns(rows, hidden) {
+    rows.forEach(function (r, i) {
+      if (r.kind !== 'conn') return;
+      for (var j = i + 1; j < rows.length && rows[j].kind !== 'conn' && rows[j].kind !== 'group'; j++) if (rows[j].kind === 'metric') return;
+      hidden[IK.mxRowKey(r)] = true;
+    });
+    return hidden;
+  }
   IK.mxFilterMetrics = function (rows, o) {
     o = o || {};
-    if (o.applied === false) return { hidden: {}, any: true };
+    if (o.applied === false) return { hidden: emptyConns(rows, {}), any: true };
     var q = (o.query || '').toLowerCase().trim(), type = o.type || 'all';
     var hidden = {}, groupVis = {}, any = false;
     rows.forEach(function (r) {
@@ -104,14 +119,15 @@
       if (!vis && !strict && !r.shared && !r.wsConn && rows.slice(i + 1).some(function (x) { return x.kind === 'group'; })) vis = true;
       if (!vis) hidden[IK.mxRowKey(r)] = true;
     });
-    return { hidden: hidden, any: any };
+    return { hidden: emptyConns(rows, hidden), any: any };
   };
 
   /* The Provider filter (user, 2026-10-20: "фільтр провайдер з ієрархією сорс + конекшени в ньому"):
      IK.mxSourceTree(rows) → [{ value: 'g:<prov>', label, connector, count, children: [{ value: 'c:<id>', label, count }] }]
        — every source (a group) with its connections (the 'conn' sub-headers), each with how many metrics
      IK.mxFilterSource(rows, value, f) → f with the rows outside the chosen source / connection hidden too
-       (value 'all' changes nothing); a metric belongs to the connection it names (conn) or the sub-header above it */
+       (value 'all' changes nothing); a metric belongs to the connection it names (conn) or the sub-header above it, a
+       built-in one on its source to every connection in its via */
   function walk(rows, fn) {
     var g = null, c = null;
     rows.forEach(function (r) {
@@ -120,14 +136,21 @@
       fn(r, g, r.kind === 'metric' ? (r.conn || (c && c.id) || null) : c && c.id);
     });
   }
+  /* a built-in metric is on its source, never under a connection (user, 2026-12-02): it belongs to every connection
+     that brings it — its `via` — so a connection's count and filter take it in too */
+  function connsOf(r, cid) { return cid ? [cid] : (r.via || []); }
   IK.mxSourceTree = function (rows) {
     var out = [], at = {}, conns = {};
-    walk(rows, function (r, g, cid) {
+    walk(rows, function (r, g) {
       if (!g) return;
       var n = at[g.prov];
       if (!n) { n = at[g.prov] = { value: 'g:' + g.prov, label: g.name, connector: g.connector || g.name, count: 0, children: [] }; out.push(n); }
       if (r.kind === 'conn' && !conns[g.prov + '/' + r.id]) n.children.push(conns[g.prov + '/' + r.id] = { value: 'c:' + r.id, label: r.name, count: 0 });
-      if (r.kind === 'metric') { n.count++; if (cid && conns[g.prov + '/' + cid]) conns[g.prov + '/' + cid].count++; }
+    });
+    walk(rows, function (r, g, cid) {
+      if (!g || r.kind !== 'metric') return;
+      at[g.prov].count++;
+      connsOf(r, cid).forEach(function (id) { var k = conns[g.prov + '/' + id]; if (k) k.count++; });
     });
     return out;
   };
@@ -145,10 +168,10 @@
     var kind = value.slice(0, 2), id = value.slice(2);
     walk(rows, function (r, g, cid) {
       if (r.kind !== 'metric') return;
-      var key = IK.mxRowKey(r);
-      var ok = g && (kind === 'g:' ? g.prov === id : cid === id);
+      var key = IK.mxRowKey(r), ids = connsOf(r, cid);
+      var ok = g && (kind === 'g:' ? g.prov === id : ids.indexOf(id) >= 0);
       if (!ok) hidden[key] = true;
-      else if (!hidden[key]) { any = true; seen['g' + g.prov] = true; if (cid) seen['c' + cid] = true; }
+      else if (!hidden[key]) { any = true; seen['g' + g.prov] = true; ids.forEach(function (x) { seen['c' + x] = true; }); }
     });
     walk(rows, function (r, g) {
       if (r.kind === 'group' && !seen['g' + r.prov]) hidden[IK.mxRowKey(r)] = true;
@@ -158,6 +181,7 @@
     return { hidden: hidden, any: any && f.any !== false };
   };
 
+  function aliasKey(v) { return String(v || '').trim().replace(/\s+/g, ' ').toLowerCase(); }
   IK.mxMergeShared = function (own, shared) {
     var out = own.slice(), g = null, block = [];
     function flush() {
@@ -167,7 +191,26 @@
       if (at < 0) { out = out.concat([g], block); return; }
       var end = at + 1, prov = out[at].prov;
       while (end < out.length && out[end].kind !== 'group') end++;
-      out.splice.apply(out, [end, 0].concat(block.map(function (r) { return Object.assign({}, r, { prov: prov }); })));
+      /* the source's own level: up to its first connection */
+      var top = at + 1;
+      while (top < end && out[top].kind !== 'conn') top++;
+      var lead = 0;
+      while (lead < block.length && block[lead].kind !== 'conn') lead++;
+      /* built-in metrics are one set per source (user, 2026-12-02): a shared one the person's source has is theirs — it
+         only adds the connection that brings it (via); one it lacks joins the source's level */
+      var add = [];
+      block.slice(0, lead).forEach(function (r) {
+        var k = r.aliasKey || aliasKey(r.alias);
+        for (var j = at + 1; j < top; j++) {
+          if (out[j].kind === 'metric' && !out[j].custom && aliasKey(out[j].alias) === k) {
+            out[j] = Object.assign({}, out[j], { via: (out[j].via || []).concat(r.via || []) });
+            return;
+          }
+        }
+        add.push(Object.assign({}, r, { prov: prov }));
+      });
+      out.splice.apply(out, [end, 0].concat(block.slice(lead).map(function (r) { return Object.assign({}, r, { prov: prov }); })));
+      out.splice.apply(out, [top, 0].concat(add));
     }
     (shared || []).forEach(function (r) { if (r.kind === 'group') { flush(); g = r; block = []; } else block.push(r); });
     flush();

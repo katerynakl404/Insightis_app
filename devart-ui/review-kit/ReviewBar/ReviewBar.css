@@ -25,3 +25,6 @@
 [role="dialog"].inset-y-0 { top: var(--rk-bar-h, 0px) !important; height: auto !important; }
 /* …and it stays usable while one is open (a modal turns the page's pointer events off) */
 .ik-rb { pointer-events: auto; }
+/* the kit's full-screen layer (the dataset builder, the metric editor, Open Data) starts under the bar as well, so the
+   switches that act inside it stay in reach (user, 2026-12-07: a switch only where it changes something) */
+.ik-fsl.ik-fsl { top: var(--rk-bar-h, 0px); height: calc(100dvh - var(--rk-bar-h, 0px)); }

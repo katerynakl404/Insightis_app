@@ -393,7 +393,7 @@
       var m = IK.COMPOSER_MODELS.filter(function (x) { return x.name === model; })[0];
       if (!m || !m.feature) return;
       setModel('Insightis Light');
-      if (D.toast) D.toast.info(h('span', null, 'Switched to ', h('strong', null, 'Insightis Light')),
+      if (D.toast) D.toast.info(h('span', null, 'Switched to ', h('span', { className: 'font-medium' }, 'Insightis Light')),
         { id: 'cl-c8', description: model + ' is on a paid plan. Light answers this chat until you upgrade.' });
     }, [plan]);
 

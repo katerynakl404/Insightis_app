@@ -24,6 +24,11 @@
      authError: false           // the provider refuses the first Save (an expired or declined
                                 //   authorization): step 1 turns into the error with Retry, which
                                 //   returns to the form; the second Save goes through
+     reauth: 'Stripe Payments'  // optional: renew the credentials of that connection — one step (the provider's
+                                //   form), titled "Reauthorize <it>", Save → onCreate({ connector, label: it })
+     reauthTitle: 'Reconnect'   // optional: the verb of that title (a removed connection connected again)
+     note: '…'                  // optional: one quiet line under the source on step 1 — what connecting it brings
+                                //   (Metrics: the dataset a metric reads comes by itself)
    })
 
    IK.IntegrationForm — the depiction of a provider's form alone (Account / API Key / two ticked
@@ -90,6 +95,7 @@
       setSaving(true);
       timer.current = setTimeout(function () {
         if (p.authError && tries.current++ === 0) { setSaving(false); setFailed(true); return; }
+        if (p.reauth) { setSaving(false); if (p.onOpenChange) p.onOpenChange(false); if (p.onCreate) p.onCreate({ connector: name, label: p.reauth, desc: '' }); return; }
         setStep(2); setSaving(false);
         setTimeout(function () { if (nameRef.current) nameRef.current.focus(); }, 50);
       }, 1400);
@@ -102,8 +108,8 @@
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
       h(D.ModalContent, { size: 'lg', className: 'ik-cw', 'aria-describedby': undefined, onOpenAutoFocus: function (e) { e.preventDefault(); } },
         /* the original header row is the 32px close button's height: 10px under the title */
-        h(D.ModalHeader, { className: 'mb-2.5' }, h(D.ModalTitle, null, 'New connection')),
-        h('div', { className: 'ik-cw-progress' },
+        h(D.ModalHeader, { className: 'mb-2.5' }, h(D.ModalTitle, null, p.reauth ? (p.reauthTitle || 'Reauthorize') + ' ' + p.reauth : 'New connection')),
+        p.reauth ? null : h('div', { className: 'ik-cw-progress' },
           h(D.StepProgress, { labelPosition: 'top', size: 'sm', label: 'Step ' + step + ' of 2', current: step - 1, 'aria-label': 'New connection steps',
             steps: [{ title: 'Connection', done: step > 1 }, { title: 'Details' }] })),
         h(D.ModalBody, { key: step + (failed ? '-fail' : '') },
@@ -118,6 +124,7 @@
             h('div', { className: 'flex items-center gap-3' },
               h(SourceMark, { mark: p.mark, name: name }),
               h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary' }, name ? name + ' connection' : 'New connection')),
+            p.note ? h(D.StatusLine, { variant: 'neutral' }, p.note) : null,
             h(IK.IntegrationForm)) :
           h('div', { className: 'ik-cw-step' },
             h(D.InputGroup, { label: 'Connection name', inputId: 'ik-cw-name' }, h(D.InputGroupInput, {

@@ -49,7 +49,8 @@
          bulkBtn('download', 'Download', 'download'), bulkBtn('stop-sharing', 'Remove from Workspace', 'ws-remove', 'destructiveTertiary'),
          bulkBtn('delete', 'Delete', 'delete', 'destructiveTertiary')]
       : [bulkBtn('download', 'Download', 'download')];
-    var bar = !vis.length || !pickable.length ? null : h(D.ListSelectionBar, {
+    var bar = !vis.length || !pickable.length ? null : h(D.ListSelectionBar, { selectAllLabel: 'Select all', deselectAllLabel: 'Deselect all',  /* link-style: Sentence case (user, 2026-12-07) */
+     
       title: vis.length + (vis.length === 1 ? ' file' : ' files'),
       selectedText: picked.length + ' selected', selectedCount: picked.length, allSelected: allSel,
       exitSelectionLabel: 'Exit selection',
