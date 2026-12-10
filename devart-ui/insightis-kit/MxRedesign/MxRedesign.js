@@ -303,9 +303,8 @@
        «два сегмент контроли один під одним дивно»); the caption and the change under the number */
     var body = view === 'table' ? table : chart;
     var views = MXV_VIEWS.filter(function (o) { return !(p.noTable && o.v === 'table'); });   /* the check too: Chart (the table under it) · Table alone (user, 2026-12-10: «треба перемикач щоб можна було глянути тільки таблицю») */
-    /* md in the check (page / window), where the chart is the subject (user, 2026-12-10: «візьми більші сегменти»); sm in a
-       details panel or the editor's preview (user, 2026-12-10: «тут в превью панелі завеликий розмір») */
-    var sz = p.lead === 'trend' ? 'md' : 'sm';
+    /* sm everywhere — the panel, the editor's preview and the check page (md there was tried and found too big, 2026-12-10) */
+    var sz = 'sm';   /* one size everywhere, the check page's too (user, 2026-12-10: «може зменшим» about the md pair) */
     var periodSw = pts.length > 1 ? h(D.SegmentedControl, { value: period, onValueChange: function (v) { if (v) setPeriod(v); }, size: sz },
       h(D.SegmentedControlList, { 'aria-label': 'Period' }, MXV_PERIODS.map(function (o) {
         return h(D.SegmentedControlTrigger, { key: o.v, value: o.v, 'aria-label': o.name }, o.label); }))) : null;

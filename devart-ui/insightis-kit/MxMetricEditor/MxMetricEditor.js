@@ -199,15 +199,16 @@
       if (!existing && p.table) { var dt = datasets.filter(function (x) { return x.id === p.table && (!p.source || x.connector === p.source); })[0]; if (dt) { d0.conn = dt.connection; d0.table = dt.id; } }
       init.current = JSON.stringify(d0);
       var kept = null; try { kept = JSON.parse(sessionStorage.getItem(DKEY) || 'null'); } catch (e) {}
+      if (kept && JSON.stringify(kept) === init.current) kept = null;   /* an untouched form is not a draft to bring back */
       setDr(kept || (!existing && fill === 'filled' && filledDraft(conns, datasets, metrics)) || d0);
     }, [p.open, existing && existing.id]);
     /* the ReviewBar's Form flipped while it is open: that state, now */
-    var fillSeen = R.useRef(fill);
+    var fillSeen = R.useRef(fill), fn = R.useState(0), fillN = fn[0], setFillN = fn[1];
     R.useEffect(function () {
       if (fillSeen.current === fill) return; fillSeen.current = fill;
       if (!p.open || existing) return;
       forget(); var d0 = JSON.parse(init.current || 'null') || draftOf(null, conns, datasets);
-      setDr(fill === 'filled' ? filledDraft(conns, datasets, metrics) || d0 : d0);
+      setDr(fill === 'filled' ? filledDraft(conns, datasets, metrics) || d0 : d0); setFillN(function (n) { return n + 1; });
     }, [fill]);
     /* a dataset made from here (New Dataset) is chosen as it arrives */
     var prevIds = R.useRef(null);
@@ -326,7 +327,8 @@
           var CREATE = { id: '__create', label: 'Create New Connection', create: true, variant: 'accent', icon: h(IK.Icon, { name: 'plus', size: 16 }) };
           var opts = connOptions.concat([CREATE]);
           var current = opts.filter(function (o) { return o.id === dr.conn; })[0] || null;
-          return D.autocomplete(D.actionOptions({ id: 'ik-mxe-conn', key: 'conn-' + fill /* a Form flip starts it afresh — its typed text goes too */, size: 'md', 'aria-label': 'Connection', placeholder: conns.length ? 'Select a connection' : 'No connections yet',
+          /* keyed by the Form switch: a flip starts the field afresh — its typed text goes too */
+          return h(IK.Fragment, { key: 'conn-' + fillN }, D.autocomplete(D.actionOptions({ id: 'ik-mxe-conn', size: 'md', 'aria-label': 'Connection', placeholder: conns.length ? 'Select a connection' : 'No connections yet',
             options: opts, value: current, disableClearable: true, openOnFocus: true, noOptionsText: 'No connections found',
             isInvalid: !!miss.conn, errorText: 'Select a connection',   /* DevartUI Autocomplete's error, as an input's: red border, the line under it */
             getOptionLabel: function (o) { return o.label; }, isOptionEqualToValue: function (a, b) { return a.id === b.id; },
@@ -337,7 +339,7 @@
               if (!v) return;
               if (v.create) { location.href = IK.wsHref('approved/data-sources_connections-landing.html', { connect: 1, w: null, tab: null }); return; }
               patch({ conn: v.id, table: null, measure: null, dimOff: [], date: '' });
-            } }));
+            } })));
         })()),
       /* a metric reads a DATASET — named so, as Metric details' row (user, 2026-12-08: «тейбл ?», «що це таке?») */
       dr.conn ? h(Section, { title: 'Dataset', required: true },

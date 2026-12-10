@@ -69,6 +69,7 @@
     return h(D.Banner, { variant: p.stack ? 'default' : 'diagonalAiry' /* the page's rail: the white one (user, 2026-12-10: «на сторінці ж мала бути біла») */, size: 'sm' /* the 40px icon tile everywhere; the rail's title one step up in the CSS (user, 2026-12-10: «іконку меншу а тайтл більший») */, role: 'note', className: 'ik-mxv-ask' + (p.stack ? ' is-stack' : ''),
       /* the Banner's own icon tile (user, 2026-12-10: «бракує зображення»); at size sm it is 40px, the same as the text's two
          lines, so the row is no taller than without it */
+      /* the icon tile stays (user, 2026-12-10: a version without it was tried — «з іконкою однозначно виглядало краще») */
       icon: h(IK.Icon, { name: 'sparkles' }),
       title: 'Numbers don’t match yours?',   /* says what to check against: the figures the person knows (user, 2026-12-10: «перепиши тайтл») */
       description: 'Tell the chat what is wrong or attach a report, and it fixes the metric',
@@ -100,7 +101,7 @@
           p.metric && p.sqlAs !== 'popup' ? h(D.CodeBlock, { code: IK.mxrSql(p.metric, '3m'), copyLabel: 'Copy SQL', wrap: true, className: 'w-full' }) : null,
           /* the way to change what it reads, where it is read (user, 2026-12-10: «бракує кнопки едит») */
           /* the block's actions on one row — View SQL beside Edit, never a button over a button (user, 2026-12-10: «кнопка над кнопкою це дурня») */
-          (p.metric && p.sqlAs === 'popup') || p.onEdit ? h('div', { className: 'flex flex-wrap items-center gap-2' },
+          (p.metric && p.sqlAs === 'popup') || p.onEdit ? h('div', { className: 'flex flex-wrap items-center gap-2 mt-2' /* 12 + 8 = 20px over the buttons: they close the block, apart from its last line (user, 2026-12-10: «перед кнопками хотілось більше простору») */ },
             p.metric && p.sqlAs === 'popup' ? h(SqlPopup, { metric: p.metric }) : null,
             p.onEdit ? h(D.Button, { variant: 'secondary', size: 'sm', leftSlot: h(IK.Icon, { name: 'rename' }), onClick: p.onEdit }, 'Edit') : null) : null))));
   }
