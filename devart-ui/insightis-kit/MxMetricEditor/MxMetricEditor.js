@@ -326,7 +326,7 @@
           var CREATE = { id: '__create', label: 'Create New Connection', create: true, variant: 'accent', icon: h(IK.Icon, { name: 'plus', size: 16 }) };
           var opts = connOptions.concat([CREATE]);
           var current = opts.filter(function (o) { return o.id === dr.conn; })[0] || null;
-          return D.autocomplete(D.actionOptions({ id: 'ik-mxe-conn', size: 'md', 'aria-label': 'Connection', placeholder: conns.length ? 'Select a connection' : 'No connections yet',
+          return D.autocomplete(D.actionOptions({ id: 'ik-mxe-conn', key: 'conn-' + fill /* a Form flip starts it afresh — its typed text goes too */, size: 'md', 'aria-label': 'Connection', placeholder: conns.length ? 'Select a connection' : 'No connections yet',
             options: opts, value: current, disableClearable: true, openOnFocus: true, noOptionsText: 'No connections found',
             isInvalid: !!miss.conn, errorText: 'Select a connection',   /* DevartUI Autocomplete's error, as an input's: red border, the line under it */
             getOptionLabel: function (o) { return o.label; }, isOptionEqualToValue: function (a, b) { return a.id === b.id; },
