@@ -28,7 +28,8 @@
     { icon: 'mcf-text', title: 'The rule in words', text: 'What to count and what to leave out', start: 'It should count ' }];
 
   IK.mxChatFixTitle = function (m) {
-    return ['Let’s get ', h(IK.ChatKeyword, { key: 'k' }, (m && m.name) || 'this metric'), ' right'];
+    /* short, an invitation, no lone word on a second line (user, 2026-12-11: «help us fix або давай покращимо») */
+    return ['Let’s fix ', h(IK.ChatKeyword, { key: 'k' }, (m && m.name) || 'this metric')];
   };
 
   function act(fn) {
