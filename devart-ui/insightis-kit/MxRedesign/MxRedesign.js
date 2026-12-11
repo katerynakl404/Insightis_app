@@ -423,13 +423,16 @@
         h(D.TableGroupTitle, { name: p.sub ? p.sub + ' · ' + name : name,   /* Source · Connection (user, 2026-12-09: «пиши зв'язку сорс.конекшн») */
           toggle: h(IK.DsDatasetToggle, { open: open, name: name, noun: 'metrics', onToggle: function () { setOpen(!open); } }),
           icon: h(IK.ConnectorMark, { connector: p.connector, size: 'xs' }),
+          className: small ? 'flex-nowrap' : undefined,   /* one line on a phone, as Datasets' head */
           /* a source group (Group by: Source) has no details of its own: its name folds the group, as the chevron (user, 2026-12-09: «чому не клікабельний?») */
           onNameClick: p.onConnection ? function () { p.onConnection(name); } : function () { setOpen(!open); },
           count: rows.length, countLabel: rows.length === 1 ? '1 metric' : rows.length + ' metrics',
           actions: p.readOnly ? undefined : h(IK.Locked, { feature: 'metrics', surface: 'modal', marker: 'none' }, h(IK.MxAddMenu, { menu: p.addMenu, onLibrary: p.onAddFor, onCatalog: p.onCatalogFor, onCustom: p.onCustomFor },
             /* flush end: the label's last letter on the Actions column's end edge (user, 2026-12-08: «бракує вирівнювання по тексту») */
             /* tertiary, as Create Dataset in the same place (user, 2026-12-09: «зроби такі кнопки тертіарі») */
-            h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', flush: 'end', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }), 'Add Metric'))) })));
+            /* on a phone the + alone in the corner, as the approved Metrics' group head (user, 2026-12-11) */
+            small ? h(D.IconButton, { variant: 'secondary', size: 'xs', type: 'button', 'aria-label': 'Add Metric', tooltip: true }, h(IK.Icon, { name: 'plus', size: 12 }))
+              : h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', flush: 'end', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }), 'Add Metric'))) })));
     /* the column heads under each group's band, inside its card (user, 2026-12-08: «де в тебе дівся хедер», as the
        mockup's MyMetrics) — the old no-thead rule was about ONE header floating above separate cards; here each card
        carries its own, as the Connections table's (Actions included) */
@@ -497,7 +500,7 @@
             return statusOf(r, m.name) ? statusCell(r)
               : h(IK.DsLoadPill, { state: loadingOf(r) ? (d0 && d0.status === 'queued' ? 'queued' : 'loading') : null, text: lastOf });
           })()),
-          p.readOnly ? null : h(D.TableActionsCell, { onClick: stop }, h(D.RowMenuButton, { reveal: false, 'aria-label': 'More actions for ' + m.name },
+          p.readOnly ? null : h(D.TableActionsCell, { reveal: !small /* a phone: ⋮ at rest, nothing to hover with */, onClick: stop }, h(D.RowMenuButton, { reveal: false, 'aria-label': 'More actions for ' + m.name },
             fixOf(m, r),
             /* grouped, a separator between the groups (user, 2026-12-09: «якщо в меню більше 3 елементів підряд, то їх треба
                розділяти»): change it · keep it · take it away */

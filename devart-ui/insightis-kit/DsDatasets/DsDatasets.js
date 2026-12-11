@@ -208,7 +208,12 @@
      Create Connection is; a connection whose check failed cannot be read, so it waits, with why in its tooltip */
   /* in a group head it is xs as My metrics' Add Metric there — the head is the button's height, no pulled margin (user,
      2026-12-08: «від'ємні відступи — це теж оверрайди») */
-  function addDatasetBtn(c, onAdd, cls, inHead) {
+  function addDatasetBtn(c, onAdd, cls, inHead, phone) {
+    /* on a phone the head keeps one line: the + alone, as the approved Metrics' group head (MxMetricsTable AddMetric:
+       secondary xs IconButton) — the name truncates before it (user, 2026-12-11: «взяти їх принцип з кнопкою в правому куті») */
+    if (inHead && phone) return h(IK.Locked, { feature: 'connections', surface: 'modal', marker: 'none' },
+      h(D.IconButton, { variant: 'secondary', size: 'xs', type: 'button', 'aria-label': c.status === 'error' ? 'Create Dataset — reauthorize the connection first' : 'Create Dataset', tooltip: true,
+        disabled: c.status === 'error', onClick: function (e) { stop(e); onAdd(c.name, c.label || c.name); } }, h(IK.Icon, { name: 'plus', size: 12 })));
     /* in a group head: the tertiary xs button with its +, flush end (user, 2026-12-09: «зроби такі кнопки тертіарі»), as My metrics' Add Metric in the same place (user, 2026-12-09:
        «чому додати метрику секондарі кнопка а додати сет тертіарі хоча і то і то стоїть в одному місці»); under the rows: the
        quiet primaryTertiary, flush with the names */
@@ -339,11 +344,12 @@
         h(D.TableGroupTitle, { name: c.label && c.label !== c.name ? c.name + ' · ' + c.label : name,   /* Source · Connection, as Metrics' groups (user, 2026-12-09) */
           toggle: list.length ? h(IK.DsDatasetToggle, { open: open, name: name, onToggle: function () { setOpen(!open); } }) : undefined,
           icon: h(IK.ConnectorMark, { connector: c.name, size: 'xs' }),
+          className: phone ? 'flex-nowrap' : undefined,   /* one line on a phone: the name truncates, the + stays in the corner */
           onNameClick: p.onConnection && !shared && !c.removed ? function () { p.onConnection(c); } : undefined,
           count: list.length || undefined, countLabel: list.length === 1 ? '1 dataset' : list.length + ' datasets',
           actions: h(R.Fragment, null,
             shared ? h('span', { className: 'text-xs text-ink-secondary' }, 'Shared by ' + ((c.shared && c.shared.by) || c.by)) : null,
-            canAdd ? addDatasetBtn(c, p.onAdd, null, !shared && !c.removed && p.menu ? true : 'end') : null,
+            canAdd ? addDatasetBtn(c, p.onAdd, null, !shared && !c.removed && p.menu ? true : 'end', phone) : null,
             !shared && !c.removed && p.menu ? p.menu(c) : null) })));
     /* what is wrong with the connection, said once under its head (connNotice — the rows layout's too); a shared one's
        check is its owner's to fix */

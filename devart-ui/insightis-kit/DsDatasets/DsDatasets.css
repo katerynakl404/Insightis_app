@@ -9,10 +9,25 @@
    ⋮ or Delete), the name takes what is left; on a phone the dataset, its last load and ⋮ only — Created, Rows and
    Metrics fold away; Created holds the widest kind badge ("Manual", 54px) and the cell's 16px sides */
 .ik-dsd-c-name { width: auto; } .ik-dsd-c-made { width: 6rem; } .ik-dsd-c-cols { width: 12%; } .ik-dsd-c-met { width: 16%; } .ik-dsd-c-last { width: 10.5rem; } .ik-dsd-c-act { width: 5.5rem; }
+/* below lg Created folds away (the details panel has it) and Metrics holds its widest button ("+ Create Metric") whole
+   (user, 2026-12-11: «респонсив на нових датасетах поганий») */
+@media (max-width: 1023.98px) {
+  .ik-dsd-c-made { visibility: collapse; width: 0; }
+  .ik-dsd-c-met { width: 9.5rem; }
+  .ik-dsd-card tr > :nth-child(2):not(:last-child) { visibility: hidden; overflow: hidden; padding-inline: 0; }
+}
+/* where ⋮ is at rest (no hover, below md): its column is the ⋮ alone, 8px after ↻ as the pill and ↻ are — not two cells'
+   16px sides (user, 2026-12-11: «для чого такий великий спейс між кебаб-меню і реконектом») */
+@media (max-width: 767.98px) {
+  .ik-dsd-c-act { width: 2.5rem; }
+  .ik-dsd-card tr > :nth-child(5):not(:last-child) { padding-inline-end: 0; }
+  .ik-dsd-card tr > :nth-child(6) { padding-inline-start: .5rem; }
+}
+/* a phone: the dataset, its last load and ⋮ only — Rows and Metrics fold away too; Last load holds its widest pill and ↻
+   whole ("11 hours ago" 129px + the cell's 16px start) — never a cut "2 h…" (user, 2026-12-11: «last row точно не мало так з'їдати») */
 @media (max-width: 639px) {
   .ik-dsd-c-opt { visibility: collapse; width: 0; }
-  .ik-dsd-c-act { width: 3.5rem; }
-  .ik-dsd-c-last { width: 7rem; }   /* a time ("32 min ago") and its mark — the name keeps the rest */
+  .ik-dsd-c-last { width: 9.25rem; }
   .ik-dsd-card tr > :nth-child(2):not(:last-child), .ik-dsd-card tr > :nth-child(3):not(:last-child), .ik-dsd-card tr > :nth-child(4):not(:last-child) { visibility: hidden; overflow: hidden; padding-inline: 0; }
 }
 /* the datasets inside a connection's card (a phone): under a divider, each line a tap target */

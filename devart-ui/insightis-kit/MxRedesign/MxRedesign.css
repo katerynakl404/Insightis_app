@@ -34,7 +34,9 @@
 }
 
 /* Status (verified or not) sized by its badge; the mark by the name only where the column folds away (a phone) */
-.ik-mxr-c-ver { width: 8.5rem; }
+/* min-width, not width: the phone rule above folds the column to 0, and a later width here won (Chrome then took the hidden
+   136px off the table — My metrics half wide on a phone, user 2026-12-11) */
+@media (min-width: 640px) { .ik-mxr-c-ver { width: 8.5rem; } }
 @media (min-width: 640px) { .ik-mxr-vmark { display: none; } }
 /* the trend-led check's four figures (Start · Now · Lowest · Highest): one row, hairlines between, two by two on a phone */
 .ik-mxr-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid hsl(var(--stroke-border)); border-radius: .5rem; background: hsl(var(--surface-card)); }   /* the card surface, standing alone over the page (user, 2026-12-10: «фон зникає дивно виглядає») */
