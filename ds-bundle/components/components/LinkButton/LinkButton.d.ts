@@ -9,6 +9,9 @@ export interface LinkButtonProps {
   disabled?: boolean;
   leftSlot?: React.ReactNode;
   rightSlot?: React.ReactNode;
+  /** Shown on hover and focus; `true` shows the `aria-label`. A disabled link with a tooltip is rendered `aria-disabled`, so  */
+  tooltip?: React.ReactNode;
+  tooltipSide?: "top" | "right" | "bottom" | "left";
   ref?: React.Ref;
   style?: CSSProperties;
   className?: string;

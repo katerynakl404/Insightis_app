@@ -1,6 +1,6 @@
 StatusView from @devart/ui-react. Use via `window.DevartUI.StatusView` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `StatusView.html`): StatusView, Neutral, Error State, Error State Custom Retry, Info, Success, Sizes, Tones, Empty State, With Custom Icon, With Action, Part Sizes.
+Variants (see `StatusView.html`): StatusView, Neutral, Error State, Error State Custom Retry, Info, Success, Sizes, Tones, Empty State, With Custom Icon, With Action, Part Sizes, Illustrations.
 
 ## Props
 
@@ -159,4 +159,10 @@ export const ErrorState: Story = {
 
 ```jsx
 /* Part Sizes */ compose(S2, "PartSizes")
+```
+
+### Illustrations
+
+```jsx
+/* Illustrations */ compose(S2, "Illustrations")
 ```

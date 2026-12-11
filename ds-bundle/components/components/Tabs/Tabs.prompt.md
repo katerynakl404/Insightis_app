@@ -1,6 +1,6 @@
 Tabs from @devart/ui-react. Use via `window.DevartUI.Tabs` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Tabs.html`): Tabs, Default, With Icons, With Disabled Tab, Small.
+Variants (see `Tabs.html`): Tabs, Default, With Icons, With Disabled Tab, Small, With Counts, Count With A Label.
 
 ## Props
 
@@ -155,4 +155,16 @@ export const WithIcons: Story = {
 
 ```jsx
 /* Small */ compose(S2, "Small")
+```
+
+### WithCounts
+
+```jsx
+/* With Counts */ compose(S2, "WithCounts")
+```
+
+### CountWithALabel
+
+```jsx
+/* Count With A Label */ compose(S2, "CountWithALabel")
 ```

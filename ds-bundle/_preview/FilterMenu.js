@@ -78,6 +78,56 @@ var __dsPreview = (() => {
     }
   });
 
+  // sb-stub:storybook/preview-api
+  var require_preview_api = __commonJS({
+    "sb-stub:storybook/preview-api"(exports, module) {
+      init_define_import_meta_env();
+      var noopChannel = { on() {
+      }, off() {
+      }, once() {
+      }, emit() {
+      }, removeListener() {
+      } };
+      var addons = { register() {
+      }, add() {
+      }, getChannel() {
+        return noopChannel;
+      }, setConfig() {
+      }, getConfig() {
+        return {};
+      } };
+      var R = function() {
+        return window.React || {};
+      };
+      module.exports = { addons, types: {}, useGlobals() {
+        return [{}, function() {
+        }];
+      }, useArgs() {
+        return [{}, function() {
+        }, function() {
+        }];
+      }, useParameter() {
+      }, useStorybookApi() {
+        return {};
+      }, useState() {
+        return R().useState.apply(null, arguments);
+      }, useCallback() {
+        return R().useCallback.apply(null, arguments);
+      }, useRef() {
+        return R().useRef.apply(null, arguments);
+      }, useMemo() {
+        return R().useMemo.apply(null, arguments);
+      }, useEffect() {
+        return R().useEffect.apply(null, arguments);
+      }, useReducer() {
+        return R().useReducer.apply(null, arguments);
+      }, useChannel() {
+        return function() {
+        };
+      } };
+    }
+  });
+
   // sb-stub:storybook/test
   var require_test = __commonJS({
     "sb-stub:storybook/test"(exports, module) {
@@ -125,6 +175,10 @@ var __dsPreview = (() => {
     Chosen: () => Chosen2,
     Default: () => Default2,
     Interactive: () => Interactive2,
+    Multiple: () => Multiple2,
+    MultipleSearchable: () => MultipleSearchable2,
+    Searchable: () => Searchable2,
+    SearchableTree: () => SearchableTree2,
     Tree: () => Tree2,
     TreeOpen: () => TreeOpen2
   });
@@ -137,12 +191,17 @@ var __dsPreview = (() => {
     Chosen: () => Chosen,
     Default: () => Default,
     Interactive: () => Interactive,
+    Multiple: () => Multiple,
+    MultipleSearchable: () => MultipleSearchable,
+    Searchable: () => Searchable,
+    SearchableTree: () => SearchableTree,
     Tree: () => Tree,
     TreeOpen: () => TreeOpen,
     default: () => FilterMenu_stories_default
   });
   init_define_import_meta_env();
   var import_react = __toESM(require_react_shim());
+  var import_preview_api = __toESM(require_preview_api());
   var import_test = __toESM(require_test());
 
   // ds-shim:ds:ConnectorLogo
@@ -184,7 +243,12 @@ var __dsPreview = (() => {
         { value: "c:campaign-tasks", label: "Campaign tasks", count: 2 }
       ]
     },
-    { value: "g:github", label: "GitHub", count: 5, icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_ConnectorLogo_exports.ConnectorLogo, { connector: "github", size: "xs" }) },
+    {
+      value: "g:github",
+      label: "GitHub",
+      count: 5,
+      icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_ConnectorLogo_exports.ConnectorLogo, { connector: "github", size: "xs" })
+    },
     {
       value: "g:salesforce",
       label: "Salesforce",
@@ -205,16 +269,125 @@ var __dsPreview = (() => {
   var Default = {};
   var Chosen = { args: { value: "custom" } };
   var Tree = { args: { label: "Provider", options: PROVIDERS } };
-  var TreeOpen = { args: { label: "Provider", options: PROVIDERS, defaultOpen: true }, parameters: { layout: "padded" } };
+  var TreeOpen = {
+    args: { label: "Provider", options: PROVIDERS, defaultOpen: true },
+    parameters: { layout: "padded" }
+  };
   var Interactive = {
     render: () => {
       const [type, setType] = (0, import_react.useState)("all");
       const [prov, setProv] = (0, import_react.useState)("c:main-crm");
       return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex flex-wrap items-center gap-2", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_FilterMenu_exports.FilterMenu, { label: "Type", value: type, options: TYPES, onValueChange: setType }),
-        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_FilterMenu_exports.FilterMenu, { label: "Provider", value: prov, options: PROVIDERS, onValueChange: setProv })
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+          ds_FilterMenu_exports.FilterMenu,
+          {
+            label: "Type",
+            value: type,
+            options: TYPES,
+            onValueChange: setType
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+          ds_FilterMenu_exports.FilterMenu,
+          {
+            label: "Provider",
+            value: prov,
+            options: PROVIDERS,
+            onValueChange: setProv
+          }
+        )
       ] });
     }
+  };
+  var CATEGORIES = [
+    { value: "all", label: "All", count: 312 },
+    ...[
+      ["Finance", 24],
+      ["Marketing", 31],
+      ["Sales", 42],
+      ["Support", 18],
+      ["Product", 27],
+      ["Operations", 15],
+      ["HR", 9],
+      ["Legal", 4],
+      ["Engineering", 22],
+      ["Customer success", 13],
+      ["Procurement", 6],
+      ["Supply chain", 11],
+      ["Logistics", 8],
+      ["Inventory", 7],
+      ["Revenue", 19],
+      ["Billing", 5],
+      ["Subscriptions", 10],
+      ["Retention", 6],
+      ["Growth", 12],
+      ["Partnerships", 3],
+      ["Security", 4],
+      ["Compliance", 3],
+      ["Data quality", 5],
+      ["Web analytics", 9]
+    ].map(([label, count]) => ({
+      value: String(label).toLowerCase().replace(/ /g, "-"),
+      label: String(label),
+      count: Number(count)
+    }))
+  ];
+  var Searchable = {
+    args: {
+      label: "Category",
+      options: CATEGORIES,
+      searchable: true,
+      searchPlaceholder: "Search categories…",
+      defaultOpen: true
+    }
+  };
+  var SearchableTree = {
+    args: {
+      label: "Provider",
+      options: PROVIDERS,
+      searchable: true,
+      searchPlaceholder: "Search providers…",
+      defaultOpen: true
+    }
+  };
+  var MultipleRender = (args) => {
+    const [, updateArgs] = (0, import_preview_api.useArgs)();
+    return args.multiple ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+      ds_FilterMenu_exports.FilterMenu,
+      {
+        ...args,
+        onValuesChange: (values) => {
+          args.onValuesChange(values);
+          updateArgs({ values });
+        }
+      }
+    ) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_FilterMenu_exports.FilterMenu, { ...args });
+  };
+  var Multiple = {
+    args: {
+      label: "Type",
+      options: TYPES,
+      multiple: true,
+      values: ["builtin"],
+      onValuesChange: (0, import_test.fn)(),
+      defaultOpen: true
+    },
+    argTypes: { onValuesChange: { control: false } },
+    render: MultipleRender
+  };
+  var MultipleSearchable = {
+    args: {
+      label: "Category",
+      options: CATEGORIES,
+      multiple: true,
+      values: ["finance", "sales"],
+      onValuesChange: (0, import_test.fn)(),
+      searchable: true,
+      searchPlaceholder: "Search categories…",
+      defaultOpen: true
+    },
+    argTypes: { onValuesChange: { control: false } },
+    render: MultipleRender
   };
 
   // .design-sync/.cache/previews/FilterMenu.tsx
@@ -273,6 +446,22 @@ var __dsPreview = (() => {
   var Interactive2 = (
     /* Interactive */
     compose(FilterMenu_stories_exports, "Interactive")
+  );
+  var Searchable2 = (
+    /* Searchable */
+    compose(FilterMenu_stories_exports, "Searchable")
+  );
+  var SearchableTree2 = (
+    /* Searchable Tree */
+    compose(FilterMenu_stories_exports, "SearchableTree")
+  );
+  var Multiple2 = (
+    /* Multiple */
+    compose(FilterMenu_stories_exports, "Multiple")
+  );
+  var MultipleSearchable2 = (
+    /* Multiple Searchable */
+    compose(FilterMenu_stories_exports, "MultipleSearchable")
   );
   return __toCommonJS(FilterMenu_exports);
 })();

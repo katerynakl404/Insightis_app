@@ -1,6 +1,6 @@
 Select from @devart/ui-react. Use via `window.DevartUI.Select` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Select.html`): Default, With Value, Clearable, Clear On Click, Unknown Value, Required, In A Form, Empty Id Option, Long List, Sizes, Error State, Disabled.
+Variants (see `Select.html`): Default, With Value, Clearable, Clear On Click, Unknown Value, Required, In A Form, Empty Id Option, Long List, Sizes, Error State, Disabled, With Label Hint, With Action Option.
 
 ## Props
 
@@ -15,6 +15,8 @@ interface SelectProps {
   /** Submits the chosen `id` with a form. */
   name?: string;
   label?: React.ReactNode;
+  /** The ⓘ after the label and its asterisk. A string becomes the library's own mark with that string as its tooltip; a node  */
+  labelHint?: React.ReactNode;
   "aria-label"?: string;
   placeholder?: string;
   /** Asterisk on the label; the value can't be cleared, even with `clearable`. */
@@ -171,4 +173,16 @@ export const Clearable: Story = {
 
 ```jsx
 /* Disabled */ compose(S, "Disabled")
+```
+
+### WithLabelHint
+
+```jsx
+/* With Label Hint */ compose(S, "WithLabelHint")
+```
+
+### WithActionOption
+
+```jsx
+/* With Action Option */ compose(S, "WithActionOption")
 ```

@@ -3717,14 +3717,14 @@ var __dsPreview = (() => {
     "focus-visible:ring-offset-surface-card",
     "focus-visible:ring-focus-ring-brand"
   );
-  var secondaryDisabled = cn(
+  var borderedDisabled = cn(
     "disabled:border-btn-secondary-border disabled:bg-transparent disabled:text-ink-body disabled:opacity-disabled",
     "disabled:hover:border-btn-secondary-border disabled:hover:bg-transparent",
     "aria-disabled:border-btn-secondary-border aria-disabled:bg-transparent aria-disabled:text-ink-body aria-disabled:opacity-disabled",
     "aria-disabled:hover:border-btn-secondary-border aria-disabled:hover:bg-transparent",
     "aria-disabled:pressed:border-btn-secondary-border aria-disabled:pressed:bg-transparent"
   );
-  var ghostDisabled = cn(
+  var borderlessDisabled = cn(
     "disabled:bg-transparent disabled:text-ink-body disabled:opacity-disabled",
     "disabled:hover:bg-transparent disabled:hover:text-ink-body",
     "aria-disabled:bg-transparent aria-disabled:text-ink-body aria-disabled:opacity-disabled",

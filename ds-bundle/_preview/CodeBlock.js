@@ -130,6 +130,7 @@ var __dsPreview = (() => {
     LineNumbers: () => LineNumbers2,
     LongLine: () => LongLine2,
     LongLineDark: () => LongLineDark2,
+    MaskedSecret: () => MaskedSecret2,
     MaxHeight: () => MaxHeight2,
     NotCopyable: () => NotCopyable2,
     WithHeader: () => WithHeader2,
@@ -149,6 +150,7 @@ var __dsPreview = (() => {
     LineNumbers: () => LineNumbers,
     LongLine: () => LongLine,
     LongLineDark: () => LongLineDark,
+    MaskedSecret: () => MaskedSecret,
     MaxHeight: () => MaxHeight,
     NotCopyable: () => NotCopyable,
     WithHeader: () => WithHeader,
@@ -392,6 +394,13 @@ FileNotFoundError: [Errno 2] No such file or directory: 'sales.csv' — the work
   var Inline = {
     args: { code: "db2 get instance", size: "sm" }
   };
+  var MaskedSecret = {
+    args: {
+      code: "dvk_••••••••••••86",
+      copyValue: "dvk_7f3a91c42e5d8b06",
+      size: "sm"
+    }
+  };
   var NotCopyable = {
     args: { copyable: false, code: "SELECT 1;", size: "sm" }
   };
@@ -550,6 +559,10 @@ FileNotFoundError: [Errno 2] No such file or directory: 'sales.csv' — the work
   var Inline2 = (
     /* Inline */
     compose(CodeBlock_stories_exports, "Inline")
+  );
+  var MaskedSecret2 = (
+    /* Masked Secret */
+    compose(CodeBlock_stories_exports, "MaskedSecret")
   );
   var NotCopyable2 = (
     /* Not Copyable */

@@ -1,6 +1,6 @@
 Checkbox from @devart/ui-react. Use via `window.DevartUI.Checkbox` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Checkbox.html`): Checkbox, With Label, States, Disabled With Tooltip, Without Label.
+Variants (see `Checkbox.html`): Checkbox, With Label, States, Disabled With Tooltip, Without Label, Group, Group Horizontal.
 
 ## Props
 
@@ -131,4 +131,16 @@ export const States: Story = {
 
 ```jsx
 /* Without Label */ compose(S2, "WithoutLabel")
+```
+
+### Group
+
+```jsx
+/* Group */ compose(S2, "Group")
+```
+
+### GroupHorizontal
+
+```jsx
+/* Group Horizontal */ compose(S2, "GroupHorizontal")
 ```

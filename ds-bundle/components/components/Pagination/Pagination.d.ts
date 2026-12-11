@@ -18,6 +18,8 @@ export interface PaginationProps {
   totalItems?: number;
   /** Items per page — with `totalItems`, the range readout. **Draft. */
   pageSize?: number;
+  /** Draw nothing while there is only one page. **Draft.** The guard every caller wrote itself, in as many spellings as there */
+  hideOnSinglePage?: boolean;
   onPageChange: (page: number) => void;
   /** Accessible labels for the navigation buttons, overriding their defaults. */
   labels?: { first?: string; previous?: string; next?: string; last?: string; };

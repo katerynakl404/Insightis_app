@@ -345,7 +345,7 @@ var __dsPreview = (() => {
       await (0, import_test.expect)(
         canvas.queryByRole("button", { name: "Exit Selection" })
       ).not.toBeInTheDocument();
-      await userEvent.click(canvas.getByRole("button", { name: "Select All" }));
+      await userEvent.click(canvas.getByRole("button", { name: "Select all" }));
       await (0, import_test.expect)(args.onSelectAll).toHaveBeenCalledOnce();
       await (0, import_test.expect)(args.onClearSelection).not.toHaveBeenCalled();
     }
@@ -356,7 +356,7 @@ var __dsPreview = (() => {
       await (0, import_test.expect)(canvas.getByText("3 selected")).toBeVisible();
       await (0, import_test.expect)(canvas.queryByText("24 files")).not.toBeInTheDocument();
       await (0, import_test.expect)(
-        canvas.getByRole("button", { name: "Select All" })
+        canvas.getByRole("button", { name: "Select all" })
       ).toBeEnabled();
       await userEvent.click(
         canvas.getByRole("button", { name: "Exit Selection" })
@@ -370,9 +370,9 @@ var __dsPreview = (() => {
     play: async ({ args, canvas, userEvent }) => {
       await (0, import_test.expect)(canvas.getByText("24 selected")).toBeVisible();
       await (0, import_test.expect)(
-        canvas.queryByRole("button", { name: "Select All" })
+        canvas.queryByRole("button", { name: "Select all" })
       ).not.toBeInTheDocument();
-      await userEvent.click(canvas.getByRole("button", { name: "Deselect All" }));
+      await userEvent.click(canvas.getByRole("button", { name: "Deselect all" }));
       await (0, import_test.expect)(args.onClearSelection).toHaveBeenCalledOnce();
       await (0, import_test.expect)(args.onSelectAll).not.toHaveBeenCalled();
     }
@@ -382,7 +382,7 @@ var __dsPreview = (() => {
     play: async ({ canvas }) => {
       await (0, import_test.expect)(canvas.getByText("0 files")).toBeVisible();
       await (0, import_test.expect)(
-        canvas.getByRole("button", { name: "Select All" })
+        canvas.getByRole("button", { name: "Select all" })
       ).toBeDisabled();
     }
   };

@@ -1,6 +1,6 @@
 TextArea from @devart/ui-react. Use via `window.DevartUI.TextArea` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `TextArea.html`): TextArea, Default, With Label, With Value, Error State, With Count, Count Near Limit, Count Over Soft Limit, Count Without Limit, Disabled, Sizes.
+Variants (see `TextArea.html`): TextArea, Default, With Label, With Value, Error State, With Count, Count Near Limit, Count Over Soft Limit, Count Without Limit, Disabled, Sizes, With Label Hint.
 
 ## Props
 
@@ -9,6 +9,8 @@ interface TextAreaProps {
   maxRowsBeforeScroll?: number;
   ref?: React.Ref;
   label?: React.ReactNode;
+  /** The ⓘ after the label and its asterisk. A string becomes the library's own mark with that string as its tooltip; a node  */
+  labelHint?: React.ReactNode;
   isInvalid?: boolean;
   errorText?: string;
   showCount?: boolean;
@@ -182,4 +184,10 @@ export const WithLabel: Story = {
 
 ```jsx
 /* Sizes */ compose(S2, "Sizes")
+```
+
+### WithLabelHint
+
+```jsx
+/* With Label Hint */ compose(S2, "WithLabelHint")
 ```

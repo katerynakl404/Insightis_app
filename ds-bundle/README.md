@@ -340,7 +340,7 @@ Library components carry the design language; the agent's own glue (`flex`,
 # DevartUI (@devart/ui-react@1.0.0)
 
 This design system is the published @devart/ui-react React library, bundled as a single
-browser global. All 92 components are the real upstream code.
+browser global. All 99 components are the real upstream code.
 
 ## Where things are
 
@@ -377,7 +377,7 @@ Wrap the tree in the provider — most components read theme/i18n from context:
 
 ## Tokens
 
-379 CSS custom properties from @devart/ui-react. Names are
+381 CSS custom properties from @devart/ui-react. Names are
 preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (this DS ships one compiled stylesheet rather than separate token files).
 
 - **color** (52): `--surface-card`, `--surface-card2`, `--surface-chips`, …
@@ -385,7 +385,7 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - **typography** (33): `--font-sans`, `--font-size-xxs`, `--font-size-xs`, …
 - **radius** (7): `--radius-sm`, `--radius`, `--radius-md`, …
 - **shadow** (19): `--shadow-thumb`, `--shadow-thumb-hover`, `--shadow-modal`, …
-- **other** (265): `--modal-max-h`, `--modal-w-sm`, `--modal-w-md`, …
+- **other** (267): `--modal-max-h`, `--modal-w-sm`, `--modal-w-md`, …
 
 ## Components
 
@@ -407,6 +407,8 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - `Collapsible` — The root container that manages the open/closed state.
 - `ConfirmationDialog` — A two-button confirmation over Modal. The dialog stays open while
 - `ConnectorLogo` — The brand mark for a data-source connector, at one of four tile sizes.
+- `CopyButton`
+- `CountDisclosure`
 - `Counter`
 - `DropdownMenu` — The root component that manages the open/closed state of the dropdown.
 - `HighlightText`
@@ -416,6 +418,7 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - `InputGroup` — A composite container that wraps an input and associated addons (icons, text, buttons)
 - `LinkButton` — A text link.
 - `ListPageLayout`
+- `ListSkeleton`
 - `Modal`
 - `PageHeader` — The title row every screen starts with: an optional back control, the page
 - `Pagination`
@@ -423,10 +426,11 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - `ProgressBar`
 - `PromoCard`
 - `RadioButton`
+- `RequiredMark` — The red asterisk after a required field's label hidden from screen readers, which hear required on the control.
 - `ResizableMainSideLayout` — A two-pane layout whose right pane collapses to nothing and expands on
 - `ResizablePanelGroup` — Horizontal or vertical group of resizable panels.
 - `ScrollShadow` — A scrollable container component that automatically displays fade-in/fade-out shadows
-- `SearchInput` — Search field: an InputGroup with a leading search icon and a trailing clear
+- `SearchInput`
 - `SegmentedControl`
 - `SelectableListCard` — A list item that reveals a checkbox once the list enters selection mode.
 - `Separator`
@@ -435,9 +439,12 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - `SingleDatePicker` — A complete single date picker with calendar, text input, and confirm button.
 - `Skeleton`
 - `Spinner`
+- `SplitPane`
+- `StatusLine`
 - `StatusMark`
 - `StatusView`
 - `Stepper` — Headless stepper that renders the current step's render function,
+- `StepperIndicator`
 - `StepProgress`
 - `StepSlider` — Slider constrained to a short list of named stops, drawn as dots on the
 - `Switch` — A switch with an optional label and description beside it.
@@ -456,11 +463,11 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 ### compositions
 - `AlertStack` — Several notices as one group. Folded, it is a deck: the first notice on top, the
 - `Annotation` — One label inside an AnnotationGroup. Renders nothing by itself.
-- `CodeBlock`
+- `CodeBlock` — A block of code with the one control it always needs.
 - `CtaBanner` — A Banner with a single call-to-action button in its action slot. On the
 - `File`
 - `FilterChips` — A single-select filter strip: one scrolling row on narrow screens, wrapping
-- `FilterMenu`
+- `FilterMenu` — A filter as a pill  Type: All , Provider: Main CRM    and its menu:
 - `GuideCard`
 - `IconCard` — A square icon + caption card with an action revealed on hover. The card
 - `InlineRename` — A title that turns into a field where it stands  rename in a list row, a

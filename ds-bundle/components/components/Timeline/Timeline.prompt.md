@@ -1,6 +1,6 @@
 Timeline from @devart/ui-react. Use via `window.DevartUI.Timeline` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Timeline.html`): Default, Step Statuses, Controlled, With Step Icons, Standalone Step.
+Variants (see `Timeline.html`): Default, Step Statuses, Controlled, With Step Icons, Standalone Step, Step Markers.
 
 ## Props
 
@@ -113,4 +113,10 @@ export const Controlled: Story = {
 
 ```jsx
 /* Standalone Step */ compose(S, "StandaloneStep")
+```
+
+### StepMarkers
+
+```jsx
+/* Step Markers */ compose(S, "StepMarkers")
 ```

@@ -1,6 +1,6 @@
 DropdownMenu from @devart/ui-react. Use via `window.DevartUI.DropdownMenu` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `DropdownMenu.html`): DropdownMenu, Default, Initially Open, With Selection Items, Item States, External Links, Segmented Item, Focus Return, Non Modal Outside Click.
+Variants (see `DropdownMenu.html`): DropdownMenu, Default, Initially Open, With Selection Items, Item States, External Links, Segmented Item, Focus Return, Non Modal Outside Click, Rows.
 
 ## Props
 
@@ -177,4 +177,10 @@ export const InitiallyOpen: Story = {
 
 ```jsx
 /* Non Modal Outside Click */ compose(S2, "NonModalOutsideClick")
+```
+
+### Rows
+
+```jsx
+/* Rows */ compose(S2, "Rows")
 ```

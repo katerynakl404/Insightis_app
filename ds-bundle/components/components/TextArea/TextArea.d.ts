@@ -8,6 +8,8 @@ export interface TextAreaProps {
   maxRowsBeforeScroll?: number;
   ref?: React.Ref;
   label?: React.ReactNode;
+  /** The ⓘ after the label and its asterisk. A string becomes the library's own mark with that string as its tooltip; a node  */
+  labelHint?: React.ReactNode;
   isInvalid?: boolean;
   errorText?: string;
   showCount?: boolean;

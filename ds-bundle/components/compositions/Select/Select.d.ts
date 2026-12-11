@@ -14,6 +14,8 @@ export interface SelectProps<T extends SelectOptionBase = SelectOption> {
   /** Submits the chosen `id` with a form. */
   name?: string;
   label?: React.ReactNode;
+  /** The ⓘ after the label and its asterisk. A string becomes the library's own mark with that string as its tooltip; a node  */
+  labelHint?: React.ReactNode;
   "aria-label"?: string;
   placeholder?: string;
   /** Asterisk on the label; the value can't be cleared, even with `clearable`. */

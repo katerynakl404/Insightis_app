@@ -129,6 +129,7 @@ var __dsPreview = (() => {
     InteractiveStates: () => InteractiveStates2,
     Loading: () => Loading2,
     NameOnly: () => NameOnly2,
+    SkeletonPlaceholder: () => SkeletonPlaceholder2,
     Uploading: () => Uploading2,
     Variants: () => Variants2
   });
@@ -145,6 +146,7 @@ var __dsPreview = (() => {
     InteractiveStates: () => InteractiveStates,
     Loading: () => Loading,
     NameOnly: () => NameOnly,
+    SkeletonPlaceholder: () => SkeletonPlaceholder,
     Uploading: () => Uploading,
     Variants: () => Variants,
     default: () => File_stories_default
@@ -377,6 +379,14 @@ var __dsPreview = (() => {
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_File_exports.File, { ...args, variant: "tertiary", name: "tertiary.pdf", onClick: (0, import_test.fn)() })
     ] })
   };
+  var SkeletonPlaceholder = {
+    render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex w-72 flex-col gap-2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_File_exports.FileSkeleton, { showLeading: true, showMetadataLine: true, showTrailing: true }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_File_exports.FileSkeleton, { showLeading: true, showMetadataLine: true }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_File_exports.FileSkeleton, { showLeading: true }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_File_exports.FileSkeleton, {})
+    ] })
+  };
 
   // .design-sync/.cache/previews/File.tsx
   function compose(S, key) {
@@ -450,6 +460,10 @@ var __dsPreview = (() => {
   var Variants2 = (
     /* Variants */
     compose(File_stories_exports, "Variants")
+  );
+  var SkeletonPlaceholder2 = (
+    /* Skeleton Placeholder */
+    compose(File_stories_exports, "SkeletonPlaceholder")
   );
   return __toCommonJS(File_exports);
 })();

@@ -92,6 +92,7 @@ var __dsPreview = (() => {
     Controlled: () => Controlled2,
     Default: () => Default2,
     StandaloneStep: () => StandaloneStep2,
+    StepMarkers: () => StepMarkers2,
     StepStatuses: () => StepStatuses2,
     WithStepIcons: () => WithStepIcons2
   });
@@ -104,6 +105,7 @@ var __dsPreview = (() => {
     Controlled: () => Controlled,
     Default: () => Default,
     StandaloneStep: () => StandaloneStep,
+    StepMarkers: () => StepMarkers,
     StepStatuses: () => StepStatuses,
     WithStepIcons: () => WithStepIcons,
     default: () => Timeline_stories_default
@@ -355,6 +357,12 @@ var __dsPreview = (() => {
       }
     )
   };
+  var StepMarkers = {
+    render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flex items-center gap-6", children: ["pending", "active", "success", "error"].map((status) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex flex-col items-center gap-2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Timeline_exports.TimelineStepMarker, { status }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "text-ink-secondary text-xs", children: status })
+    ] }, status)) })
+  };
 
   // .design-sync/.cache/previews/Timeline.tsx
   function compose(S, key) {
@@ -412,6 +420,10 @@ var __dsPreview = (() => {
   var StandaloneStep2 = (
     /* Standalone Step */
     compose(Timeline_stories_exports, "StandaloneStep")
+  );
+  var StepMarkers2 = (
+    /* Step Markers */
+    compose(Timeline_stories_exports, "StepMarkers")
   );
   return __toCommonJS(Timeline_exports);
 })();

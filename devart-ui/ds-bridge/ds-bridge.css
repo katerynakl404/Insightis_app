@@ -1,51 +1,3 @@
-/* ds-bridge (TEMPORARY) — the two classes CountDisclosure carries in дизайн DevartUI that the vendored bundle does
-   not compile: the start pulled back by the button's own padding (-ms-2), so the label stands on the column
-   header's text edge; and inside a table cell the label truncating at the cell's width plus that pull.
-   ships-when-js: [td_&]:max-w-[calc(100%+0.5rem)] */
-.ik-bridge-count { margin-inline-start: -.5rem; }
-td .ik-bridge-count { max-width: calc(100% + .5rem); }
-
-/* ds-bridge (TEMPORARY) — Counter is a circle at one digit and widens sideways from there in
-   дизайн DevartUI (§213, owner's call 2026-12-07). The vendored bundle still carries the old
-   recipe: a fixed 1:1 box at any value, so one digit reads right and the content runs out of the
-   box from three digits up. The utility classes themselves ARE in the vendored CSS — what is old
-   here is the compiled JS — so this only has to unpin the width and put the sides back, and it
-   needs no change at the call sites.
-   Why these selectors and not a class of our own: Counter carries no data-slot, and
-   rounded-full + tabular-nums + the size step is the component and nothing else in the bundle.
-   Specificity (0,3,0) beats the single .size-5, so load order does not matter either.
-   ships-when-js: h-5 min-w-5 px-1.5 (md) and h-4 min-w-4 px-1 (sm), in place of size-5 / size-4 */
-.rounded-full.tabular-nums.size-5 {
-  width: auto;
-  min-width: 1.25rem;
-  padding-inline: .375rem;
-}
-.rounded-full.tabular-nums.size-4 {
-  width: auto;
-  min-width: 1rem;
-  padding-inline: .25rem;
-}
-
-/* ds-bridge (TEMPORARY) — Counter's hairline and centred digit (дизайн DevartUI 01ea9c7, 2026-12-08): the grey fill
-   stays, the edge is its own ink at 14% (--counter-border), so it reads on the page, a card and a grey group head alike;
-   the digit is trimmed to its capitals. One Counter in the tabs and in the table heads.
-   ships-when-js: border border-counter-border, leading-none */
-.rounded-full.tabular-nums.bg-surface-card2,
-.rounded-full.tabular-nums.bg-btn-primary-bg {
-  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
-  text-box: trim-both cap alphabetic;
-  /* leading-none, as дизайн DevartUI's Counter: the bundle's 20px line box, wider than the 16px pill, centred the
-     digits by the font's ascent and descent, not by the digits — less room above than below (user, 2026-12-08: «знов
-     відстань зверху менша, ніж відстань знизу») */
-  line-height: 1;
-  /* the trim above does not reach the digit: Counter is a flex box, and text-box trims a block's own lines, not its
-     anonymous flex item's — so the figures stay centred on the em, 1px high (measured, 2026-12-08: ink 3.05px from the
-     top, 4.05px from the bottom at sm; 4.4 / 5.45 at md). One pixel on top moves the centred line down half of it, onto
-     the digits' centre (user, 2026-12-08: «знов відстань зверху менша, ніж відстань знизу»). Same in дизайн DevartUI
-     01ea9c7 — its fix wants the trim on a span round the digit, as ButtonLabel has. */
-  padding-top: 1px;
-}
-
 /* ListPageLayout pinnedHeader (§224) — D.usePinnedHeader: the header stays from lg too, and condensed its inset
    tightens to 6px as below lg (data-[condensed]:py-1.5) */
 @media (min-width: 1024px) {
@@ -81,20 +33,6 @@ td .ik-bridge-count { max-width: calc(100% + .5rem); }
    ships-when-js: text-pretty (on TooltipContent) */
 .w-max.max-w-72.whitespace-normal.bg-ink-primary { text-wrap: pretty; }
 
-/* ds-bridge (TEMPORARY) — DropdownMenuSeparator runs edge to edge. In дизайн DevartUI it is Separator's horizontal
-   `w-full` plus the menu's own `-mx-1`: 100% wide and pulled 4px left, so it meets the menu's left edge and stops 8px
-   short of the right one (user, 2026-12-09: «чому десь дівайдер дотягнувся, а десь не дотягнувся»). width: auto lets
-   the negative margins stretch it across the 4px padding on both sides.
-   ships-when-js: w-auto on DropdownMenuSeparator (in place of Separator's w-full) */
-[role="menu"] > [data-orientation="horizontal"].border-t { width: auto; }
-
-
-/* ds-bridge (TEMPORARY) — the list's action row ("+ Create New Connection", §223 in дизайн DevartUI): an option with
-   variant 'accent' in DropdownMenuItem's accent ink — Text/Highlight (the link colour), medium weight — over the
-   option row's own Text/Primary. Drawn by D.actionOptions (ds-bridge.js) until the bundle reads option.variant.
-   ships-when-js: font-medium text-ink-highlight (optionItemVariants / selectItemVariants variant=accent) */
-[role="option"][data-variant="accent"] { color: hsl(var(--ink-highlight)); font-weight: 500; }
-
 /* D.filterMenu searchable (ds-bridge.js): the field sticks at the top while the rows scroll under it, flush with the
    menu's edges and its 4px given back as padding; a flat list gets a width of its own (FilterMenuOptions there) */
 /* room round the field: 8px from the menu's edges, a rule under it and 4px before the first row (user, 2026-12-09: «пошук точно мав мати кращі падінги») */
@@ -105,5 +43,3 @@ td .ik-bridge-count { max-width: calc(100% + .5rem); }
   border: 1px solid hsl(var(--btn-secondary-border)); background: hsl(var(--surface-card)); color: hsl(var(--content-on-solid)); }
 .ik-bridge-fm-box[data-state=checked] { border-color: hsl(var(--brand-primary)); background: hsl(var(--brand-primary)); }
 .ik-bridge-fm-box > .ik-bridge-fm-tick { width: .625rem; height: .625rem; stroke-width: 3.6; }
-/* Autocomplete error (bridge 'autocomplete', дизайн DevartUI claude/autocomplete-invalid): InputGroup's red border in every state */
-.ds-ac-invalid [data-slot="input-group"] { border-color: hsl(var(--input-error)) !important; }

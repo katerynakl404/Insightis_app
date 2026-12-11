@@ -200,6 +200,8 @@
       init.current = JSON.stringify(d0);
       var kept = null; try { kept = JSON.parse(sessionStorage.getItem(DKEY) || 'null'); } catch (e) {}
       if (kept && JSON.stringify(kept) === init.current) kept = null;   /* an untouched form is not a draft to bring back */
+      /* nor is the review's Filled draft — on Empty it goes (user, 2026-12-10: «емпті не емпті») */
+      if (kept && !existing && fill !== 'filled') { var fd = filledDraft(conns, datasets, metrics); if (fd && JSON.stringify(kept) === JSON.stringify(fd)) kept = null; }
       setDr(kept || (!existing && fill === 'filled' && filledDraft(conns, datasets, metrics)) || d0);
     }, [p.open, existing && existing.id]);
     /* the ReviewBar's Form flipped while it is open: that state, now */
@@ -328,7 +330,7 @@
           var opts = connOptions.concat([CREATE]);
           var current = opts.filter(function (o) { return o.id === dr.conn; })[0] || null;
           /* keyed by the Form switch: a flip starts the field afresh — its typed text goes too */
-          return h(IK.Fragment, { key: 'conn-' + fillN }, D.autocomplete(D.actionOptions({ id: 'ik-mxe-conn', size: 'md', 'aria-label': 'Connection', placeholder: conns.length ? 'Select a connection' : 'No connections yet',
+          return h(IK.Fragment, { key: 'conn-' + fillN }, h(D.Autocomplete, { id: 'ik-mxe-conn', size: 'md', 'aria-label': 'Connection', placeholder: conns.length ? 'Select a connection' : 'No connections yet',
             options: opts, value: current, disableClearable: true, openOnFocus: true, noOptionsText: 'No connections found',
             isInvalid: !!miss.conn, errorText: 'Select a connection',   /* DevartUI Autocomplete's error, as an input's: red border, the line under it */
             getOptionLabel: function (o) { return o.label; }, isOptionEqualToValue: function (a, b) { return a.id === b.id; },
@@ -339,7 +341,7 @@
               if (!v) return;
               if (v.create) { location.href = IK.wsHref('approved/data-sources_connections-landing.html', { connect: 1, w: null, tab: null }); return; }
               patch({ conn: v.id, table: null, measure: null, dimOff: [], date: '' });
-            } })));
+            } }));
         })()),
       /* a metric reads a DATASET — named so, as Metric details' row (user, 2026-12-08: «тейбл ?», «що це таке?») */
       dr.conn ? h(Section, { title: 'Dataset', required: true },
@@ -354,7 +356,7 @@
             return { id: d.id, label: d.id + from + (d.status === 'failed' ? ' — Last load failed' : d.status === 'queued' ? ' — Not loaded yet' : d.status === 'loading' && d.last === 'Never' ? ' — Loading…' : '') }; })
             .concat(p.onNewDataset ? [{ id: ADD_DS, label: 'Create New Dataset', variant: 'accent', icon: h(IK.Icon, { name: 'plus', size: 16 }) }] : []);
           /* the error right under its field, as Connection's (user, 2026-12-10: «чому Select a dataset так далеко від свого поля?») */
-          return D.autocomplete(D.actionOptions({ id: 'ik-mxe-ds', size: 'md', 'aria-label': 'Dataset', placeholder: mine.length ? 'Select a dataset' : 'No datasets yet',
+          return h(D.Autocomplete, { id: 'ik-mxe-ds', size: 'md', 'aria-label': 'Dataset', placeholder: mine.length ? 'Select a dataset' : 'No datasets yet',
             options: opts, value: opts.filter(function (o) { return o.id === dr.table; })[0] || null, disableClearable: true, openOnFocus: true, noOptionsText: 'No datasets found',
             isInvalid: !!miss.table, errorText: 'Select a dataset',
             getOptionLabel: function (o) { return o.label; }, isOptionEqualToValue: function (a, b) { return a.id === b.id; },
@@ -363,7 +365,7 @@
             onChange: function (e, v) {
               if (!v) return;
               if (v.id === ADD_DS) { var c = conns.filter(function (x) { return (x.label || x.name) === dr.conn; })[0]; if (c) p.onNewDataset(c); return; }
-              patch({ table: v.id, measure: null, dimOff: [], date: '' }); } }));
+              patch({ table: v.id, measure: null, dimOff: [], date: '' }); } });
         })(),
         /* a table not loaded yet: the list's last item makes its dataset — the builder, then back here (user, 2026-12-08:
            «тут має бути спосіб створити новий датасет»; a button beside the field was too much, «в Павла такого не було») */
@@ -439,7 +441,7 @@
     if (p.asPage) return h(IK.Fragment, null,
       ownNotice ? h('div', { className: 'mb-4' }, ownNotice) : null,
       h(D.Card, { variant: 'outline', className: 'ik-dsb-inline-card' },
-        vstep.stage(h(D.SplitPane, { pin: 'content' /* the PAGE scrolls with the form, the preview pinned beside it — no form scrolling in its own box, cut under the footer (user, 2026-12-09: «проаналізуй цю скролабл поведінку - вона мені виглядає підозрілою» → page scroll) */, ruled: false /* the card's edge is the line (user: «зайве задвоєння») */, list: h('div', { className: 'ik-dsb-inline' }, h('section', { className: 'ik-dsb-band' }, data), h('section', { className: 'ik-dsb-band' }, about)   /* the data first: the preview waits on it, the name follows (user, 2026-12-09: Connection first) */),
+        vstep.stage(D.splitPane({ pin: 'content' /* the PAGE scrolls with the form, the preview pinned beside it — no form scrolling in its own box, cut under the footer (user, 2026-12-09: «проаналізуй цю скролабл поведінку - вона мені виглядає підозрілою» → page scroll) */, ruled: false /* the card's edge is the line (user: «зайве задвоєння») */, list: h('div', { className: 'ik-dsb-inline' }, h('section', { className: 'ik-dsb-band' }, data), h('section', { className: 'ik-dsb-band' }, about)   /* the data first: the preview waits on it, the name follows (user, 2026-12-09: Connection first) */),
           listWidth: '23.75rem', stackBelow: D.BREAKPOINTS.lg, /* the same form column as the dataset builder's and the full-screen panel (380px, stacked below lg) (user, 2026-12-09: «чому в метриках і в датасеті по-різному ширини колонок») */ stickyBottom: '4.375rem' /* the card's sticky footer (py-4 + a sm button + its rule): the form's end scrolls into view above it (user, 2026-12-09: «форма не доскролюється») */, stickyTop: 'var(--list-header-height, 5.5rem)' /* the page scrolls below the review bar: its height is not counted again (user, 2026-12-09: «величезний білий шматок під час скролу») */, stickyBottom: '4.5rem' },
           h('div', { className: 'ik-dsb-inline-preview ik-dsb-band' }, preview)), verifyCtx),
         h(D.CardFooter, { sticky: true, divided: true, className: 'justify-end px-6 py-4' },

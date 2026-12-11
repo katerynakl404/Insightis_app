@@ -183,6 +183,8 @@ var __dsPreview = (() => {
     Required: () => Required2,
     Sizes: () => Sizes2,
     UnknownValue: () => UnknownValue2,
+    WithActionOption: () => WithActionOption2,
+    WithLabelHint: () => WithLabelHint2,
     WithValue: () => WithValue2
   });
   init_define_import_meta_env();
@@ -202,13 +204,131 @@ var __dsPreview = (() => {
     Required: () => Required,
     Sizes: () => Sizes,
     UnknownValue: () => UnknownValue,
+    WithActionOption: () => WithActionOption,
+    WithLabelHint: () => WithLabelHint,
     WithValue: () => WithValue,
     default: () => Select_stories_default
   });
   init_define_import_meta_env();
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/lucide-react.js
+  init_define_import_meta_env();
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
+  init_define_import_meta_env();
+  var import_react2 = __toESM(require_react_shim());
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils.js
+  init_define_import_meta_env();
+  var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
+  var toCamelCase = (string) => string.replace(
+    /^([A-Z])|[\s-_]+(\w)/g,
+    (match, p1, p2) => p2 ? p2.toUpperCase() : p1.toLowerCase()
+  );
+  var toPascalCase = (string) => {
+    const camelCase = toCamelCase(string);
+    return camelCase.charAt(0).toUpperCase() + camelCase.slice(1);
+  };
+  var mergeClasses = (...classes) => classes.filter((className, index, array) => {
+    return Boolean(className) && className.trim() !== "" && array.indexOf(className) === index;
+  }).join(" ").trim();
+  var hasA11yProp = (props) => {
+    for (const prop in props) {
+      if (prop.startsWith("aria-") || prop === "role" || prop === "title") {
+        return true;
+      }
+    }
+  };
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
+  init_define_import_meta_env();
   var import_react = __toESM(require_react_shim());
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/defaultAttributes.js
+  init_define_import_meta_env();
+  var defaultAttributes = {
+    xmlns: "http://www.w3.org/2000/svg",
+    width: 24,
+    height: 24,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  };
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
+  var Icon = (0, import_react.forwardRef)(
+    ({
+      color = "currentColor",
+      size = 24,
+      strokeWidth = 2,
+      absoluteStrokeWidth,
+      className = "",
+      children,
+      iconNode,
+      ...rest
+    }, ref) => (0, import_react.createElement)(
+      "svg",
+      {
+        ref,
+        ...defaultAttributes,
+        width: size,
+        height: size,
+        stroke: color,
+        strokeWidth: absoluteStrokeWidth ? Number(strokeWidth) * 24 / Number(size) : strokeWidth,
+        className: mergeClasses("lucide", className),
+        ...!children && !hasA11yProp(rest) && { "aria-hidden": "true" },
+        ...rest
+      },
+      [
+        ...iconNode.map(([tag, attrs]) => (0, import_react.createElement)(tag, attrs)),
+        ...Array.isArray(children) ? children : [children]
+      ]
+    )
+  );
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
+  var createLucideIcon = (iconName, iconNode) => {
+    const Component = (0, import_react2.forwardRef)(
+      ({ className, ...props }, ref) => (0, import_react2.createElement)(Icon, {
+        ref,
+        iconNode,
+        className: mergeClasses(
+          `lucide-${toKebabCase(toPascalCase(iconName))}`,
+          `lucide-${iconName}`,
+          className
+        ),
+        ...props
+      })
+    );
+    Component.displayName = toPascalCase(iconName);
+    return Component;
+  };
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/plus.js
+  init_define_import_meta_env();
+  var __iconNode = [
+    ["path", { d: "M5 12h14", key: "1ays0h" }],
+    ["path", { d: "M12 5v14", key: "s699le" }]
+  ];
+  var Plus = createLucideIcon("plus", __iconNode);
+
+  // src/components/Select/Select.stories.tsx
+  var import_react3 = __toESM(require_react_shim());
   var import_preview_api = __toESM(require_preview_api());
   var import_test = __toESM(require_test());
+
+  // ds-shim:ds:Tooltip
+  var ds_Tooltip_exports = {};
+  __export(ds_Tooltip_exports, {
+    default: () => ds_Tooltip_default
+  });
+  init_define_import_meta_env();
+  __reExport(ds_Tooltip_exports, __toESM(require_ds_raw()));
+  var g = window.DevartUI;
+  var ds_Tooltip_default = g["Tooltip"] !== void 0 ? g["Tooltip"] : g;
 
   // ds-shim:ds:Select
   var ds_Select_exports = {};
@@ -217,8 +337,8 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
   __reExport(ds_Select_exports, __toESM(require_ds_raw()));
-  var g = window.DevartUI;
-  var ds_Select_default = g["Select"] !== void 0 ? g["Select"] : g;
+  var g2 = window.DevartUI;
+  var ds_Select_default = g2["Select"] !== void 0 ? g2["Select"] : g2;
 
   // src/components/Select/Select.stories.tsx
   var import_jsx_runtime = __toESM(require_react_shim());
@@ -276,8 +396,8 @@ var __dsPreview = (() => {
   };
   var Select_stories_default = meta;
   function ArgsSelect({ updateArgs, ...args }) {
-    const [value, setValue] = (0, import_react.useState)(args.value ?? null);
-    (0, import_react.useEffect)(() => {
+    const [value, setValue] = (0, import_react3.useState)(args.value ?? null);
+    (0, import_react3.useEffect)(() => {
       setValue(args.value ?? null);
     }, [args.value]);
     return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
@@ -481,6 +601,33 @@ var __dsPreview = (() => {
     args: { disabled: true, value: "password" },
     render: renderSelect
   };
+  var WithLabelHint = {
+    render: (args) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Tooltip_exports.TooltipProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+      ds_Select_exports.Select,
+      {
+        ...args,
+        label: "Dialect",
+        labelHint: "The engine the connection speaks, not the driver.",
+        required: true
+      }
+    ) })
+  };
+  var WithActionOption = {
+    args: {
+      "aria-label": "Dataset",
+      placeholder: "Select a dataset",
+      options: [
+        { id: "deals", label: "deals" },
+        { id: "contacts", label: "contacts" },
+        {
+          id: "new",
+          label: "Create dataset",
+          variant: "accent",
+          icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Plus, { "aria-hidden": true })
+        }
+      ]
+    }
+  };
 
   // .design-sync/.cache/previews/Select.tsx
   function compose(S, key) {
@@ -567,5 +714,28 @@ var __dsPreview = (() => {
     /* Disabled */
     compose(Select_stories_exports, "Disabled")
   );
+  var WithLabelHint2 = (
+    /* With Label Hint */
+    compose(Select_stories_exports, "WithLabelHint")
+  );
+  var WithActionOption2 = (
+    /* With Action Option */
+    compose(Select_stories_exports, "WithActionOption")
+  );
   return __toCommonJS(Select_exports);
 })();
+/*! Bundled license information:
+
+lucide-react/dist/esm/shared/src/utils.js:
+lucide-react/dist/esm/defaultAttributes.js:
+lucide-react/dist/esm/Icon.js:
+lucide-react/dist/esm/createLucideIcon.js:
+lucide-react/dist/esm/icons/plus.js:
+lucide-react/dist/esm/lucide-react.js:
+  (**
+   * @license lucide-react v0.562.0 - ISC
+   *
+   * This source code is licensed under the ISC license.
+   * See the LICENSE file in the root directory of this source tree.
+   *)
+*/

@@ -78,6 +78,39 @@ var __dsPreview = (() => {
     }
   });
 
+  // sb-stub:storybook/test
+  var require_test = __commonJS({
+    "sb-stub:storybook/test"(exports, module) {
+      init_define_import_meta_env();
+      var inert = new Proxy(function() {
+      }, { get: function(t, k) {
+        if (k === "then") return void 0;
+        if (k === "prototype") return t.prototype;
+        if (k === "valueOf" || k === "toString" || k === Symbol.toPrimitive) return function() {
+          return "";
+        };
+        return inert;
+      }, apply: function() {
+        return inert;
+      }, construct: function() {
+        return {};
+      } });
+      var m = {};
+      "fn action actions expect userEvent within waitFor screen fireEvent spyOn mocked jest vi configureActions decorateAction setupWorker http HttpResponse graphql rest".split(" ").forEach(function(k) {
+        m[k] = inert;
+      });
+      var def = function(p) {
+        return p && p.children !== void 0 ? p.children : null;
+      };
+      Object.assign(def, m);
+      module.exports = new Proxy(def, { get: function(t, k) {
+        if (k === "then") return void 0;
+        if (k === "prototype") return t.prototype;
+        return k in m ? m[k] : k === "__esModule" ? void 0 : inert;
+      } });
+    }
+  });
+
   // ds-raw:__ds_raw__
   var require_ds_raw = __commonJS({
     "ds-raw:__ds_raw__"(exports, module) {
@@ -89,7 +122,7 @@ var __dsPreview = (() => {
   // .design-sync/.cache/previews/Input.tsx
   var Input_exports = {};
   __export(Input_exports, {
-    DigitsOnly: () => DigitsOnly2
+    AllowDigits: () => AllowDigits2
   });
   init_define_import_meta_env();
   var React = __toESM(require_react_shim(), 1);
@@ -97,10 +130,11 @@ var __dsPreview = (() => {
   // src/components/Input/Input.stories.tsx
   var Input_stories_exports = {};
   __export(Input_stories_exports, {
-    DigitsOnly: () => DigitsOnly,
+    AllowDigits: () => AllowDigits,
     default: () => Input_stories_default
   });
   init_define_import_meta_env();
+  var import_test = __toESM(require_test());
 
   // ds-shim:ds:InputGroup
   var ds_InputGroup_exports = {};
@@ -141,8 +175,23 @@ var __dsPreview = (() => {
     }
   };
   var Input_stories_default = meta;
-  var DigitsOnly = {
-    render: (args) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-72", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_InputGroup_exports.InputGroup, { label: "Port", inputId: "input-digits", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_InputGroup_exports.InputGroupInput, { ...args, digitsOnly: true, defaultValue: "5432" }) }) })
+  var AllowDigits = {
+    play: async ({ canvas, userEvent }) => {
+      const field = canvas.getByRole("textbox", {
+        name: "Port"
+      });
+      await userEvent.click(field);
+      field.select();
+      await userEvent.keyboard("a");
+      await (0, import_test.expect)(field).toHaveValue("5432");
+      await (0, import_test.expect)(field.selectionStart).toBe(0);
+      await (0, import_test.expect)(field.selectionEnd).toBe(4);
+      await userEvent.paste("30s");
+      await (0, import_test.expect)(field).toHaveValue("30");
+      document.execCommand("undo");
+      await (0, import_test.expect)(field).toHaveValue("5432");
+    },
+    render: (args) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-72", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_InputGroup_exports.InputGroup, { label: "Port", inputId: "input-allow-digits", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_InputGroup_exports.InputGroupInput, { ...args, allow: "digits", defaultValue: "5432" }) }) })
   };
 
   // .design-sync/.cache/previews/Input.tsx
@@ -182,9 +231,9 @@ var __dsPreview = (() => {
       return out === void 0 ? inner() : out;
     }, render);
   }
-  var DigitsOnly2 = (
-    /* Digits Only */
-    compose(Input_stories_exports, "DigitsOnly")
+  var AllowDigits2 = (
+    /* Allow Digits */
+    compose(Input_stories_exports, "AllowDigits")
   );
   return __toCommonJS(Input_exports);
 })();

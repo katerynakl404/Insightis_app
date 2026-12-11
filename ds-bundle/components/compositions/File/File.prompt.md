@@ -1,6 +1,6 @@
 File from @devart/ui-react. Use via `window.DevartUI.File` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `File.html`): Default, Name Only, Loading, Uploading, Error State, Clickable, Custom Icon, Interactive States, Variants.
+Variants (see `File.html`): Default, Name Only, Loading, Uploading, Error State, Clickable, Custom Icon, Interactive States, Variants, Skeleton Placeholder.
 
 ## Props
 
@@ -116,4 +116,10 @@ export const Loading: Story = {
 
 ```jsx
 /* Variants */ compose(S, "Variants")
+```
+
+### SkeletonPlaceholder
+
+```jsx
+/* Skeleton Placeholder */ compose(S, "SkeletonPlaceholder")
 ```

@@ -13,6 +13,11 @@ export interface AutocompleteProps<T extends {
   label?: React.ReactNode;
   /** Marks the label with an asterisk and sets `aria-required` on the input — the same contract as `InputGroup` and `TextArea */
   required?: boolean;
+  /** The field's error — the same contract as `InputGroup`: a red border in every state, `aria-invalid` on the input, and `er */
+  isInvalid?: boolean;
+  errorText?: string;
+  /** Guidance under the field; an error takes its place. */
+  hintText?: React.ReactNode;
   className?: string;
   inputClassName?: string;
   listboxClassName?: string;

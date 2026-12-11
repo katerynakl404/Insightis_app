@@ -1,6 +1,6 @@
 Autocomplete from @devart/ui-react. Use via `window.DevartUI.Autocomplete` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Autocomplete.html`): Autocomplete, Default, With Selection, Multiple Select, With Start Addon, Required, Label Sizes, Disabled, Multiple Select Open, No Results, Loading.
+Variants (see `Autocomplete.html`): Autocomplete, Default, With Selection, Multiple Select, With Start Addon, Required, Invalid, With Hint, Label Sizes, Disabled, Multiple Select Open, No Results, Loading, With Action Option.
 
 ## Props
 
@@ -13,6 +13,11 @@ interface AutocompleteProps {
   label?: React.ReactNode;
   /** Marks the label with an asterisk and sets `aria-required` on the input — the same contract as `InputGroup` and `TextArea */
   required?: boolean;
+  /** The field's error — the same contract as `InputGroup`: a red border in every state, `aria-invalid` on the input, and `er */
+  isInvalid?: boolean;
+  errorText?: string;
+  /** Guidance under the field; an error takes its place. */
+  hintText?: React.ReactNode;
   className?: string;
   inputClassName?: string;
   listboxClassName?: string;
@@ -205,6 +210,18 @@ export const WithSelection: Story = {
 /* Required */ compose(S2, "Required")
 ```
 
+### Invalid
+
+```jsx
+/* Invalid */ compose(S2, "Invalid")
+```
+
+### WithHint
+
+```jsx
+/* With Hint */ compose(S2, "WithHint")
+```
+
 ### LabelSizes
 
 ```jsx
@@ -233,4 +250,10 @@ export const WithSelection: Story = {
 
 ```jsx
 /* Loading */ compose(S2, "Loading")
+```
+
+### WithActionOption
+
+```jsx
+/* With Action Option */ compose(S2, "WithActionOption")
 ```

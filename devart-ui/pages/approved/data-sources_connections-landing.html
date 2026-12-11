@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=9d834d7fd7">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=9d834d7fd7">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=58a7fa51b2">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=58a7fa51b2">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=9d834d7fd7"></script>
-<script src="../../review-kit/review-kit.js?v=9d834d7fd7"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=58a7fa51b2"></script>
+<script src="../../review-kit/review-kit.js?v=58a7fa51b2"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -435,10 +435,10 @@
     function plural(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
     /* with datasets as accordions inside the connections, the tab is named and counted by its datasets (user, 2026-12-08:
        «якщо акордеон то називай датасетами») */
-    var connTrigger = h(D.TabsTrigger, D.tabCount(dsL.rows
+    var connTrigger = h(D.TabsTrigger, dsL.rows
       ? { value: 'connections', disabled: connTabDisabled && !catPage, count: tabDsN || undefined, countLabel: plural(tabDsN, 'dataset'), children: 'My datasets' }
       : { value: 'connections', disabled: connTabDisabled && !catPage, count: tabConns.length || undefined,
-          countLabel: plural(tabConns.length, 'connection'), children: 'Connections' }));   /* no "My" (user, 2026-12-08: «забери май») */
+          countLabel: plural(tabConns.length, 'connection'), children: 'Connections' });   /* no "My" (user, 2026-12-08: «забери май») */
     /* Edit dataset — the builder full screen, or in the page as Create Dataset is (Dataset form: In page; user, 2026-12-08:
        «чому едіт та адд не зробити однаково») */
     function editBuilder(inline) {
@@ -509,8 +509,8 @@
           /* nothing connected and nothing shared: no tabs to choose between, the way in alone (user, 2026-12-09: «в порожній нема сенсу в табах») */
           connTabDisabled && !loading ? emptyConnect() : h(D.Tabs, { value: curTab, onValueChange: switchTab, className: 'flex flex-col gap-4' },
             h(D.TabsList, { className: 'mb-0 flex w-full' },
-              dsTab ? h(D.TabsTrigger, D.tabCount({ value: 'datasets', count: tabDsN || undefined, countLabel: plural(tabDsN, 'dataset'), children: 'My datasets' })) : null,
-              catPage ? null : h(D.TabsTrigger, D.tabCount({ value: 'catalog', count: CONNECTORS.length, countLabel: plural(CONNECTORS.length, 'data source') + ' in the catalog', children: 'Catalog' })),
+              dsTab ? h(D.TabsTrigger, { value: 'datasets', count: tabDsN || undefined, countLabel: plural(tabDsN, 'dataset'), children: 'My datasets' }) : null,
+              catPage ? null : h(D.TabsTrigger, { value: 'catalog', count: CONNECTORS.length, countLabel: plural(CONNECTORS.length, 'data source') + ' in the catalog', children: 'Catalog' }),
               /* nothing connected: no Connections tab at all, not a greyed one (user, 2026-12-08: «забери вкладку Connections, якщо там порожньо») */
               list.length === 0 && !inList && !catPage ? null : connTrigger,
               null),

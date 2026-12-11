@@ -1,6 +1,6 @@
 Counter from @devart/ui-react. Use via `window.DevartUI.Counter` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Counter.html`): Default, Active, States, Sizes, In A List.
+Variants (see `Counter.html`): Default, Active, States, Sizes, In A List, Widens.
 
 ## Props
 
@@ -25,7 +25,7 @@ export const Default: Story = {};
 // Active
 export const Active: Story = { args: { active: true } };
 
-/** Both states beside each other, and the digits that prove the box does not stretch. */
+/** Both states beside each other, and the digits that show where the box widens. */
 
 // States
 export const States: Story = {
@@ -41,7 +41,7 @@ export const States: Story = {
     docs: {
       description: {
         story:
-          'A second digit does not widen the box — the same rule every mark in the kit follows. If a count outgrows it, the box grows on BOTH axes or the count is abbreviated; it never becomes an oval.',
+          'One digit is a circle, because the minimum width is the box own height. A second and a third widen the box sideways; the height never moves, so a column of counts still lines up on one baseline and one rung. The box used to be a fixed 1:1 at any value, which read well in a column and spilled its content at three digits.',
       },
     },
   },
@@ -79,4 +79,10 @@ export const States: Story = {
 
 ```jsx
 /* In A List */ compose(S, "InAList")
+```
+
+### Widens
+
+```jsx
+/* Widens */ compose(S, "Widens")
 ```

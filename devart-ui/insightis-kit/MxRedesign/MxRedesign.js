@@ -1117,8 +1117,8 @@
         h(D.TabsList, { className: 'mb-0 flex w-full' },
           /* Library leads, as Catalog leads Data Sources (user, 2026-12-08) */
           (function () { var n = metrics.filter(function (m) { return !m.custom; }).length;
-            return h(D.TabsTrigger, D.tabCount({ value: 'library', count: n, countLabel: n + ' metrics in the library', children: 'Library' })); })(),
-          h(D.TabsTrigger, D.tabCount({ value: 'mine', disabled: !allMine.length, count: allMine.length, countLabel: allMine.length + (allMine.length === 1 ? ' metric' : ' metrics'), children: 'My metrics' })))),
+            return h(D.TabsTrigger, { value: 'library', count: n, countLabel: n + ' metrics in the library', children: 'Library' }); })(),
+          h(D.TabsTrigger, { value: 'mine', disabled: !allMine.length, count: allMine.length, countLabel: allMine.length + (allMine.length === 1 ? ' metric' : ' metrics'), children: 'My metrics' }))),
       hideList ? null : tab === 'mine' && allMine.length ? toolbar : null,
       hideList ? null : tab === 'mine'
         ? (allMine.length ? (!shownGroups.length ? h(D.StatusView, IK.mxrNoMatch({

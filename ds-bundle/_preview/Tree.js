@@ -91,6 +91,7 @@ var __dsPreview = (() => {
   __export(Tree_exports, {
     Default: () => Default2,
     Loading: () => Loading2,
+    SearchFilterAndLoad: () => SearchFilterAndLoad2,
     Searched: () => Searched2,
     WithActions: () => WithActions2
   });
@@ -102,6 +103,7 @@ var __dsPreview = (() => {
   __export(Tree_stories_exports, {
     Default: () => Default,
     Loading: () => Loading,
+    SearchFilterAndLoad: () => SearchFilterAndLoad,
     Searched: () => Searched,
     WithActions: () => WithActions,
     default: () => Tree_stories_default
@@ -294,6 +296,16 @@ var __dsPreview = (() => {
   var g2 = window.DevartUI;
   var ds_Card_default = g2["Card"] !== void 0 ? g2["Card"] : g2;
 
+  // ds-shim:ds:FilterChips
+  var ds_FilterChips_exports = {};
+  __export(ds_FilterChips_exports, {
+    default: () => ds_FilterChips_default
+  });
+  init_define_import_meta_env();
+  __reExport(ds_FilterChips_exports, __toESM(require_ds_raw()));
+  var g3 = window.DevartUI;
+  var ds_FilterChips_default = g3["FilterChips"] !== void 0 ? g3["FilterChips"] : g3;
+
   // ds-shim:ds:InputGroup
   var ds_InputGroup_exports = {};
   __export(ds_InputGroup_exports, {
@@ -301,8 +313,8 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
   __reExport(ds_InputGroup_exports, __toESM(require_ds_raw()));
-  var g3 = window.DevartUI;
-  var ds_InputGroup_default = g3["InputGroup"] !== void 0 ? g3["InputGroup"] : g3;
+  var g4 = window.DevartUI;
+  var ds_InputGroup_default = g4["InputGroup"] !== void 0 ? g4["InputGroup"] : g4;
 
   // ds-shim:ds:Switch
   var ds_Switch_exports = {};
@@ -311,8 +323,8 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
   __reExport(ds_Switch_exports, __toESM(require_ds_raw()));
-  var g4 = window.DevartUI;
-  var ds_Switch_default = g4["Switch"] !== void 0 ? g4["Switch"] : g4;
+  var g5 = window.DevartUI;
+  var ds_Switch_default = g5["Switch"] !== void 0 ? g5["Switch"] : g5;
 
   // ds-shim:ds:Tree
   var ds_Tree_exports = {};
@@ -321,8 +333,8 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
   __reExport(ds_Tree_exports, __toESM(require_ds_raw()));
-  var g5 = window.DevartUI;
-  var ds_Tree_default = g5["Tree"] !== void 0 ? g5["Tree"] : g5;
+  var g6 = window.DevartUI;
+  var ds_Tree_default = g6["Tree"] !== void 0 ? g6["Tree"] : g6;
 
   // src/components/Tree/Tree.stories.tsx
   var import_jsx_runtime = __toESM(require_react_shim());
@@ -574,6 +586,124 @@ var __dsPreview = (() => {
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Tree_exports.TreeLoadingRow, { level: 3, text: "Loading columns…" })
     ] }) })
   };
+  var TABLES = [
+    {
+      key: "deals",
+      kind: "table",
+      name: "deals",
+      children: [
+        {
+          key: "deals.amount",
+          kind: "column",
+          name: "amount",
+          picked: true,
+          children: []
+        },
+        { key: "deals.stage", kind: "column", name: "stage", children: [] },
+        {
+          key: "deals.close_date",
+          kind: "column",
+          name: "close_date",
+          picked: true,
+          children: []
+        }
+      ]
+    },
+    {
+      key: "invoices",
+      kind: "table",
+      name: "invoices",
+      children: [
+        {
+          key: "invoices.invoice_id",
+          kind: "column",
+          name: "invoice_id",
+          children: []
+        },
+        { key: "invoices.total", kind: "column", name: "total", children: [] }
+      ]
+    },
+    {
+      key: "owners",
+      kind: "table",
+      name: "owners",
+      children: [
+        { key: "owners.email", kind: "column", name: "email", children: [] }
+      ]
+    }
+  ];
+  var ROOT = { key: "root", kind: "table", name: "", children: TABLES };
+  var SearchFilterAndLoad = {
+    render: () => {
+      const [query, setQuery] = (0, import_react3.useState)("");
+      const [only, setOnly] = (0, import_react3.useState)("all");
+      const tree = (0, ds_Tree_exports.useTreeState)([], {
+        load: () => new Promise((done) => setTimeout(done, 600))
+      });
+      const filtered = only === "included" ? (0, ds_Tree_exports.filterTree)(ROOT, (n) => n.kind === "column" && !!n.picked) : ROOT;
+      const shown = filtered ? (0, ds_Tree_exports.pruneTree)(filtered, query) : null;
+      return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex w-[36rem] flex-col gap-3", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ds_InputGroup_exports.InputGroup, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_InputGroup_exports.InputGroupAddon, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, {}) }),
+          /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+            ds_InputGroup_exports.InputGroupInput,
+            {
+              value: query,
+              onChange: (e) => {
+                setQuery(e.target.value);
+                tree.reopen();
+              },
+              "aria-label": "Search the tables"
+            }
+          )
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+          ds_FilterChips_exports.FilterChips,
+          {
+            items: [
+              { value: "all", label: "All" },
+              { value: "included", label: "Included" }
+            ],
+            value: only,
+            onValueChange: (v) => {
+              if (!v) return;
+              setOnly(v);
+              tree.reopen();
+            }
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Card_exports.Card, { variant: "outline", className: "overflow-clip p-0", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Tree_exports.Tree, { inset: 24, children: (shown?.children ?? []).map((t) => {
+          const node = t;
+          const open = tree.isOpen(node);
+          const loading = tree.loading.has(node.key);
+          return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+              ds_Tree_exports.TreeItem,
+              {
+                name: node.name,
+                icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Table2, {}),
+                expandable: true,
+                open,
+                query,
+                onOpenChange: () => tree.toggle(node)
+              }
+            ),
+            loading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Tree_exports.TreeLoadingRow, { level: 1, text: "Loading columns…" }),
+            open && node.children.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+              ds_Tree_exports.TreeItem,
+              {
+                name: c.name,
+                icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Columns3, {}),
+                level: 1,
+                query
+              },
+              c.key
+            ))
+          ] }, node.key);
+        }) }) })
+      ] });
+    }
+  };
 
   // .design-sync/.cache/previews/Tree.tsx
   function compose(S, key) {
@@ -627,6 +757,10 @@ var __dsPreview = (() => {
   var Loading2 = (
     /* Loading */
     compose(Tree_stories_exports, "Loading")
+  );
+  var SearchFilterAndLoad2 = (
+    /* Search Filter And Load */
+    compose(Tree_stories_exports, "SearchFilterAndLoad")
   );
   return __toCommonJS(Tree_exports);
 })();

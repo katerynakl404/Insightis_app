@@ -21,8 +21,8 @@ interface SwitchProps {
   size?: "sm" | "default";
   rounded?: "default";
   checked?: boolean;
-  required?: boolean;
   tooltipSide?: "top" | "right" | "bottom" | "left";
+  required?: boolean;
   /** The sm track lines up with the label's first line only beside it. */
   besideLabel?: boolean;
   labelPosition?: "top" | "right" | "bottom" | "left";

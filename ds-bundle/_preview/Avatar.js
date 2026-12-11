@@ -89,6 +89,7 @@ var __dsPreview = (() => {
   // .design-sync/.cache/previews/Avatar.tsx
   var Avatar_exports = {};
   __export(Avatar_exports, {
+    InitialsFollowTheSize: () => InitialsFollowTheSize2,
     Rounding: () => Rounding2,
     Sizes: () => Sizes2,
     WithFallback: () => WithFallback2
@@ -99,6 +100,7 @@ var __dsPreview = (() => {
   // src/components/Avatar/Avatar.stories.tsx
   var Avatar_stories_exports = {};
   __export(Avatar_stories_exports, {
+    InitialsFollowTheSize: () => InitialsFollowTheSize,
     Rounding: () => Rounding,
     Sizes: () => Sizes,
     WithFallback: () => WithFallback,
@@ -130,7 +132,7 @@ var __dsPreview = (() => {
     argTypes: {
       size: {
         control: "select",
-        options: ["xxs", "xs", "sm", "md", "lg", "xl"]
+        options: ["3xs", "2xs", "xs", "sm", "md", "lg", "xl"]
       },
       rounded: {
         control: "select",
@@ -147,10 +149,16 @@ var __dsPreview = (() => {
     ] })
   };
   var Sizes = {
-    render: (args) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flex items-center gap-3", children: ["xxs", "xs", "sm", "md", "lg", "xl"].map((size) => /* @__PURE__ */ (0, import_react.createElement)(ds_Avatar_exports.Avatar, { ...args, key: size, size }, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Avatar_exports.AvatarFallback, { children: "JD" }))) })
+    render: (args) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flex items-center gap-3", children: ["3xs", "2xs", "xs", "sm", "md", "lg", "xl"].map((size) => /* @__PURE__ */ (0, import_react.createElement)(ds_Avatar_exports.Avatar, { ...args, key: size, size }, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Avatar_exports.AvatarFallback, { children: "JD" }))) })
   };
   var Rounding = {
     render: (args) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flex items-center gap-3", children: ["none", "sm", "md", "lg", "xl", "full"].map((rounded) => /* @__PURE__ */ (0, import_react.createElement)(ds_Avatar_exports.Avatar, { ...args, key: rounded, rounded }, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Avatar_exports.AvatarFallback, { children: "JD" }))) })
+  };
+  var InitialsFollowTheSize = {
+    render: (args) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flex items-end gap-3", children: ["3xs", "2xs", "xs", "sm", "md", "lg", "xl"].map((size) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex flex-col items-center gap-1", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Avatar_exports.Avatar, { ...args, size, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Avatar_exports.AvatarFallback, { children: "JD" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "text-ink-secondary text-xxs", children: size })
+    ] }, size)) })
   };
 
   // .design-sync/.cache/previews/Avatar.tsx
@@ -201,6 +209,10 @@ var __dsPreview = (() => {
   var Rounding2 = (
     /* Rounding */
     compose(Avatar_stories_exports, "Rounding")
+  );
+  var InitialsFollowTheSize2 = (
+    /* Initials Follow The Size */
+    compose(Avatar_stories_exports, "InitialsFollowTheSize")
   );
   return __toCommonJS(Avatar_exports);
 })();

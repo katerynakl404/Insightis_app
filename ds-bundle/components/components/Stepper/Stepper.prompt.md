@@ -53,3 +53,7 @@ export const StartOnLastStep: Story = {
 ```jsx
 /* Start On Last Step */ compose(S, "StartOnLastStep")
 ```
+
+## Related
+
+`StepperIndicator`

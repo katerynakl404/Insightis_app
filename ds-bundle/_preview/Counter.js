@@ -93,7 +93,8 @@ var __dsPreview = (() => {
     Default: () => Default2,
     InAList: () => InAList2,
     Sizes: () => Sizes2,
-    States: () => States2
+    States: () => States2,
+    Widens: () => Widens2
   });
   init_define_import_meta_env();
   var React = __toESM(require_react_shim(), 1);
@@ -106,6 +107,7 @@ var __dsPreview = (() => {
     InAList: () => InAList,
     Sizes: () => Sizes,
     States: () => States,
+    Widens: () => Widens,
     default: () => Counter_stories_default
   });
   init_define_import_meta_env();
@@ -152,7 +154,7 @@ var __dsPreview = (() => {
     parameters: {
       docs: {
         description: {
-          story: "A second digit does not widen the box — the same rule every mark in the kit follows. If a count outgrows it, the box grows on BOTH axes or the count is abbreviated; it never becomes an oval."
+          story: "One digit is a circle, because the minimum width is the box own height. A second and a third widen the box sideways; the height never moves, so a column of counts still lines up on one baseline and one rung. The box used to be a fixed 1:1 at any value, which read well in a column and spilled its content at three digits."
         }
       }
     }
@@ -205,6 +207,29 @@ var __dsPreview = (() => {
         }
       }
     }
+  };
+  var Widens = {
+    render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex flex-col gap-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-center gap-4", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { children: "1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { children: "8" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { children: "10" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { children: "100" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { children: "1000" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-center gap-4", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { size: "sm", children: "1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { size: "sm", children: "8" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { size: "sm", children: "10" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { size: "sm", children: "100" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { size: "sm", children: "1000" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex items-center gap-4", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { active: true, children: "1" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { active: true, children: "10" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Counter_exports.Counter, { active: true, children: "100" })
+      ] })
+    ] })
   };
 
   // .design-sync/.cache/previews/Counter.tsx
@@ -263,6 +288,10 @@ var __dsPreview = (() => {
   var InAList2 = (
     /* In A List */
     compose(Counter_stories_exports, "InAList")
+  );
+  var Widens2 = (
+    /* Widens */
+    compose(Counter_stories_exports, "Widens")
   );
   return __toCommonJS(Counter_exports);
 })();

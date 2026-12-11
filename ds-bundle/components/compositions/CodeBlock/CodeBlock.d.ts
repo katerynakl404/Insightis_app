@@ -4,8 +4,10 @@ import * as React from 'react';
  * CodeBlock — from @devart/ui-react@1.0.0 (./src/components/CodeBlock/CodeBlock.stories.tsx).
  */
 export interface CodeBlockProps {
-  /** The text shown, and the text copied. One source, so they cannot drift. */
+  /** The text shown, and — unless `copyValue` overrides it — the text copied. One source, so the two cannot drift. */
   code: string;
+  /** What Copy puts on the clipboard when that is not what the block shows. For a masked secret, and little else: the block r */
+  copyValue?: string;
   /** Rendered instead of the raw text — highlighted markup, for instance. It must render the same lines as `code`: the gutter */
   children?: React.ReactNode;
   /** A bar above the code — a label, a language glyph, a status Badge. Copy moves into it, at its end. */

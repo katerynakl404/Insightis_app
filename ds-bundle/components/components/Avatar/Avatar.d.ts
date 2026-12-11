@@ -11,7 +11,7 @@ export interface AvatarProps {
   asChild?: boolean;
   /** Allows getting a ref to the component instance. Once the component unmounts, React will set `ref.current` to `null` (or  */
   ref?: React.Ref;
-  size?: "sm" | "md" | "lg" | "xl" | "xs" | "xxs";
+  size?: "sm" | "md" | "lg" | "xl" | "xs" | "3xs" | "2xs";
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";
 }
 

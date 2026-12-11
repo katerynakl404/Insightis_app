@@ -1,7 +1,7 @@
 # devart-ui — the prototypes rebuilt on @devart/ui-react
 
 Every prototype in [`legacy-html/pages/`](../legacy-html/pages/) rebuilt on the real Devart UI library
-([`ds-bundle/`](../ds-bundle/README.md), `window.DevartUI`, 89 components) — **every
+([`ds-bundle/`](../ds-bundle/README.md), `window.DevartUI`, 99 components) — **every
 state included**. What the library does not have is built once, as a React component, in
 the **Insightis custom kit** ([`insightis-kit/`](insightis-kit/)), and composed from
 DevartUI primitives wherever it can be.

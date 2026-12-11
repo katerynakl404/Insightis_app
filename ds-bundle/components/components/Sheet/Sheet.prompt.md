@@ -1,6 +1,6 @@
 Sheet from @devart/ui-react. Use via `window.DevartUI.Sheet` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Sheet.html`): Sheet, Default, Initially Open, Sides, Without Close Button.
+Variants (see `Sheet.html`): Sheet, Default, Initially Open, Sides, Without Close Button, Scrolling Body.
 
 ## Props
 
@@ -137,4 +137,10 @@ export const InitiallyOpen: Story = {
 
 ```jsx
 /* Without Close Button */ compose(S2, "WithoutCloseButton")
+```
+
+### ScrollingBody
+
+```jsx
+/* Scrolling Body */ compose(S2, "ScrollingBody")
 ```

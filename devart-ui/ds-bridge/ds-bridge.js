@@ -2,9 +2,9 @@
    ds-bundle/ does not ship yet, with the SAME API on window.DevartUI, so the kit and the pages call D.<Name>
    as they will once the bundle is re-vendored. Loaded first by the insightis-kit loader
    (tools/build-index.mjs), ahead of the product kit.
-
-   These four came up from the LinkAI kit for the Datasets + Metrics concepts (branch feat/linkai-promote,
-   2026-12-06; user: "почати готувати макети просто з мостами а потім вже докинути компоненти"). Ports of
+   Re-vendored 2026-12-10 (дизайн DevartUI master dda5b45): StatusLine, CountDisclosure, SplitPane, the Tree helpers,
+   Tabs count, the action option, the Autocomplete error and the Counter fixes now ship and their bridges are gone.
+   What is left here is NOT in master yet.
    src/components/StatusLine, CountDisclosure, SplitPane and Tree/tree-data.ts there.
 
    Each is guarded — bridge('<Name>', …) only fills a gap: once the bundle ships the part, the bridge is
@@ -33,26 +33,6 @@
       if (p.flush === 'end') { r.style = Object.assign({ marginInlineEnd: 'calc(-1 * ' + pad + ')' }, p.style); return r; }
       r.align = 'left';
       r.style = Object.assign({ marginInlineStart: 'calc(-1 * (' + pad + (lead ? ' + 3px' : '') + '))' }, p.style);
-      return r;
-    };
-  });
-
-  /* TabsTrigger count (дизайн DevartUI master 63e0896, Tabs count) — a tab's count is the trigger's own Counter, size sm
-     (16px; user, 2026-12-08: «ми ж домовлялись менші щоб були в табах»); countLabel spoken in place of the digits.
-     The vendored TabsTrigger has no count yet and cannot be wrapped (read-only getters), so the props go through
-     D.tabCount(props), the label as props.children:
-       h(D.TabsTrigger, D.tabCount({ value: 'mine', count: 3, countLabel: '3 metrics', children: 'My metrics' }))
-     Once the bundle's TabsTrigger draws it, D.tabCount passes the props through — then drop the wrappers
-     (grep "D.tabCount(") and this bridge. */
-  bridge('tabCount', function () {
-    var native = /tabs-trigger-count/.test(String(D.TabsTrigger.render || D.TabsTrigger));
-    return function tabCount(p) {
-      if (native || p.count == null) { var q = Object.assign({}, p); if (!native) { delete q.count; delete q.countLabel; } return q; }
-      var r = Object.assign({}, p); delete r.count; delete r.countLabel;
-      r.children = [p.children,
-        h(D.Counter, { key: 'n', size: 'sm', 'data-slot': 'tabs-trigger-count',
-          'aria-hidden': p.countLabel ? true : undefined }, p.count),
-        p.countLabel ? h('span', { key: 'l', className: 'sr-only' }, p.countLabel) : null];
       return r;
     };
   });
@@ -151,43 +131,16 @@
     };
   });
 
-  /* StatusLine — a state said as a sentence: StatusMark and the words, an Alert without its box. The glyph sits
-     on the first line (a 20px slot); a tone outside the three falls back to the note. */
-  bridge('StatusLine', function () {
-    var TONES = { neutral: 1, warning: 1, error: 1 };
-    return function StatusLine(p) {
-      var tone = TONES[p.variant] ? p.variant : 'neutral';
-      var rest = Object.assign({}, p); delete rest.variant; delete rest.children; delete rest.className;
-      return h('div', Object.assign({ 'data-slot': 'status-line', className: cx('flex items-start gap-2', p.className) }, rest),
-        h('span', { 'data-slot': 'status-line-mark', className: 'flex h-5 shrink-0 items-center' }, h(D.StatusMark, { variant: tone })),
-        h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'primary', 'data-slot': 'status-line-text', className: 'min-w-0 text-pretty' }, p.children));
-    };
-  });
-
-  /* CountDisclosure — a count that opens what it counts ("3 metrics ⌄"): Button tertiary xs, left-aligned, its
-     start pulled back onto the column's text edge (-ms-2), the label truncating in a table cell; the press does
-     not reach the row. Pass it as a menu's trigger (asChild). */
-  bridge('CountDisclosure', function () {
-    var chevron = h('svg', { xmlns: 'http://www.w3.org/2000/svg', width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none',
-      stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' }, h('path', { d: 'm6 9 6 6 6-6' }));
-    return R.forwardRef(function CountDisclosure(p, ref) {
-      var rest = Object.assign({}, p); delete rest.label; delete rest.spoken; delete rest.className; delete rest.onClick;
-      return h(D.Button, Object.assign({
-        ref: ref, 'data-slot': 'count-disclosure', variant: 'tertiary', size: 'xs', align: 'left', 'aria-label': p.spoken,
-        rightSlot: chevron, className: cx('min-w-0 ik-bridge-count', p.className)
-      }, rest, {
-        onClick: function (e) { e.stopPropagation(); if (p.onClick) p.onClick(e); }
-      }), h('span', { 'data-slot': 'count-disclosure-label', className: 'min-w-0 truncate' }, p.label));
-    });
-  });
-
-  /* SplitPane — a list beside what is picked in it: the list at listWidth (20rem), pinned between stickyTop and
+  /* SplitPane pin + ruled — NOT in дизайн DevartUI: its SplitPane (master dda5b45) has neither. D.SplitPane cannot be wrapped,
+     so a pane that needs either goes through D.splitPane(props); without them it is h(D.SplitPane, props) untouched.
+     a list beside what is picked in it: the list at listWidth (20rem), pinned between stickyTop and
      stickyBottom and scrolling on its own; head and foot stay put; below stackBelow (md) the two stack. pin 'content'
      (§211, 2026-12-08): the list flows with the page and the content pins instead — a form beside a preview. pin 'both'
      (Insightis 2026-12-09, NOT in дизайн DevartUI yet — the form scrolls on its own beside the preview, user: «ліва
      сторона з формою мала б скролитись окремо»): both sides pinned, one height, each scrolling inside — their bottoms meet. */
-  bridge('SplitPane', function () {
-    return function SplitPane(p) {
+  bridge('splitPane', function () {
+    var native = /ruled/.test(String(D.SplitPane));
+    function SplitPanePinned(p) {
       var stacked = D.useMaxWidth(p.stackBelow || D.BREAKPOINTS.md);
       var top = p.stickyTop || '0px', bottom = p.stickyBottom || '0px', view = p.viewHeight || '100vh';
       var pinBoth = p.pin === 'both', pinContent = p.pin === 'content' || pinBoth;
@@ -205,67 +158,13 @@
               head, h(D.ScrollShadow, { className: 'flex min-h-0 flex-col', isEnabled: !pinBoth /* a form beside a preview: no fade at its edge (user, 2026-12-09: «що це за розмиття?») */ }, p.list), foot)),
         h('div', { 'data-slot': 'split-pane-content', className: 'flex min-w-0 flex-1 flex-col' },
           pinContent && !stacked ? h('div', { className: 'sticky flex flex-col', style: pinned }, h(D.ScrollShadow, { className: 'flex min-h-0 flex-1 flex-col', isEnabled: !pinBoth }, p.children)) : p.children));
+    }
+    return function splitPane(p) {   /* children as h() takes them: in props or after it */
+      var kids = [].slice.call(arguments, 1);
+      return h.apply(null, [native || (!p.pin && p.ruled !== false) ? D.SplitPane : SplitPanePinned, p].concat(kids));
     };
   });
 
-  /* Tree's caller half — pruneTree (search), filterTree (filter), useTreeState (open / read / folded after a
-     search). Nodes are { key, name, children }; kept nodes are copies marked `forced` when kept for what they hold. */
-  function has(name, q) { return String(name).toLowerCase().indexOf(q) !== -1; }
-  function holdsMatch(node, q) { return node.children.some(function (c) { return has(c.name, q) || holdsMatch(c, q); }); }
-  function prune(node, q, inMatch) {
-    if (inMatch || has(node.name, q)) {
-      var children = node.children.map(function (c) { return prune(c, q, true); });
-      return holdsMatch(node, q) ? Object.assign({}, node, { children: children, forced: true }) : Object.assign({}, node, { children: children });
-    }
-    var kids = node.children.map(function (c) { return prune(c, q, false); }).filter(Boolean);
-    return kids.length ? Object.assign({}, node, { children: kids, forced: true }) : null;
-  }
-  bridge('pruneTree', function () {
-    return function pruneTree(node, query) {
-      var q = String(query || '').trim().toLowerCase();
-      return q ? prune(node, q, false) : node;
-    };
-  });
-  bridge('filterTree', function () {
-    return function filterTree(node, keep) {
-      var kids = node.children.map(function (c) { return filterTree(c, keep); }).filter(Boolean);
-      var self = keep(node);
-      if (!self && !kids.length) return null;
-      return Object.assign({}, node, { children: kids, forced: node.forced || (!self && kids.length > 0) });
-    };
-  });
-  bridge('useTreeState', function () {
-    function without(set, key) { var n = new Set(set); n.delete(key); return n; }
-    function adding(set, key) { return new Set(set).add(key); }
-    return function useTreeState(initialOpen, o) {
-      o = o || {};
-      var own = R.useRef(null); if (!own.current) own.current = new Set();
-      var loaded = o.loaded || own.current;
-      var so = R.useState(function () { var k = new Set(initialOpen || []); k.forEach(function (x) { loaded.add(x); }); return k; });
-      var open = so[0], setOpen = so[1];
-      var sl = R.useState(function () { return new Set(); }), loading = sl[0], setLoading = sl[1];
-      var sc = R.useState(function () { return new Set(); }), closed = sc[0], setClosed = sc[1];
-      function read(node) {
-        setLoading(function (s) { return adding(s, node.key); });
-        return Promise.resolve(o.load ? o.load(node) : undefined).then(function () {
-          loaded.add(node.key); setLoading(function (s) { return without(s, node.key); });
-        });
-      }
-      return {
-        open: open, closed: closed, loading: loading,
-        isOpen: function (node) { return node.forced ? !closed.has(node.key) : open.has(node.key); },
-        toggle: function (node) {
-          if (node.forced) { setClosed(function (s) { return s.has(node.key) ? without(s, node.key) : adding(s, node.key); }); return; }
-          if (open.has(node.key)) { setOpen(function (s) { return without(s, node.key); }); return; }
-          var must = !!o.load && (o.needsLoad ? o.needsLoad(node) : !loaded.has(node.key));
-          if (!must) { setOpen(function (s) { return adding(s, node.key); }); return; }
-          read(node).then(function () { setOpen(function (s) { return adding(s, node.key); }); });
-        },
-        refresh: function (node) { return read(node); },
-        reopen: function () { setClosed(function (s) { return s.size ? new Set() : s; }); }
-      };
-    };
-  });
   /* TableRowName — the name cell of a list row (§213, from LinkAI's RowName): label14 primary, truncated with the whole name
      on hover; href = a real anchor stretched over the cell; second = the body12 secondary line under it; children beside it,
      never squeezed, above the anchor. */
@@ -422,27 +321,6 @@
     };
   });
 
-  /* Action option (§223, 2026-12-09) — the list's action row, "+ Create New Connection": an option with
-     variant: 'accent' and a leading icon draws in DropdownMenuItem's accent ink (link colour, medium). In дизайн
-     DevartUI Select and Autocomplete read the two fields off the option; the vendored bundle draws every option
-     alike. D.Autocomplete cannot be wrapped (read-only getters), so its props go through D.actionOptions(props):
-       h(D.Autocomplete, D.actionOptions({ options: [...rows, { id: 'new', label: 'Create New Connection', variant: 'accent', icon }], … }))
-     Once the bundle ships optionItemVariants, D.actionOptions passes the props through — then drop the wrappers
-     (grep "D.actionOptions(") and this bridge. The ink itself: ds-bridge.css [data-variant="accent"][role="option"]. */
-  bridge('actionOptions', function () {
-    var native = !!D.optionItemVariants;
-    return function actionOptions(p) {
-      if (native || !(p.options || []).some(function (o) { return o && o.variant === 'accent'; })) return p;
-      var own = p.renderOption, label = p.getOptionLabel || function (o) { return o.label; };
-      return Object.assign({}, p, { renderOption: function (o, st) {
-        if (o.variant === 'accent') return h('span', { 'data-variant': 'accent', className: 'flex w-full items-center gap-2.5' }, o.icon || null, h('span', { className: 'flex-1 truncate' }, label(o)));
-        if (own) return own(o, st);
-        /* the option's own content, as OptionItem draws it without renderOption: the label, a check when chosen */
-        return h('span', { className: 'flex w-full items-center gap-2.5' }, h('span', { className: 'flex-1 truncate' }, label(o)),
-          st && st.selected ? h('svg', { 'aria-hidden': true, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.5, strokeLinecap: 'round', strokeLinejoin: 'round', className: 'shrink-0 text-ink-highlight' }, h('path', { d: 'M20 6 9 17l-5-5' })) : null);
-      } });
-    };
-  });
   /* FilterMenu searchable + multiple (дизайн DevartUI branch claude/filtermenu-search-e6e614, 2ce3ecb + 858b5e0, 2026-12-09;
      multiple: user «зроби мультиселектами фільтри») — a search field at
      the top of a long filter menu (user: «на категоріях має бути така фільтрація з пошуком, тому що категорій може бути
@@ -453,7 +331,7 @@
      bundle ships it: replace D.filterMenu({…}) with h(D.FilterMenu, {…}) (grep "D.filterMenu(") and drop this bridge.
      A port of FilterMenu.tsx + FilterMenuOptions.tsx + filter-options.ts there. */
   bridge('filterMenu', function () {
-    var native = /onValuesChange/.test(String(D.FilterMenu));   /* the bundle's FilterMenu with searchable AND multiple (858b5e0) */
+    var native = /onValuesChange/.test(String(D.FilterMenu)) && /Clear selection/.test(String(D.FilterMenu));   /* master has searchable + multiple, but not the multiple foot ("N chosen · Clear", branch claude/filtermenu-multi-clear) — bridged until it merges */
     function svg(d, cls) { return h('svg', { xmlns: 'http://www.w3.org/2000/svg', width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
       strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', className: cls, 'aria-hidden': 'true' }, h('path', { d: d })); }
     var CHEVRON = 'm6 9 6 6 6-6', X = 'M18 6 6 18M6 6l12 12', CHECK = 'M20 6 9 17l-5-5';
@@ -557,35 +435,6 @@
     return function filterMenu(p) {
       if (native || !(p.searchable || p.multiple)) { var q = Object.assign({}, p); if (!native) { delete q.searchable; delete q.searchPlaceholder; delete q.multiple; delete q.values; delete q.onValuesChange; } return h(D.FilterMenu, q); }
       return h(SearchableFilterMenu, p);
-    };
-  });
-  /* Autocomplete error + hint (дизайн DevartUI branch claude/autocomplete-invalid, 2026-12-10; user: «автокомпліт мав мати таке
-     саме помилку візуально, як і input … додай негайно») — isInvalid draws InputGroup's red border in every state, sets
-     aria-invalid, and errorText (or hintText) is the line under the field, tied to the input by aria-describedby; the line
-     sits outside the dropdown's trigger. D.Autocomplete cannot be wrapped (read-only getters), so the call goes through
-     D.autocomplete(props), as D.filterMenu:
-       D.autocomplete(D.actionOptions({ …, isInvalid: !!miss, errorText: 'Select a dataset' }))
-     Once the bundle's Autocomplete takes isInvalid it is h(D.Autocomplete, props) untouched — then replace
-     D.autocomplete({…}) with h(D.Autocomplete, {…}) (grep "D.autocomplete(") and drop this bridge. The border: ds-bridge.css .ds-ac-invalid */
-  bridge('autocomplete', function () {
-    var native = /errorText/.test(String(D.Autocomplete));
-    var n = 0;
-    function Field(p) {
-      var ref = R.useRef(null), id = R.useRef('ds-ac-msg-' + (++n)).current;
-      var q = Object.assign({}, p); delete q.isInvalid; delete q.errorText; delete q.hintText; delete q.className;
-      var msg = p.isInvalid && p.errorText ? { text: p.errorText, err: true } : p.hintText ? { text: p.hintText, err: false } : null;
-      R.useLayoutEffect(function () {
-        var input = ref.current && ref.current.querySelector('input'); if (!input) return;
-        if (p.isInvalid) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
-        if (msg) input.setAttribute('aria-describedby', id); else input.removeAttribute('aria-describedby');
-      });
-      return h('div', { ref: ref, className: cx('relative w-full', p.isInvalid && 'ds-ac-invalid', p.className) },
-        h(D.Autocomplete, q),
-        msg ? h(D.Typography, { id: id, variant: 'span', weight: msg.err ? 'medium' : 'normal', textColor: msg.err ? 'destructive' : 'secondary', className: 'mt-1 block text-xs', role: msg.err ? 'alert' : undefined }, msg.text) : null);
-    }
-    return function autocomplete(p) {
-      /* always the same element, so the field keeps its focus and its list when the error comes and goes */
-      return native ? h(D.Autocomplete, p) : h(Field, p);
     };
   });
 })();

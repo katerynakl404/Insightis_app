@@ -1,22 +1,25 @@
 SearchInput from @devart/ui-react. Use via `window.DevartUI.SearchInput` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `SearchInput.html`): SearchInput, Default, With Value, Sizes.
+Variants (see `SearchInput.html`): SearchInput, Default, With Value, Sizes, From A Noun, Noun With Its Own Placeholder.
 
 ## Props
 
 ```ts
 interface SearchInputProps {
-  placeholder: string;
   value?: string;
   clearLabel?: string;
   size?: "sm" | "md" | "lg" | "xl" | "xs";
   variant?: "outline";
   className?: string;
   ref?: React.Ref;
-  "aria-label"?: string;
   autoFocus?: boolean;
+  "aria-label"?: string;
   onValueChange?: (value: string) => void;
   onClear?: () => void;
+  /** What is being searched, as the plural noun the user would say: `connections`, `metrics`, `people in this workspace`. One */
+  noun?: string;
+  /** Written from `noun` when one is given; this wins when both are. */
+  placeholder?: string;
 }
 ```
 
@@ -149,6 +152,18 @@ const SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 
 ```jsx
 /* Sizes */ compose(S2, "Sizes")
+```
+
+### FromANoun
+
+```jsx
+/* From A Noun */ compose(S2, "FromANoun")
+```
+
+### NounWithItsOwnPlaceholder
+
+```jsx
+/* Noun With Its Own Placeholder */ compose(S2, "NounWithItsOwnPlaceholder")
 ```
 
 ## Related

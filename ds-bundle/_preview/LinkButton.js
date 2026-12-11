@@ -6,10 +6,10 @@ var __dsPreview = (() => {
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getProtoOf = Object.getPrototypeOf;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
-  var __esm = (fn, res, err) => function __init() {
+  var __esm = (fn2, res, err) => function __init() {
     if (err) throw err[0];
     try {
-      return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+      return fn2 && (res = (0, fn2[__getOwnPropNames(fn2)[0]])(fn2 = 0)), res;
     } catch (e) {
       throw err = [e], e;
     }
@@ -129,6 +129,7 @@ var __dsPreview = (() => {
     Primary: () => Primary2,
     SecondaryInherits: () => SecondaryInherits2,
     Variants: () => Variants2,
+    WithTooltip: () => WithTooltip2,
     WithTrailingGlyph: () => WithTrailingGlyph2
   });
   init_define_import_meta_env();
@@ -144,6 +145,7 @@ var __dsPreview = (() => {
     Primary: () => Primary,
     SecondaryInherits: () => SecondaryInherits,
     Variants: () => Variants,
+    WithTooltip: () => WithTooltip,
     WithTrailingGlyph: () => WithTrailingGlyph,
     default: () => LinkButton_stories_default
   });
@@ -267,6 +269,16 @@ var __dsPreview = (() => {
   var import_react3 = __toESM(require_react_shim());
   var import_test = __toESM(require_test());
 
+  // ds-shim:ds:Tooltip
+  var ds_Tooltip_exports = {};
+  __export(ds_Tooltip_exports, {
+    default: () => ds_Tooltip_default
+  });
+  init_define_import_meta_env();
+  __reExport(ds_Tooltip_exports, __toESM(require_ds_raw()));
+  var g = window.DevartUI;
+  var ds_Tooltip_default = g["Tooltip"] !== void 0 ? g["Tooltip"] : g;
+
   // ds-shim:ds:Typography
   var ds_Typography_exports = {};
   __export(ds_Typography_exports, {
@@ -274,8 +286,8 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
   __reExport(ds_Typography_exports, __toESM(require_ds_raw()));
-  var g = window.DevartUI;
-  var ds_Typography_default = g["Typography"] !== void 0 ? g["Typography"] : g;
+  var g2 = window.DevartUI;
+  var ds_Typography_default = g2["Typography"] !== void 0 ? g2["Typography"] : g2;
 
   // ds-shim:ds:LinkButton
   var ds_LinkButton_exports = {};
@@ -284,8 +296,8 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
   __reExport(ds_LinkButton_exports, __toESM(require_ds_raw()));
-  var g2 = window.DevartUI;
-  var ds_LinkButton_default = g2["LinkButton"] !== void 0 ? g2["LinkButton"] : g2;
+  var g3 = window.DevartUI;
+  var ds_LinkButton_default = g3["LinkButton"] !== void 0 ? g3["LinkButton"] : g3;
 
   // src/components/LinkButton/LinkButton.stories.tsx
   var import_jsx_runtime = __toESM(require_react_shim());
@@ -317,7 +329,7 @@ var __dsPreview = (() => {
     ] })
   };
   var SecondaryInherits = {
-    render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flex flex-col gap-2", children: ["primary", "body", "secondary", "accent"].map((tone) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ds_Typography_exports.Typography, { textColor: tone, textStyle: "body14", children: [
+    render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "flex flex-col gap-2", children: ["primary", "body", "secondary", "accent"].map((tone) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ds_Typography_exports.Typography, { textColor: tone, children: [
       "Marketing Analytics —",
       " ",
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_LinkButton_exports.LinkButton, { href: "#", variant: "secondary", children: "Campaign Performance" }),
@@ -381,6 +393,33 @@ var __dsPreview = (() => {
       await (0, import_test.expect)(
         canvas.getByRole("link", { name: /Permissions/ })
       ).toHaveAttribute("href", "#");
+    }
+  };
+  var WithTooltip = {
+    render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Tooltip_exports.TooltipProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex flex-wrap items-center gap-4", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_LinkButton_exports.LinkButton, { href: "#", tooltip: "Opens the workspace permissions page", children: "Permissions" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+        ds_LinkButton_exports.LinkButton,
+        {
+          disabled: true,
+          tooltip: "There is nothing in this list to select",
+          tooltipSide: "bottom",
+          onClick: (0, import_test.fn)(),
+          children: "Select all"
+        }
+      )
+    ] }) }),
+    play: async ({ canvas }) => {
+      const selectAll = canvas.getByRole("button", { name: "Select all" });
+      await (0, import_test.expect)(selectAll).toHaveAttribute("aria-disabled", "true");
+      await (0, import_test.expect)(selectAll).not.toBeDisabled();
+      selectAll.focus();
+      await (0, import_test.expect)(selectAll).toHaveFocus();
+      await (0, import_test.waitFor)(async () => {
+        await (0, import_test.expect)(
+          await import_test.screen.findByText("There is nothing in this list to select")
+        ).toBeVisible();
+      });
     }
   };
 
@@ -452,6 +491,10 @@ var __dsPreview = (() => {
   var AsButton2 = (
     /* As Button */
     compose(LinkButton_stories_exports, "AsButton")
+  );
+  var WithTooltip2 = (
+    /* With Tooltip */
+    compose(LinkButton_stories_exports, "WithTooltip")
   );
   return __toCommonJS(LinkButton_exports);
 })();

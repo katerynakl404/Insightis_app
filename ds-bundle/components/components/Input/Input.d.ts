@@ -5,8 +5,8 @@ import * as React from 'react';
  * @replaces input
  */
 export interface InputProps {
-  /** Takes digits only; a letter typed, pasted or dropped is dropped. */
-  digitsOnly?: boolean;
+  /** Characters the field takes; any other typed, pasted or dropped is dropped. */
+  allow?: "digits";
   /** Allows getting a ref to the component instance. Once the component unmounts, React will set `ref.current` to `null` (or  */
   ref?: React.Ref;
   className?: string;

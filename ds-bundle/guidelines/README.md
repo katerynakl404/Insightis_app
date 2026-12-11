@@ -166,8 +166,14 @@ Breakpoints behave unlike every other token. `--breakpoint-sm` / `--breakpoint-m
 
 ## Component catalog
 
-50 directories under `src/components/`, each reachable as
+86 directories under `src/components/`, each reachable as
 `@devart/ui-react/<Name>` through the `./*` wildcard export.
+
+**The complete list, with every part each entry point exports, is
+[`COMPONENTS.md`](COMPONENTS.md)** — generated from `src/components/` by
+`pnpm gen-components`, so it cannot drift. The table below is the curated half:
+what each component is based on and the axes it varies on. 67 of the 86 have a
+row here; the rest are in `COMPONENTS.md` only.
 
 | Component | Based on | Variants |
 |---|---|---|
@@ -186,6 +192,7 @@ Breakpoints behave unlike every other token. `--breakpoint-sm` / `--breakpoint-m
 | **Collapsible** | Radix Collapsible | — |
 | **ConfirmationDialog** | Modal | `variant` *(a two-button confirmation, 360px)* |
 | **ConnectorLogo** | CVA | `size` |
+| **CopyButton** | IconButton | `size`, `variant` *(copies `value`; the glyph becomes a tick and the tooltip `Copied` for two seconds)* |
 | **CtaBanner** | Banner + Button | — *(a `Banner` with one call-to-action)* |
 | **Datepicker** | react-day-picker | — |
 | **DialogTitleFallback** | Radix Dialog | — *(a11y helper: supplies a title when a dialog has none)* |
@@ -250,11 +257,10 @@ that value rather than storing it.
 
 Per-component usage notes — anatomy, the states a page must wire up, and the
 patterns that go wrong — live next to the component as `<Name>.md` and ship into
-`ds-bundle/guidelines/`. **21 of the 63 carry one today** (ActivityTray, Badge,
-Button, Card, Checkbox, DropdownMenu, FilterChips, IconButton, InputGroup,
-MetaRow, Modal, PageHeader, Pagination, SegmentedControl, Sidebar, StatusView,
-Switch, Table, Tabs, ToggleGroup, Typography, plus the four Foundations pages). The rest are undocumented — and an undocumented
-component is the one an agent assembles wrong, because it has no pattern to copy.
+`ds-bundle/guidelines/`. **32 of the 86 carry one today** — they are the ones
+marked `†` in [`COMPONENTS.md`](COMPONENTS.md), plus the four Foundations pages.
+The rest are undocumented — and an undocumented component is the one an agent
+assembles wrong, because it has no pattern to copy.
 
 ---
 

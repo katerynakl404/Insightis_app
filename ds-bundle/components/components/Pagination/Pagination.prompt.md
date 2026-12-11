@@ -1,6 +1,6 @@
 Pagination from @devart/ui-react. Use via `window.DevartUI.Pagination` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Pagination.html`): Pagination, Default, First Page, Last Page, Few Pages, Interactive, With Range.
+Variants (see `Pagination.html`): Pagination, Default, First Page, Last Page, Few Pages, Interactive, With Range, Hide On Single Page.
 
 ## Props
 
@@ -20,6 +20,8 @@ interface PaginationProps {
   totalItems?: number;
   /** Items per page — with `totalItems`, the range readout. **Draft. */
   pageSize?: number;
+  /** Draw nothing while there is only one page. **Draft.** The guard every caller wrote itself, in as many spellings as there */
+  hideOnSinglePage?: boolean;
   onPageChange: (page: number) => void;
   /** Accessible labels for the navigation buttons, overriding their defaults. */
   labels?: { first?: string; previous?: string; next?: string; last?: string; };
@@ -120,4 +122,10 @@ export const FirstPage: Story = {
 
 ```jsx
 /* With Range */ compose(S2, "WithRange")
+```
+
+### HideOnSinglePage
+
+```jsx
+/* Hide On Single Page */ compose(S2, "HideOnSinglePage")
 ```

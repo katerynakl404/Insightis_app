@@ -1,6 +1,6 @@
 LinkButton from @devart/ui-react. Use via `window.DevartUI.LinkButton` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `LinkButton.html`): Primary, In Text, Variants, Secondary Inherits, With Trailing Glyph, Disabled, Inline, As Button.
+Variants (see `LinkButton.html`): Primary, In Text, Variants, Secondary Inherits, With Trailing Glyph, Disabled, Inline, As Button, With Tooltip.
 
 ## Props
 
@@ -11,6 +11,9 @@ interface LinkButtonProps {
   disabled?: boolean;
   leftSlot?: React.ReactNode;
   rightSlot?: React.ReactNode;
+  /** Shown on hover and focus; `true` shows the `aria-label`. A disabled link with a tooltip is rendered `aria-disabled`, so  */
+  tooltip?: React.ReactNode;
+  tooltipSide?: "top" | "right" | "bottom" | "left";
   ref?: React.Ref;
   style?: CSSProperties;
   className?: string;
@@ -109,4 +112,10 @@ export const Variants: Story = {
 
 ```jsx
 /* As Button */ compose(S, "AsButton")
+```
+
+### WithTooltip
+
+```jsx
+/* With Tooltip */ compose(S, "WithTooltip")
 ```
