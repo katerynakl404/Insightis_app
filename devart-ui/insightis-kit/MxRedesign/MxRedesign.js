@@ -232,9 +232,11 @@
   /* shortest to longest, 3M at the right end and the default (user, 2026-12-10: «3 місяці – це найдовший період, тож він мав розташовуватись з правого боку») */
   /* the breakdown is one step finer than the period, never finer (user, 2026-12-14: «не бажано брати тижні, краще місяці … мають бути
      дані мінімум за 3 місяці для впевненої оцінки. розбивка зараз занадто деталізована», «тижні є сенс тоді коли ми обираєм по місячну
-     розбивку», «і якщо тиждень то в днях»): 3M by month, 1M by week, 1W by day */
-  var MXV_PERIODS = [{ v: '1w', label: '1W', name: 'Last 7 days', unit: 'day', count: 6, interval: '7 days', head: 'Day' },
-    { v: '1m', label: '1M', name: 'Last month', unit: 'week', count: 4, interval: '1 month', head: 'Week of' },
+     розбивку», «і якщо тиждень то в днях»): 3M by month, 1M by week, 1W by day.
+     `count` is the number of points, the period's own number: 3M = 3 months, the current one to date (user, 2026-12-14: «місяцями
+     пишемо 3, а показуємо 4?») — 1M = 4 weeks, 1W = 7 days */
+  var MXV_PERIODS = [{ v: '1w', label: '1W', name: 'Last 7 days', unit: 'day', count: 7, interval: '7 days', head: 'Day' },
+    { v: '1m', label: '1M', name: 'Last 4 weeks', unit: 'week', count: 4, interval: '4 weeks', head: 'Week of' },
     { v: '3m', label: '3M', name: 'Last 3 months', unit: 'month', count: 3, interval: '3 months', head: 'Month' }];
   function periodOf(v) { return MXV_PERIODS.filter(function (x) { return x.v === v; })[0] || MXV_PERIODS[2]; }
   function dayBack(back) { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() - back); }
@@ -253,7 +255,7 @@
     while (t.length < 4) t.unshift(t[0]);
     var seed = 0; String(m.id).split('').forEach(function (c) { seed = (seed * 31 + c.charCodeAt(0)) % 9973; });
     var out = [], today = dayBack(0);
-    for (var k = o.count; k >= 0; k--) {
+    for (var k = o.count - 1; k >= 0; k--) {
       var at = pointBack(o.unit, k), back = Math.round((today - at) / 86400000);
       var x = Math.max(0, (90 - back) / 30), i = Math.min(2, Math.floor(x)), fr = x - i;
       var base = t[i] + (t[i + 1] - t[i]) * fr;
