@@ -228,13 +228,23 @@
       p.metric.value ? h('span', { className: 'tabular-nums' }, IK.mxrScale(p.metric.value, d.ratio) + ' → ' + p.metric.value) : null);
     return h(D.DeltaBadge, { value: d.value, goodWhen: d.goodWhen, muted: p.muted, tooltip: tip }, 'since ' + monthName(d.from) + (thisYear ? '' : ' ' + d.from.getFullYear()));
   };
-  /* the periods (user, 2026-12-09: «графік ми показуємо за 3 місяці, за місяць і за тиждень»): 1W and 1M by day, 3M by week */
+  /* the periods (user, 2026-12-09: «графік ми показуємо за 3 місяці, за місяць і за тиждень») */
   /* shortest to longest, 3M at the right end and the default (user, 2026-12-10: «3 місяці – це найдовший період, тож він мав розташовуватись з правого боку») */
-  var MXV_PERIODS = [{ v: '1w', label: '1W', name: 'Last 7 days', days: 7, step: 1 }, { v: '1m', label: '1M', name: 'Last 30 days', days: 30, step: 1 },
-    { v: '3m', label: '3M', name: 'Last 3 months', days: 91, step: 7 }];
+  /* the breakdown is one step finer than the period, never finer (user, 2026-12-14: «не бажано брати тижні, краще місяці … мають бути
+     дані мінімум за 3 місяці для впевненої оцінки. розбивка зараз занадто деталізована», «тижні є сенс тоді коли ми обираєм по місячну
+     розбивку», «і якщо тиждень то в днях»): 3M by month, 1M by week, 1W by day */
+  var MXV_PERIODS = [{ v: '1w', label: '1W', name: 'Last 7 days', unit: 'day', count: 6, interval: '7 days', head: 'Day' },
+    { v: '1m', label: '1M', name: 'Last month', unit: 'week', count: 4, interval: '1 month', head: 'Week of' },
+    { v: '3m', label: '3M', name: 'Last 3 months', unit: 'month', count: 3, interval: '3 months', head: 'Month' }];
   function periodOf(v) { return MXV_PERIODS.filter(function (x) { return x.v === v; })[0] || MXV_PERIODS[2]; }
   function dayBack(back) { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate() - back); }
+  /* the k-th point back in the period's unit */
+  function pointBack(unit, k) { var t = new Date();
+    return unit === 'month' ? new Date(t.getFullYear(), t.getMonth() - k, t.getDate()) : dayBack(unit === 'week' ? k * 7 : k); }
   function dayName(d) { return d.toLocaleString('en-US', { month: 'short', day: 'numeric' }); }
+  /* a point's name in its unit: Sep (a month) or Dec 14 (a day, a week's first day) — the short one under the line, the long one with the year */
+  function pointName(d, unit, long) { return unit === 'month' ? d.toLocaleString('en-US', long ? { month: 'short', year: 'numeric' } : { month: 'short' })
+    : dayName(d) + (long ? ', ' + d.getFullYear() : ''); }
   /* the metric's days: the monthly trend's last four points laid on day -90 · -60 · -30 · today, the days between them
      drawn straight with a small steady ripple (seeded by the metric, so a reload draws the same line); today = the value */
   IK.mxrSeries = function (m, period) {
@@ -242,14 +252,14 @@
     var t = (m.trend || []).slice(-4); if (t.length < 2) return [];
     while (t.length < 4) t.unshift(t[0]);
     var seed = 0; String(m.id).split('').forEach(function (c) { seed = (seed * 31 + c.charCodeAt(0)) % 9973; });
-    var out = [];
-    for (var back = o.days - 1; back >= 0; back -= o.step) {
+    var out = [], today = dayBack(0);
+    for (var k = o.count; k >= 0; k--) {
+      var at = pointBack(o.unit, k), back = Math.round((today - at) / 86400000);
       var x = Math.max(0, (90 - back) / 30), i = Math.min(2, Math.floor(x)), fr = x - i;
       var base = t[i] + (t[i + 1] - t[i]) * fr;
       var noise = back === 0 ? 0 : Math.sin((back + seed) * 1.7) * 0.025 + Math.sin((back + seed) * 0.43) * 0.02;
-      out.push({ at: dayBack(back), value: base * (1 + noise) });
+      out.push({ at: at, value: base * (1 + noise) });
     }
-    if (out[out.length - 1].at.getDate() !== new Date().getDate()) out.push({ at: dayBack(0), value: t[3] });
     return out;
   };
   /* the query the value is read with, as the metric defines it: its measure, its table, its date, the period */
@@ -258,8 +268,8 @@
     var table = (m.tables || [])[0] || 'source_table', date = (m.def && m.def.date) || 'created_at';
     var agg = m.def && m.def.measure ? (m.def.measure === '__rows' ? 'COUNT(*)' : 'SUM(' + m.def.measure + ')')
       : m.kind === 'Count' ? 'COUNT(*)' : m.kind === 'Percentage' ? "AVG(CASE WHEN status = 'succeeded' THEN 1.0 ELSE 0 END) * 100" : 'SUM(amount)';
-    return ['SELECT', "  DATE_TRUNC('" + (o.step === 7 ? 'week' : 'day') + "', " + date + ') AS period,', '  ' + agg + ' AS ' + (m.alias || 'value'),
-      'FROM ' + table, 'WHERE ' + date + " >= CURRENT_DATE - INTERVAL '" + o.days + " days'", 'GROUP BY 1', 'ORDER BY 1;'].join('\n');
+    return ['SELECT', "  DATE_TRUNC('" + o.unit + "', " + date + ') AS period,', '  ' + agg + ' AS ' + (m.alias || 'value'),
+      'FROM ' + table, 'WHERE ' + date + " >= CURRENT_DATE - INTERVAL '" + o.interval + "'", 'GROUP BY 1', 'ORDER BY 1;'].join('\n');
   };
   /* the value block: the value, its change and the period switch on one line, "Value" under the number (user,
      2026-12-09: «сегмент контролю вище, підпис value опусти під низ, щоб вони вирівнювалися на одному рядку»); then the
@@ -281,23 +291,23 @@
     var pv = R.useState('3m'), period = pv[0], setPeriod = pv[1];   /* before any return: one hook order whichever way it renders */
     var vv = R.useState('chart'), view = p.view || vv[0], setView = vv[1];   /* p.view: the view chosen outside (the editor's tabs over its preview) */
     /* every metric is charted (user, 2026-12-10): no value-only branch any more */
-    var pts = IK.mxrSeries(m, period), last = pts.length ? pts[pts.length - 1].value : 0;
+    var pts = IK.mxrSeries(m, period), last = pts.length ? pts[pts.length - 1].value : 0, unit = periodOf(period).unit;
     function say(v) { return IK.mxrScale(m.value, last ? v / last : 1); }
     var delta = pts.length > 1 ? D.percentChange(pts[0].value, last) : null;
     var deltaTip = pts.length > 1 ? h('span', { className: 'flex flex-col gap-0.5 py-0.5' },
-      h('span', { className: 'font-semibold' }, dayName(pts[0].at) + ' – today'), h('span', { className: 'tabular-nums' }, say(pts[0].value) + ' → ' + m.value)) : null;
+      h('span', { className: 'font-semibold' }, pointName(pts[0].at, unit) + ' – today'), h('span', { className: 'tabular-nums' }, say(pts[0].value) + ' → ' + m.value)) : null;
     var step = Math.max(1, Math.ceil((pts.length - 1) / 4)), ticks = [];   /* about five dates under the line — more ran together in the editor's narrow preview */
     for (var t = pts.length - 1; t >= 0; t -= step) ticks.unshift(t);
     var chart = pts.length > 1 ? h(D.LineChart, { key: period, ticks: ticks, label: (m.name || 'Value') + ' — ' + periodOf(period).name,
       variant: p.muted ? 'muted' : 'brand', format: say,
-      data: pts.map(function (x) { return { label: dayName(x.at) + ', ' + x.at.getFullYear(), tick: dayName(x.at), value: x.value }; }) }) : null;
+      data: pts.map(function (x) { return { label: pointName(x.at, unit, true), tick: pointName(x.at, unit), value: x.value }; }) }) : null;
     /* no box of its own: the panel around it is the one (user, 2026-12-10: «скільки тут завих коробок?»); no scroller either —
        the table runs its full length and the page scrolls (user, 2026-12-10: «виглядає дуже зле таблиця в контейнері зі скролом») */
     var table = h('div', { className: 'ik-mxr-pts' },
-      h(D.Table, { density: p.lead === 'trend' ? 'compact' : undefined /* the check: the rows scanned against one's own figures */, 'aria-label': m.name + ' by ' + (period === '3m' ? 'week' : 'day') },
-        h(D.TableHeader, null, h(D.TableRow, null, h(D.TableHead, null, period === '3m' ? 'Week of' : 'Day'), h(D.TableHead, { className: 'text-right' }, 'Value'))),
+      h(D.Table, { density: p.lead === 'trend' ? 'compact' : undefined /* the check: the rows scanned against one's own figures */, 'aria-label': m.name + ' by ' + unit },
+        h(D.TableHeader, null, h(D.TableRow, null, h(D.TableHead, null, periodOf(period).head), h(D.TableHead, { className: 'text-right' }, 'Value'))),
         h(D.TableBody, null, pts.slice().reverse().map(function (x, i) {
-          return h(D.TableRow, { key: i }, h(D.TableCell, { className: 'text-sm' }, dayName(x.at) + ', ' + x.at.getFullYear()),
+          return h(D.TableRow, { key: i }, h(D.TableCell, { className: 'text-sm' }, pointName(x.at, unit, true)),
             h(D.TableCell, { className: 'text-right text-sm tabular-nums text-ink-primary' }, say(x.value))); }))));
     /* one row: the number with the two switches at its end, side by side — the view, then the period (user, 2026-12-09:
        «два сегмент контроли один під одним дивно»); the caption and the change under the number */
@@ -320,8 +330,8 @@
           h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, k),
           h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2' }, h(D.Typography, { element: 'span', textStyle: 'title16', textColor: 'primary', className: 'tabular-nums' }, v), badge || null),
           h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, when)); };
-        return h('div', { className: 'ik-mxr-stats' }, cell('Start', say(pts[0].value), dayName(pts[0].at)), cell('Now', m.value, 'Today', delta == null ? null : h(D.DeltaBadge, { value: delta, goodWhen: LOWER_IS_BETTER.indexOf(m.id) === -1 ? 'up' : 'down', tooltip: deltaTip })),
-          cell('Lowest', say(lo.value), dayName(lo.at)), cell('Highest', say(hi.value), dayName(hi.at)));
+        return h('div', { className: 'ik-mxr-stats' }, cell('Start', say(pts[0].value), pointName(pts[0].at, unit)), cell('Now', m.value, 'Today', delta == null ? null : h(D.DeltaBadge, { value: delta, goodWhen: LOWER_IS_BETTER.indexOf(m.id) === -1 ? 'up' : 'down', tooltip: deltaTip })),
+          cell('Lowest', say(lo.value), pointName(lo.at, unit)), cell('Highest', say(hi.value), pointName(hi.at, unit)));
     })() : null;
     return h('div', { className: 'flex flex-col gap-3' },
       /* left: the number with its change, Value under it; right: the switches — wrapping under the whole left block in a narrow card */
@@ -331,7 +341,7 @@
           /* the number and its change together, Value under them (user, 2026-12-09: «порядок який був») */
           h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2' },
             h(D.Typography, { element: 'span', textStyle: 'title24', textColor: 'primary', className: 'tabular-nums' }, m.value),
-            delta == null ? null : h(D.DeltaBadge, { value: delta, goodWhen: LOWER_IS_BETTER.indexOf(m.id) === -1 ? 'up' : 'down', muted: p.muted, tooltip: deltaTip }, 'since ' + dayName(pts[0].at))),
+            delta == null ? null : h(D.DeltaBadge, { value: delta, goodWhen: LOWER_IS_BETTER.indexOf(m.id) === -1 ? 'up' : 'down', muted: p.muted, tooltip: deltaTip }, 'since ' + pointName(pts[0].at, unit))),
           h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Value')),
         p.view ? h('span', { className: 'flex flex-none items-center gap-2' }, periodSw) /* the view switched outside (the editor's tabs) */ : null),
       /* the trend-led check: how it moved, in four figures and one sentence — so the person can hold it against the
