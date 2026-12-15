@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Loads tray</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d7edddcd9">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d7edddcd9">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=2acdefe323">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=2acdefe323">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=6d7edddcd9"></script>
-<script src="../../review-kit/review-kit.js?v=6d7edddcd9"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=2acdefe323"></script>
+<script src="../../review-kit/review-kit.js?v=2acdefe323"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -58,7 +58,7 @@
       /* keyed by the switch: the words start over when it flips */
       h('div', { className: 'w-full max-w-[26rem]' },
         gone[0] ? h(D.LinkButton, { asChild: true }, h('button', { type: 'button', onClick: function () { setItems(p.s.items); s[1](p.s.open); gone[1](false); } }, 'Show Again'))
-          : h(IK.DsLoadTray, { key: p.progress, docked: false, items: items, progress: p.progress, open: s[0], onOpenChange: s[1], onRetry: retry, onDismiss: function () { gone[1](true); }, label: 'Loads' })));
+          : h(IK.DsLoadTray, { key: p.progress, placement: 'inline', items: items, progress: p.progress, open: s[0], onOpenChange: s[1], onRetry: retry, onDismiss: function () { gone[1](true); }, label: 'Loads' })));
   }
 
   /* Run a Load: a dataset, then its two metrics; the dataset done after 9s, the metrics after 13s and 15s */

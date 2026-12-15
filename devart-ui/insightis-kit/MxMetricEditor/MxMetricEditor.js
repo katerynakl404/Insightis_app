@@ -305,7 +305,7 @@
              the tabs hug their labels, as on Data Sources and Metrics (user, 2026-12-09: «полоска нижня мала бути на всю ширину,
              але таби – hug content») — Chart · Chart & Table · SQL */
           /* the value as Metric details shows it, its switches included — one look wherever a metric is charted (user, 2026-12-10: «уніфікуй») */
-          : h(IK.MxValue, { metric: { id: existing ? existing.id : 'new', name: dr.name.trim() || 'Untitled metric', value: shown, trend: pts, def: { date: dateOf() } } }),
+          : h(IK.MxValue, { metric: { id: existing ? existing.id : 'new', name: dr.name.trim() || 'Untitled metric', value: shown, trend: pts, def: { date: dateOf() } }, big: !p.asPage /* full screen: the switches the check shows next (md), one size through the flow (user, 2026-12-15: «чому не консистентні розміри») */ }),
         shownCols.length ? h(IK.DataPreviewGrid, { label: 'Rows the metric reads', columns: shownCols, rows: 8, emptyText: waiting ? 'No data yet — it appears after the first load' : undefined }) : null);
     }
 
@@ -314,6 +314,10 @@
       /* as the approved metric dialog lists connections: "Marketing Hub (HubSpot)" */
       return { id: c.label || c.name, label: (c.label || c.name) + (c.label && c.label !== c.name ? ' (' + c.name + ')' : '') /* no 'PostgreSQL (PostgreSQL)' */ + (c.status === 'error' ? ' — Last check failed' : ''), disabled: c.status === 'error' };
     });
+    /* the form in three parts — where the data is · how it is counted · what it is called — parted by rules alone, with a
+       step more air round each (user, 2026-12-15: «з тайтлами і дивайдерами виглядає дуже складно … можемо чисто дивайдером
+       залишити … по спейсу погратися»; headings Data · Calculation · About were tried the same day) */
+    var PART = h(D.Separator, { className: 'my-1' });
     var data = h('div', { className: 'flex flex-col gap-5' },
       h(Section, { title: 'Connection', required: true },
         /* one dropdown with a search (user, 2026-12-09: «дай просто дроп з пошуком») of the connections one HAS; a new one is
@@ -370,6 +374,7 @@
         /* a table not loaded yet: the list's last item makes its dataset — the builder, then back here (user, 2026-12-08:
            «тут має бути спосіб створити новий датасет»; a button beside the field was too much, «в Павла такого не було») */
         null) : null,
+      ds ? PART : null,
       ds ? h(Section, { title: 'Measure', required: true },
         h(D.Select, { size: 'md', 'aria-label': 'Measure', placeholder: 'Select a column', required: true, isInvalid: !!miss.measure, errorText: miss.measure ? 'Select a measure' : undefined,
           options: measures(cols).map(function (c) { return { id: c.n, label: c.n }; }).concat([{ id: ROWS, label: 'Number of rows' }]),
@@ -449,18 +454,23 @@
           h(D.Button, { key: 's', variant: 'primary', size: 'sm', onClick: save }, 'Save Metric')]))),
       confirm);
 
+    var fsFoot = vstep.footer(close, save, [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'),
+      h(D.Button, { key: 's', variant: 'primary', size: 'sm', onClick: save }, 'Save Metric')]);
+    /* the head carries Cancel and the commit, square (user, 2026-12-15: «прямокутні кнопки»; «бракує кнопки cancel») */
+    var fsCommit = [].concat(fsFoot).filter(Boolean);
     /* over the page: the same commit as the page's — Cancel · Save Metric in the divided footer, not in the head */
     return h(IK.Fragment, null,
-      h(IK.FullScreenLayer, { open: !!p.open, onClose: close, title: existing ? 'Edit metric' : 'Create metric' },
+      h(IK.FullScreenLayer, { open: !!p.open, onClose: close, title: existing ? 'Edit metric' : 'Create metric',
+        /* full screen: the commit in the layer's head, before Close, as the dataset builder's Use This Data / Save Dataset —
+           Close is the cancel (user, 2026-12-15: «по дефолту … full page view … датасет, метрика і верифікація через full page; «кнопки … всі в хедері»») */
+        actions: fsCommit },
         h('div', { className: 'flex min-h-0 min-w-0 flex-1 flex-col' },
           /* full screen: the notice is a band flush under the head, edge to edge — DevartUI Alert bleed, no frame or padding around it (user, 2026-12-09: «alert приблизно під хедером, а не оце зайвий якийсь простір навколо нього») */
           ownNotice ? h(D.Alert, D.bleed({ variant: 'info', size: 'sm', bleed: true, icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' })) : null,
           vstep.stage(h('div', { className: 'ik-mxe-body' },
             h('main', { className: 'ik-dsb-main' }, preview),
-            h('aside', { className: 'ik-mxe-side' }, data, h(D.Separator, null), about)), verifyCtx),
-          h(D.CardFooter, { sticky: true, divided: true, className: 'justify-end px-6 py-4' },
-            vstep.footer(close, save, [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'),
-            h(D.Button, { key: 's', variant: 'primary', size: 'sm', onClick: save }, 'Save Metric')])))),
+            h('aside', { className: 'ik-mxe-side' }, data, PART, about)), verifyCtx),
+          null)),
       confirm);
   };
 })();

@@ -66,6 +66,13 @@
      що через чат»). DevartUI Banner, diagonalAiry — the AI gradient the product's banners already use, so it reads as the
      thing to do, not a note (user, 2026-12-10: «не очевидно» about a plain white card). */
   function Ask(p) {
+    /* p.glow: the add's light round the call to fix in chat — the same GlowEdge, light tone, as Add Metric (user, 2026-12-15:
+       «може на картку треба було поставити той самий glow-ефект, який і на add-metric»); a Banner takes no children, so the
+       light sits beside it in a box with its radius */
+    var banner = AskBanner(p);
+    return p.glow ? h('div', { className: 'ik-mxv-askglow' }, banner, h(IK.GlowEdge, { tone: 'light', over: true })) : banner;
+  }
+  function AskBanner(p) {
     return h(D.Banner, { variant: p.stack ? 'default' : 'diagonalAiry' /* the page's rail: the white one (user, 2026-12-10: «на сторінці ж мала бути біла») */, size: 'sm' /* the 40px icon tile everywhere; the rail's title one step up in the CSS (user, 2026-12-10: «іконку меншу а тайтл більший») */, role: 'note', className: 'ik-mxv-ask' + (p.stack ? ' is-stack' : ''),
       /* the Banner's own icon tile (user, 2026-12-10: «бракує зображення»); at size sm it is 40px, the same as the text's two
          lines, so the row is no taller than without it */
@@ -83,7 +90,7 @@
   function SqlPopup(p) {
     var o = R.useState(false), open = o[0], setOpen = o[1];
     return h(IK.Fragment, null,
-      h(D.Button, { variant: 'secondary', size: 'sm', leftSlot: h(IK.Icon, { name: 'mxr-code' }), onClick: function () { setOpen(true); } }, 'View SQL'),
+      h(D.Button, { variant: 'secondary', size: p.size || 'sm', fullWidth: !!p.fullWidth, leftSlot: h(IK.Icon, { name: 'mxr-code', size: p.size === 'xs' ? 14 : undefined }), onClick: function () { setOpen(true); } }, 'View SQL'),
       h(D.Modal, { open: open, onOpenChange: setOpen },
         h(D.ModalContent, { size: 'lg' },
           h(D.ModalHeader, null, h(D.ModalTitle, null, 'SQL'), h(D.ModalDescription, null, 'How ' + (p.metric.name || 'this metric') + ' is counted')),
@@ -91,6 +98,24 @@
           h(D.ModalFooter, null, h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { setOpen(false); } }, 'Close')))));
   }
   function HowCounted(p) {
+    /* p.open — the check's rail: room enough, so the block is open, a card of its own under Fix in Chat's — no accordion to
+       press (user, 2026-12-15: «на всій сторінці спокійно … можна розгорнути. Немає сенсу в згорнутому вигляді»). Edit at the
+       title's end, where a section is changed; View SQL across the card as Fix in Chat is above it — not two buttons hung
+       on the left (user: «виглядає абсолютно незбалансовано») */
+    /* not a second card under the banner: the banner is the call, this is the details — a section of the rail under its rule
+       (user, 2026-12-15: «розділи — вверху банер, а деталі знизу як деталі, а не одноманітний леяут») */
+    /* no rule over it: the banner's own border already parts them — space is enough (user, 2026-12-15: «зайвий divider … достатньо space») */
+    if (p.open) return h('section', { className: 'mt-2 flex flex-col gap-3' },
+      h(D.Typography, { element: 'h3', textStyle: 'title14', textColor: 'primary', className: 'm-0' }, 'How this metric is counted'),
+      h(Reads, { ctx: p.ctx || {} }),
+      p.metric && p.sqlAs !== 'popup' ? h(D.CodeBlock, { code: IK.mxrSql(p.metric, '3m'), copyLabel: 'Copy SQL', wrap: true, className: 'w-full' }) : null,
+      /* the actions under the list, as before — Edit beside View SQL, halves of one row so neither hangs on the left (user,
+         2026-12-15: «кнопки внизу виглядали краще»; Edit at the title's end was tried the same day) */
+      /* compact, hugging their words — two small tools under the list, not two halves of a slab (user, 2026-12-15: «чому кнопки
+         View SQL і Edit величезні … більш гармонійно»); xs, the size of the section's other quiet controls */
+      (p.metric && p.sqlAs === 'popup') || p.onEdit ? h('div', { className: 'flex flex-wrap items-center gap-2' },
+        p.metric && p.sqlAs === 'popup' ? h(SqlPopup, { metric: p.metric, size: 'xs' }) : null,
+        p.onEdit ? h(D.Button, { variant: 'secondary', size: 'xs', leftSlot: h(IK.Icon, { name: 'rename', size: 14 }), onClick: p.onEdit }, 'Edit') : null) : null);
     /* DevartUI Accordion, divided — not a button that opens a list (user, 2026-12-10: «нашо то кнопка а не акордеон») */
     return h(D.Accordion, { type: 'single', collapsible: true, className: 'ik-mxv-how' },
       h(D.AccordionItem, { value: 'how' },
@@ -120,6 +145,13 @@
     var c = p.ctx || {}, m = p.metric;
     /* no grid of the rows it reads: raw rows say nothing about whether the number is right — the Table view holds the
        values to compare (user, 2026-12-10: «може ця інформація тут теж не дуже треба?») */
+    /* full screen: no form here — the data takes the most of the layer, as the preview did on the step before; the call
+       to action and How this metric is counted on a panel on the RIGHT (user, 2026-12-15: «тут же ж нема форми … віддай
+       більшу частину для прев'ю. А на правій стороні лиши … заклик до дії і how to calculate»); the decision is in the head */
+    if (p.layout === 'screen') return h('div', { className: 'ik-mxe-body' },
+      h('main', { className: 'ik-dsb-main ik-mxv-main' }, h(IK.MxValue, { metric: m, lead: 'trend', wide: true, onRefresh: p.onRefresh, refreshing: p.refreshing })),
+      h('aside', { className: 'ik-mxe-side ik-mxv-side' }, p.status || null, h(Ask, { stack: true, glow: true, onChat: p.onChat }),
+        h(HowCounted, { open: true, ctx: c, metric: m, sqlAs: p.sqlAs, onEdit: p.onEdit })));
     if (p.layout === 'page') return h('div', { className: 'ik-mxv-pagegrid' },
       h('div', { className: 'flex min-w-0 flex-col gap-6' }, h(IK.MxValue, { metric: m, lead: 'trend' })),
       h('aside', { className: 'ik-mxv-rail' }, p.status || null, h(Ask, { stack: true, onChat: p.onChat }), p.decide || null, h(HowCounted, { ctx: c, metric: m, sqlAs: p.sqlAs, onEdit: p.onEdit })));
@@ -131,7 +163,8 @@
   /* the check as a page of its own, with its own address (user, 2026-12-10: «окремий URL, щоб можна було оновлювати»):
      the draft rides in sessionStorage, so a reload keeps it; ?m=<alias> opens a catalog metric without one */
   IK.MX_VERIFY_PAGE = 'concept/metric-verify.html';
-  IK.mxVerifyPageHref = function (m) { return IK.pageHref(IK.MX_VERIFY_PAGE + '?m=' + encodeURIComponent(m.alias || m.id || '')); };
+  /* ?dsform rides along: the check opens as the form did — Full screen or In page (user, 2026-12-15: «верифікація … через full page») */
+  IK.mxVerifyPageHref = function (m) { var f = new URLSearchParams(location.search).get('dsform'); return IK.pageHref(IK.MX_VERIFY_PAGE + '?m=' + encodeURIComponent(m.alias || m.id || '') + (f ? '&dsform=' + encodeURIComponent(f) : '')); };
 
   /* the verified metric whose data changed / the one still verified */
   function Status(p) {

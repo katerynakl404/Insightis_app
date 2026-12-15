@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d7edddcd9">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d7edddcd9">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=2acdefe323">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=2acdefe323">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=6d7edddcd9"></script>
-<script src="../../review-kit/review-kit.js?v=6d7edddcd9"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=2acdefe323"></script>
+<script src="../../review-kit/review-kit.js?v=2acdefe323"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -162,7 +162,7 @@
     var dbQ = RK.useQueryState('builder', 'list');
     var dcQ = RK.useQueryState('dscols', 'table');   /* default: Table (user, 2026-12-08: «дефолт») */   /* the List's columns: cards, or a table with checkboxes (user, 2026-12-08) */
     /* the dataset form: over the page, full screen, or in the page's content (concept, as LinkAI's connection form) */
-    var dfQ = RK.useQueryState('dsform', 'page'), dsInline = dfQ[0] === 'page';
+    var dfQ = RK.useQueryState('dsform', 'screen' /* default Full screen (user, 2026-12-15: «по дефолту … full page view … датасет, метрика і верифікація через full page») */), dsInline = dfQ[0] === 'page';
     /* the datasets live in the concept's stored world (IK.useShared): Metrics sees what is added here, and back */
     var dss = IK.useShared('datasets', IK.dsSeedDatasets), setDatasets = dss[1];
     var datasets = IK.useDatasetsWithMetrics(dss[0]);

@@ -1,71 +1,48 @@
-/* GlowEdge — see GlowEdge.js. The ring sits on the border, the top light runs along it; the halo sits BEHIND the card
-   (z-index -1 under the card's own opaque background), so its light shows only around the card and follows the
-   card's radius — no mask with square corners, nothing cut at the sides (user, 2026-12-10: «виглядає зарізаним, з білими
-   кутами по боках … бракує нормального вау-ефекту»). The card's middle stays clean: its own background covers the halo; only a soft inner glow lines the edge.
-   Needs: the card position: relative, an opaque background, no z-index and no overflow: hidden of its own. */
-@property --ik-ge-a { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
-/* no opacity and no z-index on the wrapper: either would make it a stacking context and lift the halo over the card */
-.ik-glow-edge { position: absolute; inset: -1px; border-radius: inherit; pointer-events: none;
-  --ik-ge-ring: conic-gradient(from var(--ik-ge-a), hsl(var(--brand-300)), hsl(var(--tertiary-400)), hsl(var(--brand-600)), hsl(var(--brand-700)), hsl(var(--brand-400)), hsl(var(--brand-300)));
-  animation: ik-ge-turn 4.5s linear infinite; }
-.ik-glow-edge > span { opacity: 0; transition: opacity .3s ease; }
-.ik-glow-edge[data-active="true"] > span { opacity: 1; }
-@keyframes ik-ge-turn { 100% { --ik-ge-a: 360deg; } }
-
-/* the ring: 1.5px on the border, the conic seen through a mask that keeps only the band */
-.ik-glow-edge-ring { position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 1.5px; background: var(--ik-ge-ring);
-  -webkit-mask: linear-gradient(hsl(var(--ink-primary)) 0 0) content-box, linear-gradient(hsl(var(--ink-primary)) 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
-
-/* the light: an even, soft brand glow — shadows, not a blurred conic (that one read as muddy patches and its blur ran
-   into whatever sat above the card; user, 2026-12-10: «сама тінь виглядає дуже погано», «ріже верхній край»). It falls
-   mostly sideways and down (~14px), barely up; it breathes. The turning colour stays on the ring. */
-.ik-glow-edge-halo { position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  box-shadow: 0 0 0 1px hsl(var(--brand-500) / .12), 0 6px 20px -6px hsl(var(--brand-500) / .45), 0 2px 12px -2px hsl(var(--tertiary-400) / .35); }
-.ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: ik-ge-pulse 2.4s ease-in-out infinite; }
-@keyframes ik-ge-pulse { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
-
-/* the light inside: a soft brand glow along the inner edge, fading in ~12px — the light reads as coming FROM the ring, the
-   middle stays white (user, 2026-12-10: «бракує внутрішньої тіні, щоб вона створювала цей ефект») */
-.ik-glow-edge-inner { position: absolute; inset: 1px; border-radius: inherit;
-  box-shadow: inset 0 0 12px 0 hsl(var(--brand-400) / .22), inset 0 1px 6px 0 hsl(var(--tertiary-300) / .3); }
-.dark .ik-glow-edge-inner { box-shadow: inset 0 0 12px 0 hsl(var(--brand-400) / .28), inset 0 1px 6px 0 hsl(var(--tertiary-400) / .3); }
-
-@media (prefers-reduced-motion: reduce) {
-  .ik-glow-edge, .ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: none; }
-  .ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { opacity: .7; }
-}
-
-/* ── clearer, calmer (user, 2026-12-14: «більше контрасту … щоб вона не виглядала як просто пляма навколо»,
-   «маленьких цяточків біленьких. Спокійний темп. … не … біла полоска», «Не треба оцього … пробігання, краще верни легенький
-   glow ефект ззаду») ───────────────────────────────────────────────────────────────────────────────────────────────
-   - the rim stands still: one clear band, lighter at the top-left, deeper at the bottom-right — nothing runs round it;
-   - behind the card a light, even glow (the earlier halo, softer), breathing slowly;
-   - in place of the top light, small white specks on the rim, lighting up one at a time;
-   - three tones in review (Glow tone): lighter, base, darker. */
-.ik-glow-edge { animation: none;
+/* GlowEdge — see GlowEdge.js. Four layers over a card that is position: relative, opaque, with no z-index and no
+   overflow: hidden of its own (no opacity and no z-index on the wrapper either: either would make it a stacking context
+   and lift the halo over the card):
+     rim     the card's own border, coloured — one still band, lighter top-left, deeper bottom-right; nothing runs round it
+             (user, 2026-12-14: «більше контрасту … не … пробігання»)
+     halo    a soft brand glow BEHIND the card (z-index -1, under its background), following its radius; it breathes and now
+             and then dips (user, 2026-12-10: «виглядає зарізаним … бракує нормального вау-ефекту»; 2026-12-14: «легенький
+             glow ефект ззаду … щось переривалось»)
+     inner   a faint brand glow along the inside of the edge — the light reads as coming from the rim, the middle clean
+             (user, 2026-12-10: «щоб картка не бруднилась»)
+     sparks  tiny glints in the brand's colours twinkling on the rim in turn, slowly (user, 2026-12-14: «маленьких цяточків …
+             Спокійний темп»)
+   The rim lies ON the card's border: absolute children start inside the border, so the wrapper reaches out by the border's
+   own width (--ik-ge-bw, measured by GlowEdge.js) and the rim is that width — one line, the card's, never a second border
+   beside it (user, 2026-12-15: «бордери … непропорційні», «накладаються один на одний»). Three tones (data-tone): light ·
+   base · deep. Reduced motion: no glints, the halo still. Collapsed to these rules 2026-12-15 (three passes had stacked). */
+.ik-glow-edge { position: absolute; inset: calc(var(--ik-ge-bw, 1px) * -1); border-radius: inherit; pointer-events: none;
   --ik-ge-ring: linear-gradient(135deg, hsl(var(--brand-200)), hsl(var(--tertiary-400)) 55%, hsl(var(--brand-600))); }
 .ik-glow-edge[data-tone="light"] { --ik-ge-ring: linear-gradient(135deg, hsl(var(--brand-100)), hsl(var(--tertiary-300)) 55%, hsl(var(--brand-400))); }
 .ik-glow-edge[data-tone="deep"] { --ik-ge-ring: linear-gradient(135deg, hsl(var(--brand-300)), hsl(var(--brand-500)) 55%, hsl(var(--brand-700))); }
 .dark .ik-glow-edge { --ik-ge-ring: linear-gradient(135deg, hsl(var(--tertiary-300)), hsl(var(--brand-500)) 55%, hsl(var(--brand-700))); }
 .dark .ik-glow-edge[data-tone="light"] { --ik-ge-ring: linear-gradient(135deg, hsl(var(--tertiary-200)), hsl(var(--brand-400)) 55%, hsl(var(--brand-600))); }
 .dark .ik-glow-edge[data-tone="deep"] { --ik-ge-ring: linear-gradient(135deg, hsl(var(--brand-400)), hsl(var(--brand-600)) 55%, hsl(var(--brand-800))); }
-.ik-glow-edge-ring { padding: 1.5px; }
-.ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-500) / .32), 0 2px 10px -2px hsl(var(--tertiary-400) / .22); }
+.ik-glow-edge > span { opacity: 0; transition: opacity .3s ease; }
+.ik-glow-edge[data-active="true"] > span { opacity: 1; }
+
+/* the rim: the gradient seen through a mask that keeps only the border's band */
+.ik-glow-edge-ring { position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: var(--ik-ge-bw, 1px); background: var(--ik-ge-ring);
+  -webkit-mask: linear-gradient(hsl(var(--ink-primary)) 0 0) content-box, linear-gradient(hsl(var(--ink-primary)) 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+
+/* the halo: shadows, not a blurred conic (that read as muddy patches; user, 2026-12-10: «сама тінь виглядає дуже погано»);
+   mostly sideways and down, no spread ring of its own */
+.ik-glow-edge-halo { position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  box-shadow: 0 4px 16px -6px hsl(var(--brand-500) / .32), 0 2px 10px -2px hsl(var(--tertiary-400) / .22); }
 .ik-glow-edge[data-tone="light"] > .ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-400) / .24), 0 2px 10px -2px hsl(var(--tertiary-300) / .2); }
 .ik-glow-edge[data-tone="deep"] > .ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-600) / .4), 0 2px 10px -2px hsl(var(--brand-500) / .26); }
-.ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: ik-ge-pulse2 3.6s ease-in-out infinite; }
-@keyframes ik-ge-pulse2 { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
-.ik-glow-edge-inner, .dark .ik-glow-edge-inner { box-shadow: inset 0 0 8px 0 hsl(var(--brand-400) / .12); }
-
-/* the glow behind breathes and, now and then, dips for a moment — a light with a life of its own, never a blink
-   (user, 2026-12-14: «щоб воно на задньому фоні десь … щось переривалось») */
 .ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: ik-ge-flicker 6.4s ease-in-out infinite; }
 @keyframes ik-ge-flicker { 0%, 100% { opacity: .8; } 30% { opacity: 1; } 36% { opacity: .55; } 40% { opacity: .95; } 62% { opacity: .85; }
   66% { opacity: .62; } 70% { opacity: 1; } }
 
-/* the glints: tiny soft points of light in the brand's colours, each a core and a faint four-point sparkle, a little in or
-   out of the rim; one lights, swells, fades — barely there (peak .7), each at its own pace */
-.ik-glow-edge-sparks { position: absolute; inset: .75px; z-index: 2; }
+.ik-glow-edge-inner { position: absolute; inset: var(--ik-ge-bw, 1px); border-radius: inherit; box-shadow: inset 0 0 8px 0 hsl(var(--brand-400) / .12); }
+
+/* the glints: each a core and a faint four-point sparkle, a little in or out of the rim; one lights, swells, fades —
+   barely there (peak .7, .5 in the light tone), each at its own pace (GlowEdge.js places them) */
+.ik-glow-edge-sparks { position: absolute; inset: calc(var(--ik-ge-bw, 1px) / 2); z-index: 2; }
 .ik-glow-edge-sparks i { --gc: var(--tertiary-300); position: absolute; width: var(--g); height: var(--g); margin: calc(var(--g) / -2) 0 0 calc(var(--g) / -2);
   border-radius: 9999px; background: radial-gradient(circle, hsl(var(--white)) 0 18%, hsl(var(--gc) / .7) 34%, hsl(var(--gc) / 0) 70%);
   opacity: 0; transform: scale(.3) rotate(0deg); animation: ik-ge-glint 8s ease-in-out infinite; }
@@ -76,30 +53,15 @@
 .ik-glow-edge-sparks i[data-c="b"] { --gc: var(--brand-300); }
 .ik-glow-edge-sparks i[data-c="c"] { --gc: var(--blue-400); }
 .ik-glow-edge-sparks i[data-c="d"] { --gc: var(--violet-400); }
-@keyframes ik-ge-glint { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 7% { opacity: .7; transform: scale(1) rotate(45deg); }
-  16% { opacity: 0; transform: scale(.4) rotate(90deg); } }
-.ik-glow-edge[data-tone="light"] .ik-glow-edge-sparks i { animation-name: ik-ge-glint-l; }
-@keyframes ik-ge-glint-l { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 7% { opacity: .5; transform: scale(.9) rotate(45deg); }
-  16% { opacity: 0; transform: scale(.4) rotate(90deg); } }
 .ik-glow-edge[data-tone="deep"] .ik-glow-edge-sparks i[data-c="a"] { --gc: var(--tertiary-400); }
 .ik-glow-edge[data-tone="deep"] .ik-glow-edge-sparks i[data-c="b"] { --gc: var(--brand-400); }
-@media (prefers-reduced-motion: reduce) { .ik-glow-edge-sparks { display: none; } .ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: none; } }
+.ik-glow-edge[data-tone="light"] .ik-glow-edge-sparks i { animation-name: ik-ge-glint-l; }
+@keyframes ik-ge-glint { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 7% { opacity: .7; transform: scale(1) rotate(45deg); }
+  16% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+@keyframes ik-ge-glint-l { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 7% { opacity: .5; transform: scale(.9) rotate(45deg); }
+  16% { opacity: 0; transform: scale(.4) rotate(90deg); } }
 
-/* the rim lies exactly ON the card's own 1px border — same box, same radius — so it is the same width all round and on
-   the corners. It used to sit 1px out and 1.5px wide: half of it over the border, half outside, the card's grey border
-   showing through on one side, so it read 2px here and 1px there (user, 2026-12-15: «бордери … непропорційні, десь 2
-   пікселя, десь 1 піксель на кутах … неакуратно») */
-.ik-glow-edge { inset: 0; }
-.ik-glow-edge-ring { padding: 1px; }
-.ik-glow-edge-sparks { inset: .5px; }
-/* one line only: the glow behind keeps its soft blur but loses its 1px spread ring — that ring sat just outside the rim and
-   read as a second border over it (user, 2026-12-15: «бордери накладаються один на одний») */
-.ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-500) / .32), 0 2px 10px -2px hsl(var(--tertiary-400) / .22); }
-.ik-glow-edge[data-tone="light"] > .ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-400) / .24), 0 2px 10px -2px hsl(var(--tertiary-300) / .2); }
-.ik-glow-edge[data-tone="deep"] > .ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-600) / .4), 0 2px 10px -2px hsl(var(--brand-500) / .26); }
-/* the rim lies on the card's border itself — absolute children start inside the border, so the wrapper reaches out by the
-   border's own width (--ik-ge-bw, measured) and the rim is that width: one line, the card's, coloured */
-.ik-glow-edge { inset: calc(var(--ik-ge-bw, 1px) * -1); }
-.ik-glow-edge-ring { padding: var(--ik-ge-bw, 1px); }
-.ik-glow-edge-inner { inset: var(--ik-ge-bw, 1px); }
-.ik-glow-edge-sparks { inset: calc(var(--ik-ge-bw, 1px) / 2); }
+@media (prefers-reduced-motion: reduce) {
+  .ik-glow-edge-sparks { display: none; }
+  .ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: none; opacity: .7; }
+}

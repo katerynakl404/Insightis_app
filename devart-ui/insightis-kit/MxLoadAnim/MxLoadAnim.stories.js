@@ -60,7 +60,7 @@
             : h(D.Button, { variant: 'secondary', size: 'xs', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }), onClick: add }, 'Add Metric')),
         h(IK.MxAddGlow, { id: id, metric: STORY_M }))));
   }
-  IK.story('MxLoadAnim', { title: 'Add Metric — the moment while it is being added (Flip · Data · Mosaic · Stars · Pour), then Added', render: function () { return h(Add); } });
+  IK.story('MxLoadAnim', { title: 'Add Metric — the moment while it is being added, then Added · Glow light on the page, brand and deep kept here', render: function () { return h(Add); } });
   IK.story('MxLoadAnim', { title: 'My metrics Value cell — waiting, then the reveal (A rows → chart · B the chart draws itself · C the dataset forms)', render: function () { return h(Cell); } });
   IK.story('MxLoadAnim', { title: 'Metric details value block — waiting, then the value and its chart', wide: true, render: function () { return h(Details); } });
   IK.story('MxLoadAnim', { title: 'Datasets row, Rows — C only: the figure runs up with the load', render: function () { return h(Rows); } });

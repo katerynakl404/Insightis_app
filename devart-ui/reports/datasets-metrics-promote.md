@@ -66,3 +66,44 @@ LinkAI + Insightis API agreed) → ⑦ once the Metrics "Version" is decided, re
 - The ActivityTray dock API was not discussed with LinkAI. The offsets (20px vs 24px) and `fixed` vs `absolute` differ today.
 - `check.mjs` is clean, so raw palette tokens in `GlowEdge.css` (`--blue-400`, `--violet-400`, `--white`) are evidently allowed.
   I did not check whether they carry an `ik-allow-raw` marker.
+
+---
+
+## Done — 2026-12-15
+
+**дизайн DevartUI** — branch `claude/tray-reveal-progress`, merged into local `master` (fast-forward, **8222b05**; not pushed).
+- `ProgressBar indeterminate` + `ActivityTrayItem hasProgress` with no `progress` — `claude/progress-indeterminate` merged on top of
+  the current master (5c0afcb, upstream 2.0.0). Checked in Insightis: a third of the track runs along it, 1.6s, eased, 3.2s
+  under reduced motion (§226).
+- `RowMenuButton` / `TableActionsCell` reveal on `group-focus-visible/row` + `group-has-[:focus-visible]/row` instead of
+  `group-focus-within/row`, plus a regression test (§227). Checked on Metrics › My metrics: after a pointer click the focus stays
+  on ⋮, it is not `:focus-visible`, and ⋮ fades (opacity 0). With Escape (keyboard) it stays, as it should.
+- `ActivityTray placement` (`bottom-end` default · `bottom-start` · `top-end` · `top-start` · `inline`) + `strategy`
+  (`fixed` default · `absolute`), 20px in, `z-40`, and 16px in across the width below `sm`. Includes tests, a Placement story,
+  the `.md` and changesets (§228). Checked: 20/20px and 416px on desktop, 16/16px on a 375px phone.
+- Gates: all vitest runs (806 + the new ones) pass, plus tsc, biome, story coverage and check-bundle-css.
+
+**Insightis** (nothing committed):
+- `ds-bundle/` re-vendored from 8222b05 (`_ds_bundle.js/.css`, `tokens/`). The previous copy is in
+  `_archive/ds-bundle-before-2026-12-15/`.
+- **One status line:** `IK.LoadWords` in its own folder (`LoadWords/`, with a story), used by the tray and by the Add Metric
+  moment. `.ik-mla-steps` and `.ik-dlt-steps` are gone, and `IK.DLT_STEPS` is now `IK.LOAD_STEPS`.
+- **One sheen:** `.ik-sheen` in `core/ik-core.css`, used by LoadWords and `ThinkingIndicator`. `ThinkingIndicator` looks the
+  same, because its values are the sheen's defaults.
+- **`DsLoadTray.js` split:** the tray (`DsLoadTray`), the words (`LoadWords/`), and the app list with its ticker + `IK.LoadsTray`
+  (`LoadsTray/`, with a story).
+- **Removed:** `MovingBar`, `.ik-dlt-dock`, `DsLoadTray.css` (archived in `_archive/dsloadtray-split-2026-12-15/`), and the
+  `docked` prop (now `placement` / `strategy`).
+- **Stats:** `.ik-mxr-stats` is replaced by DevartUI `StatTile` sm (4 in a row, 2×2 on a phone). They now stand above the chart
+  card, no longer inset into it. The delta sits beside the value; in a very narrow tile (an 800px pane) the badge truncates.
+- **Verify:** a DevartUI `Button` (secondary xs, "Verify") instead of a `<button>` around a Badge. "Verified" uses the Badge's own
+  `tooltip`. `.ik-mxr-verbtn` is gone.
+- **`GlowEdge.css`:** collapsed to the final rules (94 → 64 lines, the same look, measured: rim = the card's border, halo
+  `ik-ge-flicker`).
+- `node devart-ui/tools/check.mjs` clean, and the console is clean on Metrics, Datasets, Files, Loads tray and the storybook.
+
+**Left:**
+- **LinkAI** is not re-vendored. When it is, `ConfigurationTray` either drops its wrapper and passes
+  `placement="bottom-end" strategy="absolute"`, or keeps the wrapper with `placement="inline"`. Its Effective-access
+  `SearchInput results` also breaks then (upstream 2.0.0).
+- `master` is not pushed.

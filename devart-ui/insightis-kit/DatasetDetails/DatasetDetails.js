@@ -83,7 +83,11 @@
     return h('div', { className: 'flex flex-col gap-3' }, del.dialog,
       /* a secondary button at the list's right, not a tertiary link-button above it (user, 2026-12-15: «третинна кнопка … виглядає
          … дивно … кнопку з заливкою, або збоку») */
-      add ? h('div', { className: 'flex justify-end' }, add('secondary')) : null,
+      /* a line of its own over the list: what the list is on the left, Add Metric on the right — a button alone at the right
+         hung unbalanced (user, 2026-12-15: «геть незбалансовано … може, додати якийсь текст») */
+      add ? h('div', { className: 'flex items-center justify-between gap-3' },
+        h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'min-w-0' }, 'Metrics that read this dataset'),
+        h('span', { className: 'flex flex-none' }, add('secondary'))) : null,
       h('div', { className: 'flex flex-col gap-2' }, names.map(function (n) {
         var open = function () { if (o.onMetric) o.onMetric(n); };
         return h(D.Card, { key: n, variant: 'row', fullWidth: true, tabIndex: 0, onClick: open,

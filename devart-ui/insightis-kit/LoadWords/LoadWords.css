@@ -1,0 +1,23 @@
+/* LoadWords — see LoadWords.js. The line: 16px tall, the phrases stacked in it; the sheen is the kit's one (.ik-sheen,
+   core/ik-core.css) in the softer ink of a status line (no darker than secondary, user 2026-12-09: «менш контрастний
+   текст»), at the pace of a phrase. */
+.ik-lw { position: relative; display: block; flex: 1 1 0%; min-width: 0; height: 1rem; overflow: hidden; }
+.ik-lw.is-end { flex: none; width: 9.5rem; text-align: right; }
+.ik-lw > span {
+  position: absolute; inset: 0; font-size: .75rem; line-height: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  --sheen-ink: color-mix(in srgb, hsl(var(--ink-secondary)) 55%, hsl(var(--ink-inactive)));
+  --sheen-crest: hsl(var(--ink-secondary));
+  --sheen-time: var(--lw-step);
+  opacity: 0;
+  animation: ik-lw-step calc(var(--lw-step) * 3) cubic-bezier(.4, 0, .2, 1) calc(var(--i) * var(--lw-step)) infinite both,
+    ik-sheen var(--sheen-time) linear infinite;
+}
+@keyframes ik-lw-step {   /* the next phrase rises from below while this one rises out — one move */
+  0% { opacity: 0; transform: translateY(100%); }
+  8%, 33.3% { opacity: 1; transform: none; }
+  41.3%, 100% { opacity: 0; transform: translateY(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ik-lw > span { animation: ik-lw-fade calc(var(--lw-step) * 3) ease calc(var(--i) * var(--lw-step)) infinite both; }
+}
+@keyframes ik-lw-fade { 0% { opacity: 0; } 8%, 33.3% { opacity: 1; } 41.3%, 100% { opacity: 0; } }

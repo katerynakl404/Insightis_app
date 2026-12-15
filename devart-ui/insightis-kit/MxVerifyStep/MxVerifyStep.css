@@ -36,3 +36,15 @@
    a neutral wrapper with fullWidth: the wrapper decides its width */
 .ik-mxv-decide { display: flex; flex-direction: column; gap: .5rem; }
 @media (min-width: 640px) and (max-width: 1023.98px) { .ik-mxv-decide { flex-direction: row-reverse; justify-content: flex-start; } }
+
+
+/* the check full screen: its panel on the RIGHT, at the old rail's width — the data is the main thing (user, 2026-12-15) */
+.ik-mxv-side.ik-mxv-side { order: 0; width: 23.75rem; /* the panels of the steps before (editor, dataset builder) — one width through the flow (user, 2026-12-15: «зверни увагу на ширини панелей») */ border-right: 0; border-left: 1px solid hsl(var(--stroke-border)); gap: 1rem; }
+@media (max-width: 1023px) { .ik-mxv-side.ik-mxv-side { order: 0; width: 100%; border-left: 0; border-top: 1px solid hsl(var(--stroke-border)); border-bottom: 0; } }
+/* Full screen check below lg: the data and the panel stack in one scroll — the data keeps its whole height (it shrank to
+   the window and clipped the table, 2026-12-15) */
+@media (max-width: 1023px) { .ik-mxv-main.ik-mxv-main { flex: none; } }
+
+/* Full screen: the Fix in Chat banner with the add's glow round it — a box with the banner's radius; isolate keeps the glow's
+   halo behind the banner, not behind the panel */
+.ik-mxv-askglow { position: relative; isolation: isolate; border-radius: .75rem; }

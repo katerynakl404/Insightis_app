@@ -46,3 +46,21 @@ body {
 .ik-tip-wrap { display: inline-flex; }
 .ik-logo { flex: none; display: block; color: hsl(var(--logo-ink)); }
 .ik-logo .ik-logo-mark { fill: hsl(var(--logo-mark)); }
+
+/* The sheen — a light sweeping across words while something works on them: the chat's Thinking (IK.ThinkingIndicator),
+   a load's changing steps (IK.LoadWords) in the loads tray and in the Add Metric moment. ONE recipe for all of them
+   (user, 2026-12-15: «щоб воно не було цих дублів … максимально уніфіковано»): two inks — --sheen-ink the words,
+   --sheen-crest the light — on a gradient that tiles (both ends the words' ink, so the text is always painted), one
+   keyframe, one pace (--sheen-time). A user sets the inks / pace on the element; nothing else. Reduced motion: the
+   words in their own ink, still. */
+.ik-sheen {
+  --sheen-ink: hsl(var(--ink-secondary)); --sheen-crest: hsl(var(--ink-primary)); --sheen-time: 1.8s;
+  background-image: linear-gradient(100deg, var(--sheen-ink) 35%, var(--sheen-crest) 50%, var(--sheen-ink) 65%);
+  background-size: 300% 100%; background-repeat: repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: ik-sheen var(--sheen-time) linear infinite;
+}
+@keyframes ik-sheen { from { background-position: 300% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-sheen { animation: none; background-image: none; color: var(--sheen-ink); -webkit-text-fill-color: currentColor; }
+}

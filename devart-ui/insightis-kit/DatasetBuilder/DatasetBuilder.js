@@ -523,7 +523,7 @@
       }
       return out(h(IK.FullScreenLayer, {
         open: !!p.open, onClose: close, title: dx.id, mark: h(IK.ConnectorMark, { connector: p.connector, size: 'sm' }),
-        actions: h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', onClick: function () { if (p.onSaveEdit) p.onSaveEdit(dx, editRate || dx.rate); } }, 'Save Changes')
+        actions: [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'), h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: function () { if (p.onSaveEdit) p.onSaveEdit(dx, editRate || dx.rate); } }, 'Save Changes')]   /* Cancel beside the commit, in the head (user, 2026-12-15: «бракує кнопки cancel») */
       }, setUp));
     }
     var t = ch.sel.table ? IK.dsTable(ch.sel.table) : null;
@@ -596,7 +596,7 @@
       return out(h(IK.FullScreenLayer, {
         open: !!p.open, onClose: close, onBack: function () { setStep('choose'); }, backLabel: 'Back to the data',
         title: t.id, mark: mark,
-        actions: h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', onClick: save }, 'Save Dataset')
+        actions: [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'), h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: save }, 'Save Dataset')]
       }, h(SetUp, { table: t, sel: ch.sel, connector: p.connector, connection: p.connection, onConnection: p.onConnection, rate: rate, setRate: setRateByHand, runNow: runNow, setRunNow: setRunNowByHand })));
     }
 
@@ -610,7 +610,7 @@
     return out(h(IK.FullScreenLayer, {
       open: !!p.open, onClose: close,
       title: 'Choose data for your dataset', mark: mark, badge: p.connection,   /* the connection's name; the mark already says the source */
-      actions: h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', onClick: use }, 'Use This Data')
+      actions: [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'), h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: use }, 'Use This Data')]
     }, body));
   };
 

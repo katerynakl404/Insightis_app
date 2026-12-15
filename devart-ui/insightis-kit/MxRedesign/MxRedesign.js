@@ -173,14 +173,16 @@
      верифікована»): DevartUI Badge sm — success with the mark when verified (who and when in its tooltip), secondary when not */
   IK.MxVerifyBadge = function MxVerifyBadge(p) {
     if (!p.verified) {
+      /* the STATUS stays a status — Not verified, never a "Verify" button (user, 2026-12-15: «тут мав бути статус не
+         верифіковано, а не клікабельна Verify … це бред»); onVerify makes the status itself the way in: a plain button round
+         it opens the check, its tooltip says so (user, 2026-12-10: «зроби клікабельним для веріфай») */
       var nb = h(D.Badge, { variant: 'secondary', size: 'sm', rounded: 'full' }, 'Not verified');
-      /* onVerify: the mark is the way to verify — a button around the badge (a DevartUI Badge is a status, never a control),
-         opening the check (user, 2026-12-10: «зроби клікабельним для веріфай») */
-      return p.onVerify ? h(IK.Tip, { tip: 'Verify Metric' }, h('button', { type: 'button', className: 'ik-mxr-verbtn', 'aria-label': 'Verify ' + (p.name || 'metric'),
+      return p.onVerify ? h(IK.Tip, { tip: 'Verify Metric' }, h('button', { type: 'button', className: 'ik-mxr-verbtn', 'aria-label': 'Not verified — verify ' + (p.name || 'metric'),
         onClick: function (e) { e.stopPropagation(); p.onVerify(); } }, nb)) : nb;
     }
-    return h(IK.Tip, { tip: 'Checked by ' + p.verified.by + ' · ' + p.verified.at },
-      h(D.Badge, { variant: 'success', size: 'sm', rounded: 'full', leftSlot: h(IK.Icon, { name: 'mxr-verified', size: 12 }) /* the Badge's slot, its own gap (user, 2026-12-10: «щось з відступами») */ }, 'Verified'));
+    /* who checked it and when: the Badge's own tooltip */
+    return h(D.Badge, { variant: 'success', size: 'sm', rounded: 'full', tooltip: 'Checked by ' + p.verified.by + ' · ' + p.verified.at,
+      leftSlot: h(IK.Icon, { name: 'mxr-verified', size: 12 }) /* the Badge's slot, its own gap (user, 2026-12-10: «щось з відступами») */ }, 'Verified');
   };
   IK.MxVerifiedMark = function MxVerifiedMark(p) {
     if (!p.verified) return null;
@@ -289,10 +291,15 @@
       h(D.SegmentedControlList, { 'aria-label': 'View' }, views.map(function (o) {
         return h(D.SegmentedControlTrigger, { key: o.v, value: o.v }, h(IK.Icon, { name: o.icon, size: 14 }), o.name); })));
   };
+  var PTS_BESIDE = 5;   /* the rows beside the chart on Full screen's check — as tall as the chart */
   IK.MxValue = function MxValue(p) {
     var m = p.metric;
     var pv = R.useState('3m'), period = pv[0], setPeriod = pv[1];   /* before any return: one hook order whichever way it renders */
-    var vv = R.useState('chart'), view = p.view || vv[0], setView = vv[1];   /* p.view: the view chosen outside (the editor's tabs over its preview) */
+    var vv = R.useState('chart'), view = p.view || vv[0], setView = vv[1];
+    /* Full screen's md switches drop to sm on a phone, where the pair would not fit on one line (user, 2026-12-15: «готуй респонсив») */
+    var phoneQ = R.useMemo(function () { return window.matchMedia('(max-width: 639px)'); }, []);
+    var ph = R.useState(phoneQ.matches), phone = ph[0], setPhone = ph[1];
+    R.useEffect(function () { function on() { setPhone(phoneQ.matches); } phoneQ.addEventListener('change', on); return function () { phoneQ.removeEventListener('change', on); }; }, []);   /* p.view: the view chosen outside (the editor's tabs over its preview) */
     /* every metric is charted (user, 2026-12-10): no value-only branch any more */
     var pts = IK.mxrSeries(m, period), last = pts.length ? pts[pts.length - 1].value : 0, unit = periodOf(period).unit;
     function say(v) { return IK.mxrScale(m.value, last ? v / last : 1); }
@@ -306,6 +313,11 @@
       data: pts.map(function (x) { return { label: pointName(x.at, unit, true), tick: pointName(x.at, unit), value: x.value }; }) }) : null;
     /* no box of its own: the panel around it is the one (user, 2026-12-10: «скільки тут завих коробок?»); no scroller either —
        the table runs its full length and the page scrolls (user, 2026-12-10: «виглядає дуже зле таблиця в контейнері зі скролом») */
+    function tableOf(rows) { return h(D.Table, { density: 'compact', 'aria-label': m.name + ' by ' + unit },
+        h(D.TableHeader, null, h(D.TableRow, null, h(D.TableHead, null, periodOf(period).head), h(D.TableHead, { className: 'text-right' }, 'Value'))),
+        h(D.TableBody, null, rows.slice().reverse().map(function (x, i) {
+          return h(D.TableRow, { key: i }, h(D.TableCell, { className: 'text-sm' }, pointName(x.at, unit, true)),
+            h(D.TableCell, { className: 'text-right text-sm tabular-nums text-ink-primary' }, say(x.value))); }))); }
     var table = h('div', { className: 'ik-mxr-pts' },
       h(D.Table, { density: p.lead === 'trend' ? 'compact' : undefined /* the check: the rows scanned against one's own figures */, 'aria-label': m.name + ' by ' + unit },
         h(D.TableHeader, null, h(D.TableRow, null, h(D.TableHead, null, periodOf(period).head), h(D.TableHead, { className: 'text-right' }, 'Value'))),
@@ -314,10 +326,19 @@
             h(D.TableCell, { className: 'text-right text-sm tabular-nums text-ink-primary' }, say(x.value))); }))));
     /* one row: the number with the two switches at its end, side by side — the view, then the period (user, 2026-12-09:
        «два сегмент контроли один під одним дивно»); the caption and the change under the number */
-    var body = view === 'table' ? table : chart;
+    /* no series yet (one value, or none): an empty state in the chart's place, never an empty box (user, 2026-12-15: «не передбачено, що можуть бути різні дані») */
+    var body = view === 'table' ? table : chart || h('div', { className: 'flex flex-col gap-3' },
+      /* no history yet: the card keeps its title, as the chart's; the empty state small — a line, not a chart's height — with
+         Refresh to load it now (user, 2026-12-15: «бракує заголовка … він величезний … дати кнопку refresh») */
+      h('div', { className: 'flex flex-col gap-0.5' },
+        h(D.Typography, { element: 'h3', textStyle: 'title14', textColor: 'primary', className: 'm-0' }, m.name || 'Value'),
+        h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Value now: ' + (m.value || '—'))),
+      h('div', { className: 'ik-mxr-nochart' }, h(D.StatusView, { size: 'sm', surface: 'embedded', withIconHalo: false,
+        icon: h(IK.Icon, { name: 'onb-chart-line', size: 24, strokeWidth: 1.5, className: 'text-ink-inactive' }), title: 'No history yet', description: 'The trend shows after the next refresh',
+        actions: p.onRefresh ? h(D.Button, { variant: 'secondary', size: 'sm', isLoading: !!p.refreshing, leftSlot: h(IK.Icon, { name: 'dsd-refresh', size: 14 }), onClick: p.onRefresh }, 'Refresh') : undefined })));
     var views = MXV_VIEWS.filter(function (o) { return !(p.noTable && o.v === 'table'); });   /* the check too: Chart (the table under it) · Table alone (user, 2026-12-10: «треба перемикач щоб можна було глянути тільки таблицю») */
     /* sm everywhere — the panel, the editor's preview and the check page (md there was tried and found too big, 2026-12-10) */
-    var sz = 'sm';   /* one size everywhere, the check page's too (user, 2026-12-10: «може зменшим» about the md pair) */
+    var sz = (p.wide || p.big) && !phone ? 'md' : 'sm';   /* p.big: the editor's full-screen preview, the same pair as the check after it */   /* Full screen's check: the page is wide, the switches a step up (user, 2026-12-15: «сегмент контролю … можна було б зробити більше») */   /* one size everywhere, the check page's too (user, 2026-12-10: «може зменшим» about the md pair) */
     var periodSw = pts.length > 1 ? h(D.SegmentedControl, { value: period, onValueChange: function (v) { if (v) setPeriod(v); }, size: sz },
       h(D.SegmentedControlList, { 'aria-label': 'Period' }, MXV_PERIODS.map(function (o) {
         return h(D.SegmentedControlTrigger, { key: o.v, value: o.v, 'aria-label': o.name }, o.label); }))) : null;
@@ -329,11 +350,16 @@
     var stats = p.lead === 'trend' && pts.length > 1 ? (function () {
         var lo = pts[0], hi = pts[0];
         pts.forEach(function (x) { if (x.value < lo.value) lo = x; if (x.value > hi.value) hi = x; });
-        var cell = function (k, v, when, badge) { return h('div', { key: k, className: 'ik-mxr-stat' },
-          h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, k),
-          h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2' }, h(D.Typography, { element: 'span', textStyle: 'title16', textColor: 'primary', className: 'tabular-nums' }, v), badge || null),
-          h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, when)); };
-        return h('div', { className: 'ik-mxr-stats' }, cell('Start', say(pts[0].value), pointName(pts[0].at, unit)), cell('Now', m.value, 'Today', delta == null ? null : h(D.DeltaBadge, { value: delta, goodWhen: LOWER_IS_BETTER.indexOf(m.id) === -1 ? 'up' : 'down', tooltip: deltaTip })),
+        /* DevartUI StatTile sm, a row of four (two by two on a phone) — the tiles MxMetricEditor and WsOverview show, not a
+           strip of its own (2026-12-15: «щоб воно взагалі не було цих дублів»); the change beside the value, wrapping under it in
+           a narrow tile (in the tile's rightSlot it was squeezed to a dot beside the label) */
+        /* the change on the date's line, at its end — the value alone on its line in every tile, so the four read as one row
+           (user, 2026-12-15: «виглядає незбалансованим» with the badge wrapping under the value in a narrow tile) */
+        /* the change on the date's line, at its end — the value alone on its line in every tile (user, 2026-12-15: «бейдж біля
+           дати однозначно виглядав краще»; opposite the label was tried the same day) */
+        var cell = function (k, v, when, badge) { return h(D.StatTile, { key: k, size: 'sm', label: k, value: v,
+          description: badge ? h('span', { className: 'flex flex-wrap items-center gap-2' /* right beside the date, not pushed to the tile's end (user, 2026-12-15) */ }, when, badge) : when }); };
+        return h('div', { className: 'grid grid-cols-2 gap-3 sm:grid-cols-4' }, cell('Start', say(pts[0].value), pointName(pts[0].at, unit)), cell('Now', m.value, 'Today', delta == null ? null : h(D.DeltaBadge, { value: delta, goodWhen: LOWER_IS_BETTER.indexOf(m.id) === -1 ? 'up' : 'down', tooltip: deltaTip })),
           cell('Lowest', say(lo.value), pointName(lo.at, unit)), cell('Highest', say(hi.value), pointName(hi.at, unit)));
     })() : null;
     return h('div', { className: 'flex flex-col gap-3' },
@@ -361,7 +387,7 @@
            its own CodeBlock frame, no header — the tab already says SQL */
         : h('div', { className: 'flex flex-col gap-3' },
           /* one view left (the check: its table sits under the chart): no lone tab, the period alone at the end */
-          views.length < 2 ? (periodSw ? h('div', { className: 'flex justify-end' }, periodSw) : null)
+          views.length < 2 || pts.length < 2 /* nothing to switch between yet */ ? (periodSw ? h('div', { className: 'flex justify-end' }, periodSw) : null)
           /* the period first — it changes the data, as the date range over a chart in Stripe, Mixpanel, GA4; how it is shown at
              the end (user, 2026-12-10: «проаналізуй положення таких сегментів зазвичай на чартах + уніфікуй») */
           : h('div', { className: 'flex flex-wrap items-center justify-between gap-2' },
@@ -370,12 +396,28 @@
                not two */
           /* Table: the four figures as their own strip, the DevartUI Table's own frame under it — never a table in a card
              (user, 2026-12-10: «виглядає дивно таблиця в контейнері без відступів») */
-          stats && view === 'table' ? h(IK.Fragment, null, stats, table)
-          : stats ? h(D.Card, { variant: 'outline', className: 'overflow-hidden p-0' }, h('div', { className: 'ik-mxr-stats is-inset' }, stats.props.children), h('div', { className: 'p-4' }, body))
+          /* the check (user, 2026-12-15: «чарту треба назва, і по дефолту чарт ставити поряд з табличкою. А коли ти
+             переключаєш на таблицю, то там лишається тільки таблиця»): Chart — the four figures, then the chart in its card
+             under a title (the metric, the period) with the table of its points beside it; Table — the table alone */
+          stats && view === 'table' ? (p.wide ? table : h(IK.Fragment, null, stats, table))
+          : stats && !p.wide ? h(IK.Fragment, null, stats, h(D.Card, { variant: 'outline', className: 'p-4' }, body))
+          : stats ? h(IK.Fragment, null, stats, /* ONE card, two sectors split by its own rule — the chart, the table of its points — not two boxes side by side
+                 (user, 2026-12-15: «може зробити просто це окремими секторами? для чого ці дві плашки») */
+              h(D.Card, { variant: 'outline', className: 'ik-mxr-chartrow gap-0 overflow-hidden p-0' },
+              h('div', { className: 'flex min-w-0 flex-col gap-3 p-4' },
+                h('div', { className: 'flex flex-col gap-0.5' },
+                  h(D.Typography, { element: 'h3', textStyle: 'title14', textColor: 'primary', className: 'm-0' }, m.name),
+                  h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, periodOf(period).name)),
+                h('div', { className: 'ik-mxr-chartbox' }, body)),
+              /* beside the chart, the latest points only — any period, any series: 7 days or 30 never outgrow the chart; all of them
+                 are one click away in the Table view (user, 2026-12-15: «не передбачено, що можуть бути різні дані») */
+              h('div', { className: 'ik-mxr-pts flex flex-col' }, tableOf(pts.slice(-PTS_BESIDE)),
+                pts.length > PTS_BESIDE ? h('div', { className: 'mt-auto border-t border-stroke px-4 py-2' },
+                  h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { setView('table'); } }, 'All ' + pts.length + ' ' + periodOf(period).head.toLowerCase() + 's')) : null)))
             : view === 'table' ? table : h(D.Card, { variant: 'outline', className: 'p-4' }, body),
           /* the check: the chart, and the table of its points under it — see the shape, then hold each figure against yours
              (user, 2026-12-10: «може треба чарт і під ним таблицю?»); Chart · SQL above */
-          p.lead === 'trend' && view !== 'table' && pts.length > 1 ? table : null));   /* the Table's own frame, no Card round it */
+          p.wide ? null : p.lead === 'trend' && view !== 'table' && pts.length > 1 ? table : null));   /* In page: the table under the chart, as before */   /* the Table's own frame, no Card round it */
   };
 
   /* ── My metrics ── */

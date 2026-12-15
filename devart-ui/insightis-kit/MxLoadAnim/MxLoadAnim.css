@@ -101,19 +101,7 @@
 .ik-mla-addslot { position: relative; z-index: 2; display: inline-flex; border-radius: var(--radius-md); background: hsl(var(--btn-secondary-bg)); }
 
 .ik-mla-back-foot { position: relative; display: flex; align-items: center; justify-content: space-between; row-gap: 0.75rem; column-gap: 0.75rem; height: 1.5rem; flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
-.ik-mla-steps { position: relative; flex-grow: 1; flex-shrink: 1; flex-basis: 0%; min-width: 0px; height: 1rem; }
-.ik-mla-steps > span { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; font-size: 0.75rem; line-height: 1rem; color: hsl(var(--ink-secondary)); white-space-collapse: collapse; text-wrap-mode: nowrap; overflow-x: hidden; overflow-y: hidden; text-overflow: ellipsis; opacity: 0; animation: ik-mla-step calc(var(--add-ms) * .29) ease-in-out forwards; animation-delay: calc(var(--add-ms) * .07 + var(--i) * var(--add-ms) * .285); }
-/* a step: the phrase slides up into place, holds, and lifts away; while it holds a soft light sweeps across the words —
-   the shimmer text of AI status lines (user, 2026-12-09: «погана анімація» for the letter-by-letter one) */
-/* the three steps go round for as long as it runs, 1.8s each — the line never stops on the last one (user, 2026-12-09:
-   «зміна має бути постійною») */
-@keyframes ik-mla-step { 0% { opacity: 0; transform: translateY(.375rem); } 4%, 29% { opacity: 1; transform: none; } 33.3%, 100% { opacity: 0; transform: translateY(-.375rem); } }
-.ik-mla-steps > span { --steps-ink: color-mix(in srgb, hsl(var(--ink-secondary)) 55%, hsl(var(--ink-inactive)));   /* softer than body text, the sheen no darker than secondary (user, 2026-12-09: «менш контрастний текст») */
-  /* no colour of its own: grey words a narrow sheen of the ink passes over (user, 2026-12-09: the teal band «дивно анімується») */
-  background: linear-gradient(90deg, var(--steps-ink) 0%, var(--steps-ink) 42%, hsl(var(--ink-secondary)) 50%, var(--steps-ink) 58%, var(--steps-ink) 100%) 0 0 / 300% 100%;
-  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.ik-mla-steps > span { animation: ik-mla-step 5.4s ease-in-out calc(var(--i) * 1.8s) infinite both, ik-mla-shimmer 2.2s ease-in-out infinite; }
-@keyframes ik-mla-shimmer { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+/* the steps on the button's line are IK.LoadWords (LoadWords.css) — the kit's one status line */
 
 .ik-mla-back-val { font-size: 1rem; line-height: 1.5rem; font-weight: 600; color: hsl(var(--ink-primary)); opacity: 0; animation: ik-mla-show .4s ease-out calc(var(--add-ms) * .74) forwards; }
 @keyframes ik-mla-show {

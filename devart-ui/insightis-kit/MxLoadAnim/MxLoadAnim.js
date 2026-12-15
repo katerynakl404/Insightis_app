@@ -146,15 +146,15 @@
      IK.mxAdding.useDemo(id)          a list's first addable item plays on the switch
      h(IK.MxAddMoment, { id })        in place of the Add button while it is — the same button, busy
      h(IK.MxAddGlow, { id, metric })  the last child of the card (a relative D.Card): the moment's pictures */
-  var ADD_MS = 10000, ADDS = ['glowlight', 'glowbrand', 'glowdeep'], AKEY = 'insightis.addanim', addSubs = [];
-  function readAdd() { try { var v = localStorage.getItem(AKEY); return ADDS.indexOf(v) >= 0 ? v : 'glowbrand'; } catch (e) { return 'glowbrand'; }   /* Glow brand by default (user, 2026-12-10: «обираємо варіант з Glow в брендових кольорах») */ }
+  var ADD_MS = 10000, ADDS = ['glowlight', 'glowbrand', 'glowdeep']   /* the three tones stay in the component (storybook); the page uses Glow light, no switch (user, 2026-12-15: «на add-metric залишаємо light версію», «ці варіанти ж можна засунути в компоненти») */, AKEY = 'insightis.addanim', addSubs = [];
+  function readAdd() { try { var v = localStorage.getItem(AKEY); return ADDS.indexOf(v) >= 0 ? v : 'glowlight'; } catch (e) { return 'glowlight'; }   /* Glow brand by default (user, 2026-12-10: «обираємо варіант з Glow в брендових кольорах») */ }
   var addCur = readAdd();
   IK.mxAddAnim = {
     /* only the brand glow, in three tones — the rest were taken off the switch (user, 2026-12-14: «варіації брендових глоу.
        Решту анімацій ти можеш забрати») */
     options: [{ value: 'glowlight', label: 'Glow light' }, { value: 'glowbrand', label: 'Glow brand' }, { value: 'glowdeep', label: 'Glow deep' }],
     get: function () { return addCur; },
-    set: function (v) { addCur = ADDS.indexOf(v) >= 0 ? v : 'glowbrand'; try { localStorage.setItem(AKEY, addCur); } catch (e) {} addSubs.slice().forEach(function (fn) { fn(addCur); }); },
+    set: function (v) { addCur = ADDS.indexOf(v) >= 0 ? v : 'glowlight'; try { localStorage.setItem(AKEY, addCur); } catch (e) {} addSubs.slice().forEach(function (fn) { fn(addCur); }); },
     use: function () {
       var s = R.useState(addCur), setV = s[1];
       R.useEffect(function () { addSubs.push(setV); setV(addCur); return function () { addSubs = addSubs.filter(function (f) { return f !== setV; }); }; }, []);
@@ -227,10 +227,8 @@
   }
   function Steps(p) {
     return h('span', { className: 'ik-mla-back-foot' },
-      h('span', { className: 'ik-mla-steps' }, stepsOf(p.metric).map(function (t, i) {
-        /* the whole phrase slides in, a light sweeps across it (user, 2026-12-09: letter by letter was «погана анімація») */
-        return h('span', { key: i, style: { '--i': i } }, t);
-      })),
+      /* the kit's one status line (IK.LoadWords) — the same words-that-change as the loads tray's rows */
+      h(IK.LoadWords, { words: stepsOf(p.metric) }),
       p.value ? h('span', { className: 'ik-mla-back-val tabular-nums' }, p.value) : null);
   }
   /* glow: the steps change on the button's line, where the kind was (user, 2026-12-09: «в Glow додай зміну … тексту біля кнопки,

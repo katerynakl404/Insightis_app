@@ -28,3 +28,17 @@
   .ik-fsl-head { gap: .5rem; padding: .5rem .75rem; }
   .ik-fsl-badge { display: none; }
 }
+/* the layer itself takes focus when it opens (not Back, 2026-12-15) — no ring round the whole screen: a dark strip
+   showed under the review bar and down the edge (user, 2026-12-15: «тут якась чорна полоска»); its controls keep theirs */
+.ik-fsl.ik-fsl:focus, .ik-fsl.ik-fsl:focus-visible { outline: none; }
+
+/* title over a quiet subtitle (p.subtitle): one block that shrinks with ellipsis, as the lone title does */
+.ik-fsl-title { display: flex; flex: 0 1 auto; flex-direction: column; min-width: 0; }
+
+/* open at page load: there already, no fade (see FullScreenLayer.js); its overlay too — nothing of the page behind shows */
+.ik-fsl.ik-fsl.is-instant[data-state=open] { animation: none; }
+*:has(+ .ik-fsl.is-instant) { animation: none; }
+/* one head height with or without a subtitle (user, 2026-12-15: «хедер не має стрибати»): the two lines (24 + 16px) take
+   the sm buttons' 32px plus 8, so the head's own padding gives up 4px a side — 57px either way (49 on a phone) */
+.ik-fsl-head:has(> .ik-fsl-title) { padding-top: .5rem; padding-bottom: .5rem; }
+@media (max-width: 639px) { .ik-fsl-head:has(> .ik-fsl-title) { padding-top: .25rem; padding-bottom: .25rem; } }

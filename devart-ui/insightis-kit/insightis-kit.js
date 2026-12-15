@@ -70,6 +70,8 @@
     "GlowEdge/GlowEdge.js",
     "ListPage/ListPage.js",
     "LoadMore/LoadMore.js",
+    "LoadsTray/LoadsTray.js",
+    "LoadWords/LoadWords.js",
     "Locked/Locked.js",
     "Meter/Meter.js",
     "MetricDetails/MetricDetails.js",
@@ -168,6 +170,8 @@
     "GlowEdge/GlowEdge.stories.js",
     "ListPage/ListPage.stories.js",
     "LoadMore/LoadMore.stories.js",
+    "LoadsTray/LoadsTray.stories.js",
+    "LoadWords/LoadWords.stories.js",
     "Locked/Locked.stories.js",
     "Meter/Meter.stories.js",
     "MetricDetails/MetricDetails.stories.js",
@@ -206,5 +210,5 @@
     "WsOverview/WsOverview.stories.js"
   ];
   if (me.hasAttribute('data-stories')) files = files.concat(stories);
-  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=6d7edddcd9"><\/script>');
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=2acdefe323"><\/script>');
 })();
