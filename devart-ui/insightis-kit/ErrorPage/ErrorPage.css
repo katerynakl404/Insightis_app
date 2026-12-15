@@ -1,0 +1,21 @@
+/* ErrorPage — see ErrorPage.js. Only the two things utilities in the bundle cannot say. */
+
+/* The 404 itself. The gradient comes from the bg-primary-gradient utility; the first three lines
+   clip it to the glyphs (background-clip / text-transparent are not compiled into the bundle).
+
+   The size and the tracking are restated here from the very tokens D.Typography's
+   textStyle="display" uses, because that rung does not survive its own component: `text-display`
+   is a custom utility, tailwind-merge cannot tell a size from a colour under that name, so
+   Typography's own textColor (primary, even unasked) drops it and the element falls back to the
+   default variant's `text-sm`. Measured in the browser 2026-12-14: 14px instead of the clamp.
+   The call still asks for textStyle="display" — the day дизайн DevartUI fixes the merge, these
+   three declarations say exactly what the rung says and nothing moves.
+   Leading is the product's own .95, tighter than the rung's, so the numeral reads as one block. */
+.ik-errp-code {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: var(--font-size-display);
+  letter-spacing: var(--tracking-display);
+  line-height: .95;
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insightis · Error pages</title>
+<link rel="stylesheet" href="../../../ds-bundle/styles.css">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d7edddcd9">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d7edddcd9">
+<script src="../../../ds-bundle/_vendor/react.js"></script>
+<script src="../../../ds-bundle/_ds_bundle.js"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d7edddcd9"></script>
+<script src="../../review-kit/review-kit.js?v=6d7edddcd9"></script>
+<style>
+  /* Layout only. The root stub carries no AppShell, so #root has to become the same full-height
+     column AppShell.css makes it when a shell is there. */
+  #root:has(> .pg-fill) { display: flex; flex-direction: column; height: 100svh; overflow: hidden; }
+  .pg-fill { flex: 1 1 0; min-height: 0; overflow: hidden; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* Error pages — the stub a product shows when the screen that was asked for cannot be drawn.
+   Read off insightis-frontend rather than invented (see insightis-kit/ErrorPage/ErrorPage.js),
+   but the component is meant for дизайн DevartUI, not for Insightis alone: nothing on it is
+   ours but the copy and the brand gradient.
+
+   TWO axes, and only two — an earlier draft offered three "screens", which mixed them up:
+
+     Error     which one it is: 404 · 403 · 500 · Offline · Unknown. Where there is an HTTP code
+               the code IS the picture; the two that never carry one keep a tinted glyph instead.
+     Surface   how much of the window it takes. Full page: the app did not come up at all, so the
+               stub is everything there is. In app: the app is up and only the address is wrong,
+               so the sidebar stays and the stub fills the main column.
+
+   A third, smaller surface needs nothing new: a single panel or list that failed inside a working
+   page is DevartUI StatusView, which the product already uses for it (RouteErrorBoundary.tsx).
+
+   ?error=404|403|500|offline|unknown and ?surface=page|app deep-link a state. */
+(function () {
+  var IK = window.InsightisKit, RK = window.ReviewKit, h = IK.h;
+
+  /* the five, each with the code the server would have sent — the two without one show no code */
+  var ERRORS = {
+    '404': { kind: 'not_found', code: 404 },
+    '403': { kind: 'auth', code: 403 },
+    '500': { kind: 'server', code: 500 },
+    offline: { kind: 'network', code: null },
+    unknown: { kind: 'unknown', code: null }
+  };
+
+  function App() {
+    var error = RK.useQueryState('error', '404');
+    var surface = RK.useQueryState('surface', 'page');
+    var e = ERRORS[error[0]] || ERRORS['404'];
+    var inApp = surface[0] === 'app';
+
+    var stub = e.kind === 'not_found' && inApp
+      /* the in-app 404 is its own screen in the product: the numeral over the shell's light,
+         with Go back beside Go to New Chat */
+      ? h(IK.NotFoundPage, {})
+      : h(IK.ErrorPage, { kind: e.kind, statusCode: e.code });
+
+    return h(IK.Fragment, null,
+      h(RK.ReviewBar, {
+        title: 'Error pages', status: 'concept', size: 'sm',
+        controls: [
+          { label: 'Error', showLabel: true, value: error[0], onChange: error[1], options: [
+            { value: '404', label: '404' },
+            { value: '403', label: '403' },
+            { value: '500', label: '500' },
+            { value: 'offline', label: 'Offline' },
+            { value: 'unknown', label: 'Unknown' }
+          ] },
+          { label: 'Surface', showLabel: true, value: surface[0], onChange: surface[1], options: [
+            { value: 'page', label: 'Full page' },
+            { value: 'app', label: 'In app' }
+          ] }
+        ]
+      }),
+
+      inApp
+        ? h(IK.AppShell, { nav: 'new-chat', glow: true, scroll: false }, stub)
+        : h('div', { className: 'pg-fill' }, stub));
+  }
+
+  IK.mount(App);
+})();
+</script>
+</body>
+</html>
