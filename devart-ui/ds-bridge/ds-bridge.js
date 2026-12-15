@@ -2,7 +2,9 @@
    ds-bundle/ does not ship yet, with the SAME API on window.DevartUI, so the kit and the pages call D.<Name>
    as they will once the bundle is re-vendored. Loaded first by the insightis-kit loader
    (tools/build-index.mjs), ahead of the product kit.
-   Re-vendored 2026-12-15 (дизайн DevartUI master 8222b05: ProgressBar indeterminate, ActivityTray placement, the row
+   Re-vendored 2026-12-15, second pass (master 271eb84: StatusView kind · surface page · xl §229, GlyphIllustration §230,
+   Typography display §231, SegmentedControl md 32 / lg §232) — none of them was bridged (CVA variants a bridge cannot
+   add), so nothing here retired. First pass the same day (master 8222b05: ProgressBar indeterminate, ActivityTray placement, the row
    actions' keyboard-focus reveal; upstream 2.0.0) — nothing here shipped with it. Before that, 2026-12-10 (master dda5b45): StatusLine, CountDisclosure, SplitPane, the Tree helpers,
    Tabs count, the action option, the Autocomplete error and the Counter fixes now ship and their bridges are gone.
    What is left here is NOT in master yet.

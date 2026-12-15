@@ -5,7 +5,9 @@ RootErrorPage/` (+ `error-configs.ts`, `classify-error.ts`), `shared/containers/
 `shared/containers/RouteErrorBoundary.tsx`, copy from `public/locales/en/common.json`
 (`error_page.*`). Nothing here was invented from scratch; where this departs from the product, the
 rule says so. The component is meant for **дизайн DevartUI**, not for Insightis alone (user,
-2026-12-14) — the kit's `IK.ErrorPage` is where it lives until it can be moved.
+2026-12-14) — and since 2026-12-15 it is there: `IK.ErrorPage` draws дизайн DevartUI's `StatusView`
+(`kind` · `surface="page"` · `size="xl"`, §229, its `GlyphIllustration` §230) and keeps only the product's
+words, the code in the support sentence and the buttons.
 
 | # | Rule |
 |---|---|
@@ -32,13 +34,8 @@ rule says so. The component is meant for **дизайн DevartUI**, not for Insi
 | 10b | **One button.** DevartUI's default size and radius (36px, 6px) everywhere. The route error's retry is a pill by StatusView's default and is brought into line through that component's own `retryButton` prop — `{ rounded: 'md', size: 'md' }` — never by restyling it locally. |
 | 10c | **One glyph per kind, at two sizes.** The halo is 104px where the stub is the whole window and 64px for a block inside a working page; the glyph itself does not change with the size. StatusView is given `icon` + `withIconHalo: false` so it draws the kind's own artwork instead of its default. |
 
-## Known, and not yet acted on
+## Fixed upstream
 
-**`Typography textStyle="display"` is broken in дизайн DevartUI** (found 2026-12-14, measured in
-the browser). `text-display` is a custom utility, so tailwind-merge reads it as a colour rather
-than a size, and Typography's own `textColor` — applied even when the caller asks for none —
-drops it; the element falls back to the default variant's `text-sm`, so the 404 renders at 14px
-instead of `clamp(5.5rem, 8vw, 8.25rem)`. `insightis-kit/ErrorPage/ErrorPage.css` restates the
-rung's two tokens until it is fixed, and the call still asks for the rung, so the fix will need no
-change here. The product works around the same thing by hard-coding `text-[clamp(…)]` in
-`NotFoundPage/index.tsx`. **Not reported into дизайн DevartUI yet.**
+**`Typography textStyle="display"`** dropped its size through tailwind-merge (found 2026-12-14: the
+404 rendered at 14px). Fixed in дизайн DevartUI §231; `ErrorPage.css` no longer restates the rung's
+size and tracking, and the in-app 404 takes the clamp from the rung itself.

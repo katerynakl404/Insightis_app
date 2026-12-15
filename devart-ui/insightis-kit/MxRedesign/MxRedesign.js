@@ -338,12 +338,14 @@
         actions: p.onRefresh ? h(D.Button, { variant: 'secondary', size: 'sm', isLoading: !!p.refreshing, leftSlot: h(IK.Icon, { name: 'dsd-refresh', size: 14 }), onClick: p.onRefresh }, 'Refresh') : undefined })));
     var views = MXV_VIEWS.filter(function (o) { return !(p.noTable && o.v === 'table'); });   /* the check too: Chart (the table under it) · Table alone (user, 2026-12-10: «треба перемикач щоб можна було глянути тільки таблицю») */
     /* sm everywhere — the panel, the editor's preview and the check page (md there was tried and found too big, 2026-12-10) */
-    var sz = 'sm';   /* sm everywhere, the full-screen check and the editor's preview too: md read far too big there (user, 2026-12-15:
-       «меншу версію, бо вони якісь прям дуже великі»; md was tried the same day) */
+    /* the full-screen check and the editor's full-screen preview take дизайн DevartUI's middle step, md 32 (§232 — made for
+       this: the old md, 38, read far too big here, sm 26 is a toolbar size; user, 2026-12-15 «меншу версію», «новий розмір»);
+       sm on a phone, in the panel and In page */
+    var sz = (p.wide || p.big) && !phone ? 'md' : 'sm';
     var periodSw = pts.length > 1 ? h(D.SegmentedControl, { value: period, onValueChange: function (v) { if (v) setPeriod(v); }, size: sz },
       h(D.SegmentedControlList, { 'aria-label': 'Period' }, MXV_PERIODS.map(function (o) {
         return h(D.SegmentedControlTrigger, { key: o.v, value: o.v, 'aria-label': o.name }, o.label); }))) : null;
-    var viewSw = pts.length > 1 ? h(D.SegmentedControl, { value: view, onValueChange: function (v) { if (v) setView(v); }, size: 'sm' },
+    var viewSw = pts.length > 1 ? h(D.SegmentedControl, { value: view, onValueChange: function (v) { if (v) setView(v); }, size: sz },
       h(D.SegmentedControlList, { 'aria-label': 'View' }, MXV_VIEWS.filter(function (o) { return !(p.noTable && o.v === 'table'); } /* the side panel (Metric details): no Chart & Table (user, 2026-12-09: «саме сайт-панель») */).map(function (o) {
         return h(D.SegmentedControlTrigger, { key: o.v, value: o.v, 'aria-label': o.name },
           h(IK.Tip, { tip: o.name }, h('span', { className: 'inline-flex' }, h(IK.Icon, { name: o.icon, size: 14 })))); }))) : null;

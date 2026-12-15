@@ -147,14 +147,14 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/lucide-react.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/lucide-react.js
   init_define_import_meta_env();
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
   init_define_import_meta_env();
   var import_react2 = __toESM(require_react_shim());
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils.js
   init_define_import_meta_env();
   var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
   var toCamelCase = (string) => string.replace(
@@ -176,11 +176,11 @@ var __dsPreview = (() => {
     }
   };
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
   init_define_import_meta_env();
   var import_react = __toESM(require_react_shim());
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/defaultAttributes.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/defaultAttributes.js
   init_define_import_meta_env();
   var defaultAttributes = {
     xmlns: "http://www.w3.org/2000/svg",
@@ -194,7 +194,7 @@ var __dsPreview = (() => {
     strokeLinejoin: "round"
   };
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
   var Icon = (0, import_react.forwardRef)(
     ({
       color = "currentColor",
@@ -225,7 +225,7 @@ var __dsPreview = (() => {
     )
   );
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
   var createLucideIcon = (iconName, iconNode) => {
     const Component = (0, import_react2.forwardRef)(
       ({ className, ...props }, ref) => (0, import_react2.createElement)(Icon, {
@@ -243,7 +243,7 @@ var __dsPreview = (() => {
     return Component;
   };
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/cloud-off.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/cloud-off.js
   init_define_import_meta_env();
   var __iconNode = [
     ["path", { d: "m2 2 20 20", key: "1ooewy" }],
@@ -255,7 +255,7 @@ var __dsPreview = (() => {
   ];
   var CloudOff = createLucideIcon("cloud-off", __iconNode);
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/ellipsis-vertical.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/ellipsis-vertical.js
   init_define_import_meta_env();
   var __iconNode2 = [
     ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
@@ -264,7 +264,7 @@ var __dsPreview = (() => {
   ];
   var EllipsisVertical = createLucideIcon("ellipsis-vertical", __iconNode2);
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/file-text.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/file-text.js
   init_define_import_meta_env();
   var __iconNode3 = [
     [
@@ -281,7 +281,7 @@ var __dsPreview = (() => {
   ];
   var FileText = createLucideIcon("file-text", __iconNode3);
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/inbox.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/inbox.js
   init_define_import_meta_env();
   var __iconNode4 = [
     ["polyline", { points: "22 12 16 12 14 15 10 15 8 12 2 12", key: "o97t9d" }],
@@ -302,7 +302,7 @@ var __dsPreview = (() => {
   // src/lib/utils.ts
   init_define_import_meta_env();
 
-  // node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
+  // ../../../node_modules/.pnpm/clsx@2.1.1/node_modules/clsx/dist/clsx.mjs
   init_define_import_meta_env();
   function r(e) {
     var t, f, n = "";
@@ -318,7 +318,7 @@ var __dsPreview = (() => {
     return n;
   }
 
-  // node_modules/.pnpm/tailwind-merge@3.6.0/node_modules/tailwind-merge/dist/bundle-mjs.mjs
+  // ../../../node_modules/.pnpm/tailwind-merge@3.6.0/node_modules/tailwind-merge/dist/bundle-mjs.mjs
   init_define_import_meta_env();
   var concatArrays = (array1, array2) => {
     const combinedArray = new Array(array1.length + array2.length);
@@ -3625,7 +3625,7 @@ var __dsPreview = (() => {
   // src/lib/cva.ts
   init_define_import_meta_env();
 
-  // node_modules/.pnpm/class-variance-authority@0.7.1/node_modules/class-variance-authority/dist/index.mjs
+  // ../../../node_modules/.pnpm/class-variance-authority@0.7.1/node_modules/class-variance-authority/dist/index.mjs
   init_define_import_meta_env();
   var falsyToString = (value) => typeof value === "boolean" ? `${value}` : value === 0 ? "0" : value;
   var cx = clsx;
@@ -3677,8 +3677,8 @@ var __dsPreview = (() => {
   var twMerge = extendTailwindMerge({
     extend: {
       classGroups: {
-        "font-size": [{ text: ["xxs", "compact"] }],
-        tracking: [{ tracking: ["caps"] }]
+        "font-size": [{ text: ["xxs", "compact", "display"] }],
+        tracking: [{ tracking: ["caps", "display"] }]
       }
     }
   });

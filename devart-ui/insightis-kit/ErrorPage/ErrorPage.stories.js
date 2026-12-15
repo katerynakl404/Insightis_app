@@ -59,13 +59,10 @@
       return h(Frame, { height: '320px', className: 'bg-surface-page' },
         h('div', { className: 'flex size-full flex-1 items-center justify-center p-6' },
           h(D.StatusView, {
-            tone: 'error', surface: 'embedded', size: 'lg',
-            /* the SAME artwork and the SAME glyph as the unknown kind above, only smaller for a
-               block inside a working page; StatusView's own halo is off because this one brings
-               its own. Its retry is a pill by default — rounded through the component's own
-               retryButton prop, so the three surfaces end on one button. */
-            icon: h(IK.AuthIllustration, { glyph: 'triangle-alert', tone: 'error', size: 64 }),
-            withIconHalo: false,
+            /* kind unknown: the SAME glyph and artwork as the unknown stub above, at the block's 64px rung
+               (§229–230 — the kind picks the size that goes with size lg). Its retry is a pill by default —
+               rounded through the component's own retryButton prop, so the three surfaces end on one button. */
+            kind: 'unknown', surface: 'embedded', size: 'lg',
             title: IK.ErrorPage.COPY.unknown.title,
             description: IK.ErrorPage.COPY.unknown.descriptionNoCode,
             retryLabel: 'Try Again',

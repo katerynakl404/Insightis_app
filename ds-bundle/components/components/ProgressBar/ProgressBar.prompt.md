@@ -1,11 +1,13 @@
 ProgressBar from @devart/ui-react. Use via `window.DevartUI.ProgressBar` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `ProgressBar.html`): ProgressBar, Default, Empty, Half, Full, Variants, Sizes, States.
+Variants (see `ProgressBar.html`): ProgressBar, Default, Empty, Half, Full, Variants, Sizes, States, Indeterminate.
 
 ## Props
 
 ```ts
 interface ProgressBarProps {
+  /** The end is not known: no value is shown or announced (`data-state` is `indeterminate`, no `aria-valuenow`), and the fill */
+  indeterminate?: boolean;
   value?: number;
   max?: number;
   getValueLabel?: (value: number, max: number) => string;
@@ -117,4 +119,10 @@ export const Empty: Story = {
 
 ```jsx
 /* States */ compose(S2, "States")
+```
+
+### Indeterminate
+
+```jsx
+/* Indeterminate */ compose(S2, "Indeterminate")
 ```

@@ -19,7 +19,10 @@
      version was tried and dropped the same day): «не треба цифру ставити в основу, не всі знають
      цифри». So every kind has its illustration, whatever the server sent.
 
-     IT IS DRAWN AS THE HALO, 104px — IK.AuthIllustration, the artwork the auth flow already
+     NOW DRAWN BY дизайн DevartUI (2026-12-15): D.StatusView kind · surface page · size xl, its
+     GlyphIllustration at 104px (§229–230). What follows is why it looks the way it does.
+
+     IT IS DRAWN AS THE HALO, 104px — first IK.AuthIllustration, the artwork the auth flow already
      uses, with three glyphs added to its set for these kinds (2026-12-14, after looking at how
      Metabase, Hex and ThoughtSpot draw theirs: none of them puts a small icon in a chip). The
      product's own 56px tinted chip is the one piece of it not reproduced. The illustration's
@@ -89,7 +92,7 @@
   var IK = window.InsightisKit, D = window.DevartUI, h = IK.h;
 
   /* Only the BUTTON icons live here — lucide 0.562, verbatim (README rule 7). The glyph of the
-     error itself is artwork, not an icon, so it lives with the halo in IK.AuthIllustration. */
+     error itself is artwork, not an icon, so it is drawn by D.StatusView's kind (GlyphIllustration). */
   IK.defineIcons({
     'errp-log-in': '<path d="m10 17 5-5-5-5"/><path d="M15 12H3"/><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>',
     'errp-refresh-cw': '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
@@ -137,15 +140,16 @@
   };
 
   var KINDS = {
-    /* tone is the halo's accent: info (brand) where nothing is broken and the person can simply
-       go on, error (red) where something failed or was refused */
-    not_found: { glyph: 'search-x', tone: 'info', actions: ['go_home'], primary: 'go_home' },
+    /* ds: дизайн DevartUI StatusView's kind, which sets the glyph and the accent (§229) — the same
+       five this file drew by hand: search-x/info, shield-alert/error, server-crash/error, wifi-off/info,
+       triangle-alert/error */
+    not_found: { ds: 'notFound', actions: ['go_home'], primary: 'go_home' },
     /* the shield, not the product's sign-in arrow: the glyph says what HAPPENED (you are blocked),
        and the arrow is already on the button that says what to DO about it */
-    auth: { glyph: 'shield-alert', tone: 'error', actions: ['sign_in_again', 'go_home'], primary: 'sign_in_again' },
-    server: { glyph: 'server-crash', tone: 'error', actions: ['try_again', 'go_home'], primary: 'try_again' },
-    network: { glyph: 'wifi-off', tone: 'info', actions: ['try_again'], primary: 'try_again' },
-    unknown: { glyph: 'triangle-alert', tone: 'error', actions: ['try_again', 'go_home'], primary: 'try_again' }
+    auth: { ds: 'auth', actions: ['sign_in_again', 'go_home'], primary: 'sign_in_again' },
+    server: { ds: 'server', actions: ['try_again', 'go_home'], primary: 'try_again' },
+    network: { ds: 'network', actions: ['try_again'], primary: 'try_again' },
+    unknown: { ds: 'unknown', actions: ['try_again', 'go_home'], primary: 'try_again' }
   };
 
   /* Buttons are Title Case, headings and messages Sentence case — README rule 6. The product's
@@ -164,36 +168,23 @@
     /* the product draws the primary LAST, whatever order the config lists */
     var order = cfg.actions.filter(function (a) { return a !== cfg.primary; }).concat([cfg.primary]);
 
-    return h('div', {
-      className: IK.cx('flex size-full min-h-0 flex-col items-center justify-center overflow-hidden bg-surface-page px-4', p.className)
-    },
-      /* No card. The two full-window stubs are composed the same way — illustration, title,
-         message, buttons, centred on the page surface — because they are one screen in two
-         places, and a box around one of them made them read as two unrelated designs (user,
-         2026-12-15: «чому якісь помилки на білих таких плашках, якісь без фону»). */
-      h('div', { className: 'flex w-full max-w-md flex-col items-center gap-5 text-center' },
-        /* The GLYPH carries the meaning, always — a number cannot (user, 2026-12-14: «не треба
-           цифру ставити в основу, не всі знають цифри»). Every kind gets its illustration,
-           whether or not the server sent a code — the halo the auth flow already draws, which is
-           the product's one illustration language, not a second one invented here. */
-        h(IK.AuthIllustration, { glyph: cfg.glyph, tone: cfg.tone, size: 104 }),
-
-        h('div', { className: 'flex flex-col gap-2' },
-          h(D.Typography, { element: 'h1', textStyle: 'title20', textColor: 'primary', align: 'center' },
-            p.title || copy.title),
-          h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', align: 'center', leading: 'relaxed', className: 'max-w-sm' },
-            p.description || (code ? copy.description.replace('{code}', code) : (copy.descriptionNoCode || copy.description)))),
-
-        h('div', { className: 'flex flex-wrap items-center justify-center gap-2' },
-          order.map(function (name) {
-            var a = ACTIONS[name];
-            return h(D.Button, {
-              /* DevartUI's default size and radius — the in-app 404 below draws the same, and
-                 so does the route error's retry. One family, one button. */
-              key: name, variant: name === cfg.primary ? 'primary' : 'secondary',
-              onClick: p[a.prop], leftSlot: h(IK.Icon, { name: a.icon, size: 16 })
-            }, a.label);
-          }))));
+    /* дизайн DevartUI's page rung (§229): surface page + size xl — the whole window, no card, the
+       glyph drawn as GlyphIllustration at 104 (§230), an h1 title20, a body14 message in the 384px
+       column. kind sets the glyph and the accent and nothing else: the words, the code inside the
+       support sentence and the buttons (primary last) stay the product's, here. */
+    return h(D.StatusView, {
+      kind: cfg.ds, surface: 'page', size: 'xl', className: p.className,
+      title: p.title || copy.title,
+      description: p.description || (code ? copy.description.replace('{code}', code) : (copy.descriptionNoCode || copy.description)),
+      actions: order.map(function (name) {
+        var a = ACTIONS[name];
+        /* DevartUI's default size and radius — one button across the family (rules 10b) */
+        return h(D.Button, {
+          key: name, variant: name === cfg.primary ? 'primary' : 'secondary',
+          onClick: p[a.prop], leftSlot: h(IK.Icon, { name: a.icon, size: 16 })
+        }, a.label);
+      })
+    });
   };
 
   IK.NotFoundPage = function NotFoundPage(p) {

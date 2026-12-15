@@ -4,7 +4,7 @@ import * as React from 'react';
  * SegmentedControl — from @devart/ui-react@1.0.0 (./changes/components/SegmentedControl.stories.tsx).
  */
 export interface SegmentedControlProps {
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   variant?: "default";
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";
   className?: string;

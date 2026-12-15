@@ -12,7 +12,7 @@ export interface IconCardProps {
   label: string;
   /** Marker pinned to the icon's top-right corner, e.g. a "popular" flame. */
   badge?: React.ReactNode;
-  /** Caption on the hover overlay. */
+  /** Caption on the hover overlay — drawn only where the device can hover. */
   actionLabel: string;
   /** Glyph before `actionLabel` on the overlay. */
   actionIcon?: React.ReactNode;

@@ -1,6 +1,6 @@
 Typography from @devart/ui-react. Use via `window.DevartUI.Typography` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Typography.html`): Typography, Paragraph, Headings, Colors, Special Blocks, Text Styles.
+Variants (see `Typography.html`): Typography, Paragraph, Headings, Colors, Special Blocks, Text Styles, Display.
 
 ## Props
 
@@ -132,4 +132,10 @@ export const Headings: Story = {
 
 ```jsx
 /* Text Styles */ compose(S2, "TextStyles")
+```
+
+### Display
+
+```jsx
+/* Display */ compose(S2, "Display")
 ```

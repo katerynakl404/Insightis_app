@@ -203,14 +203,14 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/lucide-react.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/lucide-react.js
   init_define_import_meta_env();
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
   init_define_import_meta_env();
   var import_react2 = __toESM(require_react_shim());
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils.js
   init_define_import_meta_env();
   var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
   var toCamelCase = (string) => string.replace(
@@ -232,11 +232,11 @@ var __dsPreview = (() => {
     }
   };
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
   init_define_import_meta_env();
   var import_react = __toESM(require_react_shim());
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/defaultAttributes.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/defaultAttributes.js
   init_define_import_meta_env();
   var defaultAttributes = {
     xmlns: "http://www.w3.org/2000/svg",
@@ -250,7 +250,7 @@ var __dsPreview = (() => {
     strokeLinejoin: "round"
   };
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
   var Icon = (0, import_react.forwardRef)(
     ({
       color = "currentColor",
@@ -281,7 +281,7 @@ var __dsPreview = (() => {
     )
   );
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
   var createLucideIcon = (iconName, iconNode) => {
     const Component = (0, import_react2.forwardRef)(
       ({ className, ...props }, ref) => (0, import_react2.createElement)(Icon, {
@@ -299,7 +299,7 @@ var __dsPreview = (() => {
     return Component;
   };
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/briefcase.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/briefcase.js
   init_define_import_meta_env();
   var __iconNode = [
     ["path", { d: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16", key: "jecpp" }],
@@ -307,7 +307,7 @@ var __dsPreview = (() => {
   ];
   var Briefcase = createLucideIcon("briefcase", __iconNode);
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chart-column.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chart-column.js
   init_define_import_meta_env();
   var __iconNode2 = [
     ["path", { d: "M3 3v16a2 2 0 0 0 2 2h16", key: "c24i48" }],
@@ -317,7 +317,7 @@ var __dsPreview = (() => {
   ];
   var ChartColumn = createLucideIcon("chart-column", __iconNode2);
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/code-xml.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/code-xml.js
   init_define_import_meta_env();
   var __iconNode3 = [
     ["path", { d: "m18 16 4-4-4-4", key: "1inbqp" }],
@@ -326,7 +326,7 @@ var __dsPreview = (() => {
   ];
   var CodeXml = createLucideIcon("code-xml", __iconNode3);
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/megaphone.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/megaphone.js
   init_define_import_meta_env();
   var __iconNode4 = [
     [

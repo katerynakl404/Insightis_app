@@ -21,6 +21,10 @@ export interface ActivityTrayProps {
   contentClassName?: string;
   /** Shows ✕; called on ✕ click or after auto-dismiss leave. */
   onDismiss?: () => void;
+  /** The corner it docks in, or `inline` to stand in the flow where the page puts it. Below `sm` a corner spans the width. */
+  placement?: "bottom-end" | "bottom-start" | "top-end" | "top-start" | "inline";
+  /** What the corner is measured from: the viewport (`fixed`) or the nearest positioned ancestor (`absolute` — a dock inside  */
+  strategy?: "fixed" | "absolute";
   style?: CSSProperties;
   /** Allows getting a ref to the component instance. Once the component unmounts, React will set `ref.current` to `null` (or  */
   ref?: React.Ref;

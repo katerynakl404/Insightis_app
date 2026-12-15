@@ -17,8 +17,8 @@ export interface LinkButtonProps {
   className?: string;
   id?: string;
   children?: React.ReactNode;
-  variant?: "primary" | "secondary" | "white";
   inline?: boolean;
+  variant?: "primary" | "secondary" | "white";
 }
 
 export declare const LinkButton: React.ComponentType<LinkButtonProps>;

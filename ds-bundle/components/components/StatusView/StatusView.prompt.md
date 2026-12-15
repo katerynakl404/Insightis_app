@@ -1,17 +1,20 @@
 StatusView from @devart/ui-react. Use via `window.DevartUI.StatusView` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `StatusView.html`): StatusView, Neutral, Error State, Error State Custom Retry, Info, Success, Sizes, Tones, Empty State, With Custom Icon, With Action, Part Sizes, Illustrations.
+Variants (see `StatusView.html`): StatusView, Neutral, Error State, Error State Custom Retry, Info, Success, Sizes, Tones, Empty State, With Custom Icon, With Action, Part Sizes, Illustrations, Glyph Illustration Rungs, Page, Page Kinds, Page On A Phone, Failed Panel.
 
 ## Props
 
 ```ts
 interface StatusViewProps {
+  /** Which failure this is. Sets the glyph and the accent — `GlyphIllustration` at the rung that goes with `size`, and the to */
+  kind?: "notFound" | "auth" | "server" | "network" | "unknown";
   tone?: "info" | "error" | "success" | "neutral" | "transparent" | "muted";
   icon?: React.ReactNode;
-  iconSize?: "base" | "sm" | "md" | "lg" | "xs";
+  iconSize?: "base" | "sm" | "md" | "lg" | "xl" | "xs";
+  /** Defaults to true, and to false under `kind` — a kind brings a drawing, which is its own artwork and not a glyph that nee */
   withIconHalo?: boolean;
   title: string;
-  titleSize?: "base" | "sm" | "md" | "lg" | "xs";
+  titleSize?: "base" | "sm" | "md" | "lg" | "xl" | "xs";
   contentWidth?: "sm" | "md";
   description?: React.ReactNode;
   actions?: React.ReactNode;
@@ -24,8 +27,8 @@ interface StatusViewProps {
   className?: string;
   id?: string;
   children?: React.ReactNode;
-  size?: "sm" | "md" | "lg" | "xs";
-  surface?: "standalone" | "embedded";
+  size?: "sm" | "md" | "lg" | "xl" | "xs";
+  surface?: "page" | "standalone" | "embedded";
 }
 ```
 
@@ -165,4 +168,34 @@ export const ErrorState: Story = {
 
 ```jsx
 /* Illustrations */ compose(S2, "Illustrations")
+```
+
+### GlyphIllustrationRungs
+
+```jsx
+/* Glyph Illustration Rungs */ compose(S2, "GlyphIllustrationRungs")
+```
+
+### Page2
+
+```jsx
+/* Page */ compose(S2, "Page")
+```
+
+### PageKinds
+
+```jsx
+/* Page Kinds */ compose(S2, "PageKinds")
+```
+
+### PageOnAPhone
+
+```jsx
+/* Page On A Phone */ compose(S2, "PageOnAPhone")
+```
+
+### FailedPanel
+
+```jsx
+/* Failed Panel */ compose(S2, "FailedPanel")
 ```

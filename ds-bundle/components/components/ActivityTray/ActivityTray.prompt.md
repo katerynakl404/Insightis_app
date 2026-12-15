@@ -1,6 +1,6 @@
 ActivityTray from @devart/ui-react. Use via `window.DevartUI.ActivityTray` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `ActivityTray.html`): ActivityTray, Complete, Uploading, Failed, Long Names, Collapsed, Non Collapsible, Controlled, Auto Dismiss, Auto Dismiss With Failure, Clickable Rows, Status As Words.
+Variants (see `ActivityTray.html`): ActivityTray, Complete, Uploading, Failed, Long Names, Collapsed, Non Collapsible, Controlled, Auto Dismiss, Auto Dismiss With Failure, Clickable Rows, Status As Words, Unknown Duration, Placement.
 
 ## Props
 
@@ -23,6 +23,10 @@ interface ActivityTrayProps {
   contentClassName?: string;
   /** Shows ✕; called on ✕ click or after auto-dismiss leave. */
   onDismiss?: () => void;
+  /** The corner it docks in, or `inline` to stand in the flow where the page puts it. Below `sm` a corner spans the width. */
+  placement?: "bottom-end" | "bottom-start" | "top-end" | "top-start" | "inline";
+  /** What the corner is measured from: the viewport (`fixed`) or the nearest positioned ancestor (`absolute` — a dock inside  */
+  strategy?: "fixed" | "absolute";
   style?: CSSProperties;
   /** Allows getting a ref to the component instance. Once the component unmounts, React will set `ref.current` to `null` (or  */
   ref?: React.Ref;
@@ -220,4 +224,16 @@ export const Uploading: Story = {
 
 ```jsx
 /* Status As Words */ compose(S2, "StatusAsWords")
+```
+
+### UnknownDuration
+
+```jsx
+/* Unknown Duration */ compose(S2, "UnknownDuration")
+```
+
+### Placement
+
+```jsx
+/* Placement */ compose(S2, "Placement")
 ```

@@ -1,6 +1,6 @@
 IconCard from @devart/ui-react. Use via `window.DevartUI.IconCard` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `IconCard.html`): Default, Hover Reveal, Unknown Connector, Long Name, Disabled, Loading, Catalog Grid, Keyboard, Disabled Is Inert.
+Variants (see `IconCard.html`): Default, Hover Reveal, Unknown Connector, Long Name, Disabled, Loading, Catalog Grid, Keyboard, Narrow With Mouse, Disabled Is Inert.
 
 ## Props
 
@@ -14,7 +14,7 @@ interface IconCardProps {
   label: string;
   /** Marker pinned to the icon's top-right corner, e.g. a "popular" flame. */
   badge?: React.ReactNode;
-  /** Caption on the hover overlay. */
+  /** Caption on the hover overlay — drawn only where the device can hover. */
   actionLabel: string;
   /** Glyph before `actionLabel` on the overlay. */
   actionIcon?: React.ReactNode;
@@ -103,6 +103,12 @@ export const UnknownConnector: Story = {
 
 ```jsx
 /* Keyboard */ compose(S, "Keyboard")
+```
+
+### NarrowWithMouse
+
+```jsx
+/* Narrow With Mouse */ compose(S, "NarrowWithMouse")
 ```
 
 ### DisabledIsInert

@@ -1,6 +1,6 @@
 ToastMessage from @devart/ui-react. Use via `window.DevartUI.ToastMessage` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `ToastMessage.html`): Toast, Message, Appearances, States, Variants, With Action.
+Variants (see `ToastMessage.html`): Toast, Toast on a phone, Message, Appearances, States, Variants, With Action, On A Phone, From The Bottom On A Phone, Clears A Pinned Bar.
 
 ## Props
 
@@ -70,6 +70,49 @@ export const Page: Story = {
             <Code>Toaster</Code> as the After half — only the corner differs.
 // …
 
+// Toast on a phone
+export const OnAPhone: Story = {
+  name: 'Toast on a phone',
+  globals: { viewport: { value: 'mobile1', isRotated: false } },
+  render: () => (
+    <ChangePage
+      group="Toast"
+      intro="Opens at a 320px viewport, because both halves below only exist under sonner's own 600px rule. At desktop width neither the cap nor the corner changes anything."
+      title="Toast"
+    >
+      <ChangeCase
+        after={
+          <TryIt action="Fire one — it fits, and it rises from the bottom">
+            <Button
+              onClick={() => fireOne(toast)}
+              size="sm"
+              variant="secondary"
+            >
+              Test a connection
+            </Button>
+          </TryIt>
+        }
+        afterNote="288px at a 320 window, bottom-center, 16px clear of the edge"
+        before={
+          <TryIt action="Fire one — 356px wide, top right">
+            <div className="flex items-center">
+              <Button
+                onClick={() => fireOne(upstreamToast)}
+                size="sm"
+                variant="secondary"
+              >
+                Test a connection
+              </Button>
+              <Toaster />
+            </div>
+          </TryIt>
+        }
+        beforeNote="356px at a 320 window — 52px of it past the right edge"
+        beforeSource={
+          <>
+            the developers' own <Code>toast</Code>, vendored unchanged into{' '}
+// …
+
 // Message
 export const Message: Story = {
   render: (args) => (
@@ -89,53 +132,18 @@ export const Message: Story = {
  * description, action button, close button and countdown strip are all visible
  * without interaction.
  */
-
-// Appearances
-export const Appearances: Story = {
-  parameters: { layout: 'padded' },
-  render: () => (
-    <div className="flex w-full max-w-md flex-col gap-3">
-      <ToastMessage
-        duration={Number.POSITIVE_INFINITY}
-        message="Profile saved."
-        onClose={() => undefined}
-        variant="success"
-      />
-      <ToastMessage
-        action={{ label: 'View', onClick: () => undefined }}
-        description="Dashboard data refreshed automatically."
-        duration={Number.POSITIVE_INFINITY}
-        message="3 new updates available."
-        onClose={() => undefined}
-        variant="info"
-      />
-      <ToastMessage
-        description="Click Cancel to go back and save."
-        duration={Number.POSITIVE_INFINITY}
-        message="Unsaved changes will be lost."
-        onClose={() => undefined}
-        variant="warning"
-      />
-      <ToastMessage
-        duration={Number.POSITIVE_INFINITY}
-        message="Failed to upload. Try again."
-        onClose={() => undefined}
-        variant="error"
-      />
-    </div>
-  ),
-};
-
-/**
- * The optional slots, on one variant: message only, message + description,
- * without the close button, and with the countdown strip running.
- */
 ```
 
 ### Page
 
 ```jsx
 /* Toast */ compose(S, "Page")
+```
+
+### OnAPhone
+
+```jsx
+/* Toast on a phone */ compose(S, "OnAPhone")
 ```
 
 ### Message
@@ -166,4 +174,22 @@ export const Appearances: Story = {
 
 ```jsx
 /* With Action */ compose(S2, "WithAction")
+```
+
+### OnAPhone2
+
+```jsx
+/* On A Phone */ compose(S2, "OnAPhone")
+```
+
+### FromTheBottomOnAPhone
+
+```jsx
+/* From The Bottom On A Phone */ compose(S2, "FromTheBottomOnAPhone")
+```
+
+### ClearsAPinnedBar
+
+```jsx
+/* Clears A Pinned Bar */ compose(S2, "ClearsAPinnedBar")
 ```

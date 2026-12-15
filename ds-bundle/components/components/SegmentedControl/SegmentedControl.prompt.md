@@ -6,7 +6,7 @@ Variants (see `SegmentedControl.html`): SegmentedControl, Default, Sizes, Tones,
 
 ```ts
 interface SegmentedControlProps {
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
   variant?: "default";
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "full";
   className?: string;
@@ -117,6 +117,15 @@ export const Sizes: Story = {
         </SegmentedControlList>
       </SegmentedControl>
       <SegmentedControl {...args} size="md" defaultValue="list">
+        <SegmentedControlList>
+          {options.map((option) => (
+            <SegmentedControlTrigger key={option.value} value={option.value}>
+              {option.label}
+            </SegmentedControlTrigger>
+          ))}
+        </SegmentedControlList>
+      </SegmentedControl>
+      <SegmentedControl {...args} size="lg" defaultValue="list">
         <SegmentedControlList>
           {options.map((option) => (
             <SegmentedControlTrigger key={option.value} value={option.value}>

@@ -391,7 +391,7 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 
 ### components
 - `Accordion`
-- `ActivityTray` — A plate whose header expands into a list of ActivityTrayItem rows. It is
+- `ActivityTray` — A plate whose header expands into a list of ActivityTrayItem rows. It docks
 - `Alert`
 - `AsyncList`
 - `Autocomplete`

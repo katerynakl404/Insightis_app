@@ -16,6 +16,9 @@ interface SearchInputWithResultsProps {
   "aria-label"?: string;
   onValueChange?: (value: string) => void;
   onClear?: () => void;
+  onBlur?: FocusEventHandler<HTMLInputElement>;
+  /** Enter in the field, with its value; not when Enter picks a result. */
+  onSubmit?: (value: string) => void;
   /** What is being searched, as the plural noun the user would say: `connections`, `metrics`, `people in this workspace`. One */
   noun?: string;
   /** Written from `noun` when one is given; this wins when both are. */

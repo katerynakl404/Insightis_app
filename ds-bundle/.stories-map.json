@@ -1,7 +1,7 @@
 {
   "global": "DevartUI",
   "pkg": "@devart/ui-react",
-  "pkgDir": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react",
+  "pkgDir": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react\\.claude\\worktrees\\segctrl-size-base",
   "extraEntries": [],
   "exported": [
     "Accordion",
@@ -74,6 +74,7 @@
     "FileSkeleton",
     "FilterChips",
     "FilterMenu",
+    "GlyphIllustration",
     "GuideCard",
     "HighlightText",
     "IconButton",
@@ -224,7 +225,7 @@
     "TruncatedTitleTooltip",
     "Typography"
   ],
-  "storybookStatic": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react\\.design-sync\\sb-reference",
+  "storybookStatic": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react\\.claude\\worktrees\\segctrl-size-base\\.design-sync\\sb-reference",
   "keyRecipe": 7,
   "cfgSliceGlobal": "e51b7b2a34a16603fb8a10999a0d242441a59550e917130bb2b231703bdeda9e",
   "components": [
@@ -264,8 +265,8 @@
     {
       "name": "ActivityTray",
       "group": "components",
-      "srcSha": "c9f3251df22c",
-      "sourceKey": "ae32e2718e5e6ba8",
+      "srcSha": "fa3924a0222b",
+      "sourceKey": "0aa12ca10d79709d",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -339,6 +340,18 @@
           "name": "Status As Words",
           "exportKey": "StatusAsWords",
           "emitted": "StatusAsWords"
+        },
+        {
+          "id": "compositions-activitytray--unknown-duration",
+          "name": "Unknown Duration",
+          "exportKey": "UnknownDuration",
+          "emitted": "UnknownDuration"
+        },
+        {
+          "id": "compositions-activitytray--placement",
+          "name": "Placement",
+          "exportKey": "Placement",
+          "emitted": "Placement"
         }
       ]
     },
@@ -1845,8 +1858,8 @@
     {
       "name": "IconCard",
       "group": "compositions",
-      "srcSha": "f9dbc66be392",
-      "sourceKey": "8b269f38979f70cc",
+      "srcSha": "5776a3e05673",
+      "sourceKey": "5b22ac893ddd34dd",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -1896,6 +1909,12 @@
           "name": "Keyboard",
           "exportKey": "Keyboard",
           "emitted": "Keyboard"
+        },
+        {
+          "id": "compositions-iconcard--narrow-with-mouse",
+          "name": "Narrow With Mouse",
+          "exportKey": "NarrowWithMouse",
+          "emitted": "NarrowWithMouse"
         },
         {
           "id": "compositions-iconcard--disabled-is-inert",
@@ -2742,8 +2761,8 @@
     {
       "name": "ProgressBar",
       "group": "components",
-      "srcSha": "6e05bca2949e",
-      "sourceKey": "6c2e17c9b416819b",
+      "srcSha": "c3c690fa56fd",
+      "sourceKey": "a7e914f76c242f4a",
       "cfgSlice": "4ecfffd7b94a985b06f14ef221628a8a1e486320fede848b9b8471d9bebde347",
       "stories": [
         {
@@ -2793,6 +2812,12 @@
           "name": "States",
           "exportKey": "States",
           "emitted": "States"
+        },
+        {
+          "id": "components-progressbar--indeterminate",
+          "name": "Indeterminate",
+          "exportKey": "Indeterminate",
+          "emitted": "Indeterminate"
         }
       ]
     },
@@ -3117,8 +3142,8 @@
     {
       "name": "SegmentedControl",
       "group": "components",
-      "srcSha": "96facd1d78db",
-      "sourceKey": "a594717ea2f1b5c5",
+      "srcSha": "43cd1cdaeb4f",
+      "sourceKey": "5d08155b907a3a7b",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -3990,8 +4015,8 @@
     {
       "name": "StatusView",
       "group": "components",
-      "srcSha": "f30af6353cd4",
-      "sourceKey": "a441b0cb02f85bda",
+      "srcSha": "43eb84bddf6f",
+      "sourceKey": "583d5cdef1184449",
       "cfgSlice": "747719d9d59ff6ad0a5984f423b458ca0f634c2ca2b5795db2565b5d0bb64df2",
       "stories": [
         {
@@ -4071,6 +4096,36 @@
           "name": "Illustrations",
           "exportKey": "Illustrations",
           "emitted": "Illustrations"
+        },
+        {
+          "id": "compositions-statusview--glyph-illustration-rungs",
+          "name": "Glyph Illustration Rungs",
+          "exportKey": "GlyphIllustrationRungs",
+          "emitted": "GlyphIllustrationRungs"
+        },
+        {
+          "id": "compositions-statusview--page",
+          "name": "Page",
+          "exportKey": "Page",
+          "emitted": "Page2"
+        },
+        {
+          "id": "compositions-statusview--page-kinds",
+          "name": "Page Kinds",
+          "exportKey": "PageKinds",
+          "emitted": "PageKinds"
+        },
+        {
+          "id": "compositions-statusview--page-on-a-phone",
+          "name": "Page On A Phone",
+          "exportKey": "PageOnAPhone",
+          "emitted": "PageOnAPhone"
+        },
+        {
+          "id": "compositions-statusview--failed-panel",
+          "name": "Failed Panel",
+          "exportKey": "FailedPanel",
+          "emitted": "FailedPanel"
         }
       ]
     },
@@ -4401,8 +4456,8 @@
     {
       "name": "Tabs",
       "group": "components",
-      "srcSha": "8fb8c569015f",
-      "sourceKey": "6abbfec7f8958fd2",
+      "srcSha": "ffa5fc5da03b",
+      "sourceKey": "12955ca8eb50ba4f",
       "cfgSlice": "eed6908bfc8a310fdc7383f6b373b72c785441078ab92932200c3bddc6512fb0",
       "stories": [
         {
@@ -4446,6 +4501,48 @@
           "name": "Count With A Label",
           "exportKey": "CountWithALabel",
           "emitted": "CountWithALabel"
+        },
+        {
+          "id": "components-tabs--overflow-into-more",
+          "name": "Overflow Into More",
+          "exportKey": "OverflowIntoMore",
+          "emitted": "OverflowIntoMore"
+        },
+        {
+          "id": "components-tabs--all-in-equal-parts",
+          "name": "All In Equal Parts",
+          "exportKey": "AllInEqualParts",
+          "emitted": "AllInEqualParts"
+        },
+        {
+          "id": "components-tabs--open-tab-in-the-menu",
+          "name": "Open Tab In The Menu",
+          "exportKey": "OpenTabInTheMenu",
+          "emitted": "OpenTabInTheMenu"
+        },
+        {
+          "id": "components-tabs--disabled-with-reason",
+          "name": "Disabled With Reason",
+          "exportKey": "DisabledWithReason",
+          "emitted": "DisabledWithReason"
+        },
+        {
+          "id": "components-tabs--drawn-as-it-is",
+          "name": "Drawn As It Is",
+          "exportKey": "DrawnAsItIs",
+          "emitted": "DrawnAsItIs"
+        },
+        {
+          "id": "components-tabs--overflow-scrolls",
+          "name": "Overflow Scrolls",
+          "exportKey": "OverflowScrolls",
+          "emitted": "OverflowScrolls"
+        },
+        {
+          "id": "components-tabs--more-or-scroll",
+          "name": "More or scroll — side by side",
+          "exportKey": "MoreOrScroll",
+          "emitted": "MoreOrScroll"
         }
       ]
     },
@@ -4578,8 +4675,8 @@
     {
       "name": "ToastMessage",
       "group": "components",
-      "srcSha": "fe1c51bd4e91",
-      "sourceKey": "443f8540a265d82b",
+      "srcSha": "99b6935346c5",
+      "sourceKey": "47bba2c051241912",
       "cfgSlice": "0c3d71e060126e598435b9dc9e2262a4148ba54ad5440717d3775f65c7f50b2b",
       "stories": [
         {
@@ -4587,6 +4684,12 @@
           "name": "Toast",
           "exportKey": "Page",
           "emitted": "Page"
+        },
+        {
+          "id": "proposed-changes-components-toast--on-a-phone",
+          "name": "Toast on a phone",
+          "exportKey": "OnAPhone",
+          "emitted": "OnAPhone"
         },
         {
           "id": "compositions-toast--message",
@@ -4617,6 +4720,24 @@
           "name": "With Action",
           "exportKey": "WithAction",
           "emitted": "WithAction"
+        },
+        {
+          "id": "compositions-toast--on-a-phone",
+          "name": "On A Phone",
+          "exportKey": "OnAPhone",
+          "emitted": "OnAPhone2"
+        },
+        {
+          "id": "compositions-toast--from-the-bottom-on-a-phone",
+          "name": "From The Bottom On A Phone",
+          "exportKey": "FromTheBottomOnAPhone",
+          "emitted": "FromTheBottomOnAPhone"
+        },
+        {
+          "id": "compositions-toast--clears-a-pinned-bar",
+          "name": "Clears A Pinned Bar",
+          "exportKey": "ClearsAPinnedBar",
+          "emitted": "ClearsAPinnedBar"
         }
       ]
     },
@@ -4863,8 +4984,8 @@
     {
       "name": "Typography",
       "group": "components",
-      "srcSha": "971e8e112bd9",
-      "sourceKey": "f4ced05e6f341a24",
+      "srcSha": "99426d4b306d",
+      "sourceKey": "bcf03452079ac209",
       "cfgSlice": "747719d9d59ff6ad0a5984f423b458ca0f634c2ca2b5795db2565b5d0bb64df2",
       "stories": [
         {
@@ -4902,6 +5023,12 @@
           "name": "Text Styles",
           "exportKey": "TextStyles",
           "emitted": "TextStyles"
+        },
+        {
+          "id": "components-typography--display",
+          "name": "Display",
+          "exportKey": "Display",
+          "emitted": "Display"
         }
       ]
     }

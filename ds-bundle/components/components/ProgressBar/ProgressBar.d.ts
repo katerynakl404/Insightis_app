@@ -4,6 +4,8 @@ import * as React from 'react';
  * ProgressBar — from @devart/ui-react@1.0.0 (./changes/components/ProgressBar.stories.tsx).
  */
 export interface ProgressBarProps {
+  /** The end is not known: no value is shown or announced (`data-state` is `indeterminate`, no `aria-valuenow`), and the fill */
+  indeterminate?: boolean;
   value?: number;
   max?: number;
   getValueLabel?: (value: number, max: number) => string;

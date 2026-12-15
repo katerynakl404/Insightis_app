@@ -1,3 +1,4 @@
+/* @ds-bundle: {"namespace":"DevartUI","components":[{"name":"Accordion","sourcePath":"components/components/Accordion/Accordion.jsx"},{"name":"ActivityTray","sourcePath":"components/components/ActivityTray/ActivityTray.jsx"},{"name":"Alert","sourcePath":"components/components/Alert/Alert.jsx"},{"name":"AlertStack","sourcePath":"components/compositions/AlertStack/AlertStack.jsx"},{"name":"Annotation","sourcePath":"components/compositions/Annotation/Annotation.jsx"},{"name":"AsyncList","sourcePath":"components/components/AsyncList/AsyncList.jsx"},{"name":"Autocomplete","sourcePath":"components/components/Autocomplete/Autocomplete.jsx"},{"name":"Avatar","sourcePath":"components/components/Avatar/Avatar.jsx"},{"name":"Badge","sourcePath":"components/components/Badge/Badge.jsx"},{"name":"Banner","sourcePath":"components/components/Banner/Banner.jsx"},{"name":"Button","sourcePath":"components/components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/components/Card/Card.jsx"},{"name":"Checkbox","sourcePath":"components/components/Checkbox/Checkbox.jsx"},{"name":"ChoiceCard","sourcePath":"components/components/ChoiceCard/ChoiceCard.jsx"},{"name":"CircularProgress","sourcePath":"components/components/CircularProgress/CircularProgress.jsx"},{"name":"ClampedText","sourcePath":"components/components/ClampedText/ClampedText.jsx"},{"name":"CodeBlock","sourcePath":"components/compositions/CodeBlock/CodeBlock.jsx"},{"name":"Collapsible","sourcePath":"components/components/Collapsible/Collapsible.jsx"},{"name":"Colors","sourcePath":"components/foundations/Colors/Colors.jsx"},{"name":"ConfirmationDialog","sourcePath":"components/components/ConfirmationDialog/ConfirmationDialog.jsx"},{"name":"ConnectorLogo","sourcePath":"components/components/ConnectorLogo/ConnectorLogo.jsx"},{"name":"CopyButton","sourcePath":"components/components/CopyButton/CopyButton.jsx"},{"name":"CountDisclosure","sourcePath":"components/components/CountDisclosure/CountDisclosure.jsx"},{"name":"Counter","sourcePath":"components/components/Counter/Counter.jsx"},{"name":"CtaBanner","sourcePath":"components/compositions/CtaBanner/CtaBanner.jsx"},{"name":"DropdownMenu","sourcePath":"components/components/DropdownMenu/DropdownMenu.jsx"},{"name":"File","sourcePath":"components/compositions/File/File.jsx"},{"name":"FilterChips","sourcePath":"components/compositions/FilterChips/FilterChips.jsx"},{"name":"FilterMenu","sourcePath":"components/compositions/FilterMenu/FilterMenu.jsx"},{"name":"GuideCard","sourcePath":"components/compositions/GuideCard/GuideCard.jsx"},{"name":"HighlightText","sourcePath":"components/components/HighlightText/HighlightText.jsx"},{"name":"IconButton","sourcePath":"components/components/IconButton/IconButton.jsx"},{"name":"IconCard","sourcePath":"components/compositions/IconCard/IconCard.jsx"},{"name":"IconHint","sourcePath":"components/components/IconHint/IconHint.jsx"},{"name":"InlineRename","sourcePath":"components/compositions/InlineRename/InlineRename.jsx"},{"name":"Input","sourcePath":"components/components/Input/Input.jsx"},{"name":"InputGroup","sourcePath":"components/components/InputGroup/InputGroup.jsx"},{"name":"LinkButton","sourcePath":"components/components/LinkButton/LinkButton.jsx"},{"name":"ListPageLayout","sourcePath":"components/components/ListPageLayout/ListPageLayout.jsx"},{"name":"ListSelectionBar","sourcePath":"components/compositions/ListSelectionBar/ListSelectionBar.jsx"},{"name":"ListSkeleton","sourcePath":"components/components/ListSkeleton/ListSkeleton.jsx"},{"name":"MetaRow","sourcePath":"components/compositions/MetaRow/MetaRow.jsx"},{"name":"Modal","sourcePath":"components/components/Modal/Modal.jsx"},{"name":"Motion","sourcePath":"components/foundations/Motion/Motion.jsx"},{"name":"PageHeader","sourcePath":"components/components/PageHeader/PageHeader.jsx"},{"name":"Pagination","sourcePath":"components/components/Pagination/Pagination.jsx"},{"name":"PasswordInput","sourcePath":"components/compositions/PasswordInput/PasswordInput.jsx"},{"name":"PinToggle","sourcePath":"components/compositions/PinToggle/PinToggle.jsx"},{"name":"Popover","sourcePath":"components/components/Popover/Popover.jsx"},{"name":"ProgressBar","sourcePath":"components/components/ProgressBar/ProgressBar.jsx"},{"name":"PromoCard","sourcePath":"components/components/PromoCard/PromoCard.jsx"},{"name":"RadioButton","sourcePath":"components/components/RadioButton/RadioButton.jsx"},{"name":"Radius","sourcePath":"components/foundations/Radius/Radius.jsx"},{"name":"RequiredMark","sourcePath":"components/components/RequiredMark/RequiredMark.jsx"},{"name":"ResizableMainSideLayout","sourcePath":"components/components/ResizableMainSideLayout/ResizableMainSideLayout.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/components/ResizablePanelGroup/ResizablePanelGroup.jsx"},{"name":"RowMenuButton","sourcePath":"components/compositions/RowMenuButton/RowMenuButton.jsx"},{"name":"ScrollShadow","sourcePath":"components/components/ScrollShadow/ScrollShadow.jsx"},{"name":"SearchInput","sourcePath":"components/components/SearchInput/SearchInput.jsx"},{"name":"SearchInputWithResults","sourcePath":"components/compositions/SearchInputWithResults/SearchInputWithResults.jsx"},{"name":"SegmentedControl","sourcePath":"components/components/SegmentedControl/SegmentedControl.jsx"},{"name":"Select","sourcePath":"components/compositions/Select/Select.jsx"},{"name":"SelectableListCard","sourcePath":"components/components/SelectableListCard/SelectableListCard.jsx"},{"name":"Separator","sourcePath":"components/components/Separator/Separator.jsx"},{"name":"Shadows","sourcePath":"components/foundations/Shadows/Shadows.jsx"},{"name":"Sheet","sourcePath":"components/components/Sheet/Sheet.jsx"},{"name":"Sidebar","sourcePath":"components/components/Sidebar/Sidebar.jsx"},{"name":"SidebarMenuRow","sourcePath":"components/sidebar/SidebarMenuRow/SidebarMenuRow.jsx"},{"name":"SidebarMobileTrigger","sourcePath":"components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.jsx"},{"name":"SidebarNavItem","sourcePath":"components/sidebar/SidebarNavItem/SidebarNavItem.jsx"},{"name":"SidebarPanelHeader","sourcePath":"components/sidebar/SidebarPanelHeader/SidebarPanelHeader.jsx"},{"name":"SidebarTrigger","sourcePath":"components/sidebar/SidebarTrigger/SidebarTrigger.jsx"},{"name":"SingleDatePicker","sourcePath":"components/components/SingleDatePicker/SingleDatePicker.jsx"},{"name":"Skeleton","sourcePath":"components/components/Skeleton/Skeleton.jsx"},{"name":"Spacing","sourcePath":"components/foundations/Spacing/Spacing.jsx"},{"name":"Spinner","sourcePath":"components/components/Spinner/Spinner.jsx"},{"name":"SplitPane","sourcePath":"components/components/SplitPane/SplitPane.jsx"},{"name":"Spotlight","sourcePath":"components/compositions/Spotlight/Spotlight.jsx"},{"name":"StatTile","sourcePath":"components/compositions/StatTile/StatTile.jsx"},{"name":"StatusLine","sourcePath":"components/components/StatusLine/StatusLine.jsx"},{"name":"StatusMark","sourcePath":"components/components/StatusMark/StatusMark.jsx"},{"name":"StatusView","sourcePath":"components/components/StatusView/StatusView.jsx"},{"name":"Stepper","sourcePath":"components/components/Stepper/Stepper.jsx"},{"name":"StepperIndicator","sourcePath":"components/components/StepperIndicator/StepperIndicator.jsx"},{"name":"StepProgress","sourcePath":"components/components/StepProgress/StepProgress.jsx"},{"name":"StepSlider","sourcePath":"components/components/StepSlider/StepSlider.jsx"},{"name":"Switch","sourcePath":"components/components/Switch/Switch.jsx"},{"name":"Table","sourcePath":"components/components/Table/Table.jsx"},{"name":"Tabs","sourcePath":"components/components/Tabs/Tabs.jsx"},{"name":"TextArea","sourcePath":"components/components/TextArea/TextArea.jsx"},{"name":"Timeline","sourcePath":"components/components/Timeline/Timeline.jsx"},{"name":"ToastMessage","sourcePath":"components/components/ToastMessage/ToastMessage.jsx"},{"name":"Toggle","sourcePath":"components/components/Toggle/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/components/ToggleGroup/ToggleGroup.jsx"},{"name":"Tooltip","sourcePath":"components/components/Tooltip/Tooltip.jsx"},{"name":"Tour","sourcePath":"components/compositions/Tour/Tour.jsx"},{"name":"Tree","sourcePath":"components/components/Tree/Tree.jsx"},{"name":"TruncatedTitleTooltip","sourcePath":"components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.jsx"},{"name":"Typography","sourcePath":"components/components/Typography/Typography.jsx"}],"sourceHashes":{"components/components/Accordion/Accordion.jsx":"c9109aa7def8","components/components/Accordion/Accordion.d.ts":"1bcd3e63c780","components/components/Accordion/Accordion.prompt.md":"09562d2bd0e2","components/components/ActivityTray/ActivityTray.jsx":"a2d8b2bb618b","components/components/ActivityTray/ActivityTray.d.ts":"d28f8f02a44e","components/components/ActivityTray/ActivityTray.prompt.md":"75ee882520af","components/components/Alert/Alert.jsx":"a72f58c3018c","components/components/Alert/Alert.d.ts":"c048d9885ced","components/components/Alert/Alert.prompt.md":"a2d6551cbbbb","components/compositions/AlertStack/AlertStack.jsx":"2190960a25ef","components/compositions/AlertStack/AlertStack.d.ts":"60eb33c57bef","components/compositions/AlertStack/AlertStack.prompt.md":"f4d3d8db8755","components/compositions/Annotation/Annotation.jsx":"88608c939e07","components/compositions/Annotation/Annotation.d.ts":"0be041b5c80f","components/compositions/Annotation/Annotation.prompt.md":"f356f136d6ac","components/components/AsyncList/AsyncList.jsx":"04e1dbf629a7","components/components/AsyncList/AsyncList.d.ts":"33a306da561b","components/components/AsyncList/AsyncList.prompt.md":"b5383cc992d7","components/components/Autocomplete/Autocomplete.jsx":"8d37f9e13e6a","components/components/Autocomplete/Autocomplete.d.ts":"71b615efbcb4","components/components/Autocomplete/Autocomplete.prompt.md":"83a08b03dd07","components/components/Avatar/Avatar.jsx":"d1948df6447c","components/components/Avatar/Avatar.d.ts":"8ee9e7dbeb94","components/components/Avatar/Avatar.prompt.md":"ff227c653cda","components/components/Badge/Badge.jsx":"65463f87598c","components/components/Badge/Badge.d.ts":"0a8fcb0e5669","components/components/Badge/Badge.prompt.md":"b0cc64bdfe99","components/components/Banner/Banner.jsx":"0eda78f5ca9a","components/components/Banner/Banner.d.ts":"e36e2a004c36","components/components/Banner/Banner.prompt.md":"3ac513207cc3","components/components/Button/Button.jsx":"e35bef339b68","components/components/Button/Button.d.ts":"bb79920bae61","components/components/Button/Button.prompt.md":"29297c7bdf99","components/components/Card/Card.jsx":"87f2edb5c191","components/components/Card/Card.d.ts":"bf6d8abc26b0","components/components/Card/Card.prompt.md":"e3b7e19b5b51","components/components/Checkbox/Checkbox.jsx":"498095f93ec8","components/components/Checkbox/Checkbox.d.ts":"52c4a28c6a9f","components/components/Checkbox/Checkbox.prompt.md":"9d75966d7aac","components/components/ChoiceCard/ChoiceCard.jsx":"6ae1546e450f","components/components/ChoiceCard/ChoiceCard.d.ts":"51cd67233ad9","components/components/ChoiceCard/ChoiceCard.prompt.md":"043cd71c1ee2","components/components/CircularProgress/CircularProgress.jsx":"bb187cb512b5","components/components/CircularProgress/CircularProgress.d.ts":"884e707eacea","components/components/CircularProgress/CircularProgress.prompt.md":"d0da6c42a2fa","components/components/ClampedText/ClampedText.jsx":"f99aab9d989e","components/components/ClampedText/ClampedText.d.ts":"0c6885dda044","components/components/ClampedText/ClampedText.prompt.md":"ada35e7186c8","components/compositions/CodeBlock/CodeBlock.jsx":"50d77c6e6712","components/compositions/CodeBlock/CodeBlock.d.ts":"a53175236928","components/compositions/CodeBlock/CodeBlock.prompt.md":"867e8a843b60","components/components/Collapsible/Collapsible.jsx":"7e78fc30108d","components/components/Collapsible/Collapsible.d.ts":"d966b6cec339","components/components/Collapsible/Collapsible.prompt.md":"82af7a826ee0","components/foundations/Colors/Colors.jsx":"4af9067be804","components/foundations/Colors/Colors.d.ts":"83a3601419db","components/foundations/Colors/Colors.prompt.md":"4a68121f973f","components/components/ConfirmationDialog/ConfirmationDialog.jsx":"e7dfede0e49f","components/components/ConfirmationDialog/ConfirmationDialog.d.ts":"29bec12c50d0","components/components/ConfirmationDialog/ConfirmationDialog.prompt.md":"529c90f8ef01","components/components/ConnectorLogo/ConnectorLogo.jsx":"94b621ecfbb8","components/components/ConnectorLogo/ConnectorLogo.d.ts":"b49231106519","components/components/ConnectorLogo/ConnectorLogo.prompt.md":"ac11bbbeece3","components/components/CopyButton/CopyButton.jsx":"ea89b4a67984","components/components/CopyButton/CopyButton.d.ts":"b19d09747311","components/components/CopyButton/CopyButton.prompt.md":"4e9209d983e2","components/components/CountDisclosure/CountDisclosure.jsx":"21a6b96e7967","components/components/CountDisclosure/CountDisclosure.d.ts":"c9587d615b31","components/components/CountDisclosure/CountDisclosure.prompt.md":"fe621ed57126","components/components/Counter/Counter.jsx":"6f495e72388d","components/components/Counter/Counter.d.ts":"94bbd3a51e9b","components/components/Counter/Counter.prompt.md":"614e802f2790","components/compositions/CtaBanner/CtaBanner.jsx":"a2c9a4aa357f","components/compositions/CtaBanner/CtaBanner.d.ts":"b748d48cd07c","components/compositions/CtaBanner/CtaBanner.prompt.md":"5447951a320f","components/components/DropdownMenu/DropdownMenu.jsx":"7d8295ec70c1","components/components/DropdownMenu/DropdownMenu.d.ts":"aeefb63b17af","components/components/DropdownMenu/DropdownMenu.prompt.md":"db7a159f0511","components/compositions/File/File.jsx":"92209e40e2dc","components/compositions/File/File.d.ts":"a61c497fc8d8","components/compositions/File/File.prompt.md":"ad607329d417","components/compositions/FilterChips/FilterChips.jsx":"234491644555","components/compositions/FilterChips/FilterChips.d.ts":"dc385734acf1","components/compositions/FilterChips/FilterChips.prompt.md":"1a51ae68c36b","components/compositions/FilterMenu/FilterMenu.jsx":"35d296cab04d","components/compositions/FilterMenu/FilterMenu.d.ts":"7f6ded02224d","components/compositions/FilterMenu/FilterMenu.prompt.md":"e2d3c9170426","components/compositions/GuideCard/GuideCard.jsx":"527d12d6ba04","components/compositions/GuideCard/GuideCard.d.ts":"2dc7fa47ece4","components/compositions/GuideCard/GuideCard.prompt.md":"ee0e3da11e63","components/components/HighlightText/HighlightText.jsx":"f5062c2b1be5","components/components/HighlightText/HighlightText.d.ts":"99dabd1b936f","components/components/HighlightText/HighlightText.prompt.md":"80effc93f0e6","components/components/IconButton/IconButton.jsx":"b65c876b793f","components/components/IconButton/IconButton.d.ts":"b31601135b43","components/components/IconButton/IconButton.prompt.md":"992153e4148b","components/compositions/IconCard/IconCard.jsx":"d5ac901cda3a","components/compositions/IconCard/IconCard.d.ts":"77e58a8a7c12","components/compositions/IconCard/IconCard.prompt.md":"87761d3734e9","components/components/IconHint/IconHint.jsx":"f20751f26898","components/components/IconHint/IconHint.d.ts":"c3f001015da9","components/components/IconHint/IconHint.prompt.md":"fc5fd2dc0f9c","components/compositions/InlineRename/InlineRename.jsx":"a3f1b4e1a57e","components/compositions/InlineRename/InlineRename.d.ts":"042c294f375c","components/compositions/InlineRename/InlineRename.prompt.md":"45a16822eb18","components/components/Input/Input.jsx":"e044594a998e","components/components/Input/Input.d.ts":"1811f64d2822","components/components/Input/Input.prompt.md":"99777a1cec5a","components/components/InputGroup/InputGroup.jsx":"15fb32eadbc9","components/components/InputGroup/InputGroup.d.ts":"5da3fc9e41f4","components/components/InputGroup/InputGroup.prompt.md":"3bc37a9874e7","components/components/LinkButton/LinkButton.jsx":"37ab6f6de220","components/components/LinkButton/LinkButton.d.ts":"fdd2cb1bf1b1","components/components/LinkButton/LinkButton.prompt.md":"ff7fc4062275","components/components/ListPageLayout/ListPageLayout.jsx":"08f94b77c28d","components/components/ListPageLayout/ListPageLayout.d.ts":"531a1ca4d881","components/components/ListPageLayout/ListPageLayout.prompt.md":"be82020b96f0","components/compositions/ListSelectionBar/ListSelectionBar.jsx":"baba5b231fa7","components/compositions/ListSelectionBar/ListSelectionBar.d.ts":"559662a42348","components/compositions/ListSelectionBar/ListSelectionBar.prompt.md":"b07968060345","components/components/ListSkeleton/ListSkeleton.jsx":"576f455ae107","components/components/ListSkeleton/ListSkeleton.d.ts":"96a366eff1e3","components/components/ListSkeleton/ListSkeleton.prompt.md":"c8e51c1f0571","components/compositions/MetaRow/MetaRow.jsx":"61af274c74d1","components/compositions/MetaRow/MetaRow.d.ts":"dd598231cdc4","components/compositions/MetaRow/MetaRow.prompt.md":"6697852d6732","components/components/Modal/Modal.jsx":"2de65e4a3661","components/components/Modal/Modal.d.ts":"5e926984abb8","components/components/Modal/Modal.prompt.md":"193f5d8361e2","components/foundations/Motion/Motion.jsx":"05d6a153ba48","components/foundations/Motion/Motion.d.ts":"6e5d533f91bb","components/foundations/Motion/Motion.prompt.md":"fbb5114a1297","components/components/PageHeader/PageHeader.jsx":"e9b5c1ac724f","components/components/PageHeader/PageHeader.d.ts":"5349364f8d54","components/components/PageHeader/PageHeader.prompt.md":"3399ba128913","components/components/Pagination/Pagination.jsx":"522c693cfb53","components/components/Pagination/Pagination.d.ts":"9fbec8029d83","components/components/Pagination/Pagination.prompt.md":"c5930a5e14c1","components/compositions/PasswordInput/PasswordInput.jsx":"90a7e850274a","components/compositions/PasswordInput/PasswordInput.d.ts":"c021f97749fe","components/compositions/PasswordInput/PasswordInput.prompt.md":"927d56ff5ded","components/compositions/PinToggle/PinToggle.jsx":"fe1b7cc790dc","components/compositions/PinToggle/PinToggle.d.ts":"e951615a4585","components/compositions/PinToggle/PinToggle.prompt.md":"f57c7411068a","components/components/Popover/Popover.jsx":"7915914f31b4","components/components/Popover/Popover.d.ts":"48a603e0528d","components/components/Popover/Popover.prompt.md":"ebf24f932288","components/components/ProgressBar/ProgressBar.jsx":"c9a1730f6be5","components/components/ProgressBar/ProgressBar.d.ts":"d5032a528ba8","components/components/ProgressBar/ProgressBar.prompt.md":"9b94b383caa9","components/components/PromoCard/PromoCard.jsx":"2723ccb1f769","components/components/PromoCard/PromoCard.d.ts":"b549fea34897","components/components/PromoCard/PromoCard.prompt.md":"3762da430d0b","components/components/RadioButton/RadioButton.jsx":"ff20b5e1fc5f","components/components/RadioButton/RadioButton.d.ts":"7b9ef560c834","components/components/RadioButton/RadioButton.prompt.md":"40e71d3aa79b","components/foundations/Radius/Radius.jsx":"6baa55c2edc4","components/foundations/Radius/Radius.d.ts":"090e9c459e42","components/foundations/Radius/Radius.prompt.md":"e00f87cefe4b","components/components/RequiredMark/RequiredMark.jsx":"6dd3d03e418d","components/components/RequiredMark/RequiredMark.d.ts":"8ff0731da8c3","components/components/RequiredMark/RequiredMark.prompt.md":"55ee16ff8faf","components/components/ResizableMainSideLayout/ResizableMainSideLayout.jsx":"ea0357b6e43a","components/components/ResizableMainSideLayout/ResizableMainSideLayout.d.ts":"b9687bd8b0ed","components/components/ResizableMainSideLayout/ResizableMainSideLayout.prompt.md":"c29042dc99d9","components/components/ResizablePanelGroup/ResizablePanelGroup.jsx":"ca14e2f50909","components/components/ResizablePanelGroup/ResizablePanelGroup.d.ts":"7869b5b95387","components/components/ResizablePanelGroup/ResizablePanelGroup.prompt.md":"5f4143c0224b","components/compositions/RowMenuButton/RowMenuButton.jsx":"0350a8b61447","components/compositions/RowMenuButton/RowMenuButton.d.ts":"69f731e8037c","components/compositions/RowMenuButton/RowMenuButton.prompt.md":"1ff8221472fa","components/components/ScrollShadow/ScrollShadow.jsx":"fae5e1036115","components/components/ScrollShadow/ScrollShadow.d.ts":"06394f67deb7","components/components/ScrollShadow/ScrollShadow.prompt.md":"f07359c2c8aa","components/components/SearchInput/SearchInput.jsx":"ca065340ecb8","components/components/SearchInput/SearchInput.d.ts":"c59ceb01811d","components/components/SearchInput/SearchInput.prompt.md":"c3e50d4b8c3e","components/compositions/SearchInputWithResults/SearchInputWithResults.jsx":"587985ef4f02","components/compositions/SearchInputWithResults/SearchInputWithResults.d.ts":"4b64e8f3880b","components/compositions/SearchInputWithResults/SearchInputWithResults.prompt.md":"2ef135c6d6b6","components/components/SegmentedControl/SegmentedControl.jsx":"9e2072f2143e","components/components/SegmentedControl/SegmentedControl.d.ts":"561f00cd6514","components/components/SegmentedControl/SegmentedControl.prompt.md":"f980bf064913","components/compositions/Select/Select.jsx":"139569bedfd3","components/compositions/Select/Select.d.ts":"1d9c18504b8e","components/compositions/Select/Select.prompt.md":"1d72f13c7459","components/components/SelectableListCard/SelectableListCard.jsx":"82e0b3c76925","components/components/SelectableListCard/SelectableListCard.d.ts":"fba7b2326eb7","components/components/SelectableListCard/SelectableListCard.prompt.md":"5ba19464bcb6","components/components/Separator/Separator.jsx":"3ac499df52fb","components/components/Separator/Separator.d.ts":"84d7e4ba48dc","components/components/Separator/Separator.prompt.md":"5e306c5704ef","components/foundations/Shadows/Shadows.jsx":"dd44c2f4f342","components/foundations/Shadows/Shadows.d.ts":"6627419e442c","components/foundations/Shadows/Shadows.prompt.md":"e98e8ac33ac9","components/components/Sheet/Sheet.jsx":"dcc8488e3b4c","components/components/Sheet/Sheet.d.ts":"fb28e4d55c2c","components/components/Sheet/Sheet.prompt.md":"9f35376cde6d","components/components/Sidebar/Sidebar.jsx":"47bcfdb3a699","components/components/Sidebar/Sidebar.d.ts":"a8376a11780f","components/components/Sidebar/Sidebar.prompt.md":"7cc8379c25f1","components/sidebar/SidebarMenuRow/SidebarMenuRow.jsx":"881b972cf068","components/sidebar/SidebarMenuRow/SidebarMenuRow.d.ts":"4e8f91c47b79","components/sidebar/SidebarMenuRow/SidebarMenuRow.prompt.md":"ae8a095f889d","components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.jsx":"d19882694de5","components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.d.ts":"5c4219719f36","components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.prompt.md":"6e6506b0ced1","components/sidebar/SidebarNavItem/SidebarNavItem.jsx":"e841742e7ae3","components/sidebar/SidebarNavItem/SidebarNavItem.d.ts":"ad556ad3f737","components/sidebar/SidebarNavItem/SidebarNavItem.prompt.md":"c388a04b395f","components/sidebar/SidebarPanelHeader/SidebarPanelHeader.jsx":"c988c3e99ca8","components/sidebar/SidebarPanelHeader/SidebarPanelHeader.d.ts":"dd8be919c4e1","components/sidebar/SidebarPanelHeader/SidebarPanelHeader.prompt.md":"e58aba709c82","components/sidebar/SidebarTrigger/SidebarTrigger.jsx":"55ef79212a37","components/sidebar/SidebarTrigger/SidebarTrigger.d.ts":"a4d2d0b10f1e","components/sidebar/SidebarTrigger/SidebarTrigger.prompt.md":"7a3c5899b15b","components/components/SingleDatePicker/SingleDatePicker.jsx":"48ba06984d3f","components/components/SingleDatePicker/SingleDatePicker.d.ts":"4479ed8fe718","components/components/SingleDatePicker/SingleDatePicker.prompt.md":"5d0a163b033f","components/components/Skeleton/Skeleton.jsx":"b1406a947586","components/components/Skeleton/Skeleton.d.ts":"5c1203b51a27","components/components/Skeleton/Skeleton.prompt.md":"211027c6c087","components/foundations/Spacing/Spacing.jsx":"bf1d5fd66be1","components/foundations/Spacing/Spacing.d.ts":"1a53d4499309","components/foundations/Spacing/Spacing.prompt.md":"e05b59cb1e36","components/components/Spinner/Spinner.jsx":"af0fdac6e245","components/components/Spinner/Spinner.d.ts":"16d3ddb7fbdb","components/components/Spinner/Spinner.prompt.md":"f6cdbe285eae","components/components/SplitPane/SplitPane.jsx":"f3aec97f57d4","components/components/SplitPane/SplitPane.d.ts":"75ed731c9064","components/components/SplitPane/SplitPane.prompt.md":"bfd5ca5f226f","components/compositions/Spotlight/Spotlight.jsx":"8df73523ce19","components/compositions/Spotlight/Spotlight.d.ts":"c31f1eea2663","components/compositions/Spotlight/Spotlight.prompt.md":"75e4602d7c71","components/compositions/StatTile/StatTile.jsx":"d143f019a8f9","components/compositions/StatTile/StatTile.d.ts":"d4ade99f1fb1","components/compositions/StatTile/StatTile.prompt.md":"af679c2b0e24","components/components/StatusLine/StatusLine.jsx":"68a5b159a632","components/components/StatusLine/StatusLine.d.ts":"074d134ba6c4","components/components/StatusLine/StatusLine.prompt.md":"acd35a85d0ae","components/components/StatusMark/StatusMark.jsx":"4371af3c70ff","components/components/StatusMark/StatusMark.d.ts":"c69a9bf603ee","components/components/StatusMark/StatusMark.prompt.md":"af2db4ae3d27","components/components/StatusView/StatusView.jsx":"8a44ae4cdaf7","components/components/StatusView/StatusView.d.ts":"4b9a7fc3cb57","components/components/StatusView/StatusView.prompt.md":"75e421429da7","components/components/Stepper/Stepper.jsx":"2d27743584f9","components/components/Stepper/Stepper.d.ts":"66dac2d07734","components/components/Stepper/Stepper.prompt.md":"02ee3b9bbc8f","components/components/StepperIndicator/StepperIndicator.jsx":"0df7deb08e81","components/components/StepperIndicator/StepperIndicator.d.ts":"1ea69395429d","components/components/StepperIndicator/StepperIndicator.prompt.md":"028177ab5bee","components/components/StepProgress/StepProgress.jsx":"90397d1d7dbe","components/components/StepProgress/StepProgress.d.ts":"decd41c2f5f6","components/components/StepProgress/StepProgress.prompt.md":"02c5789ac371","components/components/StepSlider/StepSlider.jsx":"a3139bcbc434","components/components/StepSlider/StepSlider.d.ts":"4ed71ed92ef9","components/components/StepSlider/StepSlider.prompt.md":"d2a552854630","components/components/Switch/Switch.jsx":"ecf4b284ff82","components/components/Switch/Switch.d.ts":"192117ce8907","components/components/Switch/Switch.prompt.md":"cd725a8e4fb8","components/components/Table/Table.jsx":"d6f520022091","components/components/Table/Table.d.ts":"83cf0fc7f311","components/components/Table/Table.prompt.md":"da97bcb7b2be","components/components/Tabs/Tabs.jsx":"fd0814586e41","components/components/Tabs/Tabs.d.ts":"5dad11815c5b","components/components/Tabs/Tabs.prompt.md":"c56d4d7f6b3c","components/components/TextArea/TextArea.jsx":"f04443d00503","components/components/TextArea/TextArea.d.ts":"1f4edb97321b","components/components/TextArea/TextArea.prompt.md":"319cf83029b1","components/components/Timeline/Timeline.jsx":"3edc724e94a5","components/components/Timeline/Timeline.d.ts":"bd4715087884","components/components/Timeline/Timeline.prompt.md":"eee2bd517f99","components/components/ToastMessage/ToastMessage.jsx":"fcd0cff73a0b","components/components/ToastMessage/ToastMessage.d.ts":"34c8c504bb10","components/components/ToastMessage/ToastMessage.prompt.md":"62c3d3cec3b6","components/components/Toggle/Toggle.jsx":"356282788f0a","components/components/Toggle/Toggle.d.ts":"56835184ee54","components/components/Toggle/Toggle.prompt.md":"e84dcda3064e","components/components/ToggleGroup/ToggleGroup.jsx":"8557f0da2a5f","components/components/ToggleGroup/ToggleGroup.d.ts":"9661813699b4","components/components/ToggleGroup/ToggleGroup.prompt.md":"73eae306c974","components/components/Tooltip/Tooltip.jsx":"7831d988b558","components/components/Tooltip/Tooltip.d.ts":"add3e1965ae2","components/components/Tooltip/Tooltip.prompt.md":"bee44770df11","components/compositions/Tour/Tour.jsx":"15b709ab1f8e","components/compositions/Tour/Tour.d.ts":"f1301b65d40e","components/compositions/Tour/Tour.prompt.md":"e13ffd16f09c","components/components/Tree/Tree.jsx":"3d85cf961c90","components/components/Tree/Tree.d.ts":"edec3f9826ab","components/components/Tree/Tree.prompt.md":"e5161c8600c0","components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.jsx":"f3ff79d6b89d","components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.d.ts":"77100c639c53","components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.prompt.md":"1e144ae52963","components/components/Typography/Typography.jsx":"08d9210ac679","components/components/Typography/Typography.d.ts":"4bc5a3c3c7b2","components/components/Typography/Typography.prompt.md":"a4c7f62ea1da"},"inlinedExternals":[".pnpm"],"builtBy":"cc-design-sync"} */
 "use strict";
 var DevartUI = (() => {
   var __create = Object.create;
@@ -172,6 +173,7 @@ var DevartUI = (() => {
     FilterMenu: () => FilterMenu,
     GUIDE_CARD_EDGE: () => GUIDE_CARD_EDGE,
     GUIDE_CARD_GAP: () => GUIDE_CARD_GAP,
+    GlyphIllustration: () => GlyphIllustration,
     GuideCard: () => GuideCard,
     HighlightText: () => HighlightText,
     IconButton: () => IconButton,
@@ -366,6 +368,8 @@ var DevartUI = (() => {
     fileVariants: () => fileVariants,
     filterTree: () => filterTree,
     focusRing: () => focusRing,
+    glyphIllustrationGlyphVariants: () => glyphIllustrationGlyphVariants,
+    glyphIllustrationVariants: () => glyphIllustrationVariants,
     glyphStroke: () => glyphStroke,
     guideCardArrowVariants: () => guideCardArrowVariants,
     guideCardBodyVariants: () => guideCardBodyVariants,
@@ -5604,8 +5608,8 @@ var DevartUI = (() => {
   var twMerge = extendTailwindMerge({
     extend: {
       classGroups: {
-        "font-size": [{ text: ["xxs", "compact"] }],
-        tracking: [{ tracking: ["caps"] }]
+        "font-size": [{ text: ["xxs", "compact", "display"] }],
+        tracking: [{ tracking: ["caps", "display"] }]
       }
     }
   });
@@ -6047,17 +6051,65 @@ var DevartUI = (() => {
   ];
   var RefreshCw = createLucideIcon("refresh-cw", __iconNode32);
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/search.js
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/search-x.js
   init_define_import_meta_env();
   var __iconNode33 = [
+    ["path", { d: "m13.5 8.5-5 5", key: "1cs55j" }],
+    ["path", { d: "m8.5 8.5 5 5", key: "a8mexj" }],
+    ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }],
+    ["path", { d: "m21 21-4.3-4.3", key: "1qie3q" }]
+  ];
+  var SearchX = createLucideIcon("search-x", __iconNode33);
+
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/search.js
+  init_define_import_meta_env();
+  var __iconNode34 = [
     ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
     ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
   ];
-  var Search = createLucideIcon("search", __iconNode33);
+  var Search = createLucideIcon("search", __iconNode34);
+
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/server-crash.js
+  init_define_import_meta_env();
+  var __iconNode35 = [
+    [
+      "path",
+      {
+        d: "M6 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2",
+        key: "4b9dqc"
+      }
+    ],
+    [
+      "path",
+      {
+        d: "M6 14H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2",
+        key: "22nnkd"
+      }
+    ],
+    ["path", { d: "M6 6h.01", key: "1utrut" }],
+    ["path", { d: "M6 18h.01", key: "uhywen" }],
+    ["path", { d: "m13 6-4 6h6l-4 6", key: "14hqih" }]
+  ];
+  var ServerCrash = createLucideIcon("server-crash", __iconNode35);
+
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/shield-alert.js
+  init_define_import_meta_env();
+  var __iconNode36 = [
+    [
+      "path",
+      {
+        d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+        key: "oel41y"
+      }
+    ],
+    ["path", { d: "M12 8v4", key: "1got3b" }],
+    ["path", { d: "M12 16h.01", key: "1drbdi" }]
+  ];
+  var ShieldAlert = createLucideIcon("shield-alert", __iconNode36);
 
   // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/triangle-alert.js
   init_define_import_meta_env();
-  var __iconNode34 = [
+  var __iconNode37 = [
     [
       "path",
       {
@@ -6068,15 +6120,28 @@ var DevartUI = (() => {
     ["path", { d: "M12 9v4", key: "juzpu7" }],
     ["path", { d: "M12 17h.01", key: "p32p05" }]
   ];
-  var TriangleAlert = createLucideIcon("triangle-alert", __iconNode34);
+  var TriangleAlert = createLucideIcon("triangle-alert", __iconNode37);
+
+  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/wifi-off.js
+  init_define_import_meta_env();
+  var __iconNode38 = [
+    ["path", { d: "M12 20h.01", key: "zekei9" }],
+    ["path", { d: "M8.5 16.429a5 5 0 0 1 7 0", key: "1bycff" }],
+    ["path", { d: "M5 12.859a10 10 0 0 1 5.17-2.69", key: "1dl1wf" }],
+    ["path", { d: "M19 12.859a10 10 0 0 0-2.007-1.523", key: "4k23kn" }],
+    ["path", { d: "M2 8.82a15 15 0 0 1 4.177-2.643", key: "1grhjp" }],
+    ["path", { d: "M22 8.82a15 15 0 0 0-11.288-3.764", key: "z3jwby" }],
+    ["path", { d: "m2 2 20 20", key: "1ooewy" }]
+  ];
+  var WifiOff = createLucideIcon("wifi-off", __iconNode38);
 
   // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/x.js
   init_define_import_meta_env();
-  var __iconNode35 = [
+  var __iconNode39 = [
     ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
     ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
   ];
-  var X = createLucideIcon("x", __iconNode35);
+  var X = createLucideIcon("x", __iconNode39);
 
   // dist/components/Accordion/AccordionTrigger.js
   var accordionTriggerVariants = cva2(cn(
@@ -14892,7 +14957,8 @@ Defaulting to \`null\`.`;
     variants: {
       size: {
         sm: "mt-2",
-        md: "mt-2"
+        md: "mt-2",
+        lg: "mt-2"
       }
     },
     defaultVariants: {
@@ -14961,8 +15027,13 @@ Defaulting to \`null\`.`;
   ), {
     variants: {
       size: {
+        // The control's full height is the trigger + 6 (the track's 2px inset and
+        // 1px border, each side): sm 26 · md 32 — Button sm's height, so the two
+        // stand in one row — · lg 38. md was 38 until there was a step between;
+        // that one is lg now.
         sm: "h-5 px-1 text-xs [&_svg]:size-3",
-        md: "h-8 px-3 text-sm [&_svg]:size-3.5"
+        md: "h-[1.625rem] px-2.5 text-sm [&_svg]:size-3.5",
+        lg: "h-8 px-3 text-sm [&_svg]:size-3.5"
       },
       // Inset one step from the track so the raised pill follows its corners.
       rounded: {
@@ -31455,7 +31526,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/StatusView/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime247 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime248 = __toESM(require_react_shim(), 1);
 
   // dist/components/StatusView/EmptySearchIllustration.js
   init_define_import_meta_env();
@@ -31467,23 +31538,69 @@ Defaulting to \`null\`.`;
   var import_jsx_runtime246 = __toESM(require_react_shim(), 1);
   var EmptyStateIllustration = ({ className }) => (0, import_jsx_runtime246.jsxs)("svg", { "aria-hidden": "true", className: cn("h-auto w-[150px] shrink-0", className), fill: "none", viewBox: "0 0 150 104", children: [(0, import_jsx_runtime246.jsxs)("g", { className: "[filter:drop-shadow(0_2px_5px_rgb(15_23_42/0.10))]", children: [(0, import_jsx_runtime246.jsx)("rect", { className: "fill-surface-card stroke-stroke", height: "26", rx: "8", width: "132", x: "9", y: "4" }), (0, import_jsx_runtime246.jsx)("rect", { className: "fill-ink-inactive/55", height: "12", rx: "4", width: "12", x: "18", y: "11" }), (0, import_jsx_runtime246.jsx)("rect", { className: "fill-ink-inactive/35", height: "6", rx: "3", width: "80", x: "36", y: "14" })] }), (0, import_jsx_runtime246.jsxs)("g", { opacity: "0.55", children: [(0, import_jsx_runtime246.jsx)("rect", { className: "fill-surface-card stroke-stroke", height: "26", rx: "8", width: "132", x: "9", y: "38" }), (0, import_jsx_runtime246.jsx)("rect", { className: "fill-ink-inactive/55", height: "12", rx: "4", width: "12", x: "18", y: "45" }), (0, import_jsx_runtime246.jsx)("rect", { className: "fill-ink-inactive/35", height: "6", rx: "3", width: "64", x: "36", y: "48" })] }), (0, import_jsx_runtime246.jsxs)("g", { opacity: "0.28", children: [(0, import_jsx_runtime246.jsx)("rect", { className: "fill-surface-card stroke-stroke", height: "26", rx: "8", width: "132", x: "9", y: "72" }), (0, import_jsx_runtime246.jsx)("rect", { className: "fill-ink-inactive/55", height: "12", rx: "4", width: "12", x: "18", y: "79" }), (0, import_jsx_runtime246.jsx)("rect", { className: "fill-ink-inactive/35", height: "6", rx: "3", width: "72", x: "36", y: "82" })] })] });
 
+  // dist/components/StatusView/GlyphIllustration.js
+  init_define_import_meta_env();
+  var import_jsx_runtime247 = __toESM(require_react_shim(), 1);
+  var glyphIllustrationVariants = cva2("relative isolate block shrink-0 [&_svg]:stroke-2", {
+    variants: {
+      /**
+       * The accent, and with it what the screen is saying. `info` is for a
+       * screen where nothing is broken and the reader can simply move on;
+       * `error` for something that failed or was refused; `success` for a step
+       * that completed.
+       */
+      tone: {
+        error: "text-fb-red",
+        info: "text-brand-primary",
+        success: "text-fb-green"
+      },
+      /**
+       * `lg` is the page rung — the illustration is the whole screen's picture
+       * (`surface="page"`). `md` is the same artwork for a block inside a working
+       * page, where it sits beside the content that did load.
+       */
+      size: {
+        md: "size-16",
+        lg: "size-[6.5rem]"
+      }
+    },
+    defaultVariants: { tone: "info", size: "lg" }
+  });
+  var glyphIllustrationGlyphVariants = cva2(cn("absolute inset-0 flex items-center justify-center", "[&_svg]:size-[42.86%]", "[&_svg_*]:[vector-effect:non-scaling-stroke]"));
+  var GlyphIllustration = ({ glyph, tone, size: size4, className }) => (0, import_jsx_runtime247.jsxs)("span", { className: cn(glyphIllustrationVariants({ tone, size: size4 }), className), "data-slot": "glyph-illustration", children: [(0, import_jsx_runtime247.jsxs)("svg", { "aria-hidden": "true", className: "absolute inset-0 size-full", fill: "none", viewBox: "0 0 112 112", children: [(0, import_jsx_runtime247.jsx)("circle", { className: "fill-current [opacity:var(--tint-6)]", cx: "56", cy: "56", r: "52" }), (0, import_jsx_runtime247.jsx)("circle", { className: "fill-current [opacity:var(--tint-12)]", cx: "56", cy: "56", r: "40" })] }), (0, import_jsx_runtime247.jsx)("span", { "aria-hidden": "true", className: glyphIllustrationGlyphVariants(), children: glyph })] });
+  GlyphIllustration.displayName = "GlyphIllustration";
+
   // dist/components/StatusView/index.js
   var containerVariants = cva2("flex min-h-0 flex-1 flex-col items-center justify-center rounded-lg text-center", {
     variants: {
       /* `lg` and `sm` are the kit's two empty states, copied from
-         `.empty-state` and `.empty-state.is-sm`: 48/24 padding at gap 8, and
-         24/16 at gap 6. `xs` and `md` have no counterpart in the kit — they
-         are the package's own rungs for a status block inside a card, and are
-         marked as such in StatusView.md rather than presented as kit values. */
+               `.empty-state` and `.empty-state.is-sm`: 48/24 padding at gap 8, and
+               24/16 at gap 6. `xs` and `md` have no counterpart in the kit — they
+               are the package's own rungs for a status block inside a card, and are
+               marked as such in StatusView.md rather than presented as kit values.
+      
+               `xl` is the page rung: the whole window is this state and there is
+               nothing else on it. It keeps `lg`'s 24px gutter and opens the gap to
+               20, because at `lg`'s 8 the parts sit in close quarters under a 104px
+               illustration. Every other part follows from it — the title becomes a
+               `title20` `<h1>`, the message a 14px line in a 384px column — so the
+               page needs the one value and not a row of overrides. */
       size: {
         xs: "gap-1 p-3",
         sm: "gap-1.5 px-4 py-6",
         md: "gap-3 p-6",
-        lg: "gap-2 px-6 py-12"
+        lg: "gap-2 px-6 py-12",
+        xl: "gap-5 px-6 py-12"
       },
+      /* `page` is the window itself: the page surface, the full height, and no
+         card. A box around the one thing on an otherwise empty window makes it
+         read as a dialog that lost its page — and it is what turns a product's
+         root error, in-app 404 and panel error into three unrelated designs
+         instead of one. */
       surface: {
         embedded: "",
-        standalone: "border border-stroke bg-surface-card"
+        standalone: "border border-stroke bg-surface-card",
+        page: "size-full overflow-hidden bg-surface-page"
       }
     },
     defaultVariants: {
@@ -31511,13 +31628,19 @@ Defaulting to \`null\`.`;
       
                `base` is upstream's (1.4.0), at upstream's values: a 48px halo with a
                24px glyph. Upstream puts it between its `sm` (40) and `md` (56); on
-               this ladder 48 falls between `md` (40) and `lg` (56). */
+               this ladder 48 falls between `md` (40) and `lg` (56).
+      
+               `xl` carries the ladder up to the page rung for a bare glyph. A page
+               with nothing else on it wants a drawing rather than a chip, so what
+               `surface="page"` actually reaches for is `GlyphIllustration` with
+               `withIconHalo={false}`; this value exists so the axis is total. */
       size: {
         xs: "size-7 [&_svg]:size-4",
         sm: "size-8 [&_svg]:size-4",
         base: "size-12 [&_svg]:size-6",
         md: "size-10 [&_svg]:size-5",
-        lg: "size-14 [&_svg]:size-7"
+        lg: "size-14 [&_svg]:size-7",
+        xl: "size-20 [&_svg]:size-10"
       }
     },
     defaultVariants: {
@@ -31541,7 +31664,8 @@ Defaulting to \`null\`.`;
     sm: { element: "span", textStyle: "title12" },
     base: { element: "span", textStyle: "title16" },
     md: { element: "p", textStyle: "title14" },
-    lg: { element: "h3", textStyle: "title16" }
+    lg: { element: "h3", textStyle: "title16" },
+    xl: { element: "h1", textStyle: "title20" }
   };
   var statusViewDescriptionVariants = cva2("text-balance", {
     variants: {
@@ -31553,7 +31677,7 @@ Defaulting to \`null\`.`;
   var statusViewActionsVariants = cva2("flex w-full max-w-xs", {
     variants: {
       orientation: {
-        inline: "flex-row items-center justify-center gap-3",
+        inline: "flex-row flex-wrap items-center justify-center gap-3",
         stacked: "flex-col gap-3"
       }
     },
@@ -31563,37 +31687,75 @@ Defaulting to \`null\`.`;
     xs: "",
     sm: "mt-0.5",
     md: "",
-    lg: "mt-1"
+    lg: "mt-1",
+    /* `xl` opens the block's own gap to 20 instead, so the row needs no offset
+       of its own on top of it. */
+    xl: ""
   };
   var DESCRIPTION_BY_SIZE = {
     xs: "body12",
     sm: "body12",
     md: "body12",
-    lg: "body14"
+    lg: "body14",
+    xl: "body14"
+  };
+  var CONTENT_WIDTH_BY_SIZE = {
+    xs: "md",
+    sm: "md",
+    md: "md",
+    lg: "md",
+    xl: "sm"
+  };
+  var ILLUSTRATION_BY_SIZE = {
+    xs: "md",
+    sm: "md",
+    md: "md",
+    lg: "md",
+    xl: "lg"
   };
   var TONE_DEFAULT_ICON = {
-    neutral: (0, import_jsx_runtime247.jsx)(Inbox, { "aria-hidden": "true" }),
-    muted: (0, import_jsx_runtime247.jsx)(Inbox, { "aria-hidden": "true" }),
-    error: (0, import_jsx_runtime247.jsx)(CircleAlert, { "aria-hidden": "true" }),
-    info: (0, import_jsx_runtime247.jsx)(Info, { "aria-hidden": "true" }),
-    success: (0, import_jsx_runtime247.jsx)(CircleCheck, { "aria-hidden": "true" }),
+    neutral: (0, import_jsx_runtime248.jsx)(Inbox, { "aria-hidden": "true" }),
+    muted: (0, import_jsx_runtime248.jsx)(Inbox, { "aria-hidden": "true" }),
+    error: (0, import_jsx_runtime248.jsx)(CircleAlert, { "aria-hidden": "true" }),
+    info: (0, import_jsx_runtime248.jsx)(Info, { "aria-hidden": "true" }),
+    success: (0, import_jsx_runtime248.jsx)(CircleCheck, { "aria-hidden": "true" }),
     transparent: null
+  };
+  var KINDS = {
+    /** 404 — the address is not there. */
+    notFound: { glyph: (0, import_jsx_runtime248.jsx)(SearchX, {}), tone: "info" },
+    /** 401 / 403 — the reader is not allowed in. */
+    auth: { glyph: (0, import_jsx_runtime248.jsx)(ShieldAlert, {}), tone: "error" },
+    /** 500 and up — the request arrived and failed. */
+    server: { glyph: (0, import_jsx_runtime248.jsx)(ServerCrash, {}), tone: "error" },
+    /** The request never left the browser. */
+    network: { glyph: (0, import_jsx_runtime248.jsx)(WifiOff, {}), tone: "info" },
+    /** Anything that cannot be classified. */
+    unknown: { glyph: (0, import_jsx_runtime248.jsx)(TriangleAlert, {}), tone: "error" }
   };
   var DEFAULT_RETRY_BUTTON = {
     variant: "secondary",
     size: "sm",
     rounded: "full",
-    leftSlot: (0, import_jsx_runtime247.jsx)(RefreshCw, {})
+    leftSlot: (0, import_jsx_runtime248.jsx)(RefreshCw, {})
   };
-  var StatusView = ({ tone = "neutral", size: size4, surface, icon, iconSize, withIconHalo = true, title, titleSize, contentWidth, description, actions, actionsOrientation = "inline", retryLabel, retryButton, className, ref, onRetry, ...props }) => {
-    const isError = tone === "error";
+  var StatusView = ({ kind, tone, size: size4, surface, icon, iconSize, withIconHalo, title, titleSize, contentWidth, description, actions, actionsOrientation = "inline", retryLabel, retryButton, className, ref, onRetry, ...props }) => {
+    const kindConfig = kind ? KINDS[kind] : null;
+    const resolvedTone = tone ?? kindConfig?.tone ?? "neutral";
+    const isError = resolvedTone === "error";
     const isCompact = size4 === "xs";
     const titleStyle = TITLE_BY_SIZE[titleSize ?? size4 ?? "md"];
-    const capsMessage = (contentWidth ?? "md") === "md";
-    const resolvedIcon = icon === null ? null : icon ?? TONE_DEFAULT_ICON[tone];
+    const blockWidth = contentWidth ?? CONTENT_WIDTH_BY_SIZE[size4 ?? "md"];
+    const capsMessage = blockWidth === "md";
+    const showHalo = withIconHalo ?? !kindConfig;
+    const kindIcon = kindConfig ? (0, import_jsx_runtime248.jsx)(GlyphIllustration, { glyph: kindConfig.glyph, size: ILLUSTRATION_BY_SIZE[size4 ?? "md"], tone: kindConfig.tone }) : null;
+    const resolvedIcon = icon === null ? null : icon ?? kindIcon ?? TONE_DEFAULT_ICON[resolvedTone];
     const { variant: retryVariant = DEFAULT_RETRY_BUTTON.variant, size: retrySize = DEFAULT_RETRY_BUTTON.size, rounded: retryRounded = DEFAULT_RETRY_BUTTON.rounded, leftSlot: retryLeftSlot = DEFAULT_RETRY_BUTTON.leftSlot } = retryButton ?? {};
-    const resolvedActions = actions ?? (onRetry && retryLabel ? (0, import_jsx_runtime247.jsx)(Button, { variant: retryVariant, size: retrySize, rounded: retryRounded, leftSlot: retryLeftSlot, onClick: onRetry, children: retryLabel }) : null);
-    return (0, import_jsx_runtime247.jsxs)("div", { ref, role: isError ? "alert" : void 0, "aria-live": isError ? "assertive" : void 0, className: cn(containerVariants({ size: size4, surface }), className), ...props, children: [resolvedIcon && (withIconHalo ? (0, import_jsx_runtime247.jsx)("span", { className: haloVariants({ tone, size: iconSize ?? size4 }), children: resolvedIcon }) : resolvedIcon), (0, import_jsx_runtime247.jsxs)("div", { className: contentVariants({ width: contentWidth }), children: [(0, import_jsx_runtime247.jsx)(Typography, { align: "center", element: titleStyle.element, textColor: "primary", textStyle: titleStyle.textStyle, children: title }), description && (0, import_jsx_runtime247.jsx)(Typography, {
+    const resolvedActions = actions ?? (onRetry && retryLabel ? (0, import_jsx_runtime248.jsx)(Button, { variant: retryVariant, size: retrySize, rounded: retryRounded, leftSlot: retryLeftSlot, onClick: onRetry, children: retryLabel }) : null);
+    return (0, import_jsx_runtime248.jsxs)("div", { ref, role: isError ? "alert" : void 0, "aria-live": isError ? "assertive" : void 0, className: cn(containerVariants({ size: size4, surface }), className), ...props, children: [resolvedIcon && (showHalo ? (0, import_jsx_runtime248.jsx)("span", { className: haloVariants({
+      tone: resolvedTone,
+      size: iconSize ?? size4
+    }), children: resolvedIcon }) : resolvedIcon), (0, import_jsx_runtime248.jsxs)("div", { className: contentVariants({ width: blockWidth }), children: [(0, import_jsx_runtime248.jsx)(Typography, { align: "center", element: titleStyle.element, textColor: "primary", textStyle: titleStyle.textStyle, children: title }), description && (0, import_jsx_runtime248.jsx)(Typography, {
       align: "center",
       /* `.empty-msg` in the kit: `max-width:32ch` and
                      `text-wrap:balance`, on every size. Both were conditional here —
@@ -31622,7 +31784,7 @@ Defaulting to \`null\`.`;
       textColor: "secondary",
       textStyle: DESCRIPTION_BY_SIZE[size4 ?? "md"],
       children: description
-    })] }), resolvedActions && (0, import_jsx_runtime247.jsx)("div", {
+    })] }), resolvedActions && (0, import_jsx_runtime248.jsx)("div", {
       /* One action or two, and no more. One is the thing the state is
                    missing; two is that plus its alternative — never two primaries,
                    and never a third, because an empty state that offers three ways
@@ -31641,11 +31803,11 @@ Defaulting to \`null\`.`;
 
   // dist/components/StepProgress/StepProgress.js
   init_define_import_meta_env();
-  var import_jsx_runtime250 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime251 = __toESM(require_react_shim(), 1);
 
   // dist/components/StepProgress/StepProgressBar.js
   init_define_import_meta_env();
-  var import_jsx_runtime248 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime249 = __toESM(require_react_shim(), 1);
   var stepProgressStepVariants = cva2("group/step flex items-center rounded border-0 bg-transparent p-0", {
     variants: {
       stretched: {
@@ -31714,23 +31876,23 @@ Defaulting to \`null\`.`;
       stretched: isStretched,
       interactive: isInteractive
     }));
-    const bar = (0, import_jsx_runtime248.jsx)("span", { "aria-hidden": true, "data-slot": "step-progress-bar", className: cn(stepProgressBarVariants({
+    const bar = (0, import_jsx_runtime249.jsx)("span", { "aria-hidden": true, "data-slot": "step-progress-bar", className: cn(stepProgressBarVariants({
       filled: isFilled,
       stretched: isStretched,
       interactive: isInteractive
     })) });
     if (!isInteractive) {
-      return (0, import_jsx_runtime248.jsx)("span", { "aria-hidden": true, "data-slot": "step-progress-step", "data-state": state, className: stepClassName, children: bar });
+      return (0, import_jsx_runtime249.jsx)("span", { "aria-hidden": true, "data-slot": "step-progress-step", "data-state": state, className: stepClassName, children: bar });
     }
-    const button = (0, import_jsx_runtime248.jsx)("button", { type: "button", "data-slot": "step-progress-step", "data-state": state, "aria-label": step.ariaLabel ?? step.title, "aria-current": isCurrent ? "step" : void 0, className: stepClassName, onClick: onSelect, children: bar });
+    const button = (0, import_jsx_runtime249.jsx)("button", { type: "button", "data-slot": "step-progress-step", "data-state": state, "aria-label": step.ariaLabel ?? step.title, "aria-current": isCurrent ? "step" : void 0, className: stepClassName, onClick: onSelect, children: bar });
     if (!step.title)
       return button;
-    return (0, import_jsx_runtime248.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime248.jsx)(TooltipTrigger3, { asChild: true, children: button }), (0, import_jsx_runtime248.jsx)(TooltipContent3, { children: step.title })] });
+    return (0, import_jsx_runtime249.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime249.jsx)(TooltipTrigger3, { asChild: true, children: button }), (0, import_jsx_runtime249.jsx)(TooltipContent3, { children: step.title })] });
   };
 
   // dist/components/StepProgress/StepProgressHeader.js
   init_define_import_meta_env();
-  var import_jsx_runtime249 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime250 = __toESM(require_react_shim(), 1);
   var stepProgressHeaderVariants = cva2("flex min-w-0 items-center gap-3", {
     variants: {
       stretched: {
@@ -31760,7 +31922,7 @@ Defaulting to \`null\`.`;
     }
   });
   var stepProgressTitleVariants = cva2("truncate text-xs");
-  var StepProgressHeader = ({ label, stepTitle, isStretched, size: size4 = "md" }) => (0, import_jsx_runtime249.jsxs)("div", { "data-slot": "step-progress-header", className: cn(stepProgressHeaderVariants({ stretched: isStretched, size: size4 })), children: [label != null && (0, import_jsx_runtime249.jsx)(Typography, { element: "span", variant: "p", textColor: "secondary", noWrap: true, "aria-live": "polite", "data-slot": "step-progress-label", className: cn(stepProgressLabelVariants({ size: size4 })), children: label }), stepTitle && (0, import_jsx_runtime249.jsx)(Typography, { element: "span", variant: "p", textColor: "secondary", "data-slot": "step-progress-title", className: cn(stepProgressTitleVariants()), children: stepTitle })] });
+  var StepProgressHeader = ({ label, stepTitle, isStretched, size: size4 = "md" }) => (0, import_jsx_runtime250.jsxs)("div", { "data-slot": "step-progress-header", className: cn(stepProgressHeaderVariants({ stretched: isStretched, size: size4 })), children: [label != null && (0, import_jsx_runtime250.jsx)(Typography, { element: "span", variant: "p", textColor: "secondary", noWrap: true, "aria-live": "polite", "data-slot": "step-progress-label", className: cn(stepProgressLabelVariants({ size: size4 })), children: label }), stepTitle && (0, import_jsx_runtime250.jsx)(Typography, { element: "span", variant: "p", textColor: "secondary", "data-slot": "step-progress-title", className: cn(stepProgressTitleVariants()), children: stepTitle })] });
 
   // dist/components/StepProgress/StepProgress.js
   var STRETCHED_POSITIONS = [
@@ -31810,22 +31972,22 @@ Defaulting to \`null\`.`;
     const isStretched = STRETCHED_POSITIONS.includes(labelPosition);
     const stepTitle = showStepTitle ? steps[current]?.title : void 0;
     const hasHeader = label != null || Boolean(stepTitle);
-    return (0, import_jsx_runtime250.jsxs)("div", { ref, "data-slot": "step-progress", "data-label-position": labelPosition, className: cn(stepProgressVariants({ labelPosition, size: size4 }), className), ...props, children: [(0, import_jsx_runtime250.jsx)("fieldset", { "aria-label": ariaLabel, "data-slot": "step-progress-steps", className: cn(stepProgressStepsVariants({ stretched: isStretched, size: size4 })), children: steps.map((step, index2) => (0, import_jsx_runtime250.jsx)(
+    return (0, import_jsx_runtime251.jsxs)("div", { ref, "data-slot": "step-progress", "data-label-position": labelPosition, className: cn(stepProgressVariants({ labelPosition, size: size4 }), className), ...props, children: [(0, import_jsx_runtime251.jsx)("fieldset", { "aria-label": ariaLabel, "data-slot": "step-progress-steps", className: cn(stepProgressStepsVariants({ stretched: isStretched, size: size4 })), children: steps.map((step, index2) => (0, import_jsx_runtime251.jsx)(
       StepProgressBar,
       { step, isCurrent: index2 === current, isStretched, onSelect: onStepSelect ? () => onStepSelect(index2) : void 0 },
       index2
-    )) }), hasHeader && (0, import_jsx_runtime250.jsx)(StepProgressHeader, { label, stepTitle, isStretched, size: size4 })] });
+    )) }), hasHeader && (0, import_jsx_runtime251.jsx)(StepProgressHeader, { label, stepTitle, isStretched, size: size4 })] });
   };
   StepProgress.displayName = "StepProgress";
 
   // dist/components/StepSlider/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime252 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime253 = __toESM(require_react_shim(), 1);
 
   // ../../../node_modules/.pnpm/@radix-ui+react-slider@1.4._e1295421719f590fb34d57f497378fc2/node_modules/@radix-ui/react-slider/dist/index.mjs
   init_define_import_meta_env();
   var React79 = __toESM(require_react_shim(), 1);
-  var import_jsx_runtime251 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime252 = __toESM(require_react_shim(), 1);
   var __defProp42 = Object.defineProperty;
   var __name41 = (target, value) => __defProp42(target, "name", { value, configurable: true });
   var PAGE_KEYS = ["PageUp", "PageDown"];
@@ -31924,7 +32086,7 @@ Defaulting to \`null\`.`;
         });
       }
       __name41(updateValues, "updateValues");
-      return /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
         SliderProvider,
         {
           scope: props.__scopeSlider,
@@ -31937,7 +32099,7 @@ Defaulting to \`null\`.`;
           values,
           orientation,
           form,
-          children: /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(Collection5.Provider, { scope: props.__scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(Collection5.Slot, { scope: props.__scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(Collection5.Provider, { scope: props.__scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(Collection5.Slot, { scope: props.__scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
             SliderOrientation,
             {
               "aria-disabled": disabled,
@@ -32026,7 +32188,7 @@ Defaulting to \`null\`.`;
         return value(pointerPosition - rect.left);
       }
       __name41(getValueFromPointer, "getValueFromPointer");
-      return /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
         SliderOrientationProvider,
         {
           scope: props.__scopeSlider,
@@ -32034,7 +32196,7 @@ Defaulting to \`null\`.`;
           endEdge: isSlidingFromLeft ? "right" : "left",
           direction: isSlidingFromLeft ? 1 : -1,
           size: "width",
-          children: /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
             SliderImpl,
             {
               dir: direction,
@@ -32093,7 +32255,7 @@ Defaulting to \`null\`.`;
         return value(pointerPosition - rect.top);
       }
       __name41(getValueFromPointer, "getValueFromPointer");
-      return /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
         SliderOrientationProvider,
         {
           scope: props.__scopeSlider,
@@ -32101,7 +32263,7 @@ Defaulting to \`null\`.`;
           endEdge: isSlidingFromBottom ? "top" : "bottom",
           size: "height",
           direction: isSlidingFromBottom ? 1 : -1,
-          children: /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
             SliderImpl,
             {
               "data-orientation": "vertical",
@@ -32147,7 +32309,7 @@ Defaulting to \`null\`.`;
         ...sliderProps
       } = props;
       const context = useSliderContext(SLIDER_NAME, __scopeSlider);
-      return /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
         Primitive.span,
         {
           ...sliderProps,
@@ -32231,7 +32393,7 @@ Defaulting to \`null\`.`;
       percent,
       size: size4
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(SliderThumbContextProvider, { scope: __scopeSlider, ...thumbContext, children: isFunction5(internal_do_not_use_render) ? internal_do_not_use_render(thumbContext) : children });
+    return /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(SliderThumbContextProvider, { scope: __scopeSlider, ...thumbContext, children: isFunction5(internal_do_not_use_render) ? internal_do_not_use_render(thumbContext) : children });
   }
   __name41(SliderThumbProvider, "SliderThumbProvider");
   var THUMB_TRIGGER_NAME = "SliderThumbTrigger";
@@ -32249,7 +32411,7 @@ Defaulting to \`null\`.`;
       const label = getLabel(index2, context.values.length);
       const orientationSize = size4?.[orientation.size];
       const thumbInBoundsOffset = orientationSize ? getThumbInBoundsOffset(orientationSize, percent, orientation.direction) : 0;
-      return /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
         "span",
         {
           style: {
@@ -32257,7 +32419,7 @@ Defaulting to \`null\`.`;
             position: "absolute",
             [orientation.startEdge]: `calc(${percent}% + ${thumbInBoundsOffset}px)`
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(Collection5.ItemSlot, { scope: __scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(Collection5.ItemSlot, { scope: __scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
             Primitive.span,
             {
               role: "slider",
@@ -32284,13 +32446,13 @@ Defaulting to \`null\`.`;
   var SliderThumb = /* @__PURE__ */ React79.forwardRef(
     /* @__PURE__ */ __name41(function SliderThumb2(props, forwardedRef) {
       const { __scopeSlider, name, ...thumbProps } = props;
-      return /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
         SliderThumbProvider,
         {
           __scopeSlider,
           name,
-          internal_do_not_use_render: ({ index: index2, isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime251.jsxs)(import_jsx_runtime251.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+          internal_do_not_use_render: ({ index: index2, isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime252.jsxs)(import_jsx_runtime252.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
               SliderThumbTrigger,
               {
                 ...thumbProps,
@@ -32298,7 +32460,7 @@ Defaulting to \`null\`.`;
                 __scopeSlider
               }
             ),
-            isFormControl ? /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+            isFormControl ? /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
               SliderBubbleInput,
               {
                 __scopeSlider
@@ -32330,7 +32492,7 @@ Defaulting to \`null\`.`;
           input.dispatchEvent(event);
         }
       }, [prevValue, value]);
-      return /* @__PURE__ */ (0, import_jsx_runtime251.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime252.jsx)(
         Primitive.input,
         {
           style: { display: "none" },
@@ -32507,7 +32669,7 @@ Defaulting to \`null\`.`;
       if (nextStep && nextStep.value !== value)
         onValueChange?.(nextStep.value);
     };
-    return (0, import_jsx_runtime252.jsxs)(Slider, { ref, min: 0, max: maxIndex, step: 1, value: [selectedIndex], orientation: "horizontal", disabled, className: cn(stepSliderVariants({ size: size4 }), className), onValueChange: handleValueChange, ...props, children: [(0, import_jsx_runtime252.jsx)("div", { className: stepSliderStopsVariants({ size: size4 }), children: steps.map((step) => (0, import_jsx_runtime252.jsx)("span", { "aria-hidden": true, className: STEP_SLIDER_DOT_CLASSES }, step.value)) }), showStepTooltips && !disabled && (0, import_jsx_runtime252.jsx)("div", { "aria-hidden": true, className: cn(stepSliderStopsVariants({ size: size4 }), "pointer-events-auto z-10"), children: steps.map((step) => (0, import_jsx_runtime252.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime252.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime252.jsx)("span", { "data-slot": "step-slider-stop", className: STEP_SLIDER_HIT_CLASSES }) }), (0, import_jsx_runtime252.jsx)(TooltipContent3, { children: step.label })] }, step.value)) }), (0, import_jsx_runtime252.jsx)(SliderThumb, { "aria-label": ariaLabel, "aria-valuetext": steps[selectedIndex]?.label, className: stepSliderThumbVariants({ size: size4 }) })] });
+    return (0, import_jsx_runtime253.jsxs)(Slider, { ref, min: 0, max: maxIndex, step: 1, value: [selectedIndex], orientation: "horizontal", disabled, className: cn(stepSliderVariants({ size: size4 }), className), onValueChange: handleValueChange, ...props, children: [(0, import_jsx_runtime253.jsx)("div", { className: stepSliderStopsVariants({ size: size4 }), children: steps.map((step) => (0, import_jsx_runtime253.jsx)("span", { "aria-hidden": true, className: STEP_SLIDER_DOT_CLASSES }, step.value)) }), showStepTooltips && !disabled && (0, import_jsx_runtime253.jsx)("div", { "aria-hidden": true, className: cn(stepSliderStopsVariants({ size: size4 }), "pointer-events-auto z-10"), children: steps.map((step) => (0, import_jsx_runtime253.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime253.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime253.jsx)("span", { "data-slot": "step-slider-stop", className: STEP_SLIDER_HIT_CLASSES }) }), (0, import_jsx_runtime253.jsx)(TooltipContent3, { children: step.label })] }, step.value)) }), (0, import_jsx_runtime253.jsx)(SliderThumb, { "aria-label": ariaLabel, "aria-valuetext": steps[selectedIndex]?.label, className: stepSliderThumbVariants({ size: size4 }) })] });
   };
   StepSlider.displayName = "StepSlider";
 
@@ -32579,7 +32741,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Stepper/StepperIndicator.js
   init_define_import_meta_env();
-  var import_jsx_runtime253 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime254 = __toESM(require_react_shim(), 1);
   var MARKER = {
     sm: "size-5 text-xs",
     md: "size-7 text-sm"
@@ -32626,14 +32788,14 @@ Defaulting to \`null\`.`;
     defaultVariants: { state: "upcoming" }
   });
   function StepperIndicator({ steps, current, orientation = "horizontal", navigable = "completed", onStepSelect, size: size4 = "md", "aria-label": ariaLabel = "Progress", className }) {
-    return (0, import_jsx_runtime253.jsx)("ol", { "aria-label": ariaLabel, className: cn(stepperListVariants({ orientation }), className), children: steps.map((step, index2) => {
+    return (0, import_jsx_runtime254.jsx)("ol", { "aria-label": ariaLabel, className: cn(stepperListVariants({ orientation }), className), children: steps.map((step, index2) => {
       const isDone = index2 < current;
       const isActive = index2 === current;
       const canGo = navigable === "all" || navigable === "completed" && (isDone || isActive);
       const interactive = canGo && Boolean(onStepSelect) && !isActive;
-      return (0, import_jsx_runtime253.jsxs)("li", { className: "flex items-center gap-2", children: [index2 > 0 ? (0, import_jsx_runtime253.jsx)("span", { "aria-hidden": true, className: stepperRuleVariants({ orientation }) }) : null, (0, import_jsx_runtime253.jsxs)("button", { type: "button", disabled: !interactive, "aria-current": isActive ? "step" : void 0, onClick: () => interactive && onStepSelect?.(index2), className: stepperStepVariants({ interactive }), children: [(0, import_jsx_runtime253.jsx)("span", { "aria-hidden": true, className: cn(MARKER[size4], stepperMarkerVariants({
+      return (0, import_jsx_runtime254.jsxs)("li", { className: "flex items-center gap-2", children: [index2 > 0 ? (0, import_jsx_runtime254.jsx)("span", { "aria-hidden": true, className: stepperRuleVariants({ orientation }) }) : null, (0, import_jsx_runtime254.jsxs)("button", { type: "button", disabled: !interactive, "aria-current": isActive ? "step" : void 0, onClick: () => interactive && onStepSelect?.(index2), className: stepperStepVariants({ interactive }), children: [(0, import_jsx_runtime254.jsx)("span", { "aria-hidden": true, className: cn(MARKER[size4], stepperMarkerVariants({
         state: markerState(isActive, isDone)
-      })), children: isDone ? (0, import_jsx_runtime253.jsx)(Check, { size: GLYPH2[size4] }) : index2 + 1 }), (0, import_jsx_runtime253.jsx)(Typography, {
+      })), children: isDone ? (0, import_jsx_runtime254.jsx)(Check, { size: GLYPH2[size4] }) : index2 + 1 }), (0, import_jsx_runtime254.jsx)(Typography, {
         element: "span",
         textStyle: "label14",
         // `light` IS ink-inactive. There is no `inactive` key —
@@ -32651,17 +32813,17 @@ Defaulting to \`null\`.`;
 
   // dist/components/Switch/Switch.js
   init_define_import_meta_env();
-  var import_jsx_runtime257 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime258 = __toESM(require_react_shim(), 1);
   var import_react126 = __toESM(require_react_shim(), 1);
 
   // dist/components/Switch/SwitchControl.js
   init_define_import_meta_env();
-  var import_jsx_runtime256 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime257 = __toESM(require_react_shim(), 1);
 
   // ../../../node_modules/.pnpm/@radix-ui+react-switch@1.3._6942ef4354d0381c1f398974c27bdc78/node_modules/@radix-ui/react-switch/dist/index.mjs
   init_define_import_meta_env();
   var React80 = __toESM(require_react_shim(), 1);
-  var import_jsx_runtime254 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime255 = __toESM(require_react_shim(), 1);
   var __defProp43 = Object.defineProperty;
   var __name42 = (target, value) => __defProp43(target, "name", { value, configurable: true });
   var SWITCH_NAME = "Switch";
@@ -32717,7 +32879,7 @@ Defaulting to \`null\`.`;
       bubbleInput,
       setBubbleInput
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(SwitchProviderImpl, { scope: __scopeSwitch, ...context, children: isFunction6(internal_do_not_use_render) ? internal_do_not_use_render(context) : children });
+    return /* @__PURE__ */ (0, import_jsx_runtime255.jsx)(SwitchProviderImpl, { scope: __scopeSwitch, ...context, children: isFunction6(internal_do_not_use_render) ? internal_do_not_use_render(context) : children });
   }
   __name42(SwitchProvider, "SwitchProvider");
   var TRIGGER_NAME11 = "SwitchTrigger";
@@ -32747,7 +32909,7 @@ Defaulting to \`null\`.`;
           return () => associatedForm.removeEventListener("reset", reset);
         }
       }, [control, form, setChecked]);
-      return /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime255.jsx)(
         Primitive.button,
         {
           type: "button",
@@ -32787,7 +32949,7 @@ Defaulting to \`null\`.`;
         form,
         ...switchProps
       } = props;
-      return /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime255.jsx)(
         SwitchProvider,
         {
           __scopeSwitch,
@@ -32799,8 +32961,8 @@ Defaulting to \`null\`.`;
           name,
           form,
           value,
-          internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime254.jsxs)(import_jsx_runtime254.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(
+          internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime255.jsxs)(import_jsx_runtime255.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime255.jsx)(
               SwitchTrigger,
               {
                 ...switchProps,
@@ -32808,7 +32970,7 @@ Defaulting to \`null\`.`;
                 __scopeSwitch
               }
             ),
-            isFormControl && /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(
+            isFormControl && /* @__PURE__ */ (0, import_jsx_runtime255.jsx)(
               SwitchBubbleInput,
               {
                 __scopeSwitch
@@ -32824,7 +32986,7 @@ Defaulting to \`null\`.`;
     /* @__PURE__ */ __name42(function SwitchThumb2(props, forwardedRef) {
       const { __scopeSwitch, ...thumbProps } = props;
       const context = useSwitchContext(THUMB_NAME2, __scopeSwitch);
-      return /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime255.jsx)(
         Primitive.span,
         {
           "data-state": getState7(context.checked),
@@ -32881,7 +33043,7 @@ Defaulting to \`null\`.`;
         }
       }, [bubbleInput, checked, hasConsumerStoppedPropagationRef, userInteractionCount]);
       const defaultCheckedRef = React80.useRef(checked);
-      return /* @__PURE__ */ (0, import_jsx_runtime254.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime255.jsx)(
         Primitive.input,
         {
           type: "checkbox",
@@ -32927,10 +33089,10 @@ Defaulting to \`null\`.`;
 
   // dist/components/Switch/SwitchRoot.js
   init_define_import_meta_env();
-  var import_jsx_runtime255 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime256 = __toESM(require_react_shim(), 1);
   var joinIds = (...ids) => ids.filter(Boolean).join(" ") || void 0;
   function SwitchRoot({ "data-state": _tooltipState, "aria-describedby": tooltipDescribedBy, ownDescribedBy, ...props }) {
-    return (0, import_jsx_runtime255.jsx)(Switch, { "aria-describedby": joinIds(tooltipDescribedBy, ownDescribedBy), ...props });
+    return (0, import_jsx_runtime256.jsx)(Switch, { "aria-describedby": joinIds(tooltipDescribedBy, ownDescribedBy), ...props });
   }
 
   // dist/components/Switch/SwitchControl.js
@@ -33022,7 +33184,7 @@ Defaulting to \`null\`.`;
     const tip = resolveTooltip(tooltip, props["aria-label"]);
     const hasTooltip = tip !== void 0;
     const softDisabled = Boolean(disabled) && hasTooltip;
-    return (0, import_jsx_runtime256.jsx)(ControlTooltip, { content: tip, side: tooltipSide, children: (0, import_jsx_runtime256.jsx)(SwitchRoot, {
+    return (0, import_jsx_runtime257.jsx)(ControlTooltip, { content: tip, side: tooltipSide, children: (0, import_jsx_runtime257.jsx)(SwitchRoot, {
       ownDescribedBy: joinIds(ariaDescribedBy, descriptionId),
       className: cn(switchVariants({
         variant,
@@ -33034,7 +33196,7 @@ Defaulting to \`null\`.`;
       name: softDisabled ? void 0 : name,
       ...props,
       ...disabledProps(disabled, hasTooltip),
-      children: (0, import_jsx_runtime256.jsx)(SwitchThumb, { className: cn(switchThumbVariants({ variant, size: size4 })) })
+      children: (0, import_jsx_runtime257.jsx)(SwitchThumb, { className: cn(switchThumbVariants({ variant, size: size4 })) })
     }) });
   }
 
@@ -33083,15 +33245,15 @@ Defaulting to \`null\`.`;
     const descriptionId = (0, import_react126.useId)();
     const withDescription = Boolean(description);
     if (!label && !description) {
-      return (0, import_jsx_runtime257.jsx)(SwitchControl, { id: idProp, className, ...controlProps });
+      return (0, import_jsx_runtime258.jsx)(SwitchControl, { id: idProp, className, ...controlProps });
     }
-    const labelElement = label ? (0, import_jsx_runtime257.jsx)("label", { htmlFor: id, className: cn(switchLabelClasses, labelClassName), children: label }) : null;
-    return (0, import_jsx_runtime257.jsxs)("div", { className: cn(switchContainerVariants({
+    const labelElement = label ? (0, import_jsx_runtime258.jsx)("label", { htmlFor: id, className: cn(switchLabelClasses, labelClassName), children: label }) : null;
+    return (0, import_jsx_runtime258.jsxs)("div", { className: cn(switchContainerVariants({
       labelPosition,
       gap,
       variant: containerVariant,
       withDescription
-    }), className), children: [(0, import_jsx_runtime257.jsx)(SwitchControl, { id, descriptionId: withDescription ? descriptionId : void 0, besideLabel: labelPosition !== "top" && labelPosition !== "bottom", ...controlProps }), withDescription ? (0, import_jsx_runtime257.jsxs)("div", { "data-slot": "switch-text", className: "flex min-w-0 flex-col gap-0.5", children: [labelElement, (0, import_jsx_runtime257.jsx)("span", { id: descriptionId, "data-slot": "switch-description", className: switchDescriptionClasses, children: description })] }) : labelElement] });
+    }), className), children: [(0, import_jsx_runtime258.jsx)(SwitchControl, { id, descriptionId: withDescription ? descriptionId : void 0, besideLabel: labelPosition !== "top" && labelPosition !== "bottom", ...controlProps }), withDescription ? (0, import_jsx_runtime258.jsxs)("div", { "data-slot": "switch-text", className: "flex min-w-0 flex-col gap-0.5", children: [labelElement, (0, import_jsx_runtime258.jsx)("span", { id: descriptionId, "data-slot": "switch-description", className: switchDescriptionClasses, children: description })] }) : labelElement] });
   };
   Switch3.displayName = "Switch";
 
@@ -33100,7 +33262,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tabs/Tabs.js
   init_define_import_meta_env();
-  var import_jsx_runtime258 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime259 = __toESM(require_react_shim(), 1);
   var import_react128 = __toESM(require_react_shim(), 1);
 
   // dist/components/Tabs/TabsContext.js
@@ -33126,15 +33288,15 @@ Defaulting to \`null\`.`;
       onValueChange?.(next);
     }, [controlled, onValueChange]);
     const contextValue = (0, import_react128.useMemo)(() => ({ size: size4, value, onValueChange: change, orientation }), [size4, value, change, orientation]);
-    return (0, import_jsx_runtime258.jsx)(TabsContext.Provider, { value: contextValue, children: (0, import_jsx_runtime258.jsx)(Root24, { className, value, onValueChange: change, orientation, ...props }) });
+    return (0, import_jsx_runtime259.jsx)(TabsContext.Provider, { value: contextValue, children: (0, import_jsx_runtime259.jsx)(Root24, { className, value, onValueChange: change, orientation, ...props }) });
   };
   Tabs3.displayName = "Tabs";
 
   // dist/components/Tabs/TabsContent.js
   init_define_import_meta_env();
-  var import_jsx_runtime259 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime260 = __toESM(require_react_shim(), 1);
   var TabsContent3 = ({ className, ref, ...props }) => {
-    return (0, import_jsx_runtime259.jsx)(Content4, { ref, className: cn(
+    return (0, import_jsx_runtime260.jsx)(Content4, { ref, className: cn(
       // Radix hides the inactive panel with the `hidden` attribute, and that
       // is only `display:none` from the UA stylesheet — any display class a
       // consumer passes (`flex`, `grid`, `block`) outranks it and brings the
@@ -33149,7 +33311,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tabs/TabsList.js
   init_define_import_meta_env();
-  var import_jsx_runtime261 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime262 = __toESM(require_react_shim(), 1);
   var import_react129 = __toESM(require_react_shim(), 1);
 
   // dist/components/Tabs/get-tabs-fit.js
@@ -33175,7 +33337,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tabs/TabsTrigger.js
   init_define_import_meta_env();
-  var import_jsx_runtime260 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime261 = __toESM(require_react_shim(), 1);
   var tabsTriggerVariants = cva2(cn(
     "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap",
     "cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary",
@@ -33217,7 +33379,7 @@ Defaulting to \`null\`.`;
   });
   var TabsTrigger3 = ({ className, count: count3, countLabel, children, ref, disabledReason, ...props }) => {
     const { size: size4 } = useTabs();
-    return (0, import_jsx_runtime260.jsx)(ControlTooltip, { content: props.disabled ? disabledReason ?? void 0 : void 0, children: (0, import_jsx_runtime260.jsxs)(Trigger5, { ref, className: cn(tabsTriggerVariants({ size: size4 }), className), ...props, children: [children, count3 === void 0 ? null : (0, import_jsx_runtime260.jsx)(Counter, { "aria-hidden": countLabel ? true : void 0, size: "sm", children: count3 }), countLabel ? (0, import_jsx_runtime260.jsx)("span", { className: "sr-only", children: countLabel }) : null] }) });
+    return (0, import_jsx_runtime261.jsx)(ControlTooltip, { content: props.disabled ? disabledReason ?? void 0 : void 0, children: (0, import_jsx_runtime261.jsxs)(Trigger5, { ref, className: cn(tabsTriggerVariants({ size: size4 }), className), ...props, children: [children, count3 === void 0 ? null : (0, import_jsx_runtime261.jsx)(Counter, { "aria-hidden": countLabel ? true : void 0, size: "sm", children: count3 }), countLabel ? (0, import_jsx_runtime261.jsx)("span", { className: "sr-only", children: countLabel }) : null] }) });
   };
   TabsTrigger3.displayName = Trigger5.displayName;
 
@@ -33253,7 +33415,7 @@ Defaulting to \`null\`.`;
   var tabsMenuItemVariants = cva2("flex min-w-0 flex-col gap-0.5");
   var tabsMenuNameVariants = cva2("inline-flex items-center gap-1.5");
   var tabsMeasureVariants = cva2("pointer-events-none invisible absolute top-0 left-0 h-0 w-max overflow-hidden whitespace-nowrap");
-  var menuName = ({ children, count: count3, countLabel }) => count3 === void 0 ? children : (0, import_jsx_runtime261.jsxs)("span", { className: tabsMenuNameVariants(), children: [children, (0, import_jsx_runtime261.jsx)(Counter, { "aria-hidden": countLabel ? true : void 0, size: "sm", children: count3 }), countLabel ? (0, import_jsx_runtime261.jsx)("span", { className: "sr-only", children: countLabel }) : null] });
+  var menuName = ({ children, count: count3, countLabel }) => count3 === void 0 ? children : (0, import_jsx_runtime262.jsxs)("span", { className: tabsMenuNameVariants(), children: [children, (0, import_jsx_runtime262.jsx)(Counter, { "aria-hidden": countLabel ? true : void 0, size: "sm", children: count3 }), countLabel ? (0, import_jsx_runtime262.jsx)("span", { className: "sr-only", children: countLabel }) : null] });
   var flatten = (nodes) => import_react129.Children.toArray(nodes).flatMap((c) => (0, import_react129.isValidElement)(c) && c.type === import_react129.Fragment ? flatten(c.props.children) : [c]);
   var measureKey = (m) => m ? [m.room, m.more, m.pad, m.gap, ...m.tabs].map((w) => w.toFixed(1)).join() : "";
   var TabsList3 = ({ className, ref, children, overflow = "scroll", moreLabel = "More", ...props }) => {
@@ -33318,38 +33480,38 @@ Defaulting to \`null\`.`;
       return () => ro.disconnect();
     }, [measured]);
     if (scrolls) {
-      return (0, import_jsx_runtime261.jsx)(ScrollShadow, { ref: scrollerRef, orientation: "horizontal", size: TABS_SCROLL_FADE, focusable: false, "data-slot": "tabs-scroller", className: tabsScrollVariants(), children: (0, import_jsx_runtime261.jsx)(List, { ref, className: cn(tabsListVariants({ layout: "scroll" }), className), ...props, children }) });
+      return (0, import_jsx_runtime262.jsx)(ScrollShadow, { ref: scrollerRef, orientation: "horizontal", size: TABS_SCROLL_FADE, focusable: false, "data-slot": "tabs-scroller", className: tabsScrollVariants(), children: (0, import_jsx_runtime262.jsx)(List, { ref, className: cn(tabsListVariants({ layout: "scroll" }), className), ...props, children }) });
     }
     if (!measured) {
-      return (0, import_jsx_runtime261.jsx)(List, { ref, className: cn(tabsListVariants(), className), ...props, children });
+      return (0, import_jsx_runtime262.jsx)(List, { ref, className: cn(tabsListVariants(), className), ...props, children });
     }
     const k = measure ? getTabsFit(measure) : null;
     const onStrip = k === null ? tabs : tabs.slice(0, k);
     const inMenu = k === null ? [] : tabs.slice(k);
     const openInMenu = inMenu.some((t) => t.props.value === value);
     const layout = k === null ? "fill" : "parts";
-    return (0, import_jsx_runtime261.jsxs)(List, { ref: composeRefs2(ref, listRef), className: cn(tabsListVariants({ layout }), className), ...props, children: [onStrip.map((t) => (0, import_react129.cloneElement)(t, {
+    return (0, import_jsx_runtime262.jsxs)(List, { ref: composeRefs2(ref, listRef), className: cn(tabsListVariants({ layout }), className), ...props, children: [onStrip.map((t) => (0, import_react129.cloneElement)(t, {
       key: t.props.value,
       className: cn(t.props.className, tabsPartVariants({ equal: k !== null }))
-    })), inMenu.length > 0 ? (0, import_jsx_runtime261.jsxs)(DropdownMenu2, { children: [(0, import_jsx_runtime261.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime261.jsxs)("button", { type: "button", "data-slot": "tabs-more", className: cn(tabsTriggerVariants({ size: size4, current: openInMenu }), tabsPartVariants({ equal: true })), children: [moreLabel, (0, import_jsx_runtime261.jsx)(ChevronDown, { size: 14, "aria-hidden": "true" })] }) }), (0, import_jsx_runtime261.jsx)(DropdownMenuContent3, { align: "end", children: (0, import_jsx_runtime261.jsx)(DropdownMenuRadioGroup3, { value, onValueChange, children: inMenu.map((t) => (0, import_jsx_runtime261.jsx)(DropdownMenuRadioItem3, { value: t.props.value, disabled: t.props.disabled, children: t.props.disabled && t.props.disabledReason ? (0, import_jsx_runtime261.jsxs)("span", { className: tabsMenuItemVariants(), children: [menuName(t.props), (0, import_jsx_runtime261.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", children: t.props.disabledReason })] }) : menuName(t.props) }, t.props.value)) }) })] }, "more") : null, (0, import_jsx_runtime261.jsx)("div", { ref: copyRef, "aria-hidden": "true", inert: true, className: tabsMeasureVariants(), children: (0, import_jsx_runtime261.jsx)(Root24, { value, children: (0, import_jsx_runtime261.jsxs)(List, { className: cn(tabsListVariants({ layout: "measure" }), className), children: [tabs.map((t) => (0, import_react129.cloneElement)(t, {
+    })), inMenu.length > 0 ? (0, import_jsx_runtime262.jsxs)(DropdownMenu2, { children: [(0, import_jsx_runtime262.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime262.jsxs)("button", { type: "button", "data-slot": "tabs-more", className: cn(tabsTriggerVariants({ size: size4, current: openInMenu }), tabsPartVariants({ equal: true })), children: [moreLabel, (0, import_jsx_runtime262.jsx)(ChevronDown, { size: 14, "aria-hidden": "true" })] }) }), (0, import_jsx_runtime262.jsx)(DropdownMenuContent3, { align: "end", children: (0, import_jsx_runtime262.jsx)(DropdownMenuRadioGroup3, { value, onValueChange, children: inMenu.map((t) => (0, import_jsx_runtime262.jsx)(DropdownMenuRadioItem3, { value: t.props.value, disabled: t.props.disabled, children: t.props.disabled && t.props.disabledReason ? (0, import_jsx_runtime262.jsxs)("span", { className: tabsMenuItemVariants(), children: [menuName(t.props), (0, import_jsx_runtime262.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", children: t.props.disabledReason })] }) : menuName(t.props) }, t.props.value)) }) })] }, "more") : null, (0, import_jsx_runtime262.jsx)("div", { ref: copyRef, "aria-hidden": "true", inert: true, className: tabsMeasureVariants(), children: (0, import_jsx_runtime262.jsx)(Root24, { value, children: (0, import_jsx_runtime262.jsxs)(List, { className: cn(tabsListVariants({ layout: "measure" }), className), children: [tabs.map((t) => (0, import_react129.cloneElement)(t, {
       key: t.props.value,
       disabledReason: void 0
-    })), (0, import_jsx_runtime261.jsxs)("button", { type: "button", tabIndex: -1, "data-slot": "tabs-more", className: tabsTriggerVariants({ size: size4, current: false }), children: [moreLabel, (0, import_jsx_runtime261.jsx)(ChevronDown, { size: 14, "aria-hidden": "true" })] })] }) }) }, "measure")] });
+    })), (0, import_jsx_runtime262.jsxs)("button", { type: "button", tabIndex: -1, "data-slot": "tabs-more", className: tabsTriggerVariants({ size: size4, current: false }), children: [moreLabel, (0, import_jsx_runtime262.jsx)(ChevronDown, { size: 14, "aria-hidden": "true" })] })] }) }) }, "measure")] });
   };
   TabsList3.displayName = List.displayName;
 
   // dist/components/TextArea/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime264 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime265 = __toESM(require_react_shim(), 1);
   var import_react131 = __toESM(require_react_shim(), 1);
 
   // dist/components/TextArea/TextAreaFooter.js
   init_define_import_meta_env();
-  var import_jsx_runtime263 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime264 = __toESM(require_react_shim(), 1);
 
   // dist/components/TextArea/TextAreaCount.js
   init_define_import_meta_env();
-  var import_jsx_runtime262 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime263 = __toESM(require_react_shim(), 1);
   var textAreaCountVariants = cva2("ms-auto shrink-0 text-xs tabular-nums", {
     variants: {
       overLimit: {
@@ -33363,7 +33525,7 @@ Defaulting to \`null\`.`;
   });
   var TextAreaCount = ({ id, length, limit, disabled = false }) => {
     const overLimit = !disabled && limit !== void 0 && length > limit;
-    return (0, import_jsx_runtime262.jsx)(Typography, { id, element: "span", textStyle: "body12", noWrap: true, className: textAreaCountVariants({ overLimit }), children: limit === void 0 ? length : `${length} / ${limit}` });
+    return (0, import_jsx_runtime263.jsx)(Typography, { id, element: "span", textStyle: "body12", noWrap: true, className: textAreaCountVariants({ overLimit }), children: limit === void 0 ? length : `${length} / ${limit}` });
   };
 
   // dist/components/TextArea/TextAreaFooter.js
@@ -33371,7 +33533,7 @@ Defaulting to \`null\`.`;
     if (!message2 && !countId) {
       return null;
     }
-    return (0, import_jsx_runtime263.jsxs)("div", { className: "flex items-start justify-between gap-4", children: [message2 && (0, import_jsx_runtime263.jsx)(FieldMessage, { message: message2, className: "min-w-0 flex-1" }), countId && (0, import_jsx_runtime263.jsx)(TextAreaCount, { id: countId, length, limit, disabled })] });
+    return (0, import_jsx_runtime264.jsxs)("div", { className: "flex items-start justify-between gap-4", children: [message2 && (0, import_jsx_runtime264.jsx)(FieldMessage, { message: message2, className: "min-w-0 flex-1" }), countId && (0, import_jsx_runtime264.jsx)(TextAreaCount, { id: countId, length, limit, disabled })] });
   };
 
   // dist/components/TextArea/use-value-length.js
@@ -33487,7 +33649,7 @@ Defaulting to \`null\`.`;
     (0, import_react131.useLayoutEffect)(() => {
       resizeToContent();
     }, [resizeToContent, value]);
-    const textareaElement = (0, import_jsx_runtime264.jsx)("textarea", { ref: handleRef, id: resolvedId, rows, value, defaultValue, maxLength: softLimit ? void 0 : maxLength, disabled, required, "aria-invalid": isInvalid || void 0, "aria-describedby": describedBy, onInput: (event) => {
+    const textareaElement = (0, import_jsx_runtime265.jsx)("textarea", { ref: handleRef, id: resolvedId, rows, value, defaultValue, maxLength: softLimit ? void 0 : maxLength, disabled, required, "aria-invalid": isInvalid || void 0, "aria-describedby": describedBy, onInput: (event) => {
       resizeToContent();
       syncLength();
       onInput?.(event);
@@ -33500,7 +33662,7 @@ Defaulting to \`null\`.`;
     if (!label && !labelHint && !errorText && !showCount && !hintText) {
       return textareaElement;
     }
-    return (0, import_jsx_runtime264.jsxs)("div", { className: "flex w-full flex-col gap-1", children: [label || labelHint ? (0, import_jsx_runtime264.jsx)(FieldLabel, { size: size4 ?? "md", required, hint: labelHint, htmlFor: resolvedId, children: label }) : null, textareaElement, (0, import_jsx_runtime264.jsx)(TextAreaFooter, { message: message2, countId, length, limit: maxLength, disabled })] });
+    return (0, import_jsx_runtime265.jsxs)("div", { className: "flex w-full flex-col gap-1", children: [label || labelHint ? (0, import_jsx_runtime265.jsx)(FieldLabel, { size: size4 ?? "md", required, hint: labelHint, htmlFor: resolvedId, children: label }) : null, textareaElement, (0, import_jsx_runtime265.jsx)(TextAreaFooter, { message: message2, countId, length, limit: maxLength, disabled })] });
   };
 
   // dist/components/Timeline/index.js
@@ -33508,29 +33670,29 @@ Defaulting to \`null\`.`;
 
   // dist/components/Timeline/Timeline.js
   init_define_import_meta_env();
-  var import_jsx_runtime265 = __toESM(require_react_shim(), 1);
-  var Timeline = ({ className, ref, ...props }) => (0, import_jsx_runtime265.jsx)(Root, { ref, "data-slot": "timeline", className: cn("flex w-full flex-col", className), ...props });
+  var import_jsx_runtime266 = __toESM(require_react_shim(), 1);
+  var Timeline = ({ className, ref, ...props }) => (0, import_jsx_runtime266.jsx)(Root, { ref, "data-slot": "timeline", className: cn("flex w-full flex-col", className), ...props });
   Timeline.displayName = "Timeline";
 
   // dist/components/Timeline/TimelineContent.js
   init_define_import_meta_env();
-  var import_jsx_runtime266 = __toESM(require_react_shim(), 1);
-  var TimelineContent = ({ className, children, ref, ...props }) => (0, import_jsx_runtime266.jsx)(Content, { ref, "data-slot": "timeline-content", className: cn("py-1", "overflow-hidden", "motion-reduce:animate-none", "data-[state=closed]:motion-safe:animate-collapsible-up", "data-[state=open]:motion-safe:animate-collapsible-down"), ...props, children: (0, import_jsx_runtime266.jsx)("div", { className: cn("flex flex-col pb-2", "[&>*:last-child_[data-slot=timeline-connector]]:hidden", className), children }) });
+  var import_jsx_runtime267 = __toESM(require_react_shim(), 1);
+  var TimelineContent = ({ className, children, ref, ...props }) => (0, import_jsx_runtime267.jsx)(Content, { ref, "data-slot": "timeline-content", className: cn("py-1", "overflow-hidden", "motion-reduce:animate-none", "data-[state=closed]:motion-safe:animate-collapsible-up", "data-[state=open]:motion-safe:animate-collapsible-down"), ...props, children: (0, import_jsx_runtime267.jsx)("div", { className: cn("flex flex-col pb-2", "[&>*:last-child_[data-slot=timeline-connector]]:hidden", className), children }) });
   TimelineContent.displayName = "TimelineContent";
 
   // dist/components/Timeline/TimelineHeader.js
   init_define_import_meta_env();
-  var import_jsx_runtime267 = __toESM(require_react_shim(), 1);
-  var TimelineHeader = ({ icon, className, children, ref, ...props }) => (0, import_jsx_runtime267.jsxs)(Trigger, { ref, "data-slot": "timeline-header", className: cn("group/timeline-header", "flex w-full items-center gap-2 py-2", "text-ink-secondary text-sm", "font-medium", "outline-none", "transition-colors", "hover:text-ink-primary", "focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card", className), ...props, children: [icon && (0, import_jsx_runtime267.jsx)("span", { className: "flex shrink-0 items-center [&_svg]:size-4", children: icon }), (0, import_jsx_runtime267.jsx)("span", { className: "truncate text-left", children }), (0, import_jsx_runtime267.jsx)(ChevronDown, { className: "pointer-events-none size-4 shrink-0 -rotate-90 transition-transform duration-base group-data-[state=open]/timeline-header:rotate-0" })] });
+  var import_jsx_runtime268 = __toESM(require_react_shim(), 1);
+  var TimelineHeader = ({ icon, className, children, ref, ...props }) => (0, import_jsx_runtime268.jsxs)(Trigger, { ref, "data-slot": "timeline-header", className: cn("group/timeline-header", "flex w-full items-center gap-2 py-2", "text-ink-secondary text-sm", "font-medium", "outline-none", "transition-colors", "hover:text-ink-primary", "focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card", className), ...props, children: [icon && (0, import_jsx_runtime268.jsx)("span", { className: "flex shrink-0 items-center [&_svg]:size-4", children: icon }), (0, import_jsx_runtime268.jsx)("span", { className: "truncate text-left", children }), (0, import_jsx_runtime268.jsx)(ChevronDown, { className: "pointer-events-none size-4 shrink-0 -rotate-90 transition-transform duration-base group-data-[state=open]/timeline-header:rotate-0" })] });
   TimelineHeader.displayName = "TimelineHeader";
 
   // dist/components/Timeline/TimelineStep.js
   init_define_import_meta_env();
-  var import_jsx_runtime269 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime270 = __toESM(require_react_shim(), 1);
 
   // dist/components/Timeline/TimelineStepMarker.js
   init_define_import_meta_env();
-  var import_jsx_runtime268 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime269 = __toESM(require_react_shim(), 1);
   var timelineStepMarkerVariants = cva2(cn("relative z-10 flex size-4 shrink-0 items-center justify-center rounded-full", "bg-surface-card", "[&_svg]:size-4"), {
     variants: {
       status: {
@@ -33546,14 +33708,14 @@ Defaulting to \`null\`.`;
   });
   var TimelineStepMarker = ({ status }) => {
     if (status === "active") {
-      return (0, import_jsx_runtime268.jsx)("span", { className: cn(timelineStepMarkerVariants({ status })), children: (0, import_jsx_runtime268.jsx)(Spinner, { size: "xs", color: "secondary" }) });
+      return (0, import_jsx_runtime269.jsx)("span", { className: cn(timelineStepMarkerVariants({ status })), children: (0, import_jsx_runtime269.jsx)(Spinner, { size: "xs", color: "secondary" }) });
     }
-    return (0, import_jsx_runtime268.jsxs)("span", { className: cn(timelineStepMarkerVariants({ status })), children: [status === "success" && (0, import_jsx_runtime268.jsx)(CircleCheck, {}), status === "error" && (0, import_jsx_runtime268.jsx)(CircleAlert, {}), status === "pending" && (0, import_jsx_runtime268.jsx)(Circle, {})] });
+    return (0, import_jsx_runtime269.jsxs)("span", { className: cn(timelineStepMarkerVariants({ status })), children: [status === "success" && (0, import_jsx_runtime269.jsx)(CircleCheck, {}), status === "error" && (0, import_jsx_runtime269.jsx)(CircleAlert, {}), status === "pending" && (0, import_jsx_runtime269.jsx)(Circle, {})] });
   };
   TimelineStepMarker.displayName = "TimelineStepMarker";
 
   // dist/components/Timeline/TimelineStep.js
-  var TimelineStep = ({ status, title, icon, open, defaultOpen = false, toggleLabel, className, contentClassName, children, ref, onOpenChange, ...props }) => (0, import_jsx_runtime269.jsxs)(Root, { ref, open, defaultOpen, onOpenChange, "data-slot": "timeline-step", className: cn("relative flex flex-col", className), ...props, children: [(0, import_jsx_runtime269.jsx)("span", { "aria-hidden": true, "data-slot": "timeline-connector", className: "absolute top-3 -bottom-3 left-2 w-px -translate-x-1/2 bg-stroke" }), (0, import_jsx_runtime269.jsxs)(Trigger, { "aria-label": toggleLabel, "data-slot": "timeline-step-trigger", className: cn("group/timeline-step", "relative flex w-full items-center gap-2 py-2", "outline-none", "focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"), children: [(0, import_jsx_runtime269.jsx)(TimelineStepMarker, { status }), icon && (0, import_jsx_runtime269.jsx)("span", { className: "flex shrink-0 items-center text-ink-secondary [&_svg]:size-4", children: icon }), (0, import_jsx_runtime269.jsx)("span", { className: "min-w-0 flex-initial truncate text-left font-mono text-ink-body text-sm transition-colors group-hover/timeline-step:text-ink-primary", children: title }), (0, import_jsx_runtime269.jsx)(ChevronDown, { className: "pointer-events-none -ml-0.5 size-3 shrink-0 -rotate-90 text-ink-secondary transition-transform duration-base group-hover/timeline-step:text-ink-primary group-data-[state=open]/timeline-step:rotate-0" })] }), (0, import_jsx_runtime269.jsx)(Content, { "data-slot": "timeline-step-content", className: cn("overflow-hidden", "motion-reduce:animate-none", "data-[state=closed]:motion-safe:animate-collapsible-up", "data-[state=open]:motion-safe:animate-collapsible-down"), children: (0, import_jsx_runtime269.jsx)("div", { className: cn("flex flex-col gap-3 pt-1 pb-2 pl-6", contentClassName), children }) })] });
+  var TimelineStep = ({ status, title, icon, open, defaultOpen = false, toggleLabel, className, contentClassName, children, ref, onOpenChange, ...props }) => (0, import_jsx_runtime270.jsxs)(Root, { ref, open, defaultOpen, onOpenChange, "data-slot": "timeline-step", className: cn("relative flex flex-col", className), ...props, children: [(0, import_jsx_runtime270.jsx)("span", { "aria-hidden": true, "data-slot": "timeline-connector", className: "absolute top-3 -bottom-3 left-2 w-px -translate-x-1/2 bg-stroke" }), (0, import_jsx_runtime270.jsxs)(Trigger, { "aria-label": toggleLabel, "data-slot": "timeline-step-trigger", className: cn("group/timeline-step", "relative flex w-full items-center gap-2 py-2", "outline-none", "focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"), children: [(0, import_jsx_runtime270.jsx)(TimelineStepMarker, { status }), icon && (0, import_jsx_runtime270.jsx)("span", { className: "flex shrink-0 items-center text-ink-secondary [&_svg]:size-4", children: icon }), (0, import_jsx_runtime270.jsx)("span", { className: "min-w-0 flex-initial truncate text-left font-mono text-ink-body text-sm transition-colors group-hover/timeline-step:text-ink-primary", children: title }), (0, import_jsx_runtime270.jsx)(ChevronDown, { className: "pointer-events-none -ml-0.5 size-3 shrink-0 -rotate-90 text-ink-secondary transition-transform duration-base group-hover/timeline-step:text-ink-primary group-data-[state=open]/timeline-step:rotate-0" })] }), (0, import_jsx_runtime270.jsx)(Content, { "data-slot": "timeline-step-content", className: cn("overflow-hidden", "motion-reduce:animate-none", "data-[state=closed]:motion-safe:animate-collapsible-up", "data-[state=open]:motion-safe:animate-collapsible-down"), children: (0, import_jsx_runtime270.jsx)("div", { className: cn("flex flex-col gap-3 pt-1 pb-2 pl-6", contentClassName), children }) })] });
   TimelineStep.displayName = "TimelineStep";
 
   // dist/components/Toast/index.js
@@ -33561,7 +33723,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Toast/Toaster.js
   init_define_import_meta_env();
-  var import_jsx_runtime270 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime271 = __toESM(require_react_shim(), 1);
 
   // ../../../node_modules/.pnpm/sonner@2.0.8_@types+react@1_8915214fe78a3a9151a0586d1784340a/node_modules/sonner/dist/index.mjs
   init_define_import_meta_env();
@@ -34695,13 +34857,13 @@ Defaulting to \`null\`.`;
   var OFFSET = { bottom: `calc(24px + ${CLEAR})` };
   var MOBILE_OFFSET = { bottom: `calc(16px + ${CLEAR})` };
   function Toaster3({ position = "top-right", gap = 8, offset: offset4 = OFFSET, mobileOffset = MOBILE_OFFSET, ...props }) {
-    return (0, import_jsx_runtime270.jsx)(Toaster, { position, gap, offset: offset4, mobileOffset, ...props });
+    return (0, import_jsx_runtime271.jsx)(Toaster, { position, gap, offset: offset4, mobileOffset, ...props });
   }
   Toaster3.displayName = "Toaster";
 
   // dist/components/Toast/ToastMessage/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime272 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime273 = __toESM(require_react_shim(), 1);
 
   // dist/components/Toast/ToastMessage/constants.js
   init_define_import_meta_env();
@@ -34748,7 +34910,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Toast/ToastMessage/ToastProgress.js
   init_define_import_meta_env();
-  var import_jsx_runtime271 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime272 = __toESM(require_react_shim(), 1);
   var import_react133 = __toESM(require_react_shim(), 1);
   var ToastProgress = ({ progressColor, duration }) => {
     const [started, setStarted] = (0, import_react133.useState)(false);
@@ -34756,7 +34918,7 @@ Defaulting to \`null\`.`;
       const id = requestAnimationFrame(() => setStarted(true));
       return () => cancelAnimationFrame(id);
     }, []);
-    return (0, import_jsx_runtime271.jsx)("div", { className: cn("absolute bottom-0 left-0 h-[3px]", progressColor), style: {
+    return (0, import_jsx_runtime272.jsx)("div", { className: cn("absolute bottom-0 left-0 h-[3px]", progressColor), style: {
       width: started ? "0%" : "100%",
       transition: `width ${duration}ms linear`
     } });
@@ -34767,21 +34929,21 @@ Defaulting to \`null\`.`;
     const showProgress = Number.isFinite(duration);
     const { icon: iconColor, progress: progressColor } = VARIANT_COLOR_MAP[variant];
     const IconComponent = VARIANT_ICON_MAP[variant];
-    return (0, import_jsx_runtime272.jsxs)("div", { className: cn("relative", "flex w-full flex-col gap-3", "overflow-hidden", "rounded-lg", "border", VARIANT_BORDER_MAP[variant], "p-4", VARIANT_BG_MAP[variant], "shadow-lg", className), ...props, children: [(0, import_jsx_runtime272.jsxs)("div", { className: "flex flex-1 items-start justify-between gap-3", children: [(0, import_jsx_runtime272.jsxs)("div", { className: "flex min-w-0 flex-1 items-start gap-3", children: [icon ?? (0, import_jsx_runtime272.jsx)(IconComponent, { className: cn("mb-auto size-5 shrink-0", iconColor) }), (0, import_jsx_runtime272.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col gap-0.5 text-left", children: [(0, import_jsx_runtime272.jsx)(Typography, { variant: "span", weight: "medium", className: "text-ink-primary", children: message2 }), description && (0, import_jsx_runtime272.jsx)("span", { className: "text-ink-secondary text-xs leading-snug", children: description })] })] }), onClose && (0, import_jsx_runtime272.jsx)(IconButton, { variant: "transparent", size: "sm", className: "mt-0.5 shrink-0 text-ink-body", "aria-label": closeLabel, onClick: onClose, children: (0, import_jsx_runtime272.jsx)(X, { className: "size-4" }) })] }), action && (0, import_jsx_runtime272.jsx)(Button, { variant: "outline", size: "xs", onClick: () => {
+    return (0, import_jsx_runtime273.jsxs)("div", { className: cn("relative", "flex w-full flex-col gap-3", "overflow-hidden", "rounded-lg", "border", VARIANT_BORDER_MAP[variant], "p-4", VARIANT_BG_MAP[variant], "shadow-lg", className), ...props, children: [(0, import_jsx_runtime273.jsxs)("div", { className: "flex flex-1 items-start justify-between gap-3", children: [(0, import_jsx_runtime273.jsxs)("div", { className: "flex min-w-0 flex-1 items-start gap-3", children: [icon ?? (0, import_jsx_runtime273.jsx)(IconComponent, { className: cn("mb-auto size-5 shrink-0", iconColor) }), (0, import_jsx_runtime273.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col gap-0.5 text-left", children: [(0, import_jsx_runtime273.jsx)(Typography, { variant: "span", weight: "medium", className: "text-ink-primary", children: message2 }), description && (0, import_jsx_runtime273.jsx)("span", { className: "text-ink-secondary text-xs leading-snug", children: description })] })] }), onClose && (0, import_jsx_runtime273.jsx)(IconButton, { variant: "transparent", size: "sm", className: "mt-0.5 shrink-0 text-ink-body", "aria-label": closeLabel, onClick: onClose, children: (0, import_jsx_runtime273.jsx)(X, { className: "size-4" }) })] }), action && (0, import_jsx_runtime273.jsx)(Button, { variant: "outline", size: "xs", onClick: () => {
       action.onClick();
       onClose?.();
-    }, children: action.label }), showProgress && (0, import_jsx_runtime272.jsx)(ToastProgress, { progressColor, duration })] });
+    }, children: action.label }), showProgress && (0, import_jsx_runtime273.jsx)(ToastProgress, { progressColor, duration })] });
   }
   ToastMessage.displayName = "ToastMessage";
 
   // dist/components/Toast/toast.js
   init_define_import_meta_env();
-  var import_jsx_runtime273 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime274 = __toESM(require_react_shim(), 1);
   var TOAST_FITTED_WIDTH = "min(var(--width), calc(100vw - var(--mobile-offset-left, 16px) - var(--mobile-offset-right, 16px)))";
   function createToast(variant, message2, options2) {
     const duration = options2?.duration ?? getUndoWindow();
     const position = options2?.position ?? getDefaultPosition();
-    return toast.custom((id) => (0, import_jsx_runtime273.jsx)(ToastMessage, { variant, message: message2, description: options2?.description, action: options2?.action, icon: options2?.icon, duration, onClose: () => toast.dismiss(options2?.id || id), closeLabel: options2?.closeLabel }), {
+    return toast.custom((id) => (0, import_jsx_runtime274.jsx)(ToastMessage, { variant, message: message2, description: options2?.description, action: options2?.action, icon: options2?.icon, duration, onClose: () => toast.dismiss(options2?.id || id), closeLabel: options2?.closeLabel }), {
       duration,
       position,
       ...options2?.id ? { id: options2.id } : {},
@@ -34805,12 +34967,12 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tour/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime275 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime276 = __toESM(require_react_shim(), 1);
   var import_react135 = __toESM(require_react_shim(), 1);
 
   // dist/components/Tour/TourCard.js
   init_define_import_meta_env();
-  var import_jsx_runtime274 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime275 = __toESM(require_react_shim(), 1);
   var import_react134 = __toESM(require_react_shim(), 1);
 
   // dist/components/Tour/place.js
@@ -34904,7 +35066,7 @@ Defaulting to \`null\`.`;
       setPos((prev) => prev && samePosition(prev, next) ? prev : next);
       report({ top: next.y, bottom: next.y + el.offsetHeight, side: next.side });
     });
-    return portal((0, import_jsx_runtime274.jsx)(GuideCard, { ref: setRef5, tabIndex: -1, side: pos?.side, arrowOffset: pos?.arrowOffset, className: cn(tourCardVariants({ measuring: !pos && !isPhoneViewport() }), className), style: pos ? { left: pos.x, top: pos.y } : void 0, ...props }));
+    return portal((0, import_jsx_runtime275.jsx)(GuideCard, { ref: setRef5, tabIndex: -1, side: pos?.side, arrowOffset: pos?.arrowOffset, className: cn(tourCardVariants({ measuring: !pos && !isPhoneViewport() }), className), style: pos ? { left: pos.x, top: pos.y } : void 0, ...props }));
   }
   TourCard.displayName = "TourCard";
 
@@ -35021,15 +35183,15 @@ Defaulting to \`null\`.`;
     const annotations = current.annotations ?? [];
     const r2 = geo.rect;
     const annotationTop = r2 ? Math.max(r2.bottom, placed && placed.side === "bottom" ? placed.bottom : 0) + ANNOTATION_GAP : null;
-    const body = current.content || annotations.length ? (0, import_jsx_runtime275.jsxs)(import_jsx_runtime275.Fragment, { children: [current.content, annotations.length ? (0, import_jsx_runtime275.jsx)("ul", { "data-slot": "tour-annotation-list", className: TOUR_LIST, children: annotations.map((a, k) => (
+    const body = current.content || annotations.length ? (0, import_jsx_runtime276.jsxs)(import_jsx_runtime276.Fragment, { children: [current.content, annotations.length ? (0, import_jsx_runtime276.jsx)("ul", { "data-slot": "tour-annotation-list", className: TOUR_LIST, children: annotations.map((a, k) => (
       // biome-ignore lint/suspicious/noArrayIndexKey: annotations are positional within a step
-      (0, import_jsx_runtime275.jsxs)("li", { className: TOUR_LIST_ITEM, children: [a.icon ? (0, import_jsx_runtime275.jsx)("span", { className: TOUR_LIST_ICON, children: a.icon }) : null, (0, import_jsx_runtime275.jsx)("span", { children: a.text })] }, k)
+      (0, import_jsx_runtime276.jsxs)("li", { className: TOUR_LIST_ITEM, children: [a.icon ? (0, import_jsx_runtime276.jsx)("span", { className: TOUR_LIST_ICON, children: a.icon }) : null, (0, import_jsx_runtime276.jsx)("span", { children: a.text })] }, k)
     )) }) : null] }) : null;
-    const footer = (0, import_jsx_runtime275.jsxs)(import_jsx_runtime275.Fragment, { children: [canBack ? (0, import_jsx_runtime275.jsx)(Button, { variant: "tertiary", size: "sm", type: "button", onClick: back, children: L.back }) : null, (0, import_jsx_runtime275.jsx)("span", { "data-slot": "tour-spacer", className: "flex-1" }), last ? null : (0, import_jsx_runtime275.jsx)(Button, { variant: "tertiary", size: "sm", type: "button", onClick: () => props.current.onClose?.("skip"), children: L.skip }), (0, import_jsx_runtime275.jsx)(Button, { variant: "primary", size: "sm", type: "button", "data-tour-next": "", onClick: next, children: last ? L.finish : L.next })] });
-    return (0, import_jsx_runtime275.jsxs)(import_jsx_runtime275.Fragment, { children: [(0, import_jsx_runtime275.jsx)(Spotlight, { rect: r2, bounds: geo.bounds, radius: geo.radius, leaving, onScrimClick: () => setNudge((n) => n + 1) }), annotations.length ? (0, import_jsx_runtime275.jsx)(AnnotationGroup, { top: annotationTop, leaving, children: annotations.map((a, k) => (
+    const footer = (0, import_jsx_runtime276.jsxs)(import_jsx_runtime276.Fragment, { children: [canBack ? (0, import_jsx_runtime276.jsx)(Button, { variant: "tertiary", size: "sm", type: "button", onClick: back, children: L.back }) : null, (0, import_jsx_runtime276.jsx)("span", { "data-slot": "tour-spacer", className: "flex-1" }), last ? null : (0, import_jsx_runtime276.jsx)(Button, { variant: "tertiary", size: "sm", type: "button", onClick: () => props.current.onClose?.("skip"), children: L.skip }), (0, import_jsx_runtime276.jsx)(Button, { variant: "primary", size: "sm", type: "button", "data-tour-next": "", onClick: next, children: last ? L.finish : L.next })] });
+    return (0, import_jsx_runtime276.jsxs)(import_jsx_runtime276.Fragment, { children: [(0, import_jsx_runtime276.jsx)(Spotlight, { rect: r2, bounds: geo.bounds, radius: geo.radius, leaving, onScrimClick: () => setNudge((n) => n + 1) }), annotations.length ? (0, import_jsx_runtime276.jsx)(AnnotationGroup, { top: annotationTop, leaving, children: annotations.map((a, k) => (
       // biome-ignore lint/suspicious/noArrayIndexKey: annotations are positional within a step
-      (0, import_jsx_runtime275.jsx)(Annotation, { target: a.target, icon: a.icon, children: a.text }, k)
-    )) }) : null, (0, import_jsx_runtime275.jsx)(TourCard, { ref: card, rect: r2, bounds: geo.bounds, prefer, onPlace: setPlaced, role: "dialog", "aria-modal": "false", "aria-labelledby": current.title ? titleId : void 0, "aria-describedby": body ? descriptionId : void 0, titleId, descriptionId, width: current.width, nudgeCount: nudge, isLeaving: leaving, header: (0, import_jsx_runtime275.jsx)(StepProgress, { size: "sm", labelPosition: "top", showStepTitle: true, steps: progSteps, current: progCurrent, label: `Step ${progCurrent + 1} of ${progSteps.length}`, "aria-label": "Progress" }), icon: current.icon, title: current.title, footer, children: body })] });
+      (0, import_jsx_runtime276.jsx)(Annotation, { target: a.target, icon: a.icon, children: a.text }, k)
+    )) }) : null, (0, import_jsx_runtime276.jsx)(TourCard, { ref: card, rect: r2, bounds: geo.bounds, prefer, onPlace: setPlaced, role: "dialog", "aria-modal": "false", "aria-labelledby": current.title ? titleId : void 0, "aria-describedby": body ? descriptionId : void 0, titleId, descriptionId, width: current.width, nudgeCount: nudge, isLeaving: leaving, header: (0, import_jsx_runtime276.jsx)(StepProgress, { size: "sm", labelPosition: "top", showStepTitle: true, steps: progSteps, current: progCurrent, label: `Step ${progCurrent + 1} of ${progSteps.length}`, "aria-label": "Progress" }), icon: current.icon, title: current.title, footer, children: body })] });
   }
   Tour.displayName = "Tour";
 
@@ -35044,12 +35206,12 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tree/Tree.js
   init_define_import_meta_env();
-  var import_jsx_runtime276 = __toESM(require_react_shim(), 1);
-  var Tree = ({ inset = 16, className, children, ...props }) => (0, import_jsx_runtime276.jsx)(TreeContext.Provider, { value: { inset }, children: (0, import_jsx_runtime276.jsx)("div", { "data-slot": "tree", className: cn("flex flex-col", className), ...props, children }) });
+  var import_jsx_runtime277 = __toESM(require_react_shim(), 1);
+  var Tree = ({ inset = 16, className, children, ...props }) => (0, import_jsx_runtime277.jsx)(TreeContext.Provider, { value: { inset }, children: (0, import_jsx_runtime277.jsx)("div", { "data-slot": "tree", className: cn("flex flex-col", className), ...props, children }) });
 
   // dist/components/Tree/TreeItem.js
   init_define_import_meta_env();
-  var import_jsx_runtime277 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime278 = __toESM(require_react_shim(), 1);
   var import_react137 = __toESM(require_react_shim(), 1);
   var treeItemIconVariants = cva2("flex shrink-0 text-ink-secondary", {
     variants: {
@@ -35096,7 +35258,7 @@ Defaulting to \`null\`.`;
     const head = variant === "head";
     return (
       // biome-ignore lint/a11y/useKeyWithClickEvents: a pointer convenience over the whole band; the keyboard opens the row with its toggle
-      (0, import_jsx_runtime277.jsxs)("div", {
+      (0, import_jsx_runtime278.jsxs)("div", {
         "data-slot": "tree-item",
         "data-level": level,
         "data-state": expandable ? open ? "open" : "closed" : void 0,
@@ -35114,12 +35276,12 @@ Defaulting to \`null\`.`;
           ...style
         },
         ...props,
-        children: [(0, import_jsx_runtime277.jsx)("span", { "data-slot": "tree-item-toggle", className: "flex size-5 shrink-0 items-center justify-center", children: expandable ? (0, import_jsx_runtime277.jsx)(IconButton, { "aria-label": `${open ? collapseLabel : expandLabel} ${name}`, "aria-expanded": open, size: "3xs", variant: "secondary", onClick: (e) => {
+        children: [(0, import_jsx_runtime278.jsx)("span", { "data-slot": "tree-item-toggle", className: "flex size-5 shrink-0 items-center justify-center", children: expandable ? (0, import_jsx_runtime278.jsx)(IconButton, { "aria-label": `${open ? collapseLabel : expandLabel} ${name}`, "aria-expanded": open, size: "3xs", variant: "secondary", onClick: (e) => {
           e.stopPropagation();
           toggle2();
-        }, children: open ? (0, import_jsx_runtime277.jsx)(Minus, {}) : (0, import_jsx_runtime277.jsx)(Plus, {}) }) : null }), icon ? (0, import_jsx_runtime277.jsx)("span", { "data-slot": "tree-item-icon", className: treeItemIconVariants({ head }), children: icon }) : null, (0, import_jsx_runtime277.jsxs)(Typography, { element: "span", textStyle: head ? "title14" : "body14", textColor: struck ? "secondary" : "primary", lineThrough: struck, className: "min-w-0 truncate", children: [label ? (0, import_jsx_runtime277.jsxs)("span", { className: "text-ink-secondary", children: [label, " \xB7 "] }) : null, loading ? (0, import_jsx_runtime277.jsx)(Skeleton, { isLoaded: false, rounded: "sm", animation: "shimmer", className: "align-middle", children: name }) : (0, import_jsx_runtime277.jsx)(HighlightText, { text: name, query })] }), after, actions ? (
+        }, children: open ? (0, import_jsx_runtime278.jsx)(Minus, {}) : (0, import_jsx_runtime278.jsx)(Plus, {}) }) : null }), icon ? (0, import_jsx_runtime278.jsx)("span", { "data-slot": "tree-item-icon", className: treeItemIconVariants({ head }), children: icon }) : null, (0, import_jsx_runtime278.jsxs)(Typography, { element: "span", textStyle: head ? "title14" : "body14", textColor: struck ? "secondary" : "primary", lineThrough: struck, className: "min-w-0 truncate", children: [label ? (0, import_jsx_runtime278.jsxs)("span", { className: "text-ink-secondary", children: [label, " \xB7 "] }) : null, loading ? (0, import_jsx_runtime278.jsx)(Skeleton, { isLoaded: false, rounded: "sm", animation: "shimmer", className: "align-middle", children: name }) : (0, import_jsx_runtime278.jsx)(HighlightText, { text: name, query })] }), after, actions ? (
           // biome-ignore lint/a11y/useKeyWithClickEvents: only stops the row's own click; the controls inside carry the keyboard
-          (0, import_jsx_runtime277.jsx)("span", { "data-slot": "tree-item-actions", onClick: (e) => e.stopPropagation(), className: "ms-auto flex shrink-0 items-center gap-2", children: actions })
+          (0, import_jsx_runtime278.jsx)("span", { "data-slot": "tree-item-actions", onClick: (e) => e.stopPropagation(), className: "ms-auto flex shrink-0 items-center gap-2", children: actions })
         ) : null]
       })
     );
@@ -35127,17 +35289,17 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tree/TreeLoadingRow.js
   init_define_import_meta_env();
-  var import_jsx_runtime278 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime279 = __toESM(require_react_shim(), 1);
   var import_react138 = __toESM(require_react_shim(), 1);
   var TreeLoadingRow = ({ level = 0, text, className, style, ...props }) => {
     const { inset } = (0, import_react138.useContext)(TreeContext);
     return (
       // biome-ignore lint/a11y/useSemanticElements: <output> is a phrasing-only form result, not a row of a tree
-      (0, import_jsx_runtime278.jsxs)("div", { "data-slot": "tree-loading-row", role: "status", className: cn("flex min-h-10 items-center gap-2 border-stroke border-b py-1 last:border-b-transparent", className), style: {
+      (0, import_jsx_runtime279.jsxs)("div", { "data-slot": "tree-loading-row", role: "status", className: cn("flex min-h-10 items-center gap-2 border-stroke border-b py-1 last:border-b-transparent", className), style: {
         paddingInlineStart: inset + level * TREE_INDENT + TREE_INDENT,
         paddingInlineEnd: inset,
         ...style
-      }, ...props, children: [(0, import_jsx_runtime278.jsx)("span", { className: "flex w-3.5 shrink-0 justify-center", children: (0, import_jsx_runtime278.jsx)(Spinner, { size: "xs" }) }), (0, import_jsx_runtime278.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", children: text })] })
+      }, ...props, children: [(0, import_jsx_runtime279.jsx)("span", { className: "flex w-3.5 shrink-0 justify-center", children: (0, import_jsx_runtime279.jsx)(Spinner, { size: "xs" }) }), (0, import_jsx_runtime279.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", children: text })] })
     );
   };
 
@@ -35259,8 +35421,12 @@ lucide-react/dist/esm/icons/pin.js:
 lucide-react/dist/esm/icons/plus.js:
 lucide-react/dist/esm/icons/refresh-ccw.js:
 lucide-react/dist/esm/icons/refresh-cw.js:
+lucide-react/dist/esm/icons/search-x.js:
 lucide-react/dist/esm/icons/search.js:
+lucide-react/dist/esm/icons/server-crash.js:
+lucide-react/dist/esm/icons/shield-alert.js:
 lucide-react/dist/esm/icons/triangle-alert.js:
+lucide-react/dist/esm/icons/wifi-off.js:
 lucide-react/dist/esm/icons/x.js:
 lucide-react/dist/esm/lucide-react.js:
   (**

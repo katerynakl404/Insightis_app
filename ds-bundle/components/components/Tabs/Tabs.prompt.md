@@ -1,6 +1,6 @@
 Tabs from @devart/ui-react. Use via `window.DevartUI.Tabs` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Tabs.html`): Tabs, Default, With Icons, With Disabled Tab, Small, With Counts, Count With A Label.
+Variants (see `Tabs.html`): Tabs, Default, With Icons, With Disabled Tab, Small, With Counts, Count With A Label, Overflow Into More, All In Equal Parts, Open Tab In The Menu, Disabled With Reason, Drawn As It Is, Overflow Scrolls, More or scroll — side by side.
 
 ## Props
 
@@ -167,4 +167,46 @@ export const WithIcons: Story = {
 
 ```jsx
 /* Count With A Label */ compose(S2, "CountWithALabel")
+```
+
+### OverflowIntoMore
+
+```jsx
+/* Overflow Into More */ compose(S2, "OverflowIntoMore")
+```
+
+### AllInEqualParts
+
+```jsx
+/* All In Equal Parts */ compose(S2, "AllInEqualParts")
+```
+
+### OpenTabInTheMenu
+
+```jsx
+/* Open Tab In The Menu */ compose(S2, "OpenTabInTheMenu")
+```
+
+### DisabledWithReason
+
+```jsx
+/* Disabled With Reason */ compose(S2, "DisabledWithReason")
+```
+
+### DrawnAsItIs
+
+```jsx
+/* Drawn As It Is */ compose(S2, "DrawnAsItIs")
+```
+
+### OverflowScrolls
+
+```jsx
+/* Overflow Scrolls */ compose(S2, "OverflowScrolls")
+```
+
+### MoreOrScroll
+
+```jsx
+/* More or scroll — side by side */ compose(S2, "MoreOrScroll")
 ```
