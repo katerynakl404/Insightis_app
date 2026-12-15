@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Account modal</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7462df6321">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7462df6321">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d7edddcd9">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d7edddcd9">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=7462df6321"></script>
-<script src="../../review-kit/review-kit.js?v=7462df6321"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d7edddcd9"></script>
+<script src="../../review-kit/review-kit.js?v=6d7edddcd9"></script>
 <style>
   /* Page layout only. The plan grid goes 2-over-1 between 768 and 1024px (the original's own
      range, 1024 included) and one column below 768px. */
@@ -28,7 +28,11 @@
 
    Review switches, as in the original topbar: Plan (Paid / Free — shared with every page),
    Plan state (Balance's credit figures: Free / Trial / Pro (trial) / Limit reached) and Daily limit
-   bar (on / off), both Balance-only. Like the original, "Plan state" disappears for good once a
+   bar (on / off), both Balance-only. "Page state" (Loaded · Skeleton) is on Balance, Manage plan
+   and Billing — the three sections that wait on data (IK.AcctBalanceSkeleton, the packs through
+   IK.AcctBuyCredits { loading }, IK.AcctPlanCardSkeleton ×3, and the two IK.AcctTable lists —
+   Credit usage and Billing history — through IK.AcctTable { loading }); Authorized apps has its
+   own State switch instead. Like the original, "Plan state" disappears for good once a
    non-Balance section has been opened (its applyPlanState() never un-hides it); "Daily" comes back.
 
    Manage plan follows the Plan switch: on Free the strip reads "Free" with nothing to expire or
@@ -58,7 +62,7 @@
 
   /* ── Seed data — every figure is the original's ───────────────────────────────────────── */
   var BALANCE = {
-    free: { badges: [{ label: 'Free plan' }], wrap: false, amount: '827',
+    free: { badges: [{ label: 'Free' }], wrap: false, amount: '827',
       sub: { left: '287 left', meta: '213 of 500 used', pct: 42.6, label: 'Subscription: 213 of 500 credits used, 287 left' },
       daily: { left: '18 left', meta: '32 of 50 used', pct: 64, label: 'Daily limit: 32 of 50 credits used, 18 left' },
       purchased: '540 left' },
@@ -66,17 +70,20 @@
       sub: { left: '14,999.9 left', meta: '0.023 of 15,000 used', pct: 0.15, label: 'Subscription: 0.023 of 15,000 credits used, 14,999.9 left' },
       daily: { left: '1,499.9 left', meta: '0.023 of 1,500 used', pct: 0.15, label: 'Daily limit: 0.023 of 1,500 credits used, 1,499.9 left' },
       purchased: '0 left', noPacks: true },
-    pro: { badges: [{ label: 'Pro plan' }, { label: 'Trial ends in 14 days', variant: 'attention' }], amount: '6,800',
+    pro: { badges: [{ label: 'Pro' }, { label: 'Trial ends in 14 days', variant: 'attention' }], amount: '6,800',
       sub: { left: '6,800 left', meta: '3,200 of 10,000 used', pct: 32, label: 'Subscription: 3,200 of 10,000 credits used, 6,800 left' },
       daily: { left: '580 left', meta: '420 of 1,000 used', pct: 42, label: 'Daily limit: 420 of 1,000 credits used, 580 left' },
       purchased: '0 left' },
-    exhausted: { badges: [{ label: 'Free plan' }], amount: '0',
+    exhausted: { badges: [{ label: 'Free' }], amount: '0',
       sub: { left: '0 left', meta: '500 of 500 used · Resets Aug 1, 2026', pct: 100, label: 'Subscription: 500 of 500 credits used, 0 left, resets Aug 1, 2026' },
       daily: { left: '0 left', meta: '50 of 50 used · Resets at 12:00 AM', pct: 100, label: 'Daily limit: 50 of 50 credits used, 0 left, resets at 12:00 AM' },
       purchased: '0 left' }
   };
-  var USAGE = [['Jan 29, 2026', 'Chat', '15'], ['Jan 29, 2026', 'Report', '20'], ['Jan 5, 2026', 'Chat', '3'],
-    ['Dec 5, 2025', 'Report', '5'], ['Nov 5, 2025', 'Chat', '16'], ['Oct 5, 2025', 'Insight', '4'], ['Sep 5, 2025', 'Insight', '50']];
+  /* the product's own transaction types (locales/en/user.json → balance_transaction_type_*), and its
+     signed amounts — what was added carries a +, what was spent or burned a − */
+  var USAGE = [['Jan 29, 2026', 'Chat usage', '−15'], ['Jan 29, 2026', 'Compute usage', '−20'], ['Jan 5, 2026', 'Chat usage', '−3'],
+    ['Dec 5, 2025', 'Credits purchase', '+5,000'], ['Nov 5, 2025', 'Chat usage', '−16'], ['Oct 5, 2025', 'Period reset', '−500'],
+    ['Sep 5, 2025', 'Subscription top-up', '+500']];
   var INVOICES = [['Aug 30, 2026', 'Starter — monthly', '$7.99'], ['Jul 30, 2026', 'Starter — monthly', '$7.99'],
     ['Jun 30, 2026', 'Starter — monthly', '$7.99'], ['May 30, 2026', 'Credit pack — 5,000', '$9.99'],
     ['May 30, 2026', 'Starter — monthly', '$7.99']];
@@ -107,6 +114,7 @@
     /* shared workspaces (approved/workspace.rules.md): on unless ?ws=0 */
     var wsq = RK.useWsQuery(), ws = IK.useWorkspaces(RK.wsStore(wsq)), wsOn = wsq.on;
     var da = R.useState(false), delAcct = da[0], setDelAcct = da[1];
+    var ab = R.useState(false), about = ab[0], setAbout = ab[1];
     var plan = IK.usePlan()[0];
     var free = plan === 'free';
     var sec = R.useState(START), section = sec[0], setSection = sec[1];
@@ -116,6 +124,9 @@
     var ps = R.useState('free'), planState = ps[0], setPlanState = ps[1];
     var dl = R.useState('on'), daily = dl[0], setDaily = dl[1];
     var appsQ = RK.useQueryState('apps', 'list'), revokeQ = RK.useQueryState('revoke', 'works');
+    /* the loading sections the product ships: Balance (the summary + the packs) and Manage plan
+       (the three plan cards). Authorized apps has its own State switch, so it is left alone. */
+    var load = RK.useQueryState('load', 'loaded'), loading = load[0] === 'skeleton';
     var pr = R.useState('monthly'), period = pr[0], setPeriod = pr[1];
     var cr = R.useReducer(ctaReduce, free, ctaInit), cta = cr[0], ctaDo = cr[1];
     /* Open plan dialogs. A set, as in the original: its dialogs never show, so a second trigger can
@@ -149,6 +160,9 @@
         options: [{ value: 'works', label: 'Works' }, { value: 'fails', label: 'Fails once' }] });
     if (section === 'balance') controls.push({ label: 'Daily limit bar', value: daily, onChange: setDaily,
       options: [{ value: 'on', label: 'Daily on' }, { value: 'off', label: 'Daily off' }] });
+    /* only on the sections that have a loading state of their own */
+    if (section === 'balance' || section === 'manage-plan' || section === 'billing') controls.push({ label: 'Page state', value: load[0], onChange: load[1],
+      options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }] });
 
     /* ── Sections ───────────────────────────────────────────────────────────────────────── */
     function managePlan() {
@@ -157,20 +171,21 @@
         h(IK.AcctPlanCurrent, { free: free, name: 'Starter Monthly', meta: 'Expires on Sep 30, 2026', onCancel: function () { openDlg('cancel'); } }),
         h(IK.AcctPlanHead, { size: 'lg', toggle: h(IK.AcctPeriodToggle, { value: period, onChange: pickPeriod, size: 'md', icons: true }) }),
         h('div', { className: 'pg-plan-grid mt-3 grid grid-cols-3 gap-4' },
-          h(IK.AcctPlanCard, {
+          loading ? [0, 1, 2].map(function (i) { return h(IK.AcctPlanCardSkeleton, { key: i }); }) : null,
+          loading ? null : h(IK.AcctPlanCard, {
             name: 'Free', tagline: 'For getting started', price: '$0', per: 'excl. VAT', perHidden: true,
             cta: { id: 'acct-plan-cta-free', label: cta.free.label, variant: 'outline', disabled: cta.free.disabled,
                    onClick: function () { openDlg('downgrade'); } },
             features: ['1 user', '500 AI credits / month', 'Up to 3 data connectors', '24-hour data refresh', 'Community support']
           }),
-          h(IK.AcctPlanCard, {
+          loading ? null : h(IK.AcctPlanCard, {
             name: 'Starter', period: P.period, ribbons: [{ tone: 'accent', label: '50% OFF' }], tagline: 'For small teams',
             price: P.starter[0], was: P.starter[1], per: 'excl. VAT',
             cta: { id: 'acct-plan-cta-starter', label: cta.starter.label, variant: cta.starter.variant, disabled: cta.starter.disabled,
                    onClick: function () { if (cta.starter.yearly) openYearly(); upgrade('Starter', 'Connections and metrics'); } },
             features: STARTER_FEATS
           }),
-          h(IK.AcctPlanCard, {
+          loading ? null : h(IK.AcctPlanCard, {
             name: 'Pro', period: P.period, featured: true,
             ribbons: [{ tone: 'brand', label: 'Most popular' }, { tone: 'accent', label: '50% OFF' }], tagline: 'For growing teams',
             price: P.pro[0], was: P.pro[1], per: 'excl. VAT',
@@ -184,17 +199,18 @@
       var b = BALANCE[planState];
       return h('div', null,
         h(IK.AcctSection, { divider: false, pb: 3 },
-          h('div', null,
+          loading ? h(IK.AcctBalanceSkeleton) : h('div', null,
             h(IK.AcctBalanceHead, { badges: b.badges, wrap: b.wrap }),
             h(IK.AcctBalanceHero, { amount: b.amount, icon: 'wallet', onUpgrade: function () { setSection('manage-plan'); } }),
             h('div', { className: 'mt-3 flex flex-col gap-4' },
               h(IK.AcctPool, { name: 'Subscription', coin: 'brand', left: b.sub.left, meta: b.sub.meta, percent: b.sub.pct, barLabel: b.sub.label }),
               daily === 'on' ? h(IK.AcctPool, { name: 'Daily limit', left: b.daily.left, meta: b.daily.meta, percent: b.daily.pct, barLabel: b.daily.label }) : null,
               h(IK.AcctPool, { name: 'Purchased', coin: 'green', left: b.purchased })))),
-        h(IK.AcctBuyCredits, { id: 'acct-buy-block', tray: 'page', empty: !!b.noPacks }),
+        h(IK.AcctBuyCredits, { id: 'acct-buy-block', tray: 'page', empty: !loading && !!b.noPacks, loading: loading }),
         h(IK.AcctSection, null,
           h(D.Typography, { element: 'div', textStyle: 'title14', textColor: 'primary' }, 'Credit usage'),
-          h(IK.AcctTable, { columns: [{ label: 'Date' }, { label: 'Request type' }, { label: 'Spent credits' }], rows: USAGE })));
+          /* the table loads with the rest of the section — ghost rows in the real rows' places */
+          h(IK.AcctTable, { loading: loading, columns: [{ label: 'Date', ghost: '5.5rem' }, { label: 'Type', ghost: '7rem' }, { label: 'Credits', ghost: '2.5rem' }], rows: USAGE })));
     }
 
     var body;
@@ -203,6 +219,7 @@
       onDelete: wsOn && ws.owned.length ? function () { setDelAcct(true); } : undefined });
     else if (section === 'manage-plan') body = managePlan();
     else if (section === 'billing') body = h(IK.AcctBilling, {
+      loading: loading,
       plan: { name: 'Starter', price: '$7.99 / user / month' }, next: { amount: '$7.99', date: 'Sep 30, 2026' }, rows: INVOICES,
       onChangePlan: function () { setSection('manage-plan'); } });
     else if (section === 'balance') body = balance();
@@ -216,6 +233,8 @@
       h('main', { className: 'relative min-h-0 flex-1 bg-surface-page', 'aria-label': 'Account modal' },
         h(IK.AcctModal, {
           section: section, onSection: setSection, apps: true,
+          /* Support → About Insightis: the same dialog the account menu opens */
+          onAbout: function () { setAbout(true); },
           /* A plan dialog takes Esc first — one press never closes both surfaces. (When the dialogs
              render, DevartUI's Modal consumes the key itself and this never runs.) */
           onEscape: function () {
@@ -224,6 +243,7 @@
             closeDlg(top); return true;
           }
         }, h('div', { key: section }, body))),
+      h(IK.AboutDialog, { open: about, onOpenChange: setAbout, version: IK.RELEASE.version, released: IK.RELEASE.released }),
       !SHOW_PLAN_DIALOGS ? null : h(IK.AcctConfirmDialog, {
         open: !!dlg.cancel, onOpenChange: function (o) { if (!o) closeDlg('cancel'); },
         title: 'Cancel Starter plan?', items: STARTER_FEATS,

@@ -19,15 +19,17 @@
   var IK = window.InsightisKit, D = window.DevartUI, h = IK.h;
 
   IK.defineIcons({
-    'sg-trend': '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
-    'sg-churn': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/>',
-    'sg-movers': '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>'
+    /* the product's three (lucide BellRing · ChartLine · FileText), verbatim */
+    'sg-attention': '<path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/>',
+    'sg-trends': '<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',
+    'sg-summary': '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>'
   });
 
+  /* the product's own three prompts, in its order (features/chat/constants/suggested-actions.ts) */
   IK.CHAT_SUGGESTIONS = [
-    { icon: 'sg-trend', label: 'Show revenue trends' },
-    { icon: 'sg-churn', label: 'Analyze user churn' },
-    { icon: 'sg-movers', label: 'Find top movers' }
+    { icon: 'sg-attention', label: 'What needs my attention?' },
+    { icon: 'sg-trends', label: 'Show key trends' },
+    { icon: 'sg-summary', label: 'Summarize my data' }
   ];
 
   IK.ChatKeyword = function ChatKeyword(p) { return h('span', { className: 'ik-hero-kw' }, p.children); };

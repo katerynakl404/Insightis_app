@@ -6,7 +6,11 @@
      search   InputGroup lg: leading magnifier, live filter on input (name contains, trimmed, any
               case), a trailing ✕ "Clear search" (tooltip) only while the field holds text — it
               empties the field and puts focus back in it. Hidden when there are no chats at all.
-     meta     view       "N conversation(s)" · Select (enters selection mode with nothing picked)
+     pinned   beside the search, a pin IconButton (lg, rounded md) that leaves only the pinned chats —
+              secondary off, primary with the pin filled on; "Show pinned only" / "Show all" on hover,
+              as the product has it. It goes with the search.
+     meta     view       "N conversation(s)" · Select all (enters selection mode with every visible
+                         row picked, as the product does — it has no step before that)
               selecting  "N selected" (every selected chat, filtered out or not) · Select all /
                          Deselect all (the VISIBLE rows) · Delete (destructiveTertiary, inactive at 0)
                          · ✕ "Exit selection" (clears the selection). Hidden while no row is visible.
@@ -31,6 +35,10 @@
      defaultQuery: '', defaultSelecting: false, defaultSelected: ['c2'],   // stories / deep links
      className
    })
+
+   IK.ChatLibrarySkeleton { className }   the library while the conversations load: the search
+     field, a count ghost in the meta row's place and ten IK.ChatRowSkeleton (the product's own
+     count). The page shows it on ReviewBar "Page state → Skeleton".
 
    IK.CHATLIB_DEMO   the original's ten chats (three pinned), verbatim — for the page and the stories */
 (function () {
@@ -66,14 +74,15 @@
     var cs = R.useState(function () { return seed(p.initial, p.defaultSelected); }), chats = cs[0], setChats = cs[1];
     var es = R.useState(!!p.defaultSelecting || !!(p.defaultSelected && p.defaultSelected.length)), selecting = es[0], setSelecting = es[1];
     var qs = R.useState(p.defaultQuery || ''), query = qs[0], setQuery = qs[1];
+    var ps = R.useState(!!p.defaultPinnedOnly), pinOnly = ps[0], setPinOnly = ps[1];
     var inputRef = R.useRef(null), newN = R.useRef(0);
 
     var q = query.trim().toLowerCase();
-    var visible = chats.filter(function (c) { return !q || c.title.toLowerCase().indexOf(q) !== -1; });
+    var visible = chats.filter(function (c) { return (!q || c.title.toLowerCase().indexOf(q) !== -1) && (!pinOnly || c.pinned); });
     var sorted = visible.filter(function (c) { return c.pinned; }).concat(visible.filter(function (c) { return !c.pinned; }));
     var selectedCount = chats.filter(function (c) { return c.selected; }).length;
     var allVisibleSelected = visible.length > 0 && visible.every(function (c) { return c.selected; });
-    var noMatch = !visible.length && chats.length > 0 && !!query.trim();
+    var noMatch = !visible.length && chats.length > 0 && (!!query.trim() || pinOnly);
     var empty = !visible.length && !noMatch;
 
     /* An empty list has no rows to act on: selection mode ends (the original's render does it). */
@@ -82,6 +91,11 @@
     function patch(id, ch) { setChats(function (l) { return l.map(function (c) { return c.id === id ? Object.assign({}, c, ch) : c; }); }); }
     function remove(id) { setChats(function (l) { return l.filter(function (c) { return c.id !== id; }); }); }
     function exitSelecting() { setSelecting(false); setChats(function (l) { return l.map(function (c) { return c.selected ? Object.assign({}, c, { selected: false }) : c; }); }); }
+    function selectAll() {
+      if (!visible.length) return;
+      var ids = {}; visible.forEach(function (c) { ids[c.id] = 1; });
+      setChats(function (l) { return l.map(function (c) { return ids[c.id] ? Object.assign({}, c, { selected: true }) : c; }); });
+    }
     function toggleAll() {
       if (!visible.length) return;
       var ids = {}; visible.forEach(function (c) { ids[c.id] = 1; });
@@ -103,14 +117,25 @@
       var el = inputRef.current; if (el) el.focus();
     }
 
-    var search = chats.length ? h(D.InputGroup, { size: 'md', role: 'search' },
+    var searchField = h(D.InputGroup, { size: 'md', role: 'search' },
       h(D.InputGroupAddon, null, h(IK.Icon, { name: 'clib-search', size: 16 })),
       h(D.InputGroupInput, {
         ref: inputRef, type: 'search', value: query, placeholder: 'Search conversations…', 'aria-label': 'Search conversations',
         onChange: function (e) { setQuery(e.target.value); }
       }),
       query ? h(IK.Tip, { tip: 'Clear search' },
-        h(D.InputGroupAction, { 'aria-label': 'Clear search', onClick: clearSearch }, h(IK.Icon, { name: 'clib-clear', size: 16 }))) : null) : null;
+        h(D.InputGroupAction, { 'aria-label': 'Clear search', onClick: clearSearch }, h(IK.Icon, { name: 'clib-clear', size: 16 }))) : null);
+
+    /* the pin filter rides with the search; both go when there is no chat at all */
+    var pinLabel = pinOnly ? 'Show all' : 'Show pinned only';
+    var search = chats.length ? h('div', { className: 'flex gap-3' },
+      searchField,
+      h(IK.Tip, { tip: pinLabel },
+        h(D.IconButton, {
+          variant: pinOnly ? 'primary' : 'secondary', size: 'lg', rounded: 'md', type: 'button',
+          className: 'flex-none', 'aria-label': pinLabel, 'aria-pressed': pinOnly ? 'true' : 'false',
+          onClick: function () { setPinOnly(!pinOnly); }
+        }, h(IK.Icon, { name: 'pin', size: 16, className: pinOnly ? 'fill-current' : undefined })))) : null;
 
     var meta = null;
     if (visible.length) {
@@ -128,7 +153,8 @@
         : h(D.MetaRow, null,
             h(D.MetaRowCount, null, visible.length + ' ' + noun),
             h(D.LinkButton, { asChild: true },
-              h('button', { type: 'button', onClick: function () { setSelecting(true); } }, 'Select')));
+              /* the product offers Select all straight away — no step that only turns selection on */
+              h('button', { type: 'button', onClick: function () { setSelecting(true); selectAll(); } }, 'Select all')));
     }
 
     var list;
@@ -137,7 +163,9 @@
         size: 'lg', surface: 'embedded', withIconHalo: false, role: 'status',
         icon: h(D.EmptyStateIllustration, { className: 'mb-1' }),
         title: 'No matches found',
-        description: 'No conversations match "' + query.trim() + '" — try a different search'
+        description: query.trim()
+          ? 'No conversations match "' + query.trim() + '" — try a different search'
+          : 'No pinned conversations yet — try a different filter'
       });
     } else if (empty) {
       list = h(D.StatusView, {
@@ -162,5 +190,30 @@
 
     return h('div', { className: IK.cx('ik-chatlib', p.className) },
       search, meta, h('div', { className: 'ik-chatlib-list' }, list));
+  };
+
+  /* The library while the conversations load (product: ChatsPage keeps the search live, its
+     selection bar goes `isPending` — the count a ghost, Select all gone — and the list renders
+     CHAT_CARD_SKELETON_COUNT = 10 ChatCardSkeletons). Same three blocks, same rhythm: the real
+     search field (nothing to filter yet, so it does not type), a count ghost where the meta row's
+     count stands, and ten IK.ChatRowSkeleton. */
+  IK.CHATLIB_SKELETON_ROWS = 10;
+
+  IK.ChatLibrarySkeleton = function ChatLibrarySkeleton(p) {
+    var rows = [];
+    for (var i = 0; i < IK.CHATLIB_SKELETON_ROWS; i++) rows.push(h(IK.ChatRowSkeleton, { key: i }));
+    return h('div', { className: IK.cx('ik-chatlib', p && p.className) },
+      /* the search row keeps the pin filter beside it, so the loading page measures like the loaded one */
+      h('div', { className: 'flex gap-3' },
+        h(D.InputGroup, { size: 'md', role: 'search' },
+          h(D.InputGroupAddon, null, h(IK.Icon, { name: 'clib-search', size: 16 })),
+          h(D.InputGroupInput, {
+            type: 'search', value: '', readOnly: true, placeholder: 'Search conversations…', 'aria-label': 'Search conversations'
+          })),
+        h(D.IconButton, { variant: 'secondary', size: 'lg', rounded: 'md', type: 'button', disabled: true,
+          className: 'flex-none', 'aria-label': 'Show pinned only' }, h(IK.Icon, { name: 'pin', size: 16 }))),
+      h(D.MetaRow, null, h(D.Skeleton, { className: 'h-4 w-28' })),
+      h('div', { className: 'ik-chatlib-list' },
+        h(IK.ChatRowList, { 'aria-label': 'Conversations' }, rows)));
   };
 })();

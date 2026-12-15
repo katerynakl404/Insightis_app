@@ -256,6 +256,9 @@
     var v = readShared(k, seed);
     return [v, function (next) { writeShared(k, typeof next === 'function' ? next(readShared(k, seed)) : next); }];
   };
+  /* the same store outside a component (the loads tray's ticker): read, and write a value or a function of the current one */
+  IK.sharedRead = function (k, seed) { return readShared(k, seed); };
+  IK.sharedWrite = function (k, next, seed) { writeShared(k, typeof next === 'function' ? next(readShared(k, seed)) : next); };
   IK.dsResetData = function () {
     try { Object.keys(sessionStorage).forEach(function (x) { if (x.indexOf(SKEY) === 0) sessionStorage.removeItem(x); }); } catch (e) {}
     cache = {};

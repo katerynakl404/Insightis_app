@@ -29,4 +29,10 @@
       h(IK.MxProviderCard, { name: 'GitHub', metrics: GH }),
       h(IK.MxBrowseCard, { label: 'Explore more data sources', sub: '200+ integrations available to connect' }));
   } });
+  IK.story('MxProviderCard', { title: 'Loading — the card as a ghost (the grid draws five)', wide: true,
+    description: 'IK.MxProviderCardSkeleton. The browse tile is not drawn while the sources load: it waits for the real cards, as it does in the product.',
+    render: function () {
+      return h('div', { className: 'grid grid-cols-3 gap-3.5' },
+        h(IK.MxProviderCardSkeleton), h(IK.MxProviderCardSkeleton), h(IK.MxProviderCardSkeleton));
+    } });
 })();

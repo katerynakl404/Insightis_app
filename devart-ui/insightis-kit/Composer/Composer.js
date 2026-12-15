@@ -37,6 +37,8 @@
      popState: 'loading' | 'empty' | 'filled' | 'scroll'   default 'filled' (design-review switch)
      plan,                           'paid' | 'free', default IK.usePlan()
      attachment, onAttachmentChange, the attached file name (null = none); uncontrolled if omitted
+     attachmentPending,              the chip as a ghost while the file is being resolved — a file
+                                     taken from Recent files does this for ~1 s on its own
      sendHref, onSend,               Send navigates / calls back
      sendLabelCollapse: true,        < 480px Send becomes icon-only (landing) — false keeps "Send"
      sendIdle: 'disabled' | 'filled' an empty prompt: the disabled Send (landing) or Send keeping
@@ -62,7 +64,8 @@
    Tour hooks: data-tour="composer" (the card), "cmp-attach", "cmp-connections", "cmp-model".
 
    Parts, for stories and other hosts: IK.ComposerAttach, IK.ComposerConnections,
-   IK.ComposerModel, IK.ComposerFileChip, IK.ComposerSend, IK.composerFileSize(name).
+   IK.ComposerModel, IK.ComposerFileChip, IK.ComposerFileChipSkeleton, IK.ComposerSend,
+   IK.composerFileSize(name).
    Data: IK.COMPOSER_FILES, IK.COMPOSER_CONNECTIONS, IK.COMPOSER_MODELS, IK.EFFORT_LEVELS. */
 (function () {
   'use strict';
@@ -188,13 +191,16 @@
     var trigRef = R.useRef(null), menuRef = R.useRef(null), scRef = R.useRef(null);
     useFitScroll(scRef, menuRef, trigRef, [phase, open]);
     var files = p.files || IK.COMPOSER_FILES;
-    function pick(name) { setOpen(false); if (p.onPick) p.onPick(name); }
+    /* `recent` — picked from Recent files, so the product has only its id and resolves the name
+       and the size first (the chip is a ghost until it does). Choose File uploads, and the name
+       is known from the start. */
+    function pick(name, recent) { setOpen(false); if (p.onPick) p.onPick(name, recent); }
     var list;
     if (phase === 'loading') list = Skels({ row: SkelFileRow });
     else if (phase === 'empty' || !files.length) list = h(MenuEmpty, { icon: 'cmp-file-row', title: 'No recent files', description: 'Upload a file to use it in this chat' });
     else {
       var rows = (phase === 'scroll' ? files : files.slice(0, 3)).map(function (f) {
-        return h(D.DropdownMenuItem, { key: f, onSelect: function () { pick(f); } },
+        return h(D.DropdownMenuItem, { key: f, onSelect: function () { pick(f, true); } },
           h(IK.Icon, { name: 'cmp-file-row', className: 'text-ink-secondary' }),
           h('span', { className: 'min-w-0 flex-1 truncate text-ink-primary' }, f));
       });
@@ -344,6 +350,15 @@
       }));
   };
 
+  /* The chip before the file is known (product: chat/components/MessageInput/FileAttachmentSkeleton.tsx
+     — a file picked from Recent files arrives as an id, so its name and size are resolved first).
+     DevartUI ships the ghost of its own File chip, so it is used as it comes: the mark, the two
+     lines and the trailing control, in the chip's own 160–208px box. */
+  IK.ComposerFileChipSkeleton = function ComposerFileChipSkeleton() {
+    return h('div', { className: 'ik-cmp-chip', 'aria-hidden': 'true' },
+      h(D.FileSkeleton, { className: 'ik-cmp-chip-skel', showLeading: true, showMetadataLine: true, showTrailing: true }));
+  };
+
   /* ── Send ─────────────────────────────────────────────────────────────────────────────── */
   IK.ComposerSend = function ComposerSend(p) {
     var empty = !p.ready;
@@ -382,6 +397,20 @@
     var af = R.useState(p.attachment || null), fileOwn = af[0], setFileOwn = af[1];
     var file = p.attachment !== undefined && p.onAttachmentChange ? p.attachment : fileOwn;
     function setFile(v) { setFileOwn(v); if (p.onAttachmentChange) p.onAttachmentChange(v); }
+    /* A file taken from Recent files arrives as an id: the chip is a ghost until its name and
+       size are in (product: InputAttachment → FileAttachmentSkeleton). `attachmentPending`
+       holds it there for a page or a story. */
+    var ap = R.useState(false), pending = ap[0], setPending = ap[1];
+    var pendT = R.useRef(0);
+    R.useEffect(function () { return function () { clearTimeout(pendT.current); }; }, []);
+    function pickFile(v, recent) {
+      setFile(v);
+      clearTimeout(pendT.current);
+      if (!recent) { setPending(false); return; }
+      setPending(true);
+      pendT.current = setTimeout(function () { setPending(false); }, 900);
+    }
+    var filePending = p.attachmentPending != null ? p.attachmentPending : pending;
 
     var ms = R.useState('Insightis Light'), model = ms[0], setModel = ms[1];
     var ts = R.useState(true), thinking = ts[0], setThinking = ts[1];
@@ -438,11 +467,12 @@
     var ready = rich ? richHas : !!(text && text.trim());
 
     return h('div', { className: IK.cx('ik-composer', p.className), 'data-tour': 'composer' },
-      file ? h(IK.ComposerFileChip, { name: file, onRemove: function () { setFile(null); } }) : null,
+      file ? (filePending ? h(IK.ComposerFileChipSkeleton)
+        : h(IK.ComposerFileChip, { name: file, onRemove: function () { setFile(null); } })) : null,
       prompt,
       h('div', { className: 'ik-cmp-foot' },
         h('div', { className: 'ik-cmp-tools' },
-          h(IK.ComposerAttach, { popState: p.popState, disabled: !!file, onPick: setFile, files: p.files }),
+          h(IK.ComposerAttach, { popState: p.popState, disabled: !!file, onPick: pickFile, files: p.files }),
           h(IK.ComposerConnections, { popState: p.popState, plan: plan, connections: p.connections }),
           h(IK.ComposerModel, {
             plan: plan, icon: p.modelIcon, model: model, thinking: thinking, effort: effort,

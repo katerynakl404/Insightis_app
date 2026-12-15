@@ -23,6 +23,7 @@
      onClose: IK.acctCloseModal,         // ✕, Esc, and ‹ in menu state
      onEscape: fn,                       // optional — Esc goes here instead (return true = handled)
      apps: true,                         // adds Authorized apps to the Account group (AIINS-1778, IK.AcctApps)
+     onAbout: function () {},            // Support → About Insightis: the page opens IK.AboutDialog over the window
      legacy: true,                       // the retired-concepts page's older recipe: 8px header padding
                                          // (not 14px) and, on a phone, no red wash under Log out
      resourcesHref: '#'
@@ -50,6 +51,7 @@
     'acctm-wallet': '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
     'acctm-feedback': '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7.5 9.5c0 .687.265 1.383.697 1.844l3.009 3.264a1.14 1.14 0 0 0 .407.314 1 1 0 0 0 .783-.004 1.14 1.14 0 0 0 .398-.31l3.008-3.264A2.77 2.77 0 0 0 16.5 9.5 2.5 2.5 0 0 0 12 8a2.5 2.5 0 0 0-4.5 1.5"/>',
     'acctm-resources': '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M12 17h.01"/><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 3-3 3"/>',
+    'acctm-about': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
     'acctm-ext': '<path d="M7 7h10v10"/><path d="m7 17 10-10"/>',
     'acctm-logout': '<path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>',
     'acctm-chev': '<path d="m9 18 6-6-6-6"/>',
@@ -80,7 +82,9 @@
     ] },
     { label: 'Support', items: [
       { id: 'leave-feedback', label: 'Leave feedback', icon: 'acctm-feedback' },
-      { id: 'resources', label: 'Resources', icon: 'acctm-resources', ext: true }
+      { id: 'resources', label: 'Resources', icon: 'acctm-resources', ext: true },
+      /* the product closes the window and opens its About dialog over the page (IK.AboutDialog, as in the account menu) */
+      { id: 'about', label: 'About Insightis', icon: 'acctm-about', dialog: true }
     ] }
   ];
 
@@ -117,11 +121,14 @@
       h('span', { key: 'l' }, it.label),
       it.ext
         ? h('span', { key: 'x', className: 'ik-acct-trail' }, h(IK.Icon, { name: 'acctm-ext', size: 14 }))
+        : it.dialog ? null
         : h('span', { key: 'c', className: 'ik-acct-trail ik-acct-chev' }, h(IK.Icon, { name: 'acctm-chev', size: 14 }))
     ];
     var btn = it.ext
       ? h(D.SidebarMenuButton, { asChild: true, className: 'px-2' },
           h('a', { href: p.resourcesHref || '#', target: '_blank', rel: 'noopener', 'aria-label': it.label + ' (opens in new tab)' }, inner))
+      : it.dialog
+      ? h(D.SidebarMenuButton, { className: 'px-2', onClick: p.onAbout }, inner)
       : h(D.SidebarMenuButton, { className: 'px-2',
           isActive: p.active, 'aria-current': p.active ? 'true' : undefined,
           onClick: function () { p.onPick(it.id); }
@@ -162,6 +169,11 @@
       return function () { document.removeEventListener('keydown', onKey); };
     }, []);
 
+    /* About Insightis: IK.AboutDialog, the same one the account menu opens. The product closes its window
+       first (there the window is a route over the page); here the window IS the page, so the dialog opens on
+       top of it and the window stays behind — nothing is lost on Close. */
+    function about() { if (p.onAbout) p.onAbout(); }
+
     var title = p.title != null ? p.title : (IK.ACCT_TITLES[p.section] || p.section);
     var active = mobile === 'menu' ? null : navActive;
     var slim = !!p.legacy;
@@ -175,7 +187,7 @@
           h(D.Typography, { element: 'span', textStyle: 'label12', textColor: 'secondary', className: 'ik-acct-label px-2' }, g.label),
           h(D.SidebarMenu, { className: 'ik-acct-list', role: 'group', 'aria-label': g.label },
             g.items.filter(function (it) { return !it.apps || p.apps; }).map(function (it) {
-              return h(NavRow, { key: it.id, item: it, active: active === it.id, onPick: pick, resourcesHref: p.resourcesHref });
+              return h(NavRow, { key: it.id, item: it, active: active === it.id, onPick: pick, resourcesHref: p.resourcesHref, onAbout: about });
             })));
       }),
       h('div', { className: 'ik-acct-foot mt-auto border-t border-stroke pt-2' },

@@ -5,10 +5,10 @@
 
   /* ── The shipped block, one story per plan state (the page's "Plan state" switch) ── */
   var STATES = [
-    { t: 'Free', badges: [{ label: 'Free plan' }], amount: '827', sub: ['287 left', '213 of 500 used', 42.6], daily: ['18 left', '32 of 50 used', 64], pur: '540 left' },
+    { t: 'Free', badges: [{ label: 'Free' }], amount: '827', sub: ['287 left', '213 of 500 used', 42.6], daily: ['18 left', '32 of 50 used', 64], pur: '540 left' },
     { t: 'Trial — no packs on sale', badges: [{ label: 'Trial' }, { label: 'Trial ends in 14 days', variant: 'attention' }], amount: '14,999.9', sub: ['14,999.9 left', '0.023 of 15,000 used', 0.15], daily: ['1,499.9 left', '0.023 of 1,500 used', 0.15], pur: '0 left', empty: true },
     { t: 'Pro (trial)', badges: [{ label: 'Pro plan' }, { label: 'Trial ends in 14 days', variant: 'attention' }], amount: '6,800', sub: ['6,800 left', '3,200 of 10,000 used', 32], daily: ['580 left', '420 of 1,000 used', 42], pur: '0 left' },
-    { t: 'Limit reached', badges: [{ label: 'Free plan' }], amount: '0', sub: ['0 left', '500 of 500 used · Resets Aug 1, 2026', 100], daily: ['0 left', '50 of 50 used · Resets at 12:00 AM', 100], pur: '0 left' }
+    { t: 'Limit reached', badges: [{ label: 'Free' }], amount: '0', sub: ['0 left', '500 of 500 used · Resets Aug 1, 2026', 100], daily: ['0 left', '50 of 50 used · Resets at 12:00 AM', 100], pur: '0 left' }
   ];
   STATES.forEach(function (s) {
     IK.story('AcctBalance', { title: 'Balance — ' + s.t, wide: true,
@@ -66,4 +66,10 @@
     return h('div', { className: 'grid w-full grid-cols-3 gap-3 rounded-xl bg-surface-page p-4 pt-6' },
       h(IK.AcctCreditPack, IK.ACCT_PACKS[0]), h(IK.AcctCreditPack, IK.ACCT_PACKS[1]));
   } });
+  IK.story('AcctBalance', { title: 'Loading — the balance block', wide: true,
+    description: 'IK.AcctBalanceSkeleton: the heading stays, the plan badge, the wallet, the amount with its unit, Upgrade Plan and all three pools are ghosts (Purchased keeps its bar-less shape).',
+    render: function () { return h(IK.AcctBalanceSkeleton); } });
+  IK.story('AcctBalance', { title: 'Loading — Buy credits', wide: true,
+    description: 'IK.AcctBuyCredits { loading }: the title and its line stay, the tray holds three IK.AcctCreditPackSkeleton.',
+    render: function () { return h(IK.AcctBuyCredits, { tray: 'page', loading: true }); } });
 })();

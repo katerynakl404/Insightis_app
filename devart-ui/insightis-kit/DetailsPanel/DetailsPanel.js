@@ -26,6 +26,7 @@
      mark, name, after, meta, notice, preview,
      description: { label, text }, foldDetails (a file: the preview takes the room, previewBanner a strip on top of it, the
      properties and Access folded under it in an Accordion "Details"),
+     tabs: [{ value, label, count, countLabel, content }]   optional, under the hero: the first tab is the body below, the rest their content
      rows: [{ label, value, action: { label, icon, onClick, locked, lockFeature }, hint, half }],   icon → a glyph after the value;
            half → stacked, two consecutive half rows share one line (short values)
      access: { items: [{ name, href, owner, members }], empty, action: node, note: string | { label, text }, notice: node },
@@ -179,18 +180,30 @@
         a.action ? h('div', { className: 'flex' }, a.action) : null), true, note) : null;
     return { rows: rowsNode, access: accessNode };
   }
+  /* tabs: [{ value, label, count, countLabel, content }] — the first is the panel's own body (its rows, Access, extra), the
+     others hold their content; under the hero, the rule the panel's width, the tabs as wide as their labels (a dataset's
+     Details · Metrics — user, 2026-12-14: «треба додати перелік метрик - можливо окремою табою - деталі vs метрики») */
+  function Tabbed(p) {
+    var st = R.useState(p.tabs[0].value), cur = st[0], setCur = st[1];
+    var tab = p.tabs.filter(function (t) { return t.value === cur; })[0] || p.tabs[0];
+    return h(R.Fragment, null,
+      h(D.Tabs, { value: tab.value, onValueChange: setCur },
+        h(D.TabsList, { className: 'mb-0 flex w-full' }, p.tabs.map(function (t) {
+          return h(D.TabsTrigger, { key: t.value, value: t.value, count: t.count || undefined, countLabel: t.count ? t.countLabel : undefined }, t.label); }))),
+      tab === p.tabs[0] ? p.own : tab.content);
+  }
   function Body(p) {
     var q = parts(p), rowsNode = q.rows, accessNode = q.access;
+    /* why it can't be used — the warning mark by the name, the way back in its popover (Ask to Renew / Upgrade) */
+    var own = h(R.Fragment, null, rowsNode, accessNode, p.extra || null);
     return h('div', { className: 'flex flex-col gap-5 py-5' },
       hero(p),
       /* top: what the item is about at a glance, right under its name (a metric's value and its months) */
       p.top || null,
       h(About, { description: p.description }),
       p.preview || null,
-      rowsNode,
-      /* why it can't be used — the warning mark by the name, the way back in its popover (Ask to Renew / Upgrade) */
-      accessNode,
-      p.extra || null);
+      /* keyed by the item: another one opens on its first tab */
+      p.tabs && p.tabs.length ? h(Tabbed, { key: String(p.name), tabs: p.tabs, own: own }) : own);
   }
 
   function Head(p) {

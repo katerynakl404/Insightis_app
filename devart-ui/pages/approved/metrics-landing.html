@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7462df6321">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7462df6321">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d7edddcd9">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d7edddcd9">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=7462df6321"></script>
-<script src="../../review-kit/review-kit.js?v=7462df6321"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d7edddcd9"></script>
+<script src="../../review-kit/review-kit.js?v=6d7edddcd9"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -72,43 +72,63 @@
     'pg-x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'
   });
 
-  var CATS = ['Business Intelligence', 'Commerce', 'Communication', 'IT Operations', 'Marketing', 'Productivity', 'Sales & CRM', 'Storage & Files', 'Support', 'Other'];
+  /* The metrics library's categories — the product's own list and order (insightis-frontend
+     features/metrics/empty-state/constants/metrics-categories.ts, a fixed list its E2E suite reads too):
+     seven, Marketing first and selected by default. It says "Operations", while the Data Sources
+     catalogue (IK.DS_CATEGORIES) calls the same thing "IT Operations" — CAT_TO_CATALOG translates when
+     "Explore more …" links there. */
+  var CATS = ['Marketing', 'Productivity', 'Sales & CRM', 'Commerce', 'Business Intelligence', 'Operations', 'Communication'];
+  var CAT_TO_CATALOG = { 'Operations': 'IT Operations' };
+
+  /* "Top 5 Data Sources for <category>" — the product's curated list per category, in its order
+     (features/metrics/empty-state/constants/metrics-sources.ts). Where that list names a source this
+     prototype's library does not carry (ClickUp, Chargebee, Aha!), the nearest one it does carry stands
+     in that slot. */
+  var TOP5 = {
+    'Marketing': ['Google Ads', 'Meta Ads', 'LinkedIn Ads', 'Mailchimp', 'Google Analytics'],
+    'Productivity': ['Jira Software Cloud', 'Asana', 'Notion', 'GitHub', 'Slack'],
+    'Sales & CRM': ['Salesforce', 'HubSpot', 'Zoho CRM', 'Stripe', 'Pipedrive'],
+    'Commerce': ['Stripe', 'Shopify', 'QuickBooks', 'Xero', 'Google Analytics'],
+    'Business Intelligence': ['Snowflake', 'Amplitude', 'Google Analytics', 'Looker Studio', 'QuickBooks'],
+    'Operations': ['Asana', 'Jira Software Cloud', 'QuickBooks', 'Xero', 'ServiceNow'],
+    'Communication': ['Slack', 'Mailchimp', 'HubSpot', 'Zoho CRM', 'Notion']
+  };
 
   /* The metric library, card by card: [chip label, metric name, alias, data-source key, definition]. */
   var CARDS = [
-    { name: 'Jira Software Cloud', cats: ['IT Operations', 'Productivity'], metrics: [
+    { name: 'Jira Software Cloud', cats: ['Operations', 'Productivity'], metrics: [
       ['Issues created', 'Issues created', '@issues_created', 'jira', 'Number of issues created in the selected period. Includes all issue types: bugs, tasks, stories, and epics. Does not filter by status or assignee.'],
       ['Issues resolved', 'Issues resolved', '@issues_resolved', 'jira', 'Number of issues resolved (closed) in the selected period. An issue counts as resolved when its status transitions to Done or a custom closed state. Reopened issues are not subtracted from the total.'],
       ['Sprint velocity', 'Sprint velocity', '@sprint_velocity', 'jira', 'Average number of story points completed per sprint. Calculated across all sprints that ended within the selected period. Only counts points from issues in Done status at sprint close.'],
       ['Bug count', 'Bug count', '@bug_count', 'jira', 'Number of open bugs at the end of the selected period. Counts issues with issue type Bug that have not been resolved. Provides a snapshot of backlog health at the period boundary.'],
       ['Story points', 'Story points completed', '@story_pts_completed', 'jira', 'Total story points completed across all sprints in the selected period. Counts only issues in Done status at sprint close. Use alongside Sprint velocity to compare team throughput over time.']] },
-    { name: 'GitLab', cats: ['IT Operations'], metrics: [
+    { name: 'GitLab', cats: ['Operations'], metrics: [
       ['Work items', 'Work items completed', '@work_items_completed', 'gitlab', 'Number of work items moved to a completed state in the selected period.'],
       ['Build success rate', 'Build success rate', '@build_success_rate', 'gitlab', 'Percentage of pipeline builds that completed successfully.'],
       ['Pipeline runs', 'Pipeline runs', '@pipeline_runs', 'gitlab', 'Total number of CI/CD pipeline executions in the selected period.'],
       ['Code coverage', 'Code coverage', '@code_coverage', 'gitlab', 'Percentage of codebase covered by automated tests.'],
       ['Deployment freq.', 'Deployment frequency', '@deployment_freq', 'gitlab', 'Number of successful deployments to production per week.']] },
-    { name: 'GitHub', cats: ['IT Operations'], metrics: [
+    { name: 'GitHub', cats: ['Operations', 'Productivity'], metrics: [
       ['PRs opened', 'Pull requests opened', '@prs_opened', 'github', 'Number of pull requests opened in the selected period. Includes PRs targeting any branch, not just the default branch. Draft pull requests are excluded from the count.'],
       ['PRs merged', 'Pull requests merged', '@prs_merged', 'github', 'Number of pull requests merged into the main branch in the selected period. Only counts merges into the repository\'s default branch. PRs closed without merging are not included.'],
       ['Commits per day', 'Commits per day', '@commits_per_day', 'github', 'Average number of commits pushed per calendar day in the selected period. Counts commits across all branches; merge commits are included. Weekends and holidays are not excluded from the daily average.'],
       ['Code review time', 'Code review time', '@code_review_time', 'github', 'Average time from pull request creation to first review comment. Measured in hours across all PRs that received at least one review in the selected period. PRs with no review comments are excluded from the calculation.'],
       ['Issues closed', 'Issues closed', '@issues_closed', 'github', 'Number of GitHub issues closed in the selected period. Counts issues whose state changed to closed, including those auto-closed by a linked pull request. Issues that were reopened and closed again within the same period are counted once.']] },
-    { name: 'Bitbucket', cats: ['IT Operations', 'Productivity'], metrics: [
+    { name: 'Bitbucket', cats: ['Operations', 'Productivity'], metrics: [
       ['PRs opened', 'Pull requests opened', '@bb_prs_opened', 'bitbucket', 'Number of pull requests opened across all repositories in the selected period.'],
       ['Merge time', 'Merge time', '@bb_merge_time', 'bitbucket', 'Average time from pull request open to merge.'],
       ['Commits', 'Commits', '@bb_commits', 'bitbucket', 'Total commits pushed across all repositories in the selected period.'],
       ['Build success rate', 'Build success rate', '@bb_build_success', 'bitbucket', 'Percentage of Pipelines builds that passed in the selected period.']] },
-    { name: 'Elasticsearch', cats: ['IT Operations'], metrics: [
+    { name: 'Elasticsearch', cats: ['Operations'], metrics: [
       ['Search latency', 'Search latency', '@es_search_latency', 'elasticsearch', 'Average query response time across the cluster in the selected period.'],
       ['Indexing rate', 'Indexing rate', '@es_indexing_rate', 'elasticsearch', 'Documents indexed per second across the cluster.'],
       ['Search rate', 'Search rate', '@es_search_rate', 'elasticsearch', 'Search queries served per second in the selected period.'],
       ['Cluster uptime', 'Cluster uptime', '@es_uptime', 'elasticsearch', 'Percentage of time the cluster was available in the selected period.']] },
-    { name: 'HubSpot', cats: ['Marketing', 'Sales & CRM'], metrics: [
+    { name: 'HubSpot', cats: ['Marketing', 'Sales & CRM', 'Communication'], metrics: [
       ['Contacts created', 'Contacts created', '@contacts_created', 'hubspot', 'New contacts added in the period.'],
       ['Deals closed', 'Deals closed', '@deals_closed', 'hubspot', 'Number of deals moved to closed-won.'],
       ['Email open rate', 'Email open rate', '@email_open_rate', 'hubspot', 'Percentage of sent emails that were opened.']] },
-    { name: 'Google Analytics', cats: ['Business Intelligence', 'Marketing'], metrics: [
+    { name: 'Google Analytics', cats: ['Business Intelligence', 'Marketing', 'Commerce'], metrics: [
       ['Sessions', 'Sessions', '@sessions', 'ga4', 'Total sessions in the selected period.'],
       ['Bounce rate', 'Bounce rate', '@bounce_rate', 'ga4', 'Percentage of sessions with no interaction.'],
       ['Conversions', 'Conversions', '@conversions', 'ga4', 'Goal completions tracked in GA4.']] },
@@ -144,15 +164,15 @@
       ['Video views', 'Video views', '@video_views_tt', 'tiktokads', 'Total ad video views in the selected period.'],
       ['Clicks', 'Clicks', '@clicks_tt', 'tiktokads', 'Total clicks on TikTok ads in the selected period.'],
       ['CTR', 'CTR', '@ctr_tt', 'tiktokads', 'Click-through rate across all TikTok ads.']] },
-    { name: 'QuickBooks', cats: ['Commerce'], metrics: [
+    { name: 'QuickBooks', cats: ['Commerce', 'Business Intelligence', 'Operations'], metrics: [
       ['Revenue', 'Revenue', '@revenue', 'qbo', 'Total invoiced revenue in the period.'],
       ['Expenses', 'Expenses', '@expenses', 'qbo', 'Total recorded expenses in the period.'],
       ['Net profit', 'Net profit', '@net_profit', 'qbo', 'Revenue minus expenses.']] },
-    { name: 'Stripe', cats: ['Commerce'], metrics: [
+    { name: 'Stripe', cats: ['Commerce', 'Sales & CRM'], metrics: [
       ['MRR', 'MRR', '@mrr', 'stripe', 'Monthly recurring revenue from subscriptions.'],
       ['Churn rate', 'Churn rate', '@churn_rate', 'stripe', 'Monthly subscription churn rate.'],
       ['Successful charges', 'Successful charges', '@successful_charges', 'stripe', 'Count of successful payment charges.']] },
-    { name: 'Xero', cats: ['Commerce'], metrics: [
+    { name: 'Xero', cats: ['Commerce', 'Operations'], metrics: [
       ['Accounts payable', 'Accounts payable', '@accounts_payable', 'xero', 'Total outstanding supplier invoices.'],
       ['Accounts receivable', 'Accounts receivable', '@accounts_receivable', 'xero', 'Total outstanding customer invoices.'],
       ['Cash flow', 'Cash flow', '@cash_flow', 'xero', 'Net cash flow in the period.']] },
@@ -184,7 +204,7 @@
       ['New leads', 'New leads', '@leads_insightly', 'insightly', 'New leads created in the period.'],
       ['Conversion rate', 'Conversion rate', '@conversion_rate_insightly', 'insightly', 'Percentage of leads converted to opportunities.'],
       ['Open opportunities', 'Open opportunities', '@open_opps_insightly', 'insightly', 'Active opportunities across all stages.']] },
-    { name: 'Zoho CRM', connector: 'zoho', cats: ['Sales & CRM', 'Marketing'], metrics: [
+    { name: 'Zoho CRM', connector: 'zoho', cats: ['Sales & CRM', 'Marketing', 'Communication'], metrics: [
       ['Opportunities', 'Opportunities created', '@opps_created', 'zoho', 'New opportunities created in the period.'],
       ['Avg deal size', 'Average deal size', '@avg_deal_size', 'zoho', 'Mean value of closed-won deals.'],
       ['Win rate', 'Win rate', '@win_rate_crm', 'zoho', 'Percentage of opportunities closed as won.']] },
@@ -212,15 +232,15 @@
       ['Reports created', 'Reports created', '@reports_created_za', 'zohoanalytics', 'Reports created in the selected period.'],
       ['Dashboard views', 'Dashboard views', '@dashboard_views_za', 'zohoanalytics', 'Total dashboard views in the selected period.'],
       ['Active viewers', 'Active viewers', '@active_viewers_za', 'zohoanalytics', 'Users who viewed a report or dashboard.']] },
-    { name: 'Snowflake', cats: ['IT Operations', 'Business Intelligence'], metrics: [
+    { name: 'Snowflake', cats: ['Operations', 'Business Intelligence'], metrics: [
       ['Queries run', 'Queries run', '@queries_run_sf', 'snowflake', 'Total queries executed in the selected period.'],
       ['Storage used', 'Storage used', '@storage_used_sf', 'snowflake', 'Total data stored across databases.'],
       ['Credits consumed', 'Credits consumed', '@credits_consumed_sf', 'snowflake', 'Compute credits consumed in the selected period.']] },
-    { name: 'BigQuery', cats: ['IT Operations', 'Business Intelligence'], metrics: [
+    { name: 'BigQuery', cats: ['Operations', 'Business Intelligence'], metrics: [
       ['Queries run', 'Queries run', '@queries_run_bq', 'bigquery', 'Total queries executed in the selected period.'],
       ['Bytes processed', 'Bytes processed', '@bytes_processed_bq', 'bigquery', 'Total bytes scanned by queries in the period.'],
       ['Active datasets', 'Active datasets', '@active_datasets_bq', 'bigquery', 'Datasets queried in the selected period.']] },
-    { name: 'Databricks', cats: ['IT Operations', 'Business Intelligence'], metrics: [
+    { name: 'Databricks', cats: ['Operations', 'Business Intelligence'], metrics: [
       ['Jobs run', 'Jobs run', '@jobs_run_dbx', 'databricks', 'Total jobs executed in the selected period.'],
       ['Notebook runs', 'Notebook runs', '@notebook_runs_dbx', 'databricks', 'Notebook executions in the selected period.'],
       ['Active clusters', 'Active clusters', '@active_clusters_dbx', 'databricks', 'Clusters running in the selected period.']] },
@@ -228,7 +248,7 @@
       ['Report views', 'Report views', '@report_views_ls', 'looker-studio', 'Total report views in the selected period.'],
       ['Active viewers', 'Active viewers', '@active_viewers_ls', 'looker-studio', 'Users who viewed a report in the period.'],
       ['Data sources', 'Data sources', '@data_sources_ls', 'looker-studio', 'Connected data sources used across reports.']] },
-    { name: 'Slack', cats: ['Communication'], metrics: [
+    { name: 'Slack', cats: ['Communication', 'Productivity'], metrics: [
       ['Messages sent', 'Messages sent', '@messages_sent', 'slack', 'Total messages sent across all channels.'],
       ['Active members', 'Active members', '@active_members_slack', 'slack', 'Members who posted at least once.'],
       ['Channels created', 'Channels created', '@channels_created', 'slack', 'New channels created in the period.']] },
@@ -236,7 +256,7 @@
       ['Meetings hosted', 'Meetings hosted', '@meetings_hosted_zoom', 'zoom', 'Total meetings hosted in the selected period.'],
       ['Participants', 'Participants', '@participants_zoom', 'zoom', 'Total meeting participants in the period.'],
       ['Avg duration', 'Avg duration', '@avg_duration_zoom', 'zoom', 'Average meeting duration in the period.']] },
-    { name: 'Intercom', cats: ['Communication', 'Support'], metrics: [
+    { name: 'Intercom', cats: ['Communication'], metrics: [
       ['New conversations', 'New conversations', '@new_conversations', 'intercom', 'Conversations opened in the period.'],
       ['Avg. response time', 'Avg. response time', '@avg_response_time', 'intercom', 'Median first response time.'],
       ['CSAT score', 'CSAT score', '@csat_intercom', 'intercom', 'Customer satisfaction rating.']] },
@@ -244,63 +264,65 @@
       ['Emails delivered', 'Emails delivered', '@emails_delivered_sp', 'sendpulse', 'Total emails successfully delivered.'],
       ['Open rate', 'Open rate', '@email_open_rate_sp', 'sendpulse', 'Percentage of emails opened.'],
       ['Bounce rate', 'Bounce rate', '@bounce_rate_sp', 'sendpulse', 'Percentage of emails bounced.']] },
-    { name: 'Dropbox', cats: ['Storage & Files'], metrics: [
+    { name: 'Dropbox', cats: ['Productivity'], metrics: [
       ['Files shared', 'Files shared', '@files_shared', 'dropbox', 'Files shared with other users.'],
       ['Storage used', 'Storage used', '@storage_used_gb', 'dropbox', 'Total storage consumed.'],
       ['Active users', 'Active users', '@active_users_dropbox', 'dropbox', 'Users active in the period.']] },
-    { name: 'Google Drive', cats: ['Storage & Files'], metrics: [
+    { name: 'Google Drive', cats: ['Productivity'], metrics: [
       ['Files created', 'Files created', '@files_created_gdrive', 'googledrive', 'New files created in Drive.'],
       ['Shared drives', 'Shared drives', '@shared_drives', 'googledrive', 'Number of shared drives.'],
       ['Storage used', 'Storage used', '@storage_used_gdrive', 'googledrive', 'Total storage across all users.']] },
-    { name: 'OneDrive', cats: ['Storage & Files'], metrics: [
+    { name: 'OneDrive', cats: ['Productivity'], metrics: [
       ['Files synced', 'Files synced', '@files_synced', 'onedrive', 'Files synced across devices.'],
       ['Active users', 'Active users', '@active_users_onedrive', 'onedrive', 'Users with sync activity.'],
       ['Storage used', 'Storage used', '@storage_used_od', 'onedrive', 'Total storage consumed.']] },
-    { name: 'Box', cats: ['Storage & Files'], metrics: [
+    { name: 'Box', cats: ['Productivity'], metrics: [
       ['Files uploaded', 'Files uploaded', '@files_uploaded_box', 'box', 'Files uploaded in the period.'],
       ['Collaborators', 'Collaborators', '@collaborators_box', 'box', 'External collaborators added.'],
       ['Shared links', 'Shared links', '@shared_links_box', 'box', 'Shared links created.']] },
-    { name: 'SharePoint', cats: ['Storage & Files'], metrics: [
+    { name: 'SharePoint', cats: ['Productivity'], metrics: [
       ['Site visits', 'Site visits', '@site_visits_sp', 'sharepoint', 'Total page views across sites.'],
       ['Documents shared', 'Documents shared', '@docs_shared_sp', 'sharepoint', 'Documents shared externally.'],
       ['Active sites', 'Active sites', '@active_sites_sp', 'sharepoint', 'Sites with activity this period.']] },
-    { name: 'Zendesk', cats: ['Support'], metrics: [
+    { name: 'Zendesk', cats: ['Communication'], metrics: [
       ['Tickets opened', 'Tickets opened', '@tickets_opened', 'zendesk', 'New support tickets in the period.'],
       ['Tickets resolved', 'Tickets resolved', '@tickets_resolved', 'zendesk', 'Tickets closed in the period.'],
       ['CSAT score', 'CSAT score', '@csat_zendesk', 'zendesk', 'Customer satisfaction rating.']] },
-    { name: 'Freshdesk', cats: ['Support'], metrics: [
+    { name: 'Freshdesk', cats: ['Communication'], metrics: [
       ['Tickets created', 'Tickets created', '@tickets_created_fd', 'freshdesk', 'Support tickets created.'],
       ['Resolution time', 'Resolution time', '@resolution_time_fd', 'freshdesk', 'Average time to resolve tickets.'],
       ['Agent responses', 'Agent responses', '@agent_responses_fd', 'freshdesk', 'Total agent replies sent.']] },
-    { name: 'ServiceNow', cats: ['Support'], metrics: [
+    { name: 'ServiceNow', cats: ['Operations'], metrics: [
       ['Incidents opened', 'Incidents opened', '@incidents_opened', 'servicenow', 'New incidents logged.'],
       ['Requests fulfilled', 'Requests fulfilled', '@requests_fulfilled', 'servicenow', 'Service requests completed.'],
       ['SLA compliance', 'SLA compliance', '@sla_compliance', 'servicenow', 'Percentage of tickets meeting SLA.']] },
-    { name: 'Freshcaller', cats: ['Support'], metrics: [
+    { name: 'Freshcaller', cats: ['Communication'], metrics: [
       ['Calls handled', 'Calls handled', '@calls_handled_fc', 'freshcaller', 'Total support calls handled in the period.'],
       ['Avg. wait time', 'Avg. wait time', '@avg_wait_time_fc', 'freshcaller', 'Average caller wait time before answer.'],
       ['Resolution rate', 'Resolution rate', '@resolution_rate_fc', 'freshcaller', 'Percentage of calls resolved on first contact.']] },
-    { name: 'Notion', cats: ['Other'], metrics: [
+    { name: 'Notion', cats: ['Productivity', 'Communication'], metrics: [
       ['Pages created', 'Pages created', '@pages_created_notion', 'notion', 'New pages created in the workspace.'],
       ['Active users', 'Active users', '@active_users_notion', 'notion', 'Members who edited at least one page.'],
       ['Database entries', 'Database entries', '@db_entries_notion', 'notion', 'Records added to databases.']] },
-    { name: 'Asana', cats: ['Other'], metrics: [
+    { name: 'Asana', cats: ['Productivity', 'Operations'], metrics: [
       ['Tasks completed', 'Tasks completed', '@tasks_completed_asana', 'asana', 'Tasks marked complete in the period.'],
       ['Projects active', 'Projects active', '@projects_active_asana', 'asana', 'Projects with recent activity.'],
       ['Overdue tasks', 'Overdue tasks', '@overdue_tasks_asana', 'asana', 'Tasks past their due date.']] },
-    { name: 'Monday.com', cats: ['Other'], metrics: [
+    { name: 'Monday.com', cats: ['Productivity'], metrics: [
       ['Items created', 'Items created', '@items_created_monday', 'mondaydotcom', 'Board items created.'],
       ['Boards active', 'Boards active', '@boards_active_monday', 'mondaydotcom', 'Boards with updates this period.'],
       ['Updates posted', 'Updates posted', '@updates_posted_monday', 'mondaydotcom', 'Item update messages posted.']] },
-    { name: 'REST API', cats: ['Other'], metrics: [
+    { name: 'REST API', cats: ['Operations'], metrics: [
       ['Requests', 'Requests', '@requests_rest', 'rest', 'Total API requests in the selected period.'],
       ['Avg latency', 'Avg latency', '@avg_latency_rest', 'rest', 'Average response time across requests.'],
       ['Error rate', 'Error rate', '@error_rate_rest', 'rest', 'Percentage of requests returning an error.']] },
-    { name: 'Airtable', cats: ['Other'], metrics: [
+    { name: 'Airtable', cats: ['Productivity'], metrics: [
       ['Records created', 'Records created', '@records_created_at', 'airtable', 'Records added to bases.'],
       ['Automations run', 'Automations run', '@automations_run_at', 'airtable', 'Automation triggers fired.'],
       ['Active bases', 'Active bases', '@active_bases_at', 'airtable', 'Bases with activity this period.']] }
   ];
+  var CARD_BY_NAME = {};
+  CARDS.forEach(function (c) { CARD_BY_NAME[c.name] = c; });
 
   /* The user's library (the original's #mx-filled-body, row for row). */
   var JIRA = 'Jira Software Cloud';
@@ -330,7 +352,9 @@
       desc: 'Average delay (in minutes) between a Jira issue update and its appearance in Insightis. Measured via Skyvia Jira connector sync timestamps. Spikes indicate connector throttling or API rate-limit events.' },
     { kind: 'group', prov: 'azure', name: 'Azure DevOps' },
     { kind: 'empty', prov: 'azure', name: 'Azure DevOps' },
-    { kind: 'group', prov: 'github', name: 'GitHub' },
+    /* its built-in metrics stay, but no connection of it is live — the product puts Connect in the
+       band (MxMetricsTable: notConnected) */
+    { kind: 'group', prov: 'github', name: 'GitHub', notConnected: true },
     { kind: 'metric', id: 'b-prs_opened', prov: 'github', name: 'Pull requests opened', alias: '@prs_opened', provider: 'GitHub', active: true,
       summary: 'Number of pull requests opened in the selected period.',
       desc: 'Number of pull requests opened in the selected period. Includes PRs targeting any branch, not just the default branch. Draft pull requests are excluded from the count.' },
@@ -395,32 +419,16 @@
     var mxaQ = RK.useQueryState('mxadd', 'menu' /* default: Menu (user, 2026-12-09: «дефолт») */);
     var mxcu = R.useState(new URLSearchParams(location.search).get('mxnew') ? 1 : 0),   /* ?mxnew: arrive in Create Metric (a workspace's title action) */
       mxCustom = mxcu[0], setMxCustom = mxcu[1];
-    var mxtr = R.useState([]), mxTray = mxtr[0], setMxTray = mxtr[1];
-    /* the loads tray starts collapsed, and a new load does not open it (user, 2026-12-08: «по дефолту нехай з'являється сховнутим») */
-    var mxto = R.useState(false), mxTrayOpen = mxto[0], setMxTrayOpen = mxto[1];
+    /* the loads go to the app's one tray (IK.loads → IK.LoadsTray in IK.AppShell), a dataset's metrics under it; the kit's ticker
+       moves them, on this page or any other */
     /* First load: the source just connected — its tables load for the first time (each at its own point), so its metrics have no values yet */
     var mxShown = mxdQ[0] === 'first' ? mxDatasets.map(function (d, i) { return d.connector === 'HubSpot' && d.status !== 'loading' ? Object.assign({}, d, { status: 'loading', last: 'Never', pct: [14, 46, 72, 31, 58][i % 5] }) : d; }) : mxDatasets;
-    var mxLive = mxDatasets.some(function (d) { return d.status === 'loading'; });
-    R.useEffect(function () {
-      if (!mxLive) return;
-      var t = setInterval(function () {
-        setMxDatasets(function (l) { return l.map(function (d) {
-          if (d.status !== 'loading') return d;
-          var pct = Math.min(100, (d.pct || 0) + Math.max(3, Math.min(25, Math.round(300000 / Math.max(d.rows, 1)))));
-          /* a connection whose last check failed fails its loads at 40%, as on Data Sources */
-          var cn = IK.ownConnectionByLabel(d.connection);
-          if (cn && cn.status === 'error' && pct >= 40) return Object.assign({}, d, { pct: 40, status: 'failed', lastAt: Date.now(), last: 'Just now', error: d.connector + ' rejected the request: ' + cn.error + '.' });
-          return pct >= 100 ? Object.assign({}, d, { pct: 100, status: 'ready', last: 'just now', lastAt: Date.now() }) : Object.assign({}, d, { pct: pct });
-        }); });
-      }, 300);
-      return function () { clearInterval(t); };
-    }, [mxLive]);
     function mxSaveDataset(d) {
       d = Object.assign({}, d, { id: IK.dsUniqueId(d.id, d.connection, mxDatasets) });
       setMxDatasets(function (l) { return l.filter(function (x) { return x.id !== d.id || x.connection !== d.connection; }).concat([{ id: d.id, tableId: d.table.id !== d.id ? d.table.id : undefined, connection: d.connection, connector: d.connector,
         origin: d.table.src, rows: d.rows, cols: d.columns.length, colList: d.columns, mode: 'manual', status: d.runNow ? 'loading' : 'queued', pct: 0, last: 'Never', rate: d.rate, hist: d.hist, metrics: [] }]); });
       D.toast.success('Dataset created', { description: d.id + (d.runNow ? ' — the first load has started' : ' loads on the next scheduled run') });
-      if (d.runNow) { setMxTray(function (t) { return t.concat([d.id]); }); }
+      if (d.runNow) IK.loads.addDataset(d.id, d.connection);
     }
     IK.wsMarks = { popover: true, renewal: function (by) {
       return IK.wsRenewal(ws, ws.list.filter(function (x) { return x.role === 'member' && x.owner.name === by; }).map(function (x) { return x.id; }));
@@ -429,6 +437,12 @@
     var touring = !!onbSrc;
     /* the page opens Filled (user, 2026-10-19: "дефолтне філд"); Empty is a review state */
     var stQ = RK.useQueryState('state', 'filled'), state = stQ[0], setState = stQ[1];
+    /* the loading page, as the product ships it (IK.MxMetricsSkeleton for the library, five
+       IK.MxProviderCardSkeleton for the empty state's source cards) — the approved build only;
+       the redesign's own surfaces are a task of their own */
+    var load = RK.useQueryState('load', 'loaded'), loading = !redesign && load[0] === 'skeleton';
+    /* the product's error state for the source grid (the empty state only) */
+    var failed = !redesign && load[0] === 'error';
     var plan = IK.usePlan()[0], free = plan === 'free';
     /* nothing here is shared: a dataset in a workspace — Share via Workspace, its Workspaces row, taking it out of one —
        is parked with the rest of the workspace work (user, 2026-12-10: "забрати це звідти"), to be picked up as a task
@@ -462,6 +476,9 @@
     var counter = R.useRef(2);
 
     var filled = state === 'filled';
+    /* the product's third screen: connections are there, metrics are not — the library's own
+       "No metrics yet", not the discovery empty state */
+    var nomx = state === 'nometrics';
     /* shared workspaces (on): the metrics shared with the person join the library in its groups,
        read-only (user, 2026-10-19 — no tab of its own); with any of them the page is never the empty library */
     var myAliases = filled ? rows.filter(function (r) { return r.kind === 'metric' && r.alias; }).map(function (r) { return r.alias; }) : [];
@@ -566,7 +583,7 @@
     var ownShown = rows;
     /* a shared connection sits in its source's group, beside the person's own connections of that source */
     var allRows = IK.mxMergeShared(filled && ownerF !== 'shared' ? ownShown : [], inList && !mineOnly && ownerF !== 'me' ? sharedRows : []);
-    var showList = filled || inList;
+    var showList = filled || nomx || inList;
     /* an alias typed in Create metric that is shared already: theirs keeps it, the shared one goes long */
     function sharedAlias(a) {
       return wsOn ? IK.wsSharedAlias(ws)(a) : null;
@@ -707,7 +724,8 @@
       onValueChange: function (v) { setApplied(true); setProvF(v); } }) : null;
 
     /* ── empty state ── */
-    var shown = CARDS.filter(function (c) { return c.cats.indexOf(cat) >= 0; }).slice(0, 5);
+    /* the five the product curates for this category, in its order (TOP5) */
+    var shown = (TOP5[cat] || []).map(function (n) { return CARD_BY_NAME[n]; }).filter(Boolean);
     var empty = h('div', { className: 'pg-empty' },
       h(D.Banner, {
         variant: 'horizontalWide', role: 'note',
@@ -716,7 +734,7 @@
         description: free
           ? 'Browse 50+ ready-made metrics for free. To see your own numbers in them, connect a source — that starts on Starter.'
           : '50+ built-in metrics across popular data sources. Browse below to explore definitions — connect a source to activate any metric.',
-        action: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: function () { go(CATALOG); } }, 'Create Connection')
+        action: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }), onClick: function () { go(CATALOG); } }, 'Create Connection')
       }),
       h('div', { className: 'pg-cat' },
         h(D.Typography, { element: 'span', textStyle: 'title20', textColor: 'primary', className: 'whitespace-nowrap' }, 'Top 5 Data Sources for'),
@@ -726,8 +744,22 @@
             value: cat, onValueChange: function (v) { if (v) setCat(v); },
             items: CATS.map(function (c) { return { value: c, label: c }; })
           }))),
-      h('div', { className: 'pg-grid' },
-        shown.map(function (c) {
+      /* the product's two other states for the grid: the sources could not be loaded, and a
+         category with nothing behind it */
+      failed ? h(D.StatusView, {
+        size: 'lg', surface: 'embedded', tone: 'error', role: 'status',
+        title: 'Couldn\'t load data sources', description: 'Please try again in a moment',
+        onRetry: function () { load[1]('loaded'); }, retryLabel: 'Try Again'
+      }) : !loading && !shown.length ? h(D.StatusView, {
+        size: 'lg', surface: 'embedded', role: 'status', withIconHalo: false,
+        icon: h(D.EmptyStateIllustration),
+        title: 'No data sources in this category',
+        description: 'Pick another category to explore available data sources'
+      }) : h('div', { className: 'pg-grid' },
+        /* loading: five card ghosts, and no "Explore more" tile — it waits for the real cards,
+           as it does in the product */
+        loading ? [0, 1, 2, 3, 4].map(function (i) { return h(IK.MxProviderCardSkeleton, { key: i }); }) : null,
+        loading ? null : shown.map(function (c) {
           return h(IK.MxProviderCard, {
             key: c.name, name: c.name, connector: c.connector,
             metrics: c.metrics.map(function (m) { return { label: m[0], m: m }; }),
@@ -735,9 +767,9 @@
             onConnect: function () { openConnect(c.name); }
           });
         }),
-        h(IK.MxBrowseCard, {
+        loading ? null : h(IK.MxBrowseCard, {
           label: 'Explore more ' + cat + ' data sources', sub: '200+ integrations available to connect',
-          onClick: function () { go(CATALOG + '?cat=' + encodeURIComponent(cat)); }
+          onClick: function () { go(CATALOG + '?cat=' + encodeURIComponent(CAT_TO_CATALOG[cat] || cat)); }
         })));
 
     /* ── filled state ── */
@@ -793,7 +825,9 @@
               return onlyShared ? h(IK.Tip, { tip: 'Shared metrics are always active — their owner turns them on or off', wrap: true }, h('span', { className: 'inline-flex' }, sw)) : sw;
             })(),
             null))),
-      f.any
+      /* mxFilterMetrics reports any:true until a filter is first touched, so the library with nothing
+         in it (Demo state: No metrics) is caught here */
+      f.any && allRows.length
         ? h(rowsView ? IK.MxMetricList : IK.MxMetricsTable, {
             rows: allRows, hidden: f.hidden, collapsed: collapsed,
             /* Rows: the star on each row; the Favorites chip leaves only them (no section on top — user, 2026-10-21) */
@@ -804,14 +838,19 @@
             onOpen: touring ? null : openRow,
             onActive: function (r, on) { patch(r.id, { active: on }); },
             onAdd: touring ? null : addTo, onEdit: openEdit,
+            onConnect: function (r) { openConnect(r.name); },
             onDuplicate: duplicate,
             onDelete: function (r) { del.ask(r, function () { remove(r.id); }); }
           })
+        /* nothing to show: a filter emptied the library, or there is no metric in it yet — the two
+           texts the product gives this one view */
         : h(D.StatusView, {
             size: 'lg', surface: 'embedded', role: 'status', withIconHalo: false,
             icon: h(D.EmptyStateIllustration),
-            title: 'No matches found',
-            description: 'No metrics match your search or filters — try a different term or clear them'
+            title: applied ? 'No matches found' : 'No metrics yet',
+            description: applied
+              ? 'No metrics match your search or filters — try a different term or clear them'
+              : 'Metrics from your connected data sources and your custom metrics will appear here'
           }),
       !free && !moreGone ? h('div', { className: 'pg-connect' },
         h(D.Banner, {
@@ -846,11 +885,14 @@
       ].concat(RK.workspaceControls({ here: 'metrics' })).filter(Boolean) : [
         ver.control,
         onbQ[0] ? null : { label: 'Demo state', value: state, onChange: changeState,
-          options: [{ value: 'empty', label: 'Empty' }, { value: 'filled', label: 'Filled' }] },
+          options: [{ value: 'empty', label: 'Empty' }, { value: 'nometrics', label: 'No metrics' }, { value: 'filled', label: 'Filled' }] },
+        /* the loading page the product ships — both states have one (library · source cards) */
+        onbQ[0] ? null : { label: 'Page state', value: load[0], onChange: load[1],
+          options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }].concat(state === 'empty' ? [{ value: 'error', label: 'Error' }] : []) },
         onbQ[0] ? null : { label: 'List', showLabel: true, value: listQ[0], onChange: function (v) { listQ[1](v); setFavOnly(false); }, options: [{ value: 'table', label: 'Table' }, { value: 'rows', label: 'Rows' }] },
         /* Favorites only where it acts: with Rows */
         onbQ[0] || !rowsView ? null : { label: 'Favorites', showLabel: true, value: favQ[0], onChange: setFavState, options: [{ value: 'some', label: 'Some' }, { value: 'none', label: 'None' }] }].concat(onbQ[0] ? RK.onboardingControls({ here: 'metrics', step: onbQ[0] }) : RK.workspaceControls({ here: 'metrics' })) }),
-      h(IK.AppShell, { nav: 'metrics', burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
+      h(IK.AppShell, { nav: 'metrics', /* First load (review): its tables loading, in the tray with their metrics — not real loads, they do not move */ loads: mxdQ[0] === 'first' ? mxShown.filter(function (d) { return d.status === 'loading'; }) : null, burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
         h(IK.ListPage, {
             title: redesign && mxHead ? mxHead.title : 'Metrics', wrap: true,
             /* the editor as a page: its name and Back to metrics before it; Save Metric is in the editor card's footer */
@@ -873,16 +915,13 @@
               shared: wsOn ? IK.mxrSharedOf(ws.list) : undefined,
               /* a dataset's Add Metric (Data Sources) lands here with the library narrowed to it */
               /* a "N metrics" link elsewhere lands here searched (IK.mxMetricsHref: a dataset, a connection, a metric) */
-              find: new URLSearchParams(location.search).get('mxfind') || undefined,
+              find: new URLSearchParams(location.search).get('mxfind') || undefined, edit: new URLSearchParams(location.search).get('mxedit') || undefined,
               libraryTable: new URLSearchParams(location.search).get('mxtable') || undefined, librarySource: new URLSearchParams(location.search).get('mxnew') ? undefined : new URLSearchParams(location.search).get('mxsource') || undefined, connections: mxConns, builder: mxbQ[0], builderAs: mxfQ[0], columnsAs: mxcQ[0], groupBy: mxgQ[0], editorAs: mxfQ[0] === 'page' ? 'page' : 'overlay', onHead: setMxHead, onView: setMxView,
               datasets: mxShown, createTick: mxCreate, customTick: mxCustom, customSource: new URLSearchParams(location.search).get('mxnew') ? new URLSearchParams(location.search).get('mxsource') || undefined : undefined, addAs: mxaQ[0], onSaveDataset: mxSaveDataset, connectionPanel: mxConnPanel,
-              onDatasets: setMxDatasets, onLoads: function (ids) { setMxTray(function (t) { return t.concat(ids.filter(function (x) { return t.indexOf(x) === -1; })); }); } }),
-            /* every load in the corner, as a file's upload: its name, the bar under it, the percent — First load's loads too */
-            h(IK.DsLoadTray, { items: (mxdQ[0] === 'first' ? mxShown.filter(function (d) { return d.status === 'loading'; }).map(function (d) { return d.id; }) : []).concat(mxTray.filter(function (id) { return mxdQ[0] !== 'first' || !mxShown.some(function (d) { return d.id === id && d.status === 'loading'; }); }))
-              .map(function (id) { return mxShown.filter(function (d) { return d.id === id; })[0]; }).filter(Boolean).map(function (d) {
-                return { id: d.id, title: d.id, pct: d.pct || 0, state: d.status === 'loading' ? 'loading' : d.status === 'failed' ? 'failed' : 'done', error: d.error }; }),
-              open: mxTrayOpen, onOpenChange: setMxTrayOpen, label: 'Dataset loads', onDismiss: function () { setMxTray([]); } }))
-          : showList ? filledView : empty)),
+              onDatasets: setMxDatasets, onLoads: function (ids) { ids.forEach(function (id) { IK.loads.addDataset(id); }); } }))
+          /* loading: the library is the toolbar's ghosts over collapsed group bands — the product
+             swaps the whole filled state for it, notices included */
+          : loading && showList ? h(IK.MxMetricsSkeleton) : showList ? filledView : empty)),
       (function () {
         var m = sheetOpen && sheetMetric && sheetMetric.name ? sheetMetric : null;
         return h(IK.MetricDetails, { metric: m,

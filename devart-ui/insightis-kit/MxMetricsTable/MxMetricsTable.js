@@ -5,7 +5,11 @@
 
    Rows — one flat, ordered list, exactly like the original <tbody> (a row added to the library
    is appended to the end, a duplicate goes right under its source):
-     { kind: 'group', prov, name, connector }          header band: chevron · logo · name · Add Metric
+     { kind: 'group', prov, name, connector, notConnected }
+                                                       header band: chevron · logo · name · Add Metric;
+       notConnected: the source has no live connection, so a Connect button follows the name (the
+       product's ConnectSourceButton) with "Source unavailable. Connect it to use these metrics in
+       chat." on hover — it calls onConnect(row); below 768px the button is not shown
      { kind: 'metric', id, prov, name, alias, summary, custom, active, conn, via }
                                                        switch · name · alias · definition · badge · ⋮
        A built-in metric is only ever on its source (user, 2026-12-02): it sits under the group header, before the
@@ -37,6 +41,10 @@
                    Create metric for that data source / connection
      onEdit(row) · onDuplicate(row) · onDelete(row)   the ⋮ menu
    Menu: custom metrics → Edit · Duplicate · Delete; built-in → Duplicate only (locked rule 5).
+
+   IK.MxMetricsSkeleton { groups, className }   the filled state while it loads (the product's
+   MetricsFilledStateSkeleton): the toolbar's ghosts over collapsed group bands, no metric rows.
+   The page shows it on ReviewBar "Page state → Skeleton" (Approved version).
 
    Tour hooks (IK.OnbTour lights them): data-tour="mx-group-<prov>" on a group header,
    "mx-row-<prov>-<i>" on its i-th metric row (0-based, as shown), "mx-empty-<prov>" on its
@@ -232,6 +240,19 @@
       h(IK.Locked, { feature: 'metrics', surface: 'modal' }, btn));
   }
 
+  /* IK.MxConnectSource({ row, onConnect }) — a source with no live connection: Connect beside its name, as the
+     product shows it (ConnectSourceButton). Used by this table's group band and by IK.MxMetricList's heading. */
+  function ConnectSource(p) {
+    var btn = h(D.Button, {
+      variant: 'outline', size: 'xs', rounded: 'md', type: 'button',
+      onClick: function (e) { e.stopPropagation(); p.onConnect && p.onConnect(p.row); }
+    }, 'Connect');
+    return h('span', { onClick: stop, className: 'flex-none max-md:hidden' },
+      h(IK.Tip, { tip: 'Source unavailable. Connect it to use these metrics in chat.' }, btn));
+  }
+
+  IK.MxConnectSource = ConnectSource;
+
   function GroupRow(p) {
     var r = p.row, col = !!p.collapsed;
     var tip = col ? 'Expand' : 'Collapse';
@@ -245,7 +266,9 @@
               onClick: function (e) { e.stopPropagation(); p.onToggle(r.prov); }
             }, h(IK.Icon, { name: 'mx-group-chevron', size: 12 }))),
           h(IK.ConnectorMark, { connector: r.connector || r.name, size: 'xs' }),
-          h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 flex-1 truncate' }, r.name),
+          h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, r.name),
+          r.notConnected ? h(ConnectSource, { row: r, onConnect: p.onConnect }) : null,
+          h('span', { className: 'flex-1' }),
           /* a source that is only shared: nothing to add to it */
           r.readOnly ? null : h(AddMetric, { phone: p.phone, onAdd: p.onAdd, row: r }))));
   }
@@ -364,7 +387,7 @@
       h(D.TableBody, null, p.rows.map(function (r) {
         var k = IK.mxRowKey(r), common = { key: k, row: r, phone: phone, onAdd: p.onAdd };
         if (r.kind === 'metric') n[r.prov] = (n[r.prov] || 0) + 1;
-        if (r.kind === 'group') return h(GroupRow, Object.assign(common, { collapsed: p.collapsed[r.prov], onToggle: p.onToggleGroup }));
+        if (r.kind === 'group') return h(GroupRow, Object.assign(common, { collapsed: p.collapsed[r.prov], onToggle: p.onToggleGroup, onConnect: p.onConnect }));
         if (r.kind === 'conn') return h(ConnRow, common);
         if (r.kind === 'empty') return h(EmptyRow, common);
         return h(MetricRow, Object.assign(common, {
@@ -388,9 +411,51 @@
     return h('div', { className: IK.cx('ik-mx-table flex flex-col gap-4', p.className) },
       sections.filter(function (s) { return s.rows.length; }).map(function (s) {
         return h(Section, Object.assign({ key: s.key, label: s.label, rows: s.rows, phone: phone }, {
-          collapsed: collapsed, onToggleGroup: p.onToggleGroup, selected: p.selected, onOpen: p.onOpen,
+          collapsed: collapsed, onToggleGroup: p.onToggleGroup, onConnect: p.onConnect, selected: p.selected, onOpen: p.onOpen,
           onActive: p.onActive, onAdd: p.onAdd, onEdit: p.onEdit, onDuplicate: p.onDuplicate, onDelete: p.onDelete
         }));
       }));
+  };
+
+  /* ── The library while it loads ───────────────────────────────────────────────────────── */
+  /* The product's MetricsFilledStateSkeleton = MetricsToolbarSkeleton + MetricsListSkeleton:
+     the search field, the filter pills with the Active-only switch opposite them, then nothing
+     but collapsed group bands — the metrics themselves are not drawn. Reproduced on the page's
+     own parts: the toolbar's two rows at their own rhythm (16px) and the real table card, one
+     collapsed header row each, 16px apart (the product stacks its bands at 12 and draws 50 of
+     them into a virtual list; eight fills this column). */
+  function tbar(w, ht, rounded) {
+    return h(D.Skeleton, { rounded: rounded || 'sm', className: 'block', style: { width: w, height: ht } });
+  }
+  IK.MXT_SKELETON_GROUPS = 8;
+
+  IK.MxMetricsSkeleton = function MxMetricsSkeleton(p) {
+    var n = (p && p.groups) || IK.MXT_SKELETON_GROUPS, cards = [];
+    for (var i = 0; i < n; i++) {
+      cards.push(h(D.Table, { key: i, layout: 'fixed', wrapperClassName: 'ik-mx-card' },
+        h(D.TableBody, null,
+          h(D.TableRow, { className: 'ik-mx-group is-collapsed' },
+            h(D.TableCell, { colSpan: 6, className: 'bg-table-header-bg' },
+              /* h-7: the band's own line — the real header's Add Metric sets it, and it is not
+                 drawn here, so the band would otherwise sit 4px short of the loaded one */
+              h('div', { className: 'flex h-7 items-center gap-2' },
+                tbar('.75rem', '.75rem'),                      /* the collapse chevron */
+                h(D.Skeleton, { rounded: 'md', className: 'size-6 flex-none' }),   /* the source's mark */
+                h(D.Skeleton, { className: 'h-4 w-full' })))))));                  /* its name */
+    }
+    return h('div', { className: IK.cx('flex flex-col gap-4', p && p.className), 'aria-hidden': 'true' },
+      /* toolbar: the search field, then the filter pills and Active only */
+      h('div', { className: 'flex flex-col gap-4' },
+        tbar('100%', '2.25rem', 'md'),                         /* SearchInput md */
+        h('div', { className: 'flex flex-wrap items-center justify-between gap-2' },
+          h('div', { className: 'flex flex-wrap items-center gap-1.5' },
+            /* the three filter pills at their own widths: Type · Owner · Provider */
+            ['5.75rem', '8rem', '7rem'].map(function (w, j) {
+              return h(D.Skeleton, { key: j, rounded: 'full', className: 'h-7 flex-none', style: { width: w } });
+            })),
+          h('div', { className: 'flex flex-none items-center gap-2' },
+            tbar('5rem', '1rem'),
+            h(D.Skeleton, { rounded: 'full', className: 'h-4 w-7 flex-none' })))),
+      h('div', { className: 'ik-mx-table flex flex-col gap-4' }, cards));
   };
 })();

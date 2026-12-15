@@ -43,3 +43,25 @@
   border: 1px solid hsl(var(--btn-secondary-border)); background: hsl(var(--surface-card)); color: hsl(var(--content-on-solid)); }
 .ik-bridge-fm-box[data-state=checked] { border-color: hsl(var(--brand-primary)); background: hsl(var(--brand-primary)); }
 .ik-bridge-fm-box > .ik-bridge-fm-tick { width: .625rem; height: .625rem; stroke-width: 3.6; }
+
+/* ds-bridge (TEMPORARY, NOT yet in дизайн DevartUI) — D.Skeleton's base is bg-surface-chips, and in this theme
+   --surface-chips is the very value of --surface-page (210 40% 98%). A ghost on a card reads (98% on white), a
+   ghost on the page is invisible: the Metrics toolbar, the Files filter chips and the chats count all draw their
+   skeletons and none of them can be seen (user, 2026-12-14: «ти ж мав намалювати скелетони до існуючих сторінок»).
+   The fix is the one the interaction states already use — a translucent overlay, so the ghost darkens whatever
+   surface is behind it by the same amount on the page and on a card.
+   The library change itself is parked: user, 2026-12-14 — «поки лишити місток». Do not open it in
+   дизайн DevartUI until she says so; this bridge stands in the meantime.
+   ships-when-js: a Skeleton base that does not depend on the surface under it */
+.skeleton { background-color: color-mix(in srgb, hsl(var(--stroke-border)) 50%, transparent); }
+
+/* ds-bridge (TEMPORARY, NOT yet in дизайн DevartUI) — D.Skeleton's default animation is "shimmer": a sweep painted
+   in hsl(var(--brand-primary)/.1), so every ghost in the product glides green. That was already judged once and
+   lost — user, 2026-10-29: the brand shimmer reads badly on small bars — but the fix went in on ONE component
+   (IK.AcctApps passes animation: 'pulse') instead of on the role, so everything else kept the green sweep (user,
+   2026-12-14: «мені не подобаються оці скелетони з зеленим переливом … ми їх вже фіксили»). Here it is fixed where
+   it belongs: the sweep goes and every skeleton pulses, DevartUI's own (ListSelectionBar isPending, AsyncList
+   loadingContent, the Table skeletons) included — those take no props from us.
+   ships-when-js: animation: 'pulse' as Skeleton's default variant */
+.skeleton::after { display: none; }
+.skeleton { animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }

@@ -49,12 +49,20 @@
         setRows(n);
       },
       onDelete: function (r) { setRows(rows.filter(function (x) { return x !== r; })); },
-      onAdd: function () {}, onEdit: function () {}
+      onAdd: function () {}, onEdit: function () {}, onConnect: function () {}
     });
   }
 
+  /* the same rows, with GitHub's connection gone */
+  var NOT_CONNECTED = ROWS.map(function (r) {
+    return r.kind === 'group' && r.prov === 'github' ? Object.assign({}, r, { notConnected: true }) : r;
+  });
+
   IK.story('MxMetricList', { wide: true, title: 'Library as rows — no favourites yet', description: 'Each metric a DevartUI Card row: switch · name, alias and star over the definition · badge · ⋮. Hover a row: the star and ⋮ appear. Hover a heading: Add Metric. Click a star: it pops as it fills; click it again: it dips and empties.', render: function () {
     return h(Live);
+  } });
+  IK.story('MxMetricList', { wide: true, title: 'Source not connected — Connect in the group heading', description: 'A source whose connection is gone: its band carries an outline Connect beside the name, as the product has it. Hover it for the reason; the metrics under it stay as they are.', render: function () {
+    return h(Live, { rows: NOT_CONNECTED });
   } });
   IK.story('MxMetricList', { wide: true, title: 'With favourites', description: 'A favourite stays where it is, its star filled — no section of them on top.', render: function () {
     return h(Live, { favorites: { c1: true, b3: true } });

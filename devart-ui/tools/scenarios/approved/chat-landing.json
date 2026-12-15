@@ -54,7 +54,7 @@
  { "name": "Typed prompt — Send enabled", "steps": [
    { "do": "fill", "target": { "orig": { "sel": "textarea.cl-prompt" }, "new": { "sel": "textarea.ik-cmp-prompt" } }, "text": "Show me revenue by region" } ] },
  { "name": "Suggestion pill fills the prompt", "steps": [
-   { "do": "click", "target": { "text": "Analyze user churn", "tag": "button" }, "ms": 300 } ] },
+   { "do": "click", "target": { "text": "Show key trends", "tag": "button" }, "ms": 300 } ] },
  { "name": "Free — model menu, locked rows", "steps": [
    { "do": "click", "target": { "text": "Free", "tag": "button" }, "ms": 300 },
    { "do": "click", "target": { "text": "Insightis Light (Medium)", "tag": "button" }, "ms": 400 } ] },

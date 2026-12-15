@@ -185,6 +185,20 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
     `text-wrap: pretty` on DevartUI's TooltipContent; when a line still ends with one word, reword the tip. Check
     every new tooltip by hovering it. User: «вже ж не раз домовлялись щоб тексти в дефолтних тултіпах не
     переносились одним словом на нову строку!».
+    Missed again 2026-12-15 (Dataset details · Created: «…of its / source»), so it is a TEXT requirement, not a
+    layout one: write every tip, hint and helper line so it fits one line of the tooltip (288px, 12px type, ≈45
+    characters) or breaks into two lines of which the last holds several words — shorten or reword, never leave it to
+    the wrap. Before calling a change done, measure each new or changed tip at that width (User: «по одному слову ми не
+    переносимо на наступний рядок. Перефразовуй так тексти. Це правило … вимоги до тексту»).
+
+13. **Skeletons pulse, and they read on every surface** (locked 2026-12-14). DevartUI `Skeleton` ships two
+    defaults that do not work here: its `shimmer` sweep is painted in the brand colour, so ghosts glide green,
+    and its base is `bg-surface-chips`, the very value of `--surface-page`, so a ghost outside a card is
+    invisible. The bridge fixes both for every skeleton, DevartUI’s own included — do not pass
+    `animation` per call and never patch the colour on a page. A skeleton must have the SAME geometry as the
+    thing it stands in for (column widths, row heights, how many), so Loaded ↔ Skeleton never shifts the
+    layout; a surface that waits on data has one, lists and tables included. User: «мені не подобаються оці
+    скелетони з зеленим переливом», «ти ж мав намалювати скелетони до існуючих сторінок».
 
 ## Verifying a page
 

@@ -11,6 +11,8 @@
               + Workspaces, right under New Chat, only when the page passes `workspaces` (shared workspaces,
               AIINS-1852): it opens the Workspaces list (approved/workspaces.html), and every nav link
               keeps the feature's review state (IK.wsHref) so the row stays from page to page
+              A build that has not got to a row yet names it in navPending: the row keeps its place in
+              the nav, goes nowhere, and says on hover what is still to come
      chats    Pinned / Recent (IK.SidebarChats) — rows, ⋮ menu, Rename / Delete dialogs
      promo    Free only: DevartUI PromoCard "Upgrade to Pro" in SidebarPromo (above the footer rule,
               hidden on the rail), dismissible for the session (the plan switch does not bring it
@@ -36,6 +38,10 @@
      promo        false hides the Free-plan promo card even on Free
      badges       { 'data-sources': 3 } — a count pill at the end of a nav row (not in the rail)
      workspaces   an IK.useWorkspaces(…) store → the Workspaces nav row; absent → no trace of it
+     navPending   { workspaces: 'why it is not here yet' } — a nav row the build being shown has not got
+                  to: it is in the nav, takes no click, and carries that line as its tooltip. The page's
+                  own first, else the app-wide IK.NAV_PENDING (the review kit sets it from the build);
+                  null says this sidebar waits on nothing, whatever the app-wide one holds
      classic      true → chat_page-landing's older copy of the sidebar, reproduced as it renders: the
                   logo is a plain mark (no New Chat link / tooltip), 2px section chevrons, the older
                   account-menu glyphs (AccountMenu iconSet 'classic')
@@ -78,6 +84,18 @@
 
   function NavRow(p) {
     var it = p.item, active = p.active;
+    /* a row the build being shown has not got to yet (navPending): its place in the nav is kept, the row
+       takes no click and never paints active, and the tooltip says what is still to come — it names the row
+       itself, so it stands on the rail too. A span, not a link: nowhere to go, still a Tab stop. */
+    if (p.pending) return h(D.SidebarMenuItem, null,
+      h(D.Tooltip, null,
+        /* the span is the trigger and the Tab stop: SidebarNavItem keeps only the props it knows, so a
+           TooltipTrigger around it would never reach the DOM (IK.Tip can't be used here) */
+        h(D.TooltipTrigger, { asChild: true },
+          /* the ring is the span's: the row inside it never takes focus itself */
+          h('span', { tabIndex: 0, className: IK.cx('block w-full rounded-md', D.focusRing) },
+            h(D.SidebarNavItem, { activatable: false, label: it.label, icon: h(IK.Icon, { name: it.icon, size: 16 }) }))),
+        h(D.TooltipContent, { side: 'right' }, p.pending)));
     /* SidebarMenuItem: the list item the nav rows are; SidebarNavItem asChild puts the row on the
        page link, which carries aria-current (the active paint) and the no-self-reload click. */
     return h(D.SidebarMenuItem, null,
@@ -104,7 +122,10 @@
     var ws = p.workspaces || null;
     /* Workspaces sits right under New Chat (user, 2026-10-19) */
     /* Workspaces last: New Chat · Data Sources · Metrics · Files · Workspaces (user, 2026-10-19) */
-    var nav = ws ? IK.APP_NAV.concat([WS_NAV]) : IK.APP_NAV;
+    /* navPending: the build has not got to the row, but its place is kept (no store behind it). The app-wide
+       IK.NAV_PENDING stands in when the page says nothing; pass null for a sidebar that waits on nothing. */
+    var pending = (p.navPending !== undefined ? p.navPending : IK.NAV_PENDING) || null;
+    var nav = ws || (pending && pending.workspaces) ? IK.APP_NAV.concat([WS_NAV]) : IK.APP_NAV;
 
     var showPromo = plan === 'free' && !promoHidden && p.promo !== false;
 
@@ -137,7 +158,8 @@
                  kit sets it from the build being shown, so the item is named the same on every page of it) */
               var ovr = (p.navLabels && p.navLabels[it.key]) || (IK.NAV_LABELS && IK.NAV_LABELS[it.key]);
               if (ovr) it = Object.assign({}, it, { label: ovr });
-              return h(NavRow, { key: it.key, item: it, ws: !!ws, active: p.nav === it.key, collapsed: collapsed, badge: p.badges ? p.badges[it.key] : null });
+              return h(NavRow, { key: it.key, item: it, ws: !!ws, active: p.nav === it.key, collapsed: collapsed,
+                badge: p.badges ? p.badges[it.key] : null, pending: ws ? null : (pending && pending[it.key]) || null });
             }))),
         collapsed
           ? h(D.SidebarGroup, null,

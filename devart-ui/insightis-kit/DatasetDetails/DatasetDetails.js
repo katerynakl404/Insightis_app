@@ -1,11 +1,12 @@
 /* DatasetDetails — Dataset details: IK.DetailsPanel (the one anatomy of every details panel) filled from a dataset —
    its connection's mark, its id, where it comes from; what went wrong when it did (an Alert on top); Last load,
    Connection (a link that opens Connection details), Table, Rows, Columns, Load data for, Refresh rate, Created
-   (Auto / Manual), Metrics (their names, each a link), Queried as; Refresh Now · Delete. Concept, 2026-12-06 — the
+   (Auto / Manual), Queried as; a Metrics tab beside About (each metric a row opening its Metric details, Add Metric); Refresh Now · Delete. Concept, 2026-12-06 — the
    mockup's DatasetSheet / DatasetAbout on the kit's panel instead of a sheet of its own.
 
      h(IK.DatasetDetails, { dataset, onOpenChange, onConnection(name), onMetric(name), onRefresh(d), onDelete(d),
-       onEdit(d), onOpenData(d), onErrors(d), onAddMetric(d) })
+       onEdit(d), onOpenData(d), onErrors(d), onAddMetric(d),
+       onEditMetric(d, name), onDeleteMetric(d, name) })   the Metrics tab's ⋮; Delete confirms first
      IK.DsRefreshErrors({ dataset, onOpenChange }) · IK.DsDataView({ dataset, page?, onClose, onDetails(d) }) · IK.dsDataHead(d, onBack, onDetails)
        dataset null → closed (it keeps the last one while it slides out)                                          */
 (function () {
@@ -21,13 +22,6 @@
       : d.status === 'stale' ? h(D.Alert, { variant: 'warning', size: 'sm', title: 'The source changed', description: d.note })
       : d.status === 'disconnected' ? h(D.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed', description: 'Its datasets keep their last data and do not update' })
       : null;
-    /* the metrics that read it as the kit's drill-in chips (IK.MxMetricChip — the provider cards' own): they wrap into a
-       compact block however many there are, each opens its Metric details (user, 2026-12-08: «метрики … чіпсами
-       клікабельними?») */
-    /* "N metrics" as the connection's panel and the tables say it: the secondary link (their names in its tooltip) to
-       them in My metrics — not chips (user, 2026-12-09: «ти не доунфіковував відображення метрик і датасету») */
-    var metrics = (d.metrics || []).length ? h(IK.DsDatasetMetrics, { d: d, noAdd: true })
-      : h('span', { className: 'text-ink-secondary' }, 'No metrics');
     return {
       title: 'Dataset details',
       mark: h(IK.ConnectorMark, { connector: d.connector, size: 'md' }), name: d.id,
@@ -47,13 +41,17 @@
         /* the longest values decide the panel's length (user, 2026-12-08: «оптимізуй … дуже довгим»): rows and columns one
            line, Created one word with its why in the hint, Refresh errors only when there are some */
         { label: 'Size', value: d.rows.toLocaleString('en-US') + ' rows · ' + d.cols + ' columns', half: true },
-        { label: 'Created', value: d.mode === 'auto' ? 'Auto' : 'Manual', hint: d.mode === 'auto' ? 'Made by Insightis for the built-in metrics of its source' : 'Added by hand', half: true },
+        { label: 'Created', value: d.mode === 'auto' ? 'Auto' : 'Manual', hint: d.mode === 'auto' ? 'Made by Insightis for built-in metrics' : 'Added by hand', half: true },
         { label: 'Load data for', value: IK.dsHistLabel(d.hist), half: true },
         { label: 'Refresh rate', value: IK.dsRateLabel(d.rate), half: true },
         (d.errors || []).length ? { label: 'Refresh errors', value: link('View refresh errors (' + d.errors.length + ')', function () { if (o.onErrors) o.onErrors(d); }) } : null,
-        { label: 'Metrics', value: metrics, action: o.onAddMetric ? { icon: 'plus', label: 'Add Metric', menu: IK.mxAddItems(function () { o.onAddMetric(d, 'library'); }, function () { o.onAddMetric(d, 'custom'); }, false, d.connector) } : null },
         { label: 'Queried as', value: 'prep.' + d.id }
       ].filter(Boolean),
+      /* the metrics that read it on a tab of their own, not a row among the details (user, 2026-12-14: «треба додати перелік
+         метрик - можливо окремою табою - деталі vs метрики») */
+      tabs: [{ value: 'about', label: 'About' },
+        { value: 'metrics', label: 'Metrics', count: (d.metrics || []).length, countLabel: (d.metrics || []).length + ((d.metrics || []).length === 1 ? ' metric' : ' metrics'),
+          content: h(DatasetMetricsTab, { d: d, o: o }) }],
       acts: {
         main: [act('Open Data', 'dsd-table-open', { onClick: function () { if (o.onOpenData) o.onOpenData(d); } })],
         more: o.onEdit && d.status !== 'loading' && d.status !== 'stale' && d.status !== 'disconnected' ? [act('Edit', 'rename', { onClick: function () { o.onEdit(d); } })] : [],
@@ -63,6 +61,44 @@
       }
     };
   };
+
+  /* the Metrics tab, as the mockup's (About · Metrics; user, 2026-12-14: «от приклад»): each metric that reads the dataset a
+     DevartUI Card row (the metrics list's row — its hover, focus, press) with the metric glyph and its name, opening its
+     Metric details; Add Metric (library or your own) over them; none yet →
+     StatusView with the same Add Metric */
+  function DatasetMetricsTab(p) {
+    var d = p.d, o = p.o, names = d.metrics || [];
+    /* Delete asks first — the Metrics page's own confirmation (user, 2026-12-14: «видалення треба prevention») */
+    var del = IK.useMxDeleteConfirm();
+    /* always Delete — the metric goes from the system, not just from a list (user, 2026-12-15: «чому remove? Це ж видалення
+       повністю метрики з системи»); a built-in one can be added from the Library again */
+    var store = IK.useShared ? IK.useShared('metrics', function () { return (IK.MXR_METRICS || []).map(function (m) { return Object.assign({}, m); }); })[0] : [];
+    function metricOf(n) { return store.filter(function (x) { return x.name === n && x.added; })[0] || { name: n, custom: true }; }
+    var add = o.onAddMetric && d.status !== 'disconnected' ? function (variant) {
+      return h(IK.MxAddMenu, { menu: true, source: d.connector, onLibrary: function () { o.onAddMetric(d, 'library'); }, onCustom: function () { o.onAddMetric(d, 'custom'); } },
+        h(D.Button, { variant: variant, size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }, 'Add Metric'));
+    } : null;
+    if (!names.length) return h(R.Fragment, null, del.dialog, h(D.StatusView, { surface: 'embedded', size: 'md', title: 'No metrics yet',
+      description: 'Add one from the library or make your own', actions: add ? add('secondary') : undefined }));
+    return h('div', { className: 'flex flex-col gap-3' }, del.dialog,
+      /* a secondary button at the list's right, not a tertiary link-button above it (user, 2026-12-15: «третинна кнопка … виглядає
+         … дивно … кнопку з заливкою, або збоку») */
+      add ? h('div', { className: 'flex justify-end' }, add('secondary')) : null,
+      h('div', { className: 'flex flex-col gap-2' }, names.map(function (n) {
+        var open = function () { if (o.onMetric) o.onMetric(n); };
+        return h(D.Card, { key: n, variant: 'row', fullWidth: true, tabIndex: 0, onClick: open,
+            onKeyDown: function (e) { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } } },
+          h('span', { className: 'flex min-w-0 flex-1 items-center gap-2' },
+            h(IK.Icon, { name: 'onb-chart-pie', size: 16, className: 'flex-none text-ink-secondary' }),
+            h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, n)),
+          /* ⋮ Edit · Delete — the metric is changed or deleted from its dataset too (user, 2026-12-14: «додай 3 крапки, її можна
+             буде едітати з датасету. Або видалити»); the metrics list's ⋮ (RowMenuButton) */
+          o.onEditMetric || o.onDeleteMetric ? h('span', { className: 'flex flex-none', onClick: function (e) { e.stopPropagation(); }, onKeyDown: function (e) { e.stopPropagation(); } },
+            h(D.RowMenuButton, { className: '-my-0.5' },
+              o.onEditMetric ? h(D.DropdownMenuItem, { onSelect: function () { o.onEditMetric(d, n); } }, h(IK.Icon, { name: 'rename' }), 'Edit') : null,
+              o.onDeleteMetric ? h(D.DropdownMenuItem, { variant: 'danger', onSelect: function () { var mm = metricOf(n); del.ask(mm, function () { o.onDeleteMetric(d, n); }, { remove: false }); } }, h(IK.Icon, { name: 'delete' }), 'Delete') : null)) : null);
+      })));
+  }
 
   IK.defineIcons({ 'dsd-table-open': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/>' });
 

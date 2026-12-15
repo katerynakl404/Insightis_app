@@ -15,6 +15,9 @@
                  marker (~50 identical cards would be ~50 identical padlocks)
      connectLabel  default 'Connect'
 
+   IK.MxProviderCardSkeleton — the same card while the sources load (the product draws five of
+     them and keeps "Explore more" back until the real cards are in)
+
    IK.MxBrowseCard — DevartUI Card `ghost` (dashed, centred), the whole tile is the button
      label, sub, onClick           'Explore more Business Intelligence data sources'
 
@@ -67,6 +70,28 @@
            padlock (leftSlot) to the edge; the original keeps glyph and label centred together */
         h(IK.Locked, { feature: 'connections', surface: 'modal' },
           h(D.Button, { variant: 'secondary', size: 'sm', className: 'w-full', type: 'button', onClick: p.onConnect }, p.connectLabel || 'Connect'))));
+  };
+
+  /* The card while the sources load (product: DataSourceDiscoveryCardSkeleton — its grid draws
+     five of them and holds back the "Explore more" tile until the real cards are in). The ghosts
+     stand on this card's own parts: the 48px mark, the name over its status dot, three metric
+     chips and the Connect button. */
+  IK.MxProviderCardSkeleton = function MxProviderCardSkeleton(p) {
+    return h(D.Card, { variant: 'elevated', rounded: 'xl', className: p && p.className, 'aria-hidden': 'true' },
+      h('div', { className: 'flex items-center gap-2' },
+        h(D.Skeleton, { rounded: 'md', className: 'size-12 flex-none' }),
+        h('div', { className: 'flex min-w-0 flex-1 flex-col items-start' },
+          h(D.Skeleton, { className: 'mb-0.5 h-4 w-32' }),
+          h('div', { className: 'inline-flex items-center gap-1' },
+            h(D.Skeleton, { rounded: 'full', className: 'size-1.5 flex-none' }),
+            h(D.Skeleton, { className: 'h-3 w-20' })))),
+      h('div', { className: 'flex flex-1 flex-wrap content-start items-center gap-1' },
+        /* the metric chip's own 22px (.ik-mx-chip: 2px padding on a 16px line) */
+        ['5rem', '4rem', '6rem'].map(function (w, i) {
+          return h(D.Skeleton, { key: i, rounded: 'md', className: 'block flex-none', style: { width: w, height: '1.375rem' } });
+        })),
+      h('div', { className: 'flex items-center justify-end gap-2' },
+        h(D.Skeleton, { rounded: 'md', className: 'h-8 w-full' })));
   };
 
   IK.MxBrowseCard = function MxBrowseCard(p) {

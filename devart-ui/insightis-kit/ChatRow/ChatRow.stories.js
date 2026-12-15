@@ -53,4 +53,10 @@
   } });
   IK.story('ChatRow', { title: 'No time, no menu', wide: true,
     render: function () { return h(IK.ChatRow, { title: 'A bare row', menu: false }); } });
+  IK.story('ChatRow', { title: 'Loading — the row as a ghost: name, time, ⋮', wide: true,
+    description: 'IK.ChatRowSkeleton — the real Card row, so it measures 44px like the row it stands for. The chats list draws ten of them while the conversations load.',
+    render: function () {
+      return h(IK.ChatRowList, { 'aria-label': 'Conversations' },
+        h(IK.ChatRowSkeleton), h(IK.ChatRowSkeleton), h(IK.ChatRowSkeleton));
+    } });
 })();

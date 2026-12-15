@@ -48,6 +48,10 @@
     /* the app-wide nav names of the build being shown — the bar renders before the shell, so the sidebar reads them
        this pass: the redesign titles Data Sources "Datasets" (user, 2026-12-09), the approved app does not */
     IK.NAV_LABELS = RK.redesign() ? { 'data-sources': 'Datasets' } : null;
+    /* the redesign has no workspaces behind it, but the place is kept in the nav — the row goes nowhere and
+       says so on hover (user, 2026-12-10: "лиши табу workspace просто повісь на неї тултіп, що має пізніше
+       бути опрацьований") */
+    IK.NAV_PENDING = RK.redesign() ? { workspaces: 'Workspaces are not redesigned yet — to be worked out later' } : null;
     var th = IK.useTheme(), theme = th[0], setTheme = th[1];
     var st = STATUS[p.status] || null;
     var pl = IK.usePlan(), plan = pl[0], setPlan = pl[1];

@@ -2,7 +2,8 @@
    window (user_profile-modal + the balance-versions concept). Each renders the CONTENT of one
    section — one or more IK.AcctSection blocks — for IK.AcctModal's body. Copy verbatim from the
    original; Title Case on buttons ("Change Password" included — a user decision,
-   page-changes/user_profile-modal.md), Sentence case on labels.
+   page-changes/user_profile-modal.md), Sentence case on labels. The product writes "Change password";
+   the Title Case here is deliberate and was reaffirmed against it (user, 2026-12-14) — leave it.
 
    IK.AcctMyAccount      { email, onChangePassword, onDelete }   onDelete — optional (shared workspaces: the
                          warning dialog); without it Delete Account does nothing, as the original
@@ -13,11 +14,18 @@
    IK.AcctChangePassword { onCancel }  two DevartUI PasswordInputs + Cancel / Change Password
    IK.AcctFeedback       {}            Your feedback (TextArea, 5 rows) + Attach File / Send Feedback
    IK.AcctBilling        { plan: { name, price }, next: { amount, date }, rows: [[date, desc, amount]],
-                           onChangePlan }
+                           onChangePlan, loading }
                          Current plan + Change Plan · Payment method + Update · Billing history
-                         (next charge + the invoice table, a Download link per row)
-   IK.AcctTable          { columns: [{ label, align }], rows: [[cell…]] } — DevartUI Table, compact
-                         density, used by Billing history and Balance → Credit usage
+                         (next charge + the invoice table, a Download link per row). loading: the
+                         three headings and both buttons stay, the values and the next charge become
+                         ghosts and the table draws its ghost rows — the section keeps its height.
+   IK.AcctTable          { columns: [{ label, align, ghost }], rows: [[cell…]], loading, rowCount }
+                         DevartUI Table, compact density, used by Billing history and Balance →
+                         Credit usage. loading: the headings stay and the cells become D.Skeleton,
+                         one ghost row per row it will show (rowCount, default the rows given, else
+                         7) — the product's DataTable draws its skeleton rows the same way, so the
+                         table does not change height when the data lands. ghost: that column's
+                         ghost width (default 60% of the cell, right-aligned columns from the right).
 */
 (function () {
   'use strict';
@@ -92,41 +100,60 @@
 
   IK.AcctTable = function AcctTable(p) {
     function align(c) { return c && c.align === 'right' ? 'text-right' : undefined; }
+    var n = p.loading ? (p.rowCount || (p.rows && p.rows.length) || 7) : 0;
+    var ghosts = [];
+    for (var i = 0; i < n; i++) ghosts.push(i);
     return h(D.Table, { density: 'compact' },
       h(D.TableHeader, null,
         h(D.TableRow, null, p.columns.map(function (c, i) {
           return h(D.TableHead, { key: i, className: align(c) }, c.label);
         }))),
-      h(D.TableBody, null, p.rows.map(function (r, i) {
-        return h(D.TableRow, { key: i }, r.map(function (cell, k) {
-          return h(D.TableCell, { key: k, className: align(p.columns[k]) }, cell);
-        }));
-      })));
+      h(D.TableBody, { 'aria-busy': p.loading ? 'true' : undefined }, p.loading
+        ? ghosts.map(function (i) {
+            return h(D.TableRow, { key: i, 'aria-hidden': 'true' }, p.columns.map(function (c, k) {
+              return h(D.TableCell, { key: k, className: align(c) },
+                h(D.Skeleton, { className: 'h-4', style: { width: (c && c.ghost) || '60%', marginInlineStart: c && c.align === 'right' ? 'auto' : undefined } }));
+            }));
+          })
+        : p.rows.map(function (r, i) {
+            return h(D.TableRow, { key: i }, r.map(function (cell, k) {
+              return h(D.TableCell, { key: k, className: align(p.columns[k]) }, cell);
+            }));
+          })));
   };
 
   function strong(t) { return h('strong', { className: 'font-semibold text-ink-primary' }, t); }
+
+  /* a value's place while it loads — the ghost sits on the value line, so the row keeps its height */
+  function vGhost(w) { return h(D.Skeleton, { className: 'mt-1 h-5', style: { width: w } }); }
 
   IK.AcctBilling = function AcctBilling(p) {
     var plan = p.plan || { name: 'Starter', price: '$7.99 / user / month' };
     var next = p.next || { amount: '$7.99', date: 'Sep 30, 2026' };
     var rows = p.rows || [];
+    var load = !!p.loading;
     return h(IK.Fragment, null,
       h(IK.AcctSection, null,
         h(IK.AcctFieldRow, {
-          title: 'Current plan', value: h(IK.Fragment, null, strong(plan.name), ' · ' + plan.price),
+          title: 'Current plan',
+          value: load ? vGhost('11rem') : h(IK.Fragment, null, strong(plan.name), ' · ' + plan.price),
           action: h(D.Button, { variant: 'secondary', size: 'sm', onClick: p.onChangePlan }, 'Change Plan')
         })),
       h(IK.AcctSection, null,
         h(IK.AcctFieldRow, {
-          title: 'Payment method', value: 'Visa ending in 4242 · expires 08 / 27',
+          title: 'Payment method',
+          value: load ? vGhost('13rem') : 'Visa ending in 4242 · expires 08 / 27',
           action: h(D.Button, { variant: 'secondary', size: 'sm' }, 'Update')
         })),
       h(IK.AcctSection, { divider: false, pb: 'none' },
         h('div', { className: 'flex flex-wrap items-center justify-between gap-2.5' },
           h(D.Typography, { element: 'div', textStyle: 'title14', textColor: 'primary' }, 'Billing history'),
-          h(D.Typography, { element: 'div', textStyle: 'body14', textColor: 'body' }, 'Next charge ', strong(next.amount), ' · ' + next.date)),
+          load
+            ? h(D.Skeleton, { className: 'h-5 w-40' })
+            : h(D.Typography, { element: 'div', textStyle: 'body14', textColor: 'body' }, 'Next charge ', strong(next.amount), ' · ' + next.date)),
         h(IK.AcctTable, {
-          columns: [{ label: 'Date' }, { label: 'Description' }, { label: 'Amount' }, { label: 'Invoice', align: 'right' }],
+          loading: load, rowCount: rows.length || 5,
+          columns: [{ label: 'Date', ghost: '5.5rem' }, { label: 'Description', ghost: '9rem' }, { label: 'Amount', ghost: '3rem' }, { label: 'Invoice', align: 'right', ghost: '4.5rem' }],
           rows: rows.map(function (r) {
             return r.concat([h(D.LinkButton, { asChild: true }, h('button', { type: 'button' }, 'Download'))]);
           })

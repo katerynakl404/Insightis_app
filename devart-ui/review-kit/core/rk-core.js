@@ -41,13 +41,14 @@
      контрол зараз redesigned і approved"):
        approved   the page as it is on GitHub, the one the developers have — workspaces on, no datasets, the
                   approved Metrics
-       redesign   the Datasets + new Metrics work in progress (default). It has NO workspaces at all: no Workspaces
-                  item in the sidebar, nothing shared, nowhere to share (user, 2026-12-10: "весь функціонал, який
-                  стосується воркспейсів … на редизайненій версії не було") — workspaces on the redesign are a task
-                  of their own.
+       redesign   the Datasets + new Metrics work in progress (default). It has NO workspaces behind it: nothing
+                  shared, nowhere to share (user, 2026-12-10: "весь функціонал, який стосується воркспейсів … на
+                  редизайненій версії не було") — workspaces on the redesign are a task of their own. The sidebar
+                  keeps their place: the Workspaces row is there, takes no click, and its tooltip says it is still
+                  to be worked out (user, 2026-12-10) — IK.NAV_PENDING, set by the ReviewBar.
      A page that calls RK.versionPage() (at the top of its script, before render) carries the switch and opens on the
-     redesign. Every other page follows the choice made on one of those — so the redesign's app has no Workspaces item
-     anywhere — and, with no choice made in this tab yet, is the approved page, workspaces and all. The workspace pages
+     redesign. Every other page follows the choice made on one of those — so the redesign's app has the same waiting
+     Workspaces row everywhere — and, with no choice made in this tab yet, is the approved page, workspaces and all. The workspace pages
      themselves call RK.approvedPage(): they are the approved feature, whatever is chosen elsewhere. The choice carries
      from page to page (sessionStorage, ?version=).
        RK.versionPage()      declares the page; RK.version() → 'approved' | 'redesign' anywhere, RK.redesign() → bool

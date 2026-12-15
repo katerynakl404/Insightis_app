@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insightis · Loads tray</title>
+<link rel="stylesheet" href="../../../ds-bundle/styles.css">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d7edddcd9">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d7edddcd9">
+<script src="../../../ds-bundle/_vendor/react.js"></script>
+<script src="../../../ds-bundle/_ds_bundle.js"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d7edddcd9"></script>
+<script src="../../review-kit/review-kit.js?v=6d7edddcd9"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* Loads tray — every state of the corner tray (IK.DsLoadTray) when a dataset or a metric loads (Metrics + Datasets
+   redesign, concept; user, 2026-12-14: «коли в нас метрика завантажується, або коли датасет завантажується … По дефолту
+   воно слопнуте, але можна розкрити … лоадінг з змінними словами. Ти маєш показати мені на окремій сторінці стейти»).
+   The board: each state a tray of its own, in the flow, opened or collapsed as it starts. Run a Load docks one in the
+   corner — collapsed, its words changing; each row leaves as it is done and the tray with the last one, as in the product,
+   where it is one tray for the app (IK.LoadsTray in IK.AppShell): files, datasets and metrics, kept from page to page. Review switch Progress: the moving bar under the words, or
+   the words alone. */
+(function () {
+  var IK = window.InsightisKit, RK = window.ReviewKit, D = window.DevartUI, R = window.React, h = IK.h;
+
+  var DEALS = { id: 'deals', title: 'deals', kind: 'dataset', state: 'loading' };
+  var PIPE = { id: 'pipe', title: 'Pipeline value', kind: 'metric', state: 'loading' };
+  var AVG = { id: 'avg', title: 'Average deal size', kind: 'metric', state: 'loading' };
+  function done(x) { return Object.assign({}, x, { state: 'done' }); }
+  var STATES = [
+    /* one box for everything that loads — files, datasets, metrics (user, 2026-12-14: «В одному боксі і файли, і метрики, і датасети, щоб подивитися, як універсально воно буде виглядати») */
+    { t: 'Open · files, datasets and metrics in one box', d: 'Every row the same: its bar, and what it is doing where a percentage would stand', open: true,
+      items: [{ id: 'f1', title: 'q4-pipeline.csv', kind: 'file', pct: 64, state: 'loading' }, DEALS, PIPE, { id: 'f2', title: 'churn.xlsx', kind: 'file', state: 'done' }, Object.assign({}, AVG, { state: 'done' })] },
+    { t: 'Collapsed · one load', d: 'How it starts: the header alone, its spinner and the count', open: false, items: [DEALS] },
+    { t: 'Collapsed · a dataset and its metrics', d: 'One count for all of them', open: false, items: [DEALS, PIPE, AVG] },
+    { t: 'Open · a dataset loads', d: 'What it is doing now, the words going round where a percentage would stand', open: true, items: [DEALS] },
+    { t: 'Open · a metric loads', d: 'A metric waits for its dataset, then counts', open: true, items: [PIPE] },
+    { t: 'Open · the dataset done, its metrics counting', d: 'A row that is done keeps its tick', open: true, items: [done(DEALS), PIPE, AVG] },
+    { t: 'Open · a load failed', d: 'The reason and Retry; it stays until retried or dismissed', open: true,
+      items: [done(DEALS), { id: 'cr', title: 'campaigns_report', kind: 'dataset', state: 'failed', error: 'Google rejected the request: the authorization has expired' }, Object.assign({}, PIPE, { state: 'failed', error: 'Its dataset did not load' })] },
+    { t: 'Done', d: 'Every row ticked — held here; in the product each leaves as it is done, the tray with the last one', open: true, items: [done(DEALS), done(PIPE), done(AVG)] }
+  ];
+
+  /* every control on the tile works: the chevron folds it, × dismisses it (Show Again brings it back), Retry loads that row
+     again — done after a few seconds (user, 2026-12-14: «кнопки неклікабельні») */
+  function Tile(p) {
+    var s = R.useState(p.s.open), it = R.useState(p.s.items), items = it[0], setItems = it[1], gone = R.useState(false);
+    function retry(u) {
+      function set(st) { setItems(function (l) { return l.map(function (x) { return x.id === u.id ? Object.assign({}, x, { state: st, error: st === 'failed' ? x.error : undefined }) : x; }); }); }
+      set('loading'); setTimeout(function () { set('done'); }, 6000);
+    }
+    return h('section', { className: 'flex flex-col gap-3' },
+      h('div', { className: 'flex flex-col gap-0.5' },
+        h(D.Typography, { element: 'h2', textStyle: 'title14', textColor: 'primary', className: 'm-0' }, p.s.t),
+        h(D.Typography, { element: 'p', textStyle: 'body12', textColor: 'secondary', className: 'm-0' }, p.s.d)),
+      /* keyed by the switch: the words start over when it flips */
+      h('div', { className: 'w-full max-w-[26rem]' },
+        gone[0] ? h(D.LinkButton, { asChild: true }, h('button', { type: 'button', onClick: function () { setItems(p.s.items); s[1](p.s.open); gone[1](false); } }, 'Show Again'))
+          : h(IK.DsLoadTray, { key: p.progress, docked: false, items: items, progress: p.progress, open: s[0], onOpenChange: s[1], onRetry: retry, onDismiss: function () { gone[1](true); }, label: 'Loads' })));
+  }
+
+  /* Run a Load: a dataset, then its two metrics; the dataset done after 9s, the metrics after 13s and 15s */
+  function useRun() {
+    var s = R.useState(null), items = s[0], set = s[1], timers = R.useRef([]);
+    function clear() { timers.current.forEach(clearTimeout); timers.current = []; }
+    function at(ms, fn) { timers.current.push(setTimeout(fn, ms)); }
+    function mark(id, st) { set(function (l) { return l && l.map(function (x) { return x.id === id ? Object.assign({}, x, { state: st }) : x; }); }); }
+    R.useEffect(function () { return clear; }, []);
+    return { items: items, stop: function () { clear(); set(null); }, start: function () {
+      clear(); set([DEALS]);
+      at(1500, function () { set(function (l) { return (l || []).concat([PIPE, AVG]); }); });
+      at(9000, function () { mark('deals', 'done'); });
+      at(13000, function () { mark('pipe', 'done'); });
+      at(15000, function () { mark('avg', 'done'); });
+    } };
+  }
+
+  function App() {
+    var prQ = RK.useQueryState('progress', 'bar');
+    var chats = IK.useChats();
+    var run = useRun(), op = R.useState(false);
+    return h(IK.Fragment, null,
+      h(RK.ReviewBar, { title: 'Loads tray', status: 'concept', size: 'sm', plan: false, controls: [
+        { label: 'Progress', showLabel: true, value: prQ[0], onChange: prQ[1], options: [{ value: 'bar', label: 'Bar and words' }, { value: 'words', label: 'Words only' }] }] }),
+      h(IK.AppShell, { chats: chats },
+        h(IK.ListPage, { title: 'Loads tray', actions: h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', onClick: function () { op[1](false); run.start(); } }, 'Run a Load') },
+          h('div', { className: 'grid gap-x-8 gap-y-10 pb-10 md:grid-cols-2 xl:grid-cols-3' },
+            STATES.map(function (s) { return h(Tile, { key: s.t, s: s, progress: prQ[0] }); })))),
+      run.items ? h(IK.DsLoadTray, { key: prQ[0], autoDismiss: true, items: run.items, progress: prQ[0], open: op[0], onOpenChange: op[1], onDismiss: run.stop, onRetry: function () {}, label: 'Loads' }) : null);
+  }
+  IK.mount(App);
+})();
+</script>
+</body>
+</html>

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Chats library</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7462df6321">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7462df6321">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d7edddcd9">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d7edddcd9">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=7462df6321"></script>
-<script src="../../review-kit/review-kit.js?v=7462df6321"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d7edddcd9"></script>
+<script src="../../review-kit/review-kit.js?v=6d7edddcd9"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -19,7 +19,8 @@
    Locked rules: page-changes/chats-landing.md (apply here unchanged).
    Title (IK.ListPage, wrap: the title keeps its 4px bottom margin on desktop) · search, meta row, chat rows and both empty states
    (IK.ChatLibrary → IK.ChatRow). Review bar, as in the original topbar: "Chats library",
-   In redesign, Light / Dark — no other switches.
+   In redesign, Light / Dark — plus "Page state" (Loaded · Skeleton), the loading library the
+   product ships (IK.ChatLibrarySkeleton).
    The original scrolls as a document and its main column clips overflow, so its phone title row
    never sticks; on DevartUI's ListPageLayout the column scrolls and the title row sticks below
    1024px, as the pattern was designed (2026-10-19). The sidebar is the older copy (plain logo, older account glyphs,
@@ -34,14 +35,18 @@
     var plan = IK.usePlan()[0];
     /* shared workspaces (approved/workspace.rules.md, rule 4): the sidebar's Workspaces row, on unless ?ws=0 */
     var wsq = RK.useWsQuery(), ws = IK.useWorkspaces(RK.wsStore(wsq)), wsOn = wsq.on;
+    /* the loading library, as the product shows it (IK.ChatLibrarySkeleton) */
+    var load = RK.useQueryState('load', 'loaded');
     return h(IK.Fragment, null,
-      h(RK.ReviewBar, { title: 'Chats library', status: 'wip', size: 'sm' }),
+      h(RK.ReviewBar, { title: 'Chats library', status: 'wip', size: 'sm', controls: [
+        { label: 'Page state', value: load[0], onChange: load[1],
+          options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }] }] }),
       h(IK.AppShell, {
         scroll: false, burger: false, classic: true,
         plan: 'free', promo: plan === 'free', credits: CREDITS, dailySuffix: false, workspaces: wsOn ? ws : null
       },
         h(IK.ListPage, { title: 'Chats Library', wrap: true },
-          h(IK.ChatLibrary, {
+          load[0] === 'skeleton' ? h(IK.ChatLibrarySkeleton) : h(IK.ChatLibrary, {
             initial: IK.CHATLIB_DEMO,
             onOpen: function () { location.href = IK.pageHref('approved/chat_page-landing.html'); }
           }))));

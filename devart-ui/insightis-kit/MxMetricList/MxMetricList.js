@@ -84,6 +84,8 @@
       h(IK.ConnectorMark, { connector: r.connector || r.name, size: 'xs' }),
       h(D.Typography, { element: 'h3', textStyle: 'title16', textColor: 'primary', className: 'm-0 min-w-0 truncate' }, r.name),
       p.count ? h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'flex-none' }, plural(p.count, 'metric', 'metrics')) : null,
+      /* no live connection: Connect, as in the table's band */
+      r.notConnected ? h(IK.MxConnectSource, { row: r, onConnect: p.onConnect }) : null,
       r.readOnly ? null : h(AddMetric, { phone: p.phone, onAdd: p.onAdd, row: r }));
   }
 
@@ -191,7 +193,7 @@
       sections.filter(function (s) { return s.group ? !hidden[IK.mxRowKey(s.group)] : s.rows.length; }).map(function (s) {
         var col = s.group && collapsed[s.group.prov];
         return h('section', { key: s.key, className: 'ik-mxl-section', 'aria-label': s.group ? s.group.name : 'Metrics', 'data-tour': s.group ? 'mx-group-' + s.group.prov : undefined },
-          s.group ? h(GroupHead, { row: s.group, count: s.count, collapsed: col, onToggle: p.onToggleGroup || function () {}, phone: phone, onAdd: p.onAdd }) : null,
+          s.group ? h(GroupHead, { row: s.group, count: s.count, collapsed: col, onToggle: p.onToggleGroup || function () {}, phone: phone, onAdd: p.onAdd, onConnect: p.onConnect }) : null,
           col ? null : h('div', { className: 'ik-mxl-rows' }, rowsOf(s.rows, q)));
       }));
   };

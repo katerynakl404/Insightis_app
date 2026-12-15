@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Check metric</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=f9dd7686d3">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=f9dd7686d3">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d7edddcd9">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d7edddcd9">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=f9dd7686d3"></script>
-<script src="../../review-kit/review-kit.js?v=f9dd7686d3"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d7edddcd9"></script>
+<script src="../../review-kit/review-kit.js?v=6d7edddcd9"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -56,7 +56,7 @@
       h(IK.AppShell, { chats: chats, scroll: false },
         /* the kit's page frame — its column, gutters and title row with Back, as every page (user, 2026-12-10: «леяут зламаний»
            about a hand-built header with no gutters) */
-        h(IK.ListPage, { title: m.name, after: h(IK.MxVerifyBadge, { verified: null }), onBack: back, backLabel: st.back && !st.saved ? 'Back to Edit' : 'Back to Metrics', fixedHead: true /* pinned, as Create metric's head the person came from (user, 2026-12-10: «занадто сильний стрибок між двома сторінками») */ },
+        h(IK.ListPage, { title: m.name, after: h(IK.MxVerifyBadge, { verified: null, name: m.name, onVerify: function () { done('verify'); } }),   /* clickable as everywhere: the page's own Verify (user, 2026-12-15) */ onBack: back, backLabel: st.back && !st.saved ? 'Back to Edit' : 'Back to Metrics', fixedHead: true /* pinned, as Create metric's head the person came from (user, 2026-12-10: «занадто сильний стрибок між двома сторінками») */ },
           h(IK.MxVerifyCheck, { layout: 'page', metric: m, ctx: st.ctx, sqlAs: sqlQ[0], onChat: function () { done('chat'); }, onEdit: st.back && !st.saved ? back /* from the editor: back into it, the draft kept */ : function () { answer('insightis.mxedit', m.id || m.alias); }   /* Edit opens the metric's editor (user, 2026-12-10: «кнопка едіт веде на едіт») */,
             status: st.existing ? h(IK.MxVerifyStatus, { existing: st.existing, changed: true }) : null,
             decide: h('div', { className: 'ik-mxv-decide' },

@@ -46,7 +46,15 @@
    IK.ChatTurnState { kind, children }            what a turn shows when it is not prose:
                                                   'tool' (spinner + "Running Python…"), 'stopped'
                                                   (italic "Stopped"), 'error' (circled ! in red)
-   IK.ChatStreamCaret                             the reply being written: a blinking 1px caret */
+   IK.ChatStreamCaret                             the reply being written: a blinking 1px caret
+
+   IK.ChatThreadSkeleton { className }            the thread while the conversation loads (product:
+                                                  chat/components/Messages/ChatMessageSkeleton.tsx —
+                                                  user bubble, answer card, twice over). The real
+                                                  bubble and answer card carry the ghosts, so the
+                                                  geometry is the loaded thread's; each message
+                                                  keeps its footer box, so nothing shifts when the
+                                                  messages arrive. */
 (function () {
   'use strict';
   var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
@@ -96,6 +104,39 @@
 
   IK.ChatTurn = function ChatTurn(p) {
     return h('div', { className: 'ik-turn' }, h('div', { className: 'ik-turn-inner' }, p.children));
+  };
+
+  /* ── The loading thread ───────────────────────────────────────────────────────────────── */
+  /* The product's ChatMessageSkeleton: a two-line user bubble and an eight-line answer, twice.
+     Its line heights and widths, verbatim; the bubble, the answer card and the footer box are
+     the real ones, so the loading thread measures like the loaded one. */
+  var SKEL_USER = [['.75rem', '12rem'], ['.75rem', '9rem']];
+  var SKEL_AI = [['1rem', '100%'], ['.75rem', '92%'], ['.75rem', '80%'], ['1rem', '100%'],
+                 ['.75rem', '67%'], ['.75rem', '50%'], ['1rem', '75%'], ['.75rem', '33%']];
+  function skelLines(lines) {
+    return lines.map(function (l, i) {
+      return h(D.Skeleton, { key: i, className: 'block', style: { height: l[0], width: l[1] } });
+    });
+  }
+  function skelFoot(w) {
+    /* the footer keeps its reserved height (hidden until hover, as on a real message) */
+    return h('div', { className: 'ik-msg-foot' }, h(D.Skeleton, { className: 'block', style: { height: '1rem', width: w } }));
+  }
+  function SkelTurn(p) {
+    return h(IK.ChatTurn, null,
+      h('div', { className: 'ik-msg is-user' },
+        h('div', { className: 'ik-bubble flex flex-col gap-2' }, skelLines(SKEL_USER)),
+        skelFoot('4rem')),
+      h('div', { className: 'ik-msg is-ai' },
+        h('div', { className: 'ik-answer-wrap' },
+          h('div', { className: 'ik-answer' },
+            h('div', { className: 'flex flex-col gap-2' }, skelLines(SKEL_AI))),
+          skelFoot('4rem'))));
+  }
+
+  IK.ChatThreadSkeleton = function ChatThreadSkeleton(p) {
+    return h(IK.ChatThread, { className: p && p.className },
+      h(SkelTurn, { key: 'a' }), h(SkelTurn, { key: 'b' }));
   };
 
   IK.ChatCopyButton = function ChatCopyButton(p) {

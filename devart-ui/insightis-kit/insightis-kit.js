@@ -63,6 +63,7 @@
     "DsLastCheck/DsLastCheck.js",
     "DsLoadTray/DsLoadTray.js",
     "DsStorageMark/DsStorageMark.js",
+    "ErrorPage/ErrorPage.js",
     "FavoriteToggle/FavoriteToggle.js",
     "FileDetails/FileDetails.js",
     "FullScreenLayer/FullScreenLayer.js",
@@ -160,6 +161,7 @@
     "DsLastCheck/DsLastCheck.stories.js",
     "DsLoadTray/DsLoadTray.stories.js",
     "DsStorageMark/DsStorageMark.stories.js",
+    "ErrorPage/ErrorPage.stories.js",
     "FavoriteToggle/FavoriteToggle.stories.js",
     "FileDetails/FileDetails.stories.js",
     "FullScreenLayer/FullScreenLayer.stories.js",
@@ -204,5 +206,5 @@
     "WsOverview/WsOverview.stories.js"
   ];
   if (me.hasAttribute('data-stories')) files = files.concat(stories);
-  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=f9dd7686d3"><\/script>');
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=6d7edddcd9"><\/script>');
 })();

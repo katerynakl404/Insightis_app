@@ -24,7 +24,7 @@
   IK.story('Composer', { title: 'Landing — typed (Send enabled)', wide: true,
     description: 'value / onValueChange on the rich prompt: a value set from outside (a suggestion) replaces the text.',
     render: function () {
-      function Typed() { var s = R.useState('Show revenue trends'); return h(IK.Composer, { plan: 'paid', prompt: 'rich', rows: 2, value: s[0], onValueChange: s[1] }); }
+      function Typed() { var s = R.useState('Show key trends'); return h(IK.Composer, { plan: 'paid', prompt: 'rich', rows: 2, value: s[0], onValueChange: s[1] }); }
       return h(Stage, null, h(Typed));
     } });
   IK.story('Composer', { title: 'File attached — chip above the prompt, Attach disabled', wide: true,
@@ -88,5 +88,13 @@
       return h('div', { className: 'flex flex-col gap-4' },
         h(IK.Composer, { connections: [{ logo: 'HubSpot', name: 'HubSpot', on: true }], files: [] }),
         h(IK.Composer, { connections: [], files: ['sales_pipeline_q3_2026.xlsx'] }));
+    } });
+  IK.story('Composer', { title: 'Attachment — the chip while the file is being resolved', wide: true,
+    description: 'IK.ComposerFileChipSkeleton (DevartUI’s own FileSkeleton in the chip’s box). A file taken from Recent files arrives as an id, so the product shows this until its name and size are in — pick one from Recent files in the live composer below to see it.',
+    render: function () {
+      return h('div', { className: 'flex flex-col gap-4' },
+        h(IK.ComposerFileChipSkeleton),
+        h(IK.Composer, { attachment: 'quarterly-report.csv', attachmentPending: true, onAttachmentChange: function () {} }),
+        h(IK.Composer));
     } });
 })();

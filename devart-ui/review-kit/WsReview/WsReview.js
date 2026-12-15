@@ -43,8 +43,9 @@
     var q = new URLSearchParams(location.search);
     return {
       /* on wherever the approved app is shown (user, 2026-10-19: the Off/On switch was noise); ?ws=0 still turns it off.
-         The redesign has none of it — no Workspaces item, nothing shared, nowhere to share (user, 2026-12-10): a page
-         that declares the two builds (RK.versionPage) has the workspaces only on Approved. */
+         The redesign has none of it — nothing shared, nowhere to share (user, 2026-12-10): a page that declares the
+         two builds (RK.versionPage) has the workspaces only on Approved. Its sidebar still keeps the Workspaces
+         row, going nowhere, with a tooltip saying it is still to be worked out (IK.NAV_PENDING). */
       on: q.get('ws') !== '0' && !RK.redesign(),
       others: q.get('wothers') === 'blocked' ? 'blocked' : 'active',
       names: q.get('names') || 'typical',

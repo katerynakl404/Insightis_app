@@ -13,6 +13,14 @@ The project instructions as they stood before the archive, verbatim: [`legacy-ht
 
 Links stay relative so a clone never breaks. Old published addresses (`…/pages/…`, `…/insightis-preview-kit.html`, `…/changes/…` …) are redirected into `legacy-html/` by the root `404.html` on GitHub Pages.
 
+## After every change
+
+**Every change ends with a change summary** (user, 2026-12-15) — even outside the design-task skill. A table in chat:
+what changed · where it shows · a clickable link to open it in that state (`localhost:8765/devart-ui/…`, URL params for tab, theme, data state), then
+a block **«Not planned, but touched»**: every other place that uses the changed component, class, token or helper (grep
+pages, kit, stories), each with a link — say «no other places» when empty. Last: what was checked in the browser and
+what was not, the unchecked first. Full form: step 4 of `design-task` (`02-workflow.md`).
+
 ## Design decisions (locked — they bind devart-ui too)
 
 **Spacing follows the 4px design-system step** — never override the global `.cl-page` gap in a page `<style>` block. Use `margin-top` on individual section wrappers at valid 4px-step rem values (`.5rem`, `.75rem`, `1rem`, `1.25rem`, `1.5rem`, `2rem`, …).

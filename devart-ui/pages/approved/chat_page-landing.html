@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Chat page</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7462df6321">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7462df6321">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d7edddcd9">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d7edddcd9">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=7462df6321"></script>
-<script src="../../review-kit/review-kit.js?v=7462df6321"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d7edddcd9"></script>
+<script src="../../review-kit/review-kit.js?v=6d7edddcd9"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -18,7 +18,10 @@
 /* Chat page — one open conversation: the live "first 5 Jira issues with AIINS" chat, the header
    menu that mirrors its sidebar row, and the composer with @-metric mentions (one token, @mrr,
    ships in the prompt). Review switches, as the original topbar: Plan Paid / Free · Popover
-   state Loading / Empty / Filled / Scrolling · Light / Dark.
+   state Loading / Empty / Filled / Scrolling · Light / Dark; plus "Page state" (Loaded ·
+   Skeleton) — the loading thread the product ships (IK.ChatThreadSkeleton). The composer's own
+   loading chip is not on that switch: a file taken from Recent files arrives as an id, so the
+   chip is a ghost for a moment on its own (IK.ComposerFileChipSkeleton), as in the product.
    ?chat=<name> — every sidebar row opens this page with its own name: the header says which chat
    is open and that row is the current one. Free: a chat that used connections (any name that is
    not a file) carries the U6 notice under its answer; the composer's paid parts lock. */
@@ -61,6 +64,8 @@
 
   function App() {
     var pop = RK.useQueryState('pop', 'filled');
+    /* the thread while the conversation loads, as the product shows it (IK.ChatThreadSkeleton) */
+    var load = RK.useQueryState('load', 'loaded');
     var plan = IK.usePlan()[0];
     /* shared workspaces (approved/workspace.rules.md, rule 4): the sidebar's Workspaces row, on unless ?ws=0 */
     var wsq = RK.useWsQuery(), ws = IK.useWorkspaces(RK.wsStore(wsq)), wsOn = wsq.on;
@@ -91,6 +96,9 @@
       h(RK.ReviewBar, {
         title: 'Chat page', status: ver.redesign ? 'wip' : 'approved', size: 'sm', plan: RK.wsOwnsPlan(wsq) ? false : { showLabel: true },
         controls: [ver.control, {
+          label: 'Page state', value: load[0], onChange: load[1],
+          options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }]
+        }, {
           label: 'Popover state', showLabel: true, value: pop[0], onChange: pop[1],
           options: [{ value: 'loading', label: 'Loading' }, { value: 'empty', label: 'Empty' },
                     { value: 'filled', label: 'Filled' }, { value: 'scroll', label: 'Scrolling' }]
@@ -98,7 +106,7 @@
       }),
       h(IK.AppShell, { chats: chats, currentChat: open ? open.id : title, burger: false, scroll: false, classic: true, workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
         h(IK.ChatHeader, { title: title, chats: chats, id: open && open.id }),
-        h(IK.ChatThread, { endKey: plan },
+        load[0] === 'skeleton' ? h(IK.ChatThreadSkeleton) : h(IK.ChatThread, { endKey: plan },
           fixM ? h(IK.ChatTurn, null,
             h(IK.ChatUserMessage, { time: 'Today, 12:40 PM' }, '@' + fixM.alias + ' It should match the attached report: finance_close_november.xlsx'),
             h(IK.ChatAnswer, { time: 'Today, 12:41 PM' },

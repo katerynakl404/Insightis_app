@@ -22,7 +22,9 @@
   var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
 
   IK.defineIcons({
-    /* a dataset — lucide database: Create Dataset's glyph, as Create Connection carries the connection's (pg-link) (user,
+    /* a dataset — lucide database: the dataset's own mark. not on a Create BUTTON any more — every Create button leads with +; inside a popup (a menu's items, a dialog) the object's
+       own glyph stays, where a + on every item would say nothing (user, 2026-12-15: «там, де це попапи, … плюси … не має жодного значення») (user, 2026-12-15: «create датасет завжди … однаково, і create connection теж має бути просто плюсом»);
+       it replaced (user,
        2026-12-08: «чому на create connection стоїть лінка … а на add dataset стоїть плюсик, а не іконка датасету?») */
     'dsd-dataset': '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
     'dsd-chev': '<path d="m9 18 6-6-6-6"/>',
@@ -141,7 +143,9 @@
       /* while it loads there is nothing to count yet: Add Metric waits, said in its tooltip — it comes back when the load
          finishes, as Edit does (user, 2026-12-10: «під час провантаження не можна ж метрики додавати») */
       : p.d.status === 'loading' ? h(IK.Tip, { tip: 'Available when the load finishes' }, h('span', { className: 'flex', onClick: function (e) { e.stopPropagation(); } },
-          h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, disabled: true, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }), 'Add Metric')))
+          /* the same shape as the menu it waits to be — its label and a chevron, no + — so a loading row matches its
+             neighbours (user, 2026-12-15: «Create Metric … справа, а Add Metric … зліва. Воно … конфліктує в одній таблиці») */
+          h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, disabled: true, rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }), IK.mxHasLibrary && !IK.mxHasLibrary(p.d.connector) ? 'Create Metric' : 'Add Metric')))
       /* the connections list's Add Metric cell: primaryTertiary xs, a button */
       : h('span', { className: 'flex', onClick: function (e) { e.stopPropagation(); } }, h(IK.MxAddMenu, { menu: true, source: p.d.connector,
           onLibrary: function () { location.href = IK.dsAddMetricHref(p.d); }, onCustom: function () { location.href = IK.dsAddMetricHref(p.d, 'custom'); } },
@@ -168,7 +172,7 @@
     /* Edit changes how it refreshes; not while it loads or waits for a full reload (the mockup's rule) */
     var noEdit = d.status === 'loading' ? 'Available when the load finishes' : d.status === 'stale' ? 'Available after the full reload' : null;
     var edit = h(D.DropdownMenuItem, { disabled: !!noEdit, onSelect: function () { if (p.onEdit) p.onEdit(d); } }, h(IK.Icon, { name: 'rename', size: 16 }), 'Edit');
-    return h(D.RowMenuButton, { reveal: false, 'aria-label': 'More actions for ' + d.id },
+    return h(D.RowMenuButton, { reveal: false }   /* its tooltip is its label: just «More actions» (user, 2026-12-15: «не треба вказувати, для якого датасету») */,
       p.onEdit ? (noEdit ? h(IK.Tip, { tip: noEdit }, h('div', null, edit)) : edit) : null,
       h(D.DropdownMenuItem, { disabled: d.status === 'loading', onSelect: function () { if (p.onRefresh) p.onRefresh(d); } },
         h(IK.Icon, { name: 'dsd-refresh', size: 16 }), 'Refresh Now'),
@@ -218,7 +222,7 @@
        «чому додати метрику секондарі кнопка а додати сет тертіарі хоча і то і то стоїть в одному місці»); under the rows: the
        quiet primaryTertiary, flush with the names */
     var props = inHead ? { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: 'end', className: cls, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }
-      : { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, className: cls, leftSlot: h(IK.Icon, { name: 'dsd-dataset', size: 14 }) };
+      : { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, className: cls, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) };   /* + here too: one create glyph (user, 2026-12-15) */
     return h(IK.Locked, { feature: 'connections', surface: 'modal', marker: 'none' }, c.status === 'error'
       ? h(IK.Tip, { tip: 'Reauthorize the connection first' }, h('span', { className: cls }, h(D.Button, D.flush(Object.assign({}, props, { className: undefined, disabled: true })), 'Create Dataset')))
       : h(D.Button, D.flush(Object.assign({}, props, { onClick: function (e) { stop(e); onAdd(c.name, c.label || c.name); } })), 'Create Dataset'));
@@ -230,7 +234,7 @@
       h(D.TableCell, { key: 'n' }, h('div', { className: 'ik-dsd-indent' }, h(IK.DsDatasetName, { d: d }))),
       /* under the connections' Data Source: left, as that column reads */
       h(D.TableCell, { key: 's' }, h(IK.DsDatasetSize, { d: d, start: true })),
-      h(D.TableCell, { key: 'm', onClick: stop }, h(IK.DsDatasetMetrics, { d: d, onMetric: o.onMetric, noAdd: o.noAdd })),
+      h(D.TableCell, { key: 'm' }, h(IK.DsDatasetMetrics, { d: d, onMetric: o.onMetric, noAdd: o.noAdd })),
       h(D.TableCell, { key: 'l' }, h(IK.DsDatasetStatus, { d: d, onRefresh: o.onRefresh }))];
   }
 
@@ -362,7 +366,9 @@
         h(D.TableCell, null, h(IK.DsDatasetName, { d: d })),
         h(D.TableCell, null, h(IK.DsDatasetCreated, { d: d })),
         /* Metrics before Rows (user, 2026-12-10: «поміняй місцями») */
-        h(D.TableCell, { onClick: stop }, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, noAdd: shared })),
+        /* the cell is part of the row (its click opens the dataset); only its own button or link keeps the click (user,
+           2026-12-15: «клік на весь рядок, окрім місць, де є інші екшени, мав би відкривати панель датасета») */
+        h(D.TableCell, null, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, noAdd: shared })),
         h(D.TableCell, { className: 'text-right' }, h(IK.DsDatasetSize, { d: d })),
         /* Last load — one cell (IK.DsDatasetStatus): the time as quiet text, the badge only when something is wrong */
         h(D.TableCell, null, h(IK.DsDatasetStatus, { d: d, onRefresh: shared ? undefined : p.onRefresh })),
@@ -386,8 +392,64 @@
   }
 
   IK.DsDatasetGroups = function DsDatasetGroups(p) {
+    /* the list loads as one: every group ghosts together (IK.DsDatasetsSkeleton) */
+    if (p.loading) return h(IK.DsDatasetsSkeleton, null);
     return h('div', { className: 'flex flex-col gap-4' }, p.connections.map(function (c) {
       return h(Group, Object.assign({ key: c.label || c.name, c: c, datasets: p.datasetsOf(c) }, p));
     }));
+  };
+
+  /* ── Skeleton ──────────────────────────────────────────────────────────────────────────
+     The groups while the datasets load. Geometry is the loaded table's — the same colgroup,
+     the same cells, the real column heads — so Loaded ↔ Skeleton shifts nothing. The ⋮ is
+     revealed on hover, so its cell stays empty, as in the connections' and files' skeletons. */
+  IK.DS_DATASETS_SKELETON = { groups: 3, rows: 3 };   /* enough to fill the page: fewer and the scrollbar leaves, and the table jumps 9px wider */
+  function dbar(w, ht, round) {
+    return h(D.Skeleton, { rounded: round || 'sm', className: 'block', style: { width: w, height: ht } });
+  }
+  /* a bar on its text's line: the ghost keeps the font's height (14px bar on a 20px line), so a
+     cell measures what the loaded one measures — the Rows cell's two lines set the row at 57px */
+  function dline(cls, bar) { return h('div', { className: 'flex items-center ' + cls }, bar); }
+  IK.DsDatasetsSkeleton = function DsDatasetsSkeleton(p) {
+    var gn = (p && p.groups) || IK.DS_DATASETS_SKELETON.groups;
+    var rn = (p && p.rows) || IK.DS_DATASETS_SKELETON.rows;
+    var cards = [];
+    for (var i = 0; i < gn; i++) {
+      var body = [];
+      for (var j = 0; j < rn; j++) {
+        body.push(h(D.TableRow, { key: j },
+          /* Dataset — TableRowName: the name, and under it the table it comes from */
+          h(D.TableCell, null, h('div', { className: 'flex flex-col' },
+            dline('h-5', dbar('60%', '.875rem')), dline('h-4', dbar('40%', '.75rem')))),
+          /* Created — a Badge sm (Auto · Manual) */
+          h(D.TableCell, null, dline('h-5', dbar('3.5rem', '1.25rem', 'full'))),
+          /* Metrics — the count link or Add Metric, both xs buttons */
+          h(D.TableCell, null, dline('h-7', dbar('5rem', '1rem'))),
+          /* Rows — the figure, and the columns under it */
+          h(D.TableCell, null, h('div', { className: 'flex flex-col items-end' },
+            dline('h-5', dbar('3rem', '.875rem')), dline('h-4', dbar('4.5rem', '.75rem')))),
+          /* Last load — the load pill */
+          h(D.TableCell, null, dline('h-6', dbar('7rem', '1.25rem', 'full'))),
+          h(D.TableCell, { 'aria-hidden': 'true' })));
+      }
+      cards.push(h(D.Table, { key: i, layout: 'fixed', className: 'ik-dsd-card' },
+        h('colgroup', null, h('col', { className: 'ik-dsd-c-name' }), h('col', { className: 'ik-dsd-c-made ik-dsd-c-opt' }),
+          h('col', { className: 'ik-dsd-c-met ik-dsd-c-opt' }), h('col', { className: 'ik-dsd-c-cols ik-dsd-c-opt' }),
+          h('col', { className: 'ik-dsd-c-last' }), h('col', { className: 'ik-dsd-c-act' })),
+        h(D.TableHeader, null,
+          /* the band: the chevron, the connector's mark, its name, its count — the head's buttons
+             are not drawn, so h-7 holds the line they set */
+          h(D.TableRow, null, h(D.TableCell, { colSpan: 6, className: 'bg-table-header-bg' },
+            h('div', { className: 'flex h-7 items-center gap-2' },
+              dbar('.75rem', '.75rem'),
+              h(D.Skeleton, { rounded: 'md', className: 'size-6 flex-none' }),
+              dbar('11rem', '1rem'),
+              dbar('4.5rem', '1rem')))),
+          h(D.TableRow, null, h(D.TableHead, null, 'Dataset'), h(D.TableHead, null, 'Created'), h(D.TableHead, null, 'Metrics'),
+            h(D.TableHead, { className: 'text-right' }, 'Rows'), h(D.TableHead, null, 'Last load'),
+            h(D.TableHead, { className: 'text-right' }, 'Actions'))),
+        h(D.TableBody, null, body)));
+    }
+    return h('div', { className: IK.cx('flex flex-col gap-4', p && p.className), 'aria-hidden': 'true' }, cards);
   };
 })();

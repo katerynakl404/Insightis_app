@@ -31,6 +31,9 @@
      defaultRenaming                      // stories
    })
 
+   IK.ChatRowSkeleton   the loading row: the same Card `row` with the name, the time and the ⋮
+     as ghosts (the product's chats list shows ten of them while the conversations load).
+
    IK.ChatRowList { 'aria-label', selecting, className }   role=list, rows 6px apart (.chat-list
      gap .375rem); `selecting` is what shows every row's checkbox (SelectableListCard answers its
      list's group/list + data-has-selection).                                                   */
@@ -90,6 +93,20 @@
         menu: menu,
         menuLabel: 'More actions'
       }));
+  };
+
+  /* The loading row (product: chats/components/ChatsList/ChatCardSkeleton.tsx — a Card `row`
+     carrying the name, the time and the ⋮ as ghosts). It is the REAL row's own Card, so the
+     ghosts land on the row's own lines (44px, 16px inset, 12px gap — the product's skeleton
+     narrows its inset to 12, the row it stands for does not). Hover and clicks are off. */
+  IK.ChatRowSkeleton = function ChatRowSkeleton() {
+    return h('div', { role: 'listitem', 'aria-hidden': 'true' },
+      h(D.Card, { variant: 'row', className: 'pointer-events-none' },
+        /* h-5: the name's own line box, so the row keeps its 46px whatever the ghost's thickness */
+        h('span', { className: 'flex h-5 min-w-0 flex-1 items-center' },
+          h(D.Skeleton, { className: 'h-4 w-52' })),
+        h(D.Skeleton, { className: 'h-4 w-14' }),
+        h(D.Skeleton, { rounded: 'sm', className: 'size-4' })));
   };
 
   /* A list of rows: role=list + the original's 6px stack rhythm; `selecting` shows the checkboxes. */

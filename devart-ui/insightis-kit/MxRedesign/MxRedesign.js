@@ -137,7 +137,7 @@
       /* none yet: said in words, not a table name beside a No dataset pill that read as the dataset's own (user, 2026-12-09:
          «чому раптом іконка датасету? що вона означає? що це за бейдж?») */
       if (!d) return { label: 'Dataset', value: 'None yet', muted: true,
-        action: r.connected && o.onNew ? { label: 'Create Dataset', onClick: function () { o.onNew(m.source, t.table); } } : null };
+        action: r.connected && o.onNew ? { icon: 'plus', label: 'Create Dataset', onClick: function () { o.onNew(m.source, t.table); } } : null };
       var when = h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: t.state === 'waiting' ? (d.status === 'queued' ? 'queued' : 'loading') : t.state === 'failing' ? 'failed' : IK.dsLoadState(d),
             error: broken ? (cn.error || d.error) : d.error, text: IK.dsLast(d) });
       /* the dataset by its own name (d.id), as its row on Data Sources; the table only while there is none */
@@ -148,8 +148,9 @@
         action: t.state === 'failing' && broken && o.onReauth ? { label: 'Reauthorize', onClick: function () { o.onReauth(cn); } }
           : t.state === 'failing' && !broken && o.onRetry ? { label: 'Refresh Now', onClick: function () { o.onRetry(d); } } : null };
     /* who verified it and when, or nothing when no one has — read only: a metric is verified on save, in the editor's
-       verify step (IK.MxVerifyStep), no switch here (user, 2026-12-09: «позабирай тогли верифікації») */
-    }), m.added ? [{ label: 'Verification', value: h('span', { className: 'flex flex-wrap items-center gap-2' }, h(IK.MxVerifyBadge, { verified: m.verified }), m.verified ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, m.verified.by + ' · ' + m.verified.at) : null) }] : []);
+       verify step (IK.MxVerifyStep), no switch here (user, 2026-12-09: «позабирай тогли верифікації»). Not verified opens the
+       check, as the same badge does in the table (user, 2026-12-15: «не клікабельний з усіх місць … мав би поводитись однаково») */
+    }), m.added ? [{ label: 'Verification', value: h('span', { className: 'flex flex-wrap items-center gap-2' }, h(IK.MxVerifyBadge, { verified: m.verified, name: m.name, onVerify: o.onVerify ? function () { o.onVerify(m); } : null }), m.verified ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, m.verified.by + ' · ' + m.verified.at) : null) }] : []);
     /* one state, one name (Not loaded, Loading…, Last load failed), as its row and its mark say it; not connected is
        said by the panel's Connect foot alone when it has one (o.connectFoot) */
     /* said as one band flush with the panel's bottom (DetailsPanel footNotice): a DevartUI Alert, bleed — what is wrong and
@@ -512,7 +513,7 @@
             return statusOf(r, m.name) ? statusCell(r)
               : h(IK.DsLoadPill, { state: loadingOf(r) ? (d0 && d0.status === 'queued' ? 'queued' : 'loading') : null, text: lastOf });
           })()),
-          p.readOnly ? null : h(D.TableActionsCell, { reveal: !small /* a phone: ⋮ at rest, nothing to hover with */, onClick: stop }, h(D.RowMenuButton, { reveal: false, 'aria-label': 'More actions for ' + m.name },
+          p.readOnly ? null : h(D.TableActionsCell, { reveal: !small /* a phone: ⋮ at rest, nothing to hover with */, onClick: stop }, h(D.RowMenuButton, { reveal: false },
             fixOf(m, r),
             /* grouped, a separator between the groups (user, 2026-12-09: «якщо в меню більше 3 елементів підряд, то їх треба
                розділяти»): change it · keep it · take it away */
@@ -561,11 +562,13 @@
       h(D.DropdownMenuItem, { key: 'chat', onSelect: function () { location.assign(IK.mxCreateChatHref(source)); } }, h(IK.Icon, { name: 'sparkles', size: 16 }), 'Create in Chat'),
       h(D.DropdownMenuItem, { key: 'new', onSelect: onManual }, h(IK.Icon, { name: 'rename', size: 16 }), 'Create Manually')];
   };
-  /* the Create Metric button itself opens the two (a chevron at its end, as Add Metric's) */
+  /* the Create Metric button itself opens the two (a chevron at its end, as Add Metric's). A button that opens a choice
+     has no + in front: the chevron says it, the + would promise «made at once» (user, 2026-12-15); an icon-only button
+     keeps its + — the glyph is its label (its plus is a child, not a leftSlot, so it stays) */
   IK.MxCreateMenu = function MxCreateMenu(p) {
     var btn = p.children;
     return h(D.DropdownMenu, { modal: false },
-      h(D.DropdownMenuTrigger, { asChild: true }, h(btn.type, Object.assign({}, btn.props, { onClick: undefined, rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }) }))),
+      h(D.DropdownMenuTrigger, { asChild: true }, h(btn.type, Object.assign({}, btn.props, { onClick: undefined, leftSlot: undefined, rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }) }))),
       h(D.DropdownMenuContent, { side: 'bottom', align: 'end', sideOffset: 4, className: 'min-w-48' }, IK.mxCreateItems(p.onManual, p.source)));
   };
   IK.MxAddMenu = function MxAddMenu(p) {
@@ -576,7 +579,7 @@
     /* the chevron at the label's end says the button opens a choice (user, 2026-12-08: «зроби все-таки шеврон, щоб було
        окремо»): Add from Library goes to the Library tab, Create Metric to the editor's own page */
     return h(D.DropdownMenu, { modal: false },
-      h(D.DropdownMenuTrigger, { asChild: true }, h(btn.type, Object.assign({}, btn.props, { onClick: undefined, rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }) }))),
+      h(D.DropdownMenuTrigger, { asChild: true }, h(btn.type, Object.assign({}, btn.props, { onClick: undefined, leftSlot: undefined, rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }) }))),
       h(D.DropdownMenuContent, { side: 'bottom', align: 'end', sideOffset: 4, className: 'min-w-48' },
         IK.mxAddItems(p.onCatalog || p.onLibrary, p.onCustom, false, p.source)));
   };
@@ -890,6 +893,8 @@
       if (a.verified || a.edit || a.back) setTab('mine');   /* back where Verify was pressed — Back too (user, 2026-12-10: «лінки зламалися, коли я виходила назад з верифікації») */
       if (a.verified) { patch(a.verified.id, { verified: a.verified.verified }); var vm = metrics.filter(function (x) { return x.id === a.verified.id; })[0]; D.toast.success('Metric verified', { description: vm ? vm.name : undefined }); }
       if (a.edit) { var em = metrics.filter(function (x) { return x.id === a.edit || x.alias === a.edit; })[0]; if (em) setEditor({ metric: em }); }
+      /* p.edit: a metric's name — Edit from a dataset's Metrics tab opens its editor here (user, 2026-12-14) */
+      if (p.edit) { var en = metrics.filter(function (x) { return x.name === p.edit; })[0]; if (en) { setTab('mine'); setEditor({ metric: en }); } }
     }, []);
     var ed = R.useState(null), editor = ed[0], setEditor = ed[1];     /* the full-screen editor: { metric | null, source } */
     var bd = R.useState(null), build = bd[0], setBuild = bd[1];
@@ -1079,7 +1084,7 @@
         deleteLabel: opened.custom ? 'Delete' : 'Remove'
       });
       var srcOn = conns.some(function (c) { return c.name === opened.source; });
-      var more = IK.mxrDetails(opened, r, { connections: conns, onRetry: retryLoad, onReauth: reauthConn, connectFoot: !opened.added && !srcOn,
+      var more = IK.mxrDetails(opened, r, { connections: conns, onVerify: p.owner === false ? undefined : function (m) { IK.mxVerifyOpenPage(m, datasets, conns); }, onRetry: retryLoad, onReauth: reauthConn, connectFoot: !opened.added && !srcOn,
         /* the table's dataset opens its own details here, not Data Sources at large (user, 2026-12-08: «що за тейбл і куди веде?») */
         /* over Metric details, which stays as it was under it (user, 2026-12-08: «не має змінювати Metric Details, відкривати поверх») */
         onDataset: function (d) { setDsPanel(d); },

@@ -2,7 +2,7 @@
   var IK = window.InsightisKit, R = window.React, h = IK.h;
   var FILES = [
     ['quarterly-report.csv', 'csv', 'artifact', '2.4 MB', '3d ago'], ['customer-data.xlsx', 'xlsx', 'uploaded', '890 KB', 'last week'],
-    ['sales-metrics.xls', 'xls', 'uploaded', '1.1 MB', '2 weeks ago'], ['revenue-forecast.xlsx', 'xlsx', 'artifact', '1.6 MB', '3 weeks ago']
+    ['sales-metrics.xls', 'xls', 'pasted', '1.1 MB', '2 weeks ago'], ['revenue-forecast.xlsx', 'xlsx', 'artifact', '1.6 MB', '3 weeks ago']
   ].map(function (r, i) { return { id: 'f' + (i + 1), name: r[0], type: r[1], origin: r[2], size: r[3], date: r[4], selected: false }; });
   function log(a, id) { console.log('[story]', a, id); }
   function Live(p) {
@@ -24,6 +24,7 @@
   function sel(ids) { return FILES.map(function (f) { return ids.indexOf(f.id) !== -1 ? Object.assign({}, f, { selected: true }) : f; }); }
   function Narrow(p) { return h('div', { style: { maxWidth: '22rem' } }, p.children); }
 
+  /* the three origins the product has — Artifact · Pasted · Uploaded — are all in these four files */
   IK.story('DsFilesTable', { title: 'Table — rest (hover a row for its ⋮; click a row to preview it)', wide: true, render: function () { return h(Live, { layout: 'table' }); } });
   IK.story('DsFilesTable', { title: 'Table — two selected (header shows "some")', wide: true, render: function () { return h(Live, { layout: 'table', files: sel(['f1', 'f3']), editing: true }); } });
   IK.story('DsFilesTable', { title: 'Table — all selected', wide: true, render: function () { return h(Live, { layout: 'table', files: sel(['f1', 'f2', 'f3', 'f4']), editing: true }); } });

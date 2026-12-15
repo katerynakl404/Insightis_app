@@ -35,12 +35,20 @@
         setRows(n);
       },
       onDelete: function (r) { setRows(rows.filter(function (x) { return x !== r; })); },
-      onAdd: function () {}, onEdit: function () {}
+      onAdd: function () {}, onEdit: function () {}, onConnect: function () {}
     });
   }
 
+  /* the same rows, with GitHub's connection gone */
+  var NOT_CONNECTED = ROWS.map(function (r) {
+    return r.kind === 'group' && r.prov === 'github' ? Object.assign({}, r, { notConnected: true }) : r;
+  });
+
   IK.story('MxMetricsTable', { wide: true, title: 'Library — one card per data source', description: 'Hover a row: ⋮ appears. Hover a header / sub-header: Add Metric appears. Click a row: Selected. ⋮ on a custom metric: Edit · Duplicate · Delete; on a built-in one: Duplicate only.', render: function () {
     return h(Live);
+  } });
+  IK.story('MxMetricsTable', { wide: true, title: 'Source not connected — Connect in the group band', description: 'A source whose connection is gone: its band carries an outline Connect beside the name, as the product has it. Hover it for the reason; the metrics under it stay as they are.', render: function () {
+    return h(Live, { rows: NOT_CONNECTED });
   } });
   IK.story('MxMetricsTable', { wide: true, title: 'Selected row (its details sheet is open)', render: function () {
     return h(Live, { selected: 'b1' });
@@ -60,4 +68,7 @@
   IK.story('MxMetricsTable', { title: 'Phone (< 768px) — open this page at 375px', description: 'Rows become switch · name · badge · ⋮ (always shown, 36px); alias and definition go; Add Metric folds to "+".', render: function () {
     return h('div', { className: 'w-80' }, h(Live, { rows: ROWS.slice(0, 4) }));
   } });
+  IK.story('MxMetricsTable', { title: 'Loading — the toolbar’s ghosts over collapsed group bands', wide: true,
+    description: 'IK.MxMetricsSkeleton (the product’s MetricsFilledStateSkeleton): the search field, the filter pills and Active only, then group headers only — no metric rows. The page draws eight bands; four here.',
+    render: function () { return h(IK.MxMetricsSkeleton, { groups: 4 }); } });
 })();

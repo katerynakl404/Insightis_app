@@ -24,6 +24,12 @@
       }
       return h(Demo);
     } });
+  IK.story('ChatThread', { title: 'Loading — the thread as ghosts (two turns)', wide: true,
+    description: 'IK.ChatThreadSkeleton, the product’s ChatMessageSkeleton: a two-line question and an eight-line answer, twice. The bubble, the answer card and the footer box are the real ones, so it measures like the loaded thread.',
+    render: function () {
+      return h('div', { className: 'ik-chat-frame flex w-full flex-col overflow-hidden rounded-md border border-stroke bg-surface-page' },
+        h(IK.ChatThreadSkeleton));
+    } });
   IK.story('ChatThread', { title: 'User message', render: function () {
     return h('div', { className: 'flex flex-col' }, h(IK.ChatUserMessage, { time: 'Jul 7, 3:14 PM' }, 'A one-line question'),
       h(IK.ChatUserMessage, { time: 'Jul 7, 3:16 PM' }, 'AIINS-1085-AIINS-1084-AIINS-1083-AIINS-1082-AIINS-1081-AIINS-1080-AIINS-1079 — one unbroken token wraps anywhere'));

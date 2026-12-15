@@ -2,3 +2,28 @@
    value (.pg-upl-dock): 20px from the edges, 26rem wide; on a phone it spans the width. */
 .ik-dlt-dock { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 40; width: min(26rem, calc(100vw - 2.5rem)); }
 @media (max-width: 600px) { .ik-dlt-dock { left: 1rem; right: 1rem; bottom: 1rem; width: auto; } }
+
+/* what a row is doing (IK.LoadWords): three phrases, one at a time in the same line, each sliding up into place and
+   rolling on to the next — the next rises in as this one rises out, so the line is never empty (no blink); the Add Metric
+   moment's ink and sheen (.ik-mla-steps, MxLoadAnim.css). 2.4s a phrase, 7.2s the round. */
+.ik-dlt-steps { position: relative; display: block; width: 100%; height: 1rem; overflow: hidden; }
+/* on the right of the title's line: a fixed width so the name does not jump as the phrase changes */
+.ik-dlt-steps-end { flex: none; width: 9.5rem; text-align: right; }
+.ik-dlt-steps > span { position: absolute; inset: 0; font-size: .75rem; line-height: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  --steps-ink: color-mix(in srgb, hsl(var(--ink-secondary)) 55%, hsl(var(--ink-inactive)));
+  background: linear-gradient(90deg, var(--steps-ink) 0%, var(--steps-ink) 42%, hsl(var(--ink-secondary)) 50%, var(--steps-ink) 58%, var(--steps-ink) 100%) 0 0 / 300% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  opacity: 0; animation: ik-dlt-step 7.2s cubic-bezier(.4, 0, .2, 1) calc(var(--i) * 2.4s) infinite both, ik-mla-shimmer 2.4s ease-in-out infinite; }
+@keyframes ik-dlt-step {   /* the next phrase rises from below while this one rises out — one move, never two lines on top of each other */
+  0% { opacity: 0; transform: translateY(100%); }
+  8%, 33.3% { opacity: 1; transform: none; }
+  41.3%, 100% { opacity: 0; transform: translateY(-100%); }
+}
+/* the moving bar (progress 'bar'): the fill — a third of the track — runs along it */
+.ik-dlt-bar-fill { width: 35%; animation: ik-dlt-run 1.6s cubic-bezier(.4, 0, .2, 1) infinite; }
+@keyframes ik-dlt-run { from { left: -35%; } to { left: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .ik-dlt-steps > span { animation-name: ik-dlt-step-fade, none; }
+  .ik-dlt-bar-fill { animation-duration: 3.2s; }
+}
+@keyframes ik-dlt-step-fade { 0% { opacity: 0; } 8%, 33.3% { opacity: 1; } 41.3%, 100% { opacity: 0; } }

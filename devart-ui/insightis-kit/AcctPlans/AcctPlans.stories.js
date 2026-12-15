@@ -61,4 +61,10 @@
         return h(IK.AcctYearlyDialog, { open: o, onOpenChange: set, sent: sent, onSend: function () { setSent(true); } });
       } }));
   } });
+  IK.story('AcctPlans', { title: 'Loading — the plan grid', wide: true,
+    description: 'IK.AcctPlanCardSkeleton, three to the grid (the product’s PLAN_CARD_SKELETON_COUNT). The current-plan strip and “Choose a plan” above it stay as they are.',
+    render: function () {
+      return h('div', { className: 'grid grid-cols-3 gap-4' },
+        h(IK.AcctPlanCardSkeleton), h(IK.AcctPlanCardSkeleton), h(IK.AcctPlanCardSkeleton));
+    } });
 })();

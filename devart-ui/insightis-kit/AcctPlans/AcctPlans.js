@@ -12,6 +12,9 @@
                         price, was, per, perHidden, cta: { label, variant, disabled, onClick, id },
                         features: [], featured }
                       DevartUI Card (outline, xl corners). featured = the DS plan-card-featured roles.
+   IK.AcctPlanCardSkeleton { className }  the card while the plans load — the product lays three
+                      of them in the same grid (PlanCardSkeleton); the strip and "Choose a plan"
+                      above it stay as they are
    IK.AcctPlanCurrent { name, meta, onCancel, free }  "CURRENT PLAN" strip above the grid. free =
                       name only — no expiry, no Cancel Plan (a Free account has nothing to cancel).
    IK.AcctPlanHead    { title, size: 'lg' | 'sm', toggle }  "Choose a plan" + the period toggle
@@ -77,6 +80,32 @@
               h(IK.Icon, { name: 'acctp-tick', size: 14, strokeWidth: 3 })),
             h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'body' }, f));
         })));
+  };
+
+  /* The plan card while the plans load (product: ManagePlanGrid draws PLAN_CARD_SKELETON_COUNT = 3
+     PlanCardSkeletons into the same grid). The ghosts stand on this card's own parts: the name
+     row, the tagline, the price with its "excl. VAT" line, the CTA and five feature lines (the
+     product's own count; it lands the card on the height Free and Starter have). */
+  IK.AcctPlanCardSkeleton = function AcctPlanCardSkeleton(p) {
+    var feats = [];
+    for (var i = 0; i < 5; i++) {
+      feats.push(h('li', { key: i, className: 'flex items-start gap-2' },
+        h(D.Skeleton, { rounded: 'full', className: 'size-3.5 flex-none' }),
+        h(D.Skeleton, { className: 'block h-4', style: { width: '75%' } })));
+    }
+    return h(D.Card, {
+      variant: 'outline', rounded: 'xl', 'aria-hidden': 'true',
+      className: IK.cx('relative gap-1.5 p-5', p && p.className)
+    },
+      h('div', { className: 'flex min-h-7 flex-wrap items-center gap-1.5' },
+        h(D.Skeleton, { className: 'h-6 w-32' })),
+      h(D.Skeleton, { className: 'mb-3 h-5 w-40' }),
+      h('div', { className: 'flex flex-wrap items-baseline gap-y-0.5' },
+        h(D.Skeleton, { className: 'h-9 w-20' }),
+        h(D.Skeleton, { className: 'ms-2 h-5 w-14' }),
+        h(D.Skeleton, { className: 'mb-3 h-4 w-16 basis-full' })),
+      h(D.Skeleton, { className: 'h-9 w-full' }),          /* the CTA — Button md */
+      h('ul', { className: 'mt-4 flex flex-col gap-2' }, feats));
   };
 
   IK.AcctPlanCurrent = function AcctPlanCurrent(p) {

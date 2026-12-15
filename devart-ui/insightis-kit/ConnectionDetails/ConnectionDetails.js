@@ -35,7 +35,7 @@
     /* none to show and no way to add one (a shared one's, a failed check): no row — never "No datasets yet", a
        connection has its datasets (user, 2026-12-08: «не може такого бути») */
     var dsRow = !o.datasets || (!o.datasets.length && !canAddDs) ? null : !o.datasets.length
-      ? { label: 'Datasets', value: lockBtn({ feature: 'connections', locked: free }, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'dsd-dataset', size: 16 }), onClick: function () { o.onAddDataset(c); } }, 'Create Dataset')) }
+      ? { label: 'Datasets', value: lockBtn({ feature: 'connections', locked: free }, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus', size: 16 }), onClick: function () { o.onAddDataset(c); } }, 'Create Dataset')) }
       : {
       label: 'Datasets',
       /* the Metrics row's shape — a count that opens them, + to add (user, 2026-12-08: «не консистентно»); the names in its tooltip */

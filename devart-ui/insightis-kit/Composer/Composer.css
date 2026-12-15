@@ -33,6 +33,10 @@
 
 /* Attached-file chip: hugs its content, above the prompt. */
 .ik-cmp-chip { align-self: flex-start; min-width: 10rem; max-width: 13rem; }
+/* The loading chip (DevartUI FileSkeleton): nothing is known about the file yet, so it takes the
+   chip's full width, and its two ghost lines are 4px shorter than the real name + size — the
+   min-height holds it on the chip's own 46px, so nothing jumps when the file arrives. */
+.ik-cmp-chip-skel { width: 13rem; min-height: 2.875rem; }
 
 /* Trigger: the level in "Insightis Light (Medium)" is supporting text; the chevron turns while open. */
 .ik-cmp-trigger-val { color: hsl(var(--ink-secondary)); font-weight: 400; }

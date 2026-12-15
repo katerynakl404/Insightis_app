@@ -22,12 +22,18 @@
    IK.AcctComboBar     { legend: [{ tone, name, value, extra }], zones: [{ tone, basis, fill }],
                          exhausted, label, summary: { full, short, right } }
                        retired V2: legend · one two-zone bar · "N% of total credits used" / "N left"
-   IK.AcctBuyCredits   { packs, empty, tray: 'page' | 'card2', hidden, onBuy }
+   IK.AcctBuyCredits   { packs, empty, loading, tray: 'page' | 'card2', hidden, onBuy }
                        "Buy credits" + its line, then the packs in a tinted tray (3-up, 1-up ≤600px)
                        or, `empty`, the same tray holding "No credit packs are available right now".
                        `hidden` keeps the title + line and drops the tray (the concept's Version B).
    IK.AcctCreditPack   { name, price, credits, popular, onBuy }  one pack — DevartUI Card + Button
    IK.ACCT_PACKS       Small 5,000 $9.99 · Medium 12,500 $19.99 (Most popular) · Large 20,000 $29.99
+
+   Loading (the product has both: BalanceSummarySectionSkeleton and BuyCreditsCardSkeleton):
+   IK.AcctBalanceSkeleton  the balance block while the figures load — the heading stays, the plan
+                       badge, the wallet, the amount, Upgrade Plan and all three pools are ghosts
+   IK.AcctCreditPackSkeleton  one pack as a ghost; IK.AcctBuyCredits { loading } lays three of
+                       them in the same tray, under the real title and line
 */
 (function () {
   'use strict';
@@ -151,11 +157,54 @@
       h(D.Button, { variant: 'secondary', size: 'sm', fullWidth: true, onClick: p.onBuy }, 'Buy'));
   };
 
+  /* ── Loading ──────────────────────────────────────────────────────────────────────────── */
+  /* The product keeps the section's heading and reads every figure as a ghost
+     (BalanceSummarySectionSkeleton): the plan badge, the wallet, the amount with its unit, the
+     Upgrade CTA, then the pools. Here all three pools are drawn, as this page has three — and
+     Purchased keeps its bar-less shape. */
+  function poolSkeleton(bar, key) {
+    return h('div', { key: key, className: 'flex flex-col gap-1.5' },
+      h('div', { className: 'flex items-center gap-2' },
+        h(D.Skeleton, { className: 'h-4 w-24' }),
+        h(D.Skeleton, { className: 'h-4 w-16' }),
+        bar ? h(D.Skeleton, { className: 'ms-auto h-4 w-28' }) : null),
+      /* the pool's bar is DevartUI ProgressBar lg — 6px */
+      bar ? h(D.Skeleton, { rounded: 'full', className: 'block w-full', style: { height: '.375rem' } }) : null);
+  }
+
+  IK.AcctBalanceSkeleton = function AcctBalanceSkeleton(p) {
+    return h('div', { className: p && p.className },
+      h('div', { className: 'flex flex-wrap items-center gap-2' },
+        h(D.Typography, { element: 'div', textStyle: 'title14', textColor: 'primary' }, 'Your credit balance'),
+        h(D.Skeleton, { className: 'h-5 w-16' })),
+      h('div', { className: 'mt-3 flex flex-wrap items-center gap-2', 'aria-hidden': 'true' },
+        h(D.Skeleton, { rounded: 'full', className: 'size-9 flex-none' }),
+        /* h-8: the amount's own line (Title/24), so the hero keeps its 36px */
+        h('div', { className: 'flex h-8 flex-1 items-center gap-1' },
+          h(D.Skeleton, { className: 'h-7 w-20' }),
+          h(D.Skeleton, { className: 'h-5 w-10' })),
+        h(D.Skeleton, { className: 'h-8 w-28 flex-none' })),
+      h('div', { className: 'mt-3 flex flex-col gap-4', 'aria-hidden': 'true' },
+        poolSkeleton(true, 'sub'), poolSkeleton(true, 'daily'), poolSkeleton(false, 'pur')));
+  };
+
+  IK.AcctCreditPackSkeleton = function AcctCreditPackSkeleton() {
+    return h(D.Card, { variant: 'outline', className: 'relative gap-1', 'aria-hidden': 'true' },
+      h('div', { className: 'flex items-baseline justify-between gap-2' },
+        h(D.Skeleton, { className: 'h-4 w-16' }),
+        h(D.Skeleton, { className: 'h-5 w-12 flex-none' })),
+      h(D.Skeleton, { className: 'h-7 w-28' }),
+      h(D.Skeleton, { className: 'h-8 w-full' }));
+  };
+
   IK.AcctBuyCredits = function AcctBuyCredits(p) {
     var card2 = p.tray === 'card2';
     var tray = IK.cx('ik-acct-tray', card2 ? 'bg-surface-card2' : 'bg-surface-page');
     var body = null;
-    if (p.empty) {
+    if (p.loading) {
+      body = h('div', { className: tray },
+        [0, 1, 2].map(function (i) { return h(IK.AcctCreditPackSkeleton, { key: i }); }));
+    } else if (p.empty) {
       body = h('div', { className: IK.cx(tray, 'is-empty') },
         h(D.StatusView, {
           size: 'sm', surface: 'embedded', withIconHalo: false,

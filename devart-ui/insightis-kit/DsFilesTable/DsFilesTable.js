@@ -3,7 +3,7 @@
    page-changes/data-sources_files-landing.md.
 
      ≥ 768px  DevartUI Table: ☐ (select all / some / none) · Name (IK.DsFileMark + name) · Type
-              (Badge — Artifact = primary, Uploaded = secondary) · Size · Modified (sortable,
+              (Badge — Artifact = primary, Uploaded = secondary, Pasted = brand) · Size · Modified (sortable,
               newest first by default) · Actions (TableActionsCell: the ⋮ menu, revealed on row
               hover / focus / while open). A row opens the file preview (row-body click only — not
               the checkbox, not the menu); the previewed row is pressed and its name highlighted.
@@ -45,7 +45,9 @@
      RowMenuButton). items (default add-to-chat · download · delete) from: view · add-to-chat ·
      share ("Share via Workspace") · download · stop-sharing ("Remove from Workspace", danger) · delete (danger).
    IK.DsOriginBadge({ origin }) — Artifact (primary) or Uploaded (secondary), wherever a file's origin shows.
-   IK.DsFilesSkeleton — the loading library: 3 chip ghosts, a count ghost, the table with 5 ghost rows. */
+   IK.DsFilesSkeleton — the loading library: 3 chip ghosts, the selection bar in DevartUI's own
+   loading state (ListSelectionBar `isPending`: the count a ghost, Select all gone — the product
+   draws the same by hand in FilesSelectionBarSkeleton), the table with 5 ghost rows. */
 (function () {
   'use strict';
   var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
@@ -63,10 +65,13 @@
     if (p.shared) return h(IK.SharedBadge, { by: p.shared.by, ws: p.shared.ws });
     return h(IK.DsOriginBadge, { origin: p.origin });
   }
-  /* IK.DsOriginBadge({ origin }) — Artifact (primary) or Uploaded (secondary): a file's origin wherever it is listed or
-     detailed (the Files table, the Add files picker, File details) */
+  /* IK.DsOriginBadge({ origin }) — a file's origin wherever it is listed or detailed (the Files table, the Add files
+     picker, File details). The product's three tags: Artifact (primary) · Uploaded (secondary) · Pasted (brand) —
+     an image or a block of text pasted into the chat. Only Artifacts and Uploaded are filters, as in the product. */
+  var ORIGIN_BADGE = { artifact: ['primary', 'Artifact'], pasted: ['brand', 'Pasted'] };
   IK.DsOriginBadge = function DsOriginBadge(p) {
-    return p.origin === 'artifact' ? h(D.Badge, { variant: 'primary', size: 'sm' }, 'Artifact') : h(D.Badge, { variant: 'secondary', size: 'sm' }, 'Uploaded');
+    var b = ORIGIN_BADGE[p.origin] || ['secondary', 'Uploaded'];
+    return h(D.Badge, { variant: b[0], size: 'sm' }, b[1]);
   };
 
   /* DevartUI RowMenuButton: the row ⋮, its tooltip and its menu; always shown here (reveal: false —
@@ -255,7 +260,11 @@
     return h('div', { className: 'flex flex-col gap-2', 'aria-hidden': 'true' },
       h('div', { className: 'flex items-center gap-1.5' },
         ['3rem', '4.5rem', '4.75rem'].map(function (w, i) { return h(D.Skeleton, { key: i, rounded: 'full', className: 'h-7', style: { width: w } }); })),
-      h('div', { className: 'flex min-h-11 items-center py-1.5' }, ghost('3.5rem', '.875rem')),
+      /* the bar over the list is DevartUI's own, in its loading state: the count a ghost in its
+         own place, Select all and the rest gone (the product's FilesSelectionBarSkeleton draws
+         the same thing by hand) */
+      /* the title is what sizes the ghost — ListSelectionBar hides the text and keeps its box */
+      h(D.ListSelectionBar, { isPending: true, title: '24 files', selectedCount: 0, isEmpty: true }),
       list);
   };
 })();

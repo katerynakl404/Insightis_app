@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7462df6321">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7462df6321">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d7edddcd9">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d7edddcd9">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=7462df6321"></script>
-<script src="../../review-kit/review-kit.js?v=7462df6321"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d7edddcd9"></script>
+<script src="../../review-kit/review-kit.js?v=6d7edddcd9"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -165,11 +165,13 @@
     var dfQ = RK.useQueryState('dsform', 'page'), dsInline = dfQ[0] === 'page';
     /* the datasets live in the concept's stored world (IK.useShared): Metrics sees what is added here, and back */
     var dss = IK.useShared('datasets', IK.dsSeedDatasets), setDatasets = dss[1];
-    var datasets = IK.useDatasetsWithMetrics(dss[0]);   /* each with the metrics that read it, from Metrics' store */
+    var datasets = IK.useDatasetsWithMetrics(dss[0]);
+    /* Metrics' own store — a metric deleted from a dataset's Metrics tab leaves it there too */
+    var setMetricStore = IK.useShared('metrics', function () { return (IK.MXR_METRICS || []).map(function (m) { return Object.assign({}, m); }); })[1];   /* each with the metrics that read it, from Metrics' store */
     /* the datasets of what others shared (IK.dsSharedDatasets): their owner's, read-only, never stored with the person's */
     var sharedDs = IK.dsSharedDatasets(sharedRows);
     /* a shared one's panel reads only: its metrics and Open Data — no Refresh Now, Edit, Delete, Add Metric */
-    var SHARED_DS_RO = { onConnection: undefined, onRefresh: undefined, onDelete: undefined, onEdit: undefined, onErrors: undefined, onAddMetric: undefined };
+    var SHARED_DS_RO = { onConnection: undefined, onRefresh: undefined, onDelete: undefined, onEdit: undefined, onErrors: undefined, onAddMetric: undefined, onEditMetric: undefined, onDeleteMetric: undefined };
     function dsById(id) { return datasets.concat(sharedDs).filter(function (d) { return d.id === id; })[0] || null; }
     /* "N metrics": the stored metrics that read this connection (IK.ownMetricCount) — the one count Metrics, the workspaces
        and this page share, whatever the Datasets layout */
@@ -180,11 +182,8 @@
     var dsdel = R.useState(null), dsDel = dsdel[0], setDsDel = dsdel[1];
     /* every connection's datasets start unfolded, as the Datasets tab's groups (user, 2026-12-08: «чому частина розгорнуті а частина ні?») — the state keeps the folded ones */
     var dsx = R.useState({}), dsShut = dsx[0], setDsShut = dsx[1];
-    /* the tray lists the loads started here — empty on arrival (a seeded entry said "1 load complete" on every visit) */
-    var dtr = R.useState([]), trayIds = dtr[0], setTrayIds = dtr[1];
+    /* the loads go to the app's one tray (IK.loads → IK.LoadsTray in IK.AppShell): it stays from page to page until they are in */
     var mxp = R.useState(null), mxPick = mxp[0], setMxPick = mxp[1];   /* Create Dataset → For a Metric: the Add metric window */
-    /* the loads tray starts collapsed and stays so when a load starts — its head alone says what is loading; open on a click (user, 2026-12-08: «по дефолту нехай з'являється сховнутим») */
-    var dto = R.useState(false), trayOpen = dto[0], setTrayOpen = dto[1];
     var dsAfterConnect = R.useRef(false);
     var dse = R.useState(null), dsEdit = dse[0], setDsEdit = dse[1];     /* Edit */
     var dsv = R.useState(null), dsView = dsv[0], setDsView = dsv[1];     /* Open Data */
@@ -246,7 +245,7 @@
     function connOf(label) { return list.filter(function (c) { return (c.label || c.name) === label; })[0]; }
     function startLoad(id) {
       setDatasets(function (l) { return l.map(function (d) { return d.id === id ? Object.assign({}, d, { status: 'loading', pct: 0, error: null }) : d; }); });
-      setTrayIds(function (t) { return t.indexOf(id) === -1 ? t.concat([id]) : t; });
+      IK.loads.addDataset(id);
      
     }
     function saveDataset(d) {
@@ -259,35 +258,14 @@
       setDsShut(function (o) { var n = Object.assign({}, o); n[d.connection] = false; return n; });
       D.toast.success('Dataset created', { id: 'ds-' + d.connection,
         description: d.id + (d.runNow ? ' — the first load has started' : ' loads on the next scheduled run') });
-      if (d.runNow) { setTrayIds(function (t) { return t.concat([d.id]); }); }
+      if (d.runNow) IK.loads.addDataset(d.id, d.connection);
     }
     function deleteDataset() {
       var d = dsDel; setDsDel(null); setDsPanel(null);
       setDatasets(function (l) { return l.filter(function (x) { return x.id !== d.id; }); });
-      setTrayIds(function (t) { return t.filter(function (x) { return x !== d.id; }); });
+      IK.loads.removeDataset(d.id);
       D.toast.success('Dataset deleted', { description: d.id + ' and its loaded data are removed' });
     }
-    var dsLive = datasets.some(function (d) { return d.status === 'loading'; });
-    R.useEffect(function () {
-      if (!dsLive) return;
-      var t = setInterval(function () {
-        setDatasets(function (l) {
-          return l.map(function (d) {
-            if (d.status !== 'loading') return d;
-            /* a small table lands in a few ticks, a large one crawls; a failed check fails the load at 40% */
-            var pct = Math.min(100, (d.pct || 0) + Math.max(3, Math.min(25, Math.round(300000 / Math.max(d.rows, 1)))));
-            var c = listRef.current.filter(function (x) { return (x.label || x.name) === d.connection; })[0];
-            if (c && c.status === 'error' && pct >= 40) { var msg = d.connector + ' rejected the request: ' + (c.error || 'the connection failed');
-              return Object.assign({}, d, { pct: 40, status: 'failed', lastAt: Date.now(), last: 'Just now', error: msg, errors: [{ at: 'Just now', msg: msg }].concat(d.errors || []) }); }
-            return pct >= 100 ? Object.assign({}, d, { pct: 100, status: 'ready', last: 'just now', lastAt: Date.now() }) : Object.assign({}, d, { pct: pct });
-          });
-        });
-      }, 300);
-      return function () { clearInterval(t); };
-    }, [dsLive]);
-    var trayItems = trayIds.map(function (id) { return datasets.filter(function (d) { return d.id === id; })[0]; }).filter(Boolean).map(function (d) {
-      return { id: d.id, title: d.id, pct: d.pct || 0, state: d.status === 'loading' ? 'loading' : d.status === 'failed' ? 'failed' : 'done', error: d.error };
-    });
     var dsHandlers = {
       onOpen: function (d) { setPanel(null); setDsPanel(d.id); }, onRefresh: function (d) { startLoad(d.id); }, onDelete: setDsDel,
       onEdit: function (d) { setDsPanel(null); setDsEdit(d.id); },
@@ -409,7 +387,7 @@
         });
         if (auto.length) {
           setDatasets(function (l) { return l.concat(auto); });
-          setTrayIds(function (t) { return t.concat(auto.map(function (d) { return d.id; })); });
+          auto.forEach(function (d) { IK.loads.addDataset(d.id, d.connection); });
         }
       }
       /* the way there as IK.wsToast's "See it in Metrics": a DevartUI LinkButton to the Connections tab */
@@ -468,15 +446,13 @@
         dsOn && dsFor && (dsInline || dbQ[0] === 'list') ? [{ label: 'Columns', value: dcQ[0], onChange: dcQ[1], options: [{ value: 'cards', label: 'Cards' }, { value: 'table', label: 'Table' }] }] : []) : [
         { label: 'Data state', value: seg[0], onChange: setSeg,
           options: [{ value: 'empty', label: 'Empty' }, { value: 'connected', label: 'Connected' }] },
-        /* only where a skeleton of its own is built: not on the Datasets tab yet — it borrowed the connections' (user, 2026-12-10:
-           «прибери там де їх реально ще не готово») */
-        curTab === 'datasets' ? null : { label: 'Page state', value: load[0], onChange: load[1],
+        { label: 'Page state', value: load[0], onChange: load[1],
           options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }] },
         /* concept: where the datasets are — a tab of their own, or under each connection (Accordion) */
         dsOn ? dsL.control : null,
         dsOn ? { label: 'Load animation', value: mlaV, onChange: IK.mxLoadAnim.set, options: IK.mxLoadAnim.options } : null,
       ].concat(RK.workspaceControls({ here: 'data-sources' }))) }); })(),
-      h(IK.AppShell, { nav: 'data-sources', burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
+      h(IK.AppShell, { nav: 'data-sources', /* not on the Datasets tab: each row there says it is loading itself (user, 2026-12-08: «на самій сторінці датасету нехай буде сховано») */ loadsHidden: dsOn && curTab === 'datasets', burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
         /* Create Dataset is one flow everywhere (IK.DatasetCreate, IK.datasetPageHead) — Metrics opens the same */
         connectPage ? connectView() : dsOn && dsView && dsInline && !dsFor && !dsEdit ? (function () {
             var d = dsById(dsView) || { id: dsView };
@@ -496,14 +472,14 @@
             /* the Datasets tab: Create Dataset alone, where Create Connection is on My Connections */
             /* no connection yet: nothing to load a dataset from, so no Create Dataset here — the empty state below says connect first */
             actions: curTab === 'datasets' ? (!hasConn ? null : h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button',
-                leftSlot: h(IK.Icon, { name: 'dsd-dataset' }), onClick: function () { setDsStart(true); } }, 'Create Dataset')))
+                leftSlot: h(IK.Icon, { name: 'plus' }) /* a create button leads with +, as Create Metric and the group head's Create Dataset (user, 2026-12-15: «в чому сенс … інша лідінг-іконка») */, onClick: function () { setDsStart(true); } }, 'Create Dataset')))
               : curTab === 'connections' ? h('div', { className: 'flex flex-wrap items-center gap-2' },
               /* concept: a dataset can come first — the source, then connect it or pick the account (IK.DsDatasetStart) */
               dsOn && !dsTab && hasConn ? h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, { variant: 'secondary', size: 'sm', rounded: 'full', type: 'button',
-                leftSlot: h(IK.Icon, { name: 'dsd-dataset' }), onClick: function () { setDsStart(true); } }, 'Create Dataset')) : null,
+                leftSlot: h(IK.Icon, { name: 'dsd-dataset' }) /* two creates side by side: each its own object's glyph; + only where a create stands alone (user, 2026-12-15: «плюс там де це один екшен … кілька екшенів … іншу лідінг іконку») */, onClick: function () { setDsStart(true); } }, 'Create Dataset')) : null,
               h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, {
               variant: 'primary', size: 'sm', rounded: 'full', type: 'button',
-              leftSlot: h(IK.Icon, { name: 'pg-link' }), onClick: openCatalog
+              leftSlot: h(IK.Icon, { name: dsOn && !dsTab && hasConn ? 'pg-link' : 'plus' }) /* beside Create Dataset: the connection's glyph; alone: + (user, 2026-12-15: «кілька екшенів … іншу лідінг іконку») */, onClick: openCatalog
             }, 'Create Connection'))) : null
           },
           /* nothing connected and nothing shared: no tabs to choose between, the way in alone (user, 2026-12-09: «в порожній нема сенсу в табах») */
@@ -524,13 +500,15 @@
               var shown = findConns(all.filter(function (c) { return IK.wsOwnerPass(dsOwnerF, c.shared ? c.shared.by : null); }), true);
               var ownerMenu = inList ? h('div', { className: 'flex' }, h(D.FilterMenu, { label: 'Owner', value: dsOwnerF, onValueChange: setDsOwnerF,
                 options: IK.wsOwnerOptions({ me: all.filter(function (c) { return !c.shared; }).reduce(function (n, c) { return n + datasetsOf(c).length; }, 0), shared: sharedDs.length }) })) : null;
-              /* no skeleton here yet: the Page state switch is not offered on this tab */
+              /* loading: the groups ghost (IK.DsDatasetsSkeleton) — what is there is not known yet, so no empty state
+                 and no Owner filter, whose counts come with the data */
+              if (loading) return h(IK.Fragment, null, searchBox('datasets and connections'), h(IK.DsDatasetGroups, { loading: true }));
               /* nothing connected: Create Dataset would open an empty list of connections (user, 2026-12-08), so the way in is
                  connecting a source — the Catalog, as Create Connection does */
               if (!all.length && !hasConn) return emptyConnect();
               if (!all.length) return h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No datasets yet',
                 description: 'A dataset is one table of a connection, loaded into Insightis',
-                actions: h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, { variant: 'primary', size: 'sm', leftSlot: h(IK.Icon, { name: 'dsd-dataset' }), onClick: function () { setDsStart(true); } }, 'Create Dataset')) });
+                actions: h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, { variant: 'primary', size: 'sm', leftSlot: h(IK.Icon, { name: 'plus' }) /* a create button leads with +, as Create Metric and the group head's Create Dataset (user, 2026-12-15: «в чому сенс … інша лідінг-іконка») */, onClick: function () { setDsStart(true); } }, 'Create Dataset')) });
               return h(IK.Fragment, null, searchBox('datasets and connections'), ownerMenu, !shown.length ? noMatch() : h(IK.DsDatasetGroups, Object.assign({ connections: shown, datasetsOf: datasetsOfQ, selected: dsPanel,
                 onConnection: function (c) { setDsPanel(null); setPanel(keyC(c)); } }, dsHandlers)));
             })()) : null,
@@ -666,7 +644,7 @@
             : l.map(function (c) { return (c.label || c.name) === r.label ? Object.assign({}, c, { status: 'active', error: null, willFail: false, lastSync: Date.now() }) : c; }); });
           var again = datasets.filter(function (d) { return d.connection === r.label && d.status === 'failed'; }).map(function (d) { return d.id; });
           setDatasets(function (l) { return l.map(function (d) { return again.indexOf(d.id) !== -1 ? Object.assign({}, d, { status: 'loading', pct: 0, error: null }) : d; }); });
-          if (again.length) { setTrayIds(function (t) { return t.filter(function (x) { return again.indexOf(x) === -1; }).concat(again); }); }
+          again.forEach(function (id) { IK.loads.addDataset(id); });
           D.toast.success(r.label + (back ? ' connected again' : ' reauthorized'), { description: back ? 'Its datasets are loading again' : again.length ? 'Its failed loads started again' : 'Its loads resume on schedule' });
         } }) : null,
       h(IK.ConnectDialog, { open: wizOpen, connector: connectFor, mark: 'logo', onOpenChange: setWizOpen, onCreate: create }),
@@ -682,7 +660,7 @@
         /* the same window's width, no stepper (user, 2026-12-10); no Custom Dataset card — Skip at the foot goes on to the builder (user, 2026-12-09) */
         onSkip: function () { var m = mxPick; setMxPick(null); setDsFor({ name: m.source, label: m.connection }); },
         onBack: function () { setMxPick(null); setDsStart(true); },
-        onDatasets: setDatasets, onLoads: function (ids) { setTrayIds(function (t) { return t.concat(ids); }); },
+        onDatasets: setDatasets, onLoads: function (ids) { ids.forEach(function (id) { IK.loads.addDataset(id); }); },
         /* no metric of one's own here: a dataset's flow is the library's metrics or Skip (user, 2026-12-10) */
       }) : null,
       dsOn ? h(IK.DsDatasetStart, {
@@ -702,7 +680,13 @@
         onMetric: dsHandlers.onMetric, onRefresh: dsHandlers.onRefresh, onDelete: setDsDel, onEdit: dsHandlers.onEdit,
         onOpenData: function (d) { setDsPanel(null); setDsView(d.id); }, onErrors: function (d) { setDsErr(d.id); },
         /* the mockup's Metrics tab → Add metric: the library, narrowed to this dataset */
-        onAddMetric: function (d, how) { location.href = IK.dsAddMetricHref(d, how); }
+        onAddMetric: function (d, how) { location.href = IK.dsAddMetricHref(d, how); },
+        /* the Metrics tab's ⋮: Edit opens the metric's editor on the Metrics page; Delete (confirmed in the panel) takes it off */
+        onEditMetric: function (d, name) { location.href = IK.wsHref('approved/metrics-landing.html', { mxedit: name, w: null, tab: null }); },
+        onDeleteMetric: function (d, name) { setMetricStore(function (l) { return l.filter(function (m) { return !(m.custom && m.name === name); }).map(function (m) {
+          /* a built-in one goes back to the Library as it shipped, as on the Metrics page */
+          if (m.name !== name || !m.added) return m; var o = m.edited && IK.MXR_METRICS.filter(function (x) { return x.id === m.id; })[0];
+          return Object.assign({}, o || m, { added: false, edited: false, def: null, verified: null, connection: null }); }); }); }
       }, dsById(dsPanel) && dsById(dsPanel).shared ? SHARED_DS_RO : null)) : null,
       dsOn && !dsInline ? h(IK.DsDataView, { dataset: dsView ? dsById(dsView) : null,
         onClose: function () { setDsView(null); }, onDetails: function (d) { setDsPanel(d.id); } /* over the data, as in page */ }) : null,
@@ -715,12 +699,6 @@
           ? 'This can’t be undone. ' + dsDel.metrics.length + (dsDel.metrics.length === 1 ? ' metric uses' : ' metrics use') + ' it and will have no data.'
           : 'This can’t be undone. The loaded data is removed from Insightis.') : '',
         onOpenChange: function (o) { if (!o) setDsDel(null); }, onConfirm: deleteDataset
-      }) : null,
-      /* not on the Datasets tab: each row there says it is loading itself (user, 2026-12-08: «на самій сторінці датасету нехай буде сховано») */
-      dsOn && curTab !== 'datasets' ? h(IK.DsLoadTray, {
-        items: trayItems, open: trayOpen, onOpenChange: setTrayOpen, label: 'Dataset loads',
-        onDismiss: function () { setTrayIds([]); },
-        onRetry: function (it) { startLoad(it.id); }
       }) : null,
       h(IK.DsEditConnectionDialog, {
         open: !!editConn, label: editConn && (editConn.label || editConn.name), desc: editConn && (editConn.desc || ''),

@@ -14,7 +14,8 @@
               leaves only once the server confirms, then a success toast. A failed call keeps the dialog open with
               an error Alert inside it and the confirm button reading Try Again; the retry goes through.
      states   loading  — the intro over skeleton rows (Skeleton `pulse`: the default brand shimmer reads badly on
-                         small bars — user, 2026-10-29)
+                         small bars — user, 2026-10-29. Since 2026-12-14 ds-bridge pulses EVERY skeleton, so these
+                         props only say out loud what the whole product does)
               empty    — the Workspaces intro's head (IK.WsIntro, no steps): the glow, "Use Insightis from your AI
                          assistant", what it gives, How to Connect (primary, round); no intro line above it
               error    — StatusView error with Try Again; the assistants keep the access they had

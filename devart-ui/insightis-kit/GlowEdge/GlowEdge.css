@@ -30,15 +30,76 @@
   box-shadow: inset 0 0 12px 0 hsl(var(--brand-400) / .22), inset 0 1px 6px 0 hsl(var(--tertiary-300) / .3); }
 .dark .ik-glow-edge-inner { box-shadow: inset 0 0 12px 0 hsl(var(--brand-400) / .28), inset 0 1px 6px 0 hsl(var(--tertiary-400) / .3); }
 
-/* the 1px light running along the top edge */
-.ik-glow-edge-top { position: absolute; z-index: 1; top: 0; left: 12px; right: 12px; height: 1px; overflow: hidden; }
-.ik-glow-edge-top::before { content: ''; position: absolute; top: 0; bottom: 0; width: 45%; left: -45%;
-  background: linear-gradient(90deg, transparent, hsl(var(--brand-200)), hsl(var(--white)), hsl(var(--brand-200)), transparent);
-  animation: ik-ge-top 2.2s ease-in-out .3s infinite; }
-.dark .ik-glow-edge-top::before { background: linear-gradient(90deg, transparent, hsl(var(--brand-300)), hsl(var(--brand-100)), hsl(var(--brand-300)), transparent); }
-@keyframes ik-ge-top { 0% { left: -45%; } 100% { left: 100%; } }
 @media (prefers-reduced-motion: reduce) {
   .ik-glow-edge, .ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: none; }
   .ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { opacity: .7; }
-  .ik-glow-edge-top::before { animation: none; left: 27%; }
 }
+
+/* ── clearer, calmer (user, 2026-12-14: «більше контрасту … щоб вона не виглядала як просто пляма навколо»,
+   «маленьких цяточків біленьких. Спокійний темп. … не … біла полоска», «Не треба оцього … пробігання, краще верни легенький
+   glow ефект ззаду») ───────────────────────────────────────────────────────────────────────────────────────────────
+   - the rim stands still: one clear band, lighter at the top-left, deeper at the bottom-right — nothing runs round it;
+   - behind the card a light, even glow (the earlier halo, softer), breathing slowly;
+   - in place of the top light, small white specks on the rim, lighting up one at a time;
+   - three tones in review (Glow tone): lighter, base, darker. */
+.ik-glow-edge { animation: none;
+  --ik-ge-ring: linear-gradient(135deg, hsl(var(--brand-200)), hsl(var(--tertiary-400)) 55%, hsl(var(--brand-600))); }
+.ik-glow-edge[data-tone="light"] { --ik-ge-ring: linear-gradient(135deg, hsl(var(--brand-100)), hsl(var(--tertiary-300)) 55%, hsl(var(--brand-400))); }
+.ik-glow-edge[data-tone="deep"] { --ik-ge-ring: linear-gradient(135deg, hsl(var(--brand-300)), hsl(var(--brand-500)) 55%, hsl(var(--brand-700))); }
+.dark .ik-glow-edge { --ik-ge-ring: linear-gradient(135deg, hsl(var(--tertiary-300)), hsl(var(--brand-500)) 55%, hsl(var(--brand-700))); }
+.dark .ik-glow-edge[data-tone="light"] { --ik-ge-ring: linear-gradient(135deg, hsl(var(--tertiary-200)), hsl(var(--brand-400)) 55%, hsl(var(--brand-600))); }
+.dark .ik-glow-edge[data-tone="deep"] { --ik-ge-ring: linear-gradient(135deg, hsl(var(--brand-400)), hsl(var(--brand-600)) 55%, hsl(var(--brand-800))); }
+.ik-glow-edge-ring { padding: 1.5px; }
+.ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-500) / .32), 0 2px 10px -2px hsl(var(--tertiary-400) / .22); }
+.ik-glow-edge[data-tone="light"] > .ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-400) / .24), 0 2px 10px -2px hsl(var(--tertiary-300) / .2); }
+.ik-glow-edge[data-tone="deep"] > .ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-600) / .4), 0 2px 10px -2px hsl(var(--brand-500) / .26); }
+.ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: ik-ge-pulse2 3.6s ease-in-out infinite; }
+@keyframes ik-ge-pulse2 { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+.ik-glow-edge-inner, .dark .ik-glow-edge-inner { box-shadow: inset 0 0 8px 0 hsl(var(--brand-400) / .12); }
+
+/* the glow behind breathes and, now and then, dips for a moment — a light with a life of its own, never a blink
+   (user, 2026-12-14: «щоб воно на задньому фоні десь … щось переривалось») */
+.ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: ik-ge-flicker 6.4s ease-in-out infinite; }
+@keyframes ik-ge-flicker { 0%, 100% { opacity: .8; } 30% { opacity: 1; } 36% { opacity: .55; } 40% { opacity: .95; } 62% { opacity: .85; }
+  66% { opacity: .62; } 70% { opacity: 1; } }
+
+/* the glints: tiny soft points of light in the brand's colours, each a core and a faint four-point sparkle, a little in or
+   out of the rim; one lights, swells, fades — barely there (peak .7), each at its own pace */
+.ik-glow-edge-sparks { position: absolute; inset: .75px; z-index: 2; }
+.ik-glow-edge-sparks i { --gc: var(--tertiary-300); position: absolute; width: var(--g); height: var(--g); margin: calc(var(--g) / -2) 0 0 calc(var(--g) / -2);
+  border-radius: 9999px; background: radial-gradient(circle, hsl(var(--white)) 0 18%, hsl(var(--gc) / .7) 34%, hsl(var(--gc) / 0) 70%);
+  opacity: 0; transform: scale(.3) rotate(0deg); animation: ik-ge-glint 8s ease-in-out infinite; }
+.ik-glow-edge-sparks i::before, .ik-glow-edge-sparks i::after { content: ''; position: absolute; left: 50%; top: 50%; width: calc(var(--g) * 1.8); height: 1px;
+  margin: -.5px 0 0 calc(var(--g) * -.9); background: linear-gradient(90deg, transparent, hsl(var(--gc) / .75), transparent); }
+.ik-glow-edge-sparks i::after { transform: rotate(90deg); }
+.ik-glow-edge-sparks i[data-c="a"] { --gc: var(--tertiary-300); }
+.ik-glow-edge-sparks i[data-c="b"] { --gc: var(--brand-300); }
+.ik-glow-edge-sparks i[data-c="c"] { --gc: var(--blue-400); }
+.ik-glow-edge-sparks i[data-c="d"] { --gc: var(--violet-400); }
+@keyframes ik-ge-glint { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 7% { opacity: .7; transform: scale(1) rotate(45deg); }
+  16% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+.ik-glow-edge[data-tone="light"] .ik-glow-edge-sparks i { animation-name: ik-ge-glint-l; }
+@keyframes ik-ge-glint-l { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 7% { opacity: .5; transform: scale(.9) rotate(45deg); }
+  16% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+.ik-glow-edge[data-tone="deep"] .ik-glow-edge-sparks i[data-c="a"] { --gc: var(--tertiary-400); }
+.ik-glow-edge[data-tone="deep"] .ik-glow-edge-sparks i[data-c="b"] { --gc: var(--brand-400); }
+@media (prefers-reduced-motion: reduce) { .ik-glow-edge-sparks { display: none; } .ik-glow-edge[data-active="true"] > .ik-glow-edge-halo { animation: none; } }
+
+/* the rim lies exactly ON the card's own 1px border — same box, same radius — so it is the same width all round and on
+   the corners. It used to sit 1px out and 1.5px wide: half of it over the border, half outside, the card's grey border
+   showing through on one side, so it read 2px here and 1px there (user, 2026-12-15: «бордери … непропорційні, десь 2
+   пікселя, десь 1 піксель на кутах … неакуратно») */
+.ik-glow-edge { inset: 0; }
+.ik-glow-edge-ring { padding: 1px; }
+.ik-glow-edge-sparks { inset: .5px; }
+/* one line only: the glow behind keeps its soft blur but loses its 1px spread ring — that ring sat just outside the rim and
+   read as a second border over it (user, 2026-12-15: «бордери накладаються один на одний») */
+.ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-500) / .32), 0 2px 10px -2px hsl(var(--tertiary-400) / .22); }
+.ik-glow-edge[data-tone="light"] > .ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-400) / .24), 0 2px 10px -2px hsl(var(--tertiary-300) / .2); }
+.ik-glow-edge[data-tone="deep"] > .ik-glow-edge-halo { box-shadow: 0 4px 16px -6px hsl(var(--brand-600) / .4), 0 2px 10px -2px hsl(var(--brand-500) / .26); }
+/* the rim lies on the card's border itself — absolute children start inside the border, so the wrapper reaches out by the
+   border's own width (--ik-ge-bw, measured) and the rim is that width: one line, the card's, coloured */
+.ik-glow-edge { inset: calc(var(--ik-ge-bw, 1px) * -1); }
+.ik-glow-edge-ring { padding: var(--ik-ge-bw, 1px); }
+.ik-glow-edge-inner { inset: var(--ik-ge-bw, 1px); }
+.ik-glow-edge-sparks { inset: calc(var(--ik-ge-bw, 1px) / 2); }

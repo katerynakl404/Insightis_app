@@ -25,9 +25,25 @@
         rows: [['Jun 11, 2026', 'Starter — monthly', '$9.99']]
       }));
     } });
-  IK.story('AcctSettings', { title: 'AcctTable — credit usage', wide: true,
+  IK.story('AcctSettings', { title: 'Billing — loading', wide: true,
+    description: 'The three headings and both buttons stay; the values, the next charge and the history rows are ghosts, so the section keeps its height when the data lands.',
     render: function () {
-      return h(Body, null, h(IK.AcctTable, { columns: [{ label: 'Date' }, { label: 'Request type' }, { label: 'Spent credits' }],
-        rows: [['Jan 29, 2026', 'Chat', '15'], ['Jan 29, 2026', 'Report', '20'], ['Jan 5, 2026', 'Chat', '3']] }));
+      return h(Body, null, h(IK.AcctBilling, {
+        loading: true,
+        plan: { name: 'Starter', price: '$7.99 / user / month' }, next: { amount: '$7.99', date: 'Sep 30, 2026' },
+        rows: [['Aug 30, 2026', 'Starter — monthly', '$7.99'], ['May 30, 2026', 'Credit pack — 5,000', '$9.99']]
+      }));
+    } });
+  IK.story('AcctSettings', { title: 'AcctTable — credit usage', wide: true,
+    description: 'Credits carry the product’s sign: a + for what was added, a − for what was spent or burned.',
+    render: function () {
+      return h(Body, null, h(IK.AcctTable, { columns: [{ label: 'Date' }, { label: 'Type' }, { label: 'Credits' }],
+        rows: [['Jan 29, 2026', 'Chat usage', '−15'], ['Jan 29, 2026', 'Compute usage', '−20'], ['Dec 5, 2025', 'Credits purchase', '+5,000']] }));
+    } });
+  IK.story('AcctSettings', { title: 'AcctTable — loading', wide: true,
+    description: 'The headings stay and every cell becomes a ghost of that column’s width — one row per row the table will show, so it does not change height.',
+    render: function () {
+      return h(Body, null, h(IK.AcctTable, { loading: true, rowCount: 7,
+        columns: [{ label: 'Date', ghost: '5.5rem' }, { label: 'Type', ghost: '7rem' }, { label: 'Credits', ghost: '2.5rem' }], rows: [] }));
     } });
 })();

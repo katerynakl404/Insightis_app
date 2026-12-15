@@ -75,7 +75,8 @@
         h('div', { className: 'flex min-w-0 flex-col gap-0.5' },
           h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Updated metric · @' + (m.alias || '')),
           h(D.Typography, { element: 'span', textStyle: 'title16', textColor: 'primary' }, m.name)),
-        h(IK.MxVerifyBadge, { verified: done ? { by: 'Kateryna K.', at: 'Today' } : null })),
+        /* Not verified does what it does everywhere — verifies, as the card's Verify Metric (user, 2026-12-15: «мав би поводитись однаково») */
+        h(IK.MxVerifyBadge, { verified: done ? { by: 'Kateryna K.', at: 'Today' } : null, name: m.name, onVerify: function () { setDone(true); if (p.onVerify) p.onVerify(m); } })),
       h('div', { className: 'flex items-baseline gap-3' },
         h(D.Typography, { element: 'span', textStyle: 'title24', textColor: 'primary', className: 'tabular-nums' }, p.after),
         p.before ? h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'tabular-nums line-through' }, p.before) : null),
