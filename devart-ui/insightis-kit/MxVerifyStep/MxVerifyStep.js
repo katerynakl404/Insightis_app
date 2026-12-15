@@ -66,14 +66,12 @@
      що через чат»). DevartUI Banner, diagonalAiry — the AI gradient the product's banners already use, so it reads as the
      thing to do, not a note (user, 2026-12-10: «не очевидно» about a plain white card). */
   function Ask(p) {
-    /* p.glow: the add's light round the call to fix in chat — the same GlowEdge, light tone, as Add Metric (user, 2026-12-15:
-       «може на картку треба було поставити той самий glow-ефект, який і на add-metric»); a Banner takes no children, so the
-       light sits beside it in a box with its radius */
-    var banner = AskBanner(p);
-    return p.glow ? h('div', { className: 'ik-mxv-askglow' }, banner, h(IK.GlowEdge, { tone: 'light', over: true })) : banner;
+    /* p.lift: a plain card lifted off the panel by a soft shadow — not the add's green glow (user, 2026-12-15: «лишимо звичайну
+       картку, але додамо якусь тінь. Без оцього зеленого глоу») */
+    return AskBanner(p);
   }
   function AskBanner(p) {
-    return h(D.Banner, { variant: p.stack ? 'default' : 'diagonalAiry' /* the page's rail: the white one (user, 2026-12-10: «на сторінці ж мала бути біла») */, size: 'sm' /* the 40px icon tile everywhere; the rail's title one step up in the CSS (user, 2026-12-10: «іконку меншу а тайтл більший») */, role: 'note', className: 'ik-mxv-ask' + (p.stack ? ' is-stack' : ''),
+    return h(D.Banner, { variant: p.stack ? 'default' : 'diagonalAiry' /* the page's rail: the white one (user, 2026-12-10: «на сторінці ж мала бути біла») */, size: 'sm' /* the 40px icon tile everywhere; the rail's title one step up in the CSS (user, 2026-12-10: «іконку меншу а тайтл більший») */, role: 'note', className: 'ik-mxv-ask' + (p.stack ? ' is-stack' : '') + (p.lift ? ' ik-mxv-ask-lift' : ''),
       /* the Banner's own icon tile (user, 2026-12-10: «бракує зображення»); at size sm it is 40px, the same as the text's two
          lines, so the row is no taller than without it */
       /* the icon tile stays (user, 2026-12-10: a version without it was tried — «з іконкою однозначно виглядало краще») */
@@ -150,7 +148,7 @@
        більшу частину для прев'ю. А на правій стороні лиши … заклик до дії і how to calculate»); the decision is in the head */
     if (p.layout === 'screen') return h('div', { className: 'ik-mxe-body' },
       h('main', { className: 'ik-dsb-main ik-mxv-main' }, h(IK.MxValue, { metric: m, lead: 'trend', wide: true, onRefresh: p.onRefresh, refreshing: p.refreshing })),
-      h('aside', { className: 'ik-mxe-side ik-mxv-side' }, p.status || null, h(Ask, { stack: true, glow: true, onChat: p.onChat }),
+      h('aside', { className: 'ik-mxe-side ik-mxv-side' }, p.status || null, h(Ask, { stack: true, lift: true, onChat: p.onChat }),
         h(HowCounted, { open: true, ctx: c, metric: m, sqlAs: p.sqlAs, onEdit: p.onEdit })));
     if (p.layout === 'page') return h('div', { className: 'ik-mxv-pagegrid' },
       h('div', { className: 'flex min-w-0 flex-col gap-6' }, h(IK.MxValue, { metric: m, lead: 'trend' })),

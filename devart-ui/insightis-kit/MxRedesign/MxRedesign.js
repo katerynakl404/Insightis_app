@@ -338,7 +338,8 @@
         actions: p.onRefresh ? h(D.Button, { variant: 'secondary', size: 'sm', isLoading: !!p.refreshing, leftSlot: h(IK.Icon, { name: 'dsd-refresh', size: 14 }), onClick: p.onRefresh }, 'Refresh') : undefined })));
     var views = MXV_VIEWS.filter(function (o) { return !(p.noTable && o.v === 'table'); });   /* the check too: Chart (the table under it) · Table alone (user, 2026-12-10: «треба перемикач щоб можна було глянути тільки таблицю») */
     /* sm everywhere — the panel, the editor's preview and the check page (md there was tried and found too big, 2026-12-10) */
-    var sz = (p.wide || p.big) && !phone ? 'md' : 'sm';   /* p.big: the editor's full-screen preview, the same pair as the check after it */   /* Full screen's check: the page is wide, the switches a step up (user, 2026-12-15: «сегмент контролю … можна було б зробити більше») */   /* one size everywhere, the check page's too (user, 2026-12-10: «може зменшим» about the md pair) */
+    var sz = 'sm';   /* sm everywhere, the full-screen check and the editor's preview too: md read far too big there (user, 2026-12-15:
+       «меншу версію, бо вони якісь прям дуже великі»; md was tried the same day) */
     var periodSw = pts.length > 1 ? h(D.SegmentedControl, { value: period, onValueChange: function (v) { if (v) setPeriod(v); }, size: sz },
       h(D.SegmentedControlList, { 'aria-label': 'Period' }, MXV_PERIODS.map(function (o) {
         return h(D.SegmentedControlTrigger, { key: o.v, value: o.v, 'aria-label': o.name }, o.label); }))) : null;
@@ -353,12 +354,10 @@
         /* DevartUI StatTile sm, a row of four (two by two on a phone) — the tiles MxMetricEditor and WsOverview show, not a
            strip of its own (2026-12-15: «щоб воно взагалі не було цих дублів»); the change beside the value, wrapping under it in
            a narrow tile (in the tile's rightSlot it was squeezed to a dot beside the label) */
-        /* the change on the date's line, at its end — the value alone on its line in every tile, so the four read as one row
-           (user, 2026-12-15: «виглядає незбалансованим» with the badge wrapping under the value in a narrow tile) */
-        /* the change on the date's line, at its end — the value alone on its line in every tile (user, 2026-12-15: «бейдж біля
-           дати однозначно виглядав краще»; opposite the label was tried the same day) */
-        var cell = function (k, v, when, badge) { return h(D.StatTile, { key: k, size: 'sm', label: k, value: v,
-          description: badge ? h('span', { className: 'flex flex-wrap items-center gap-2' /* right beside the date, not pushed to the tile's end (user, 2026-12-15) */ }, when, badge) : when }); };
+        /* the change beside the value, on its line — never wrapped under it (user, 2026-12-15: «та біля даних же був»; on the date's
+           line and opposite the label were tried the same day) */
+        var cell = function (k, v, when, badge) { return h(D.StatTile, { key: k, size: 'sm', label: k, description: when,
+          value: badge ? h('span', { className: 'flex items-center gap-2 whitespace-nowrap' }, v, badge) : v }); };
         return h('div', { className: 'grid grid-cols-2 gap-3 sm:grid-cols-4' }, cell('Start', say(pts[0].value), pointName(pts[0].at, unit)), cell('Now', m.value, 'Today', delta == null ? null : h(D.DeltaBadge, { value: delta, goodWhen: LOWER_IS_BETTER.indexOf(m.id) === -1 ? 'up' : 'down', tooltip: deltaTip })),
           cell('Lowest', say(lo.value), pointName(lo.at, unit)), cell('Highest', say(hi.value), pointName(hi.at, unit)));
     })() : null;

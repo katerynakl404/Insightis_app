@@ -45,6 +45,5 @@
    the window and clipped the table, 2026-12-15) */
 @media (max-width: 1023px) { .ik-mxv-main.ik-mxv-main { flex: none; } }
 
-/* Full screen: the Fix in Chat banner with the add's glow round it — a box with the banner's radius; isolate keeps the glow's
-   halo behind the banner, not behind the panel */
-.ik-mxv-askglow { position: relative; isolation: isolate; border-radius: .75rem; }
+/* Full screen: the Fix in Chat banner lifted off the panel — the cards' hover shadow at rest, no glow (user, 2026-12-15) */
+.ik-mxv-ask-lift.ik-mxv-ask-lift { box-shadow: var(--shadow-card-hover); }

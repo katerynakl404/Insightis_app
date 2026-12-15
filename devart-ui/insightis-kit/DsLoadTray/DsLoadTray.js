@@ -81,7 +81,11 @@
          текст»; «прогрес мав бути в усю довжину»); progress 'words': no bar */
       var up = u.state === 'loading', bad = u.state === 'failed', bar = up && p.progress !== 'words';
       var known = bar && typeof u.pct === 'number';
-      var words = up ? h(IK.LoadWords, { words: u.steps || IK.LOAD_STEPS[kindOf(u)], align: 'end' }) : null;
+      /* a file: its name, its percentage on the right and its bar filling to it; a dataset or a metric: its name and DevartUI's
+         indeterminate bar, no words beside it (user, 2026-12-15: «для метрики і сорса без відсотків і без тексту … для файлів
+         відсотки лиши»). progress 'words' (the states page's switch) still puts the words in, no bar */
+      var words = up && typeof u.pct === 'number' ? h('span', { className: 'shrink-0 text-xs tabular-nums text-ink-secondary' }, Math.round(u.pct) + '%')
+        : up && p.progress === 'words' ? h(IK.LoadWords, { words: u.steps || IK.LOAD_STEPS[kindOf(u)], align: 'end' }) : null;
       return h(D.ActivityTrayItem, {
         /* the words go in the title's own line, on its right — not in DevartUI's rightSlot, which stands beside the bar and
            cuts it short */

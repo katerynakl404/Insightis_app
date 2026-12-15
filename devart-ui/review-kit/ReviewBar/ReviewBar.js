@@ -79,6 +79,7 @@
       return function () { if (ro) ro.disconnect(); document.documentElement.style.removeProperty('--rk-bar-h'); };
     }, []);
     return h('header', { ref: bar, className: IK.cx('ik-rb', sm && 'is-sm', sm && p.autoHeight && 'is-auto'), 'data-ik-review': '' },
+      h(RK.LayoutGrids),   /* G · Shift+G: the layout grids, on every page with the bar (review-kit/LayoutGrids) */
       h('div', { className: 'ik-rb-title' },
         h(D.Typography, { element: 'span', textStyle: 'label14', className: 'whitespace-nowrap text-ink-primary' }, p.title),
         st ? h(D.Badge, { variant: st.variant, size: 'sm', className: 'uppercase tracking-caps' }, st.label) : null),

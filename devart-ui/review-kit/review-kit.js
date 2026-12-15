@@ -12,6 +12,7 @@
     "AppsReview/AppsReview.js",
     "AuthReviewNav/AuthReviewNav.js",
     "AuthScreenSwitch/AuthScreenSwitch.js",
+    "LayoutGrids/LayoutGrids.js",
     "OnbReview/OnbReview.js",
     "ReviewBar/ReviewBar.js",
     "WsReview/WsReview.js"
@@ -23,5 +24,5 @@
     "ReviewBar/ReviewBar.stories.js"
   ];
   if (me.hasAttribute('data-stories')) files = files.concat(stories);
-  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=2acdefe323"><\/script>');
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=0a6a80191b"><\/script>');
 })();

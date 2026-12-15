@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Loads tray</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=2acdefe323">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=2acdefe323">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=0a6a80191b">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=0a6a80191b">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=2acdefe323"></script>
-<script src="../../review-kit/review-kit.js?v=2acdefe323"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=0a6a80191b"></script>
+<script src="../../review-kit/review-kit.js?v=0a6a80191b"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -31,16 +31,16 @@
   function done(x) { return Object.assign({}, x, { state: 'done' }); }
   var STATES = [
     /* one box for everything that loads — files, datasets, metrics (user, 2026-12-14: «В одному боксі і файли, і метрики, і датасети, щоб подивитися, як універсально воно буде виглядати») */
-    { t: 'Open · files, datasets and metrics in one box', d: 'Every row the same: its bar, and what it is doing where a percentage would stand', open: true,
+    { t: 'Open · files, datasets and metrics in one box', d: 'A file shows its percentage; a dataset or a metric its bar alone', open: true,
       items: [{ id: 'f1', title: 'q4-pipeline.csv', kind: 'file', pct: 64, state: 'loading' }, DEALS, PIPE, { id: 'f2', title: 'churn.xlsx', kind: 'file', state: 'done' }, Object.assign({}, AVG, { state: 'done' })] },
     { t: 'Collapsed · one load', d: 'How it starts: the header alone, its spinner and the count', open: false, items: [DEALS] },
     { t: 'Collapsed · a dataset and its metrics', d: 'One count for all of them', open: false, items: [DEALS, PIPE, AVG] },
-    { t: 'Open · a dataset loads', d: 'What it is doing now, the words going round where a percentage would stand', open: true, items: [DEALS] },
+    { t: 'Open · a dataset loads', d: 'Its name and a running bar: how long it takes is not known', open: true, items: [DEALS] },
     { t: 'Open · a metric loads', d: 'A metric waits for its dataset, then counts', open: true, items: [PIPE] },
-    { t: 'Open · the dataset done, its metrics counting', d: 'A row that is done keeps its tick', open: true, items: [done(DEALS), PIPE, AVG] },
+    { t: 'Open · the dataset done, its metrics counting', d: 'The dataset ticks, then leaves the tray by itself; its metrics go on', open: true, items: [done(DEALS), PIPE, AVG] },
     { t: 'Open · a load failed', d: 'The reason and Retry; it stays until retried or dismissed', open: true,
       items: [done(DEALS), { id: 'cr', title: 'campaigns_report', kind: 'dataset', state: 'failed', error: 'Google rejected the request: the authorization has expired' }, Object.assign({}, PIPE, { state: 'failed', error: 'Its dataset did not load' })] },
-    { t: 'Done', d: 'Every row ticked — held here; in the product each leaves as it is done, the tray with the last one', open: true, items: [done(DEALS), done(PIPE), done(AVG)] }
+    { t: 'Done', d: 'Each row leaves once done, the tray with the last one — Show Again replays it', open: true, items: [done(DEALS), done(PIPE), done(AVG)] }
   ];
 
   /* every control on the tile works: the chevron folds it, × dismisses it (Show Again brings it back), Retry loads that row
@@ -58,7 +58,7 @@
       /* keyed by the switch: the words start over when it flips */
       h('div', { className: 'w-full max-w-[26rem]' },
         gone[0] ? h(D.LinkButton, { asChild: true }, h('button', { type: 'button', onClick: function () { setItems(p.s.items); s[1](p.s.open); gone[1](false); } }, 'Show Again'))
-          : h(IK.DsLoadTray, { key: p.progress, placement: 'inline', items: items, progress: p.progress, open: s[0], onOpenChange: s[1], onRetry: retry, onDismiss: function () { gone[1](true); }, label: 'Loads' })));
+          : h(IK.DsLoadTray, { key: p.progress, placement: 'inline', autoDismiss: true /* as in the product: a row that is done leaves (user, 2026-12-15: «чого не зникає те, що завантажено успішно? такий property є в дизайн-бібліотеці») */, items: items, progress: p.progress, open: s[0], onOpenChange: s[1], onRetry: retry, onDismiss: function () { gone[1](true); }, label: 'Loads' })));
   }
 
   /* Run a Load: a dataset, then its two metrics; the dataset done after 9s, the metrics after 13s and 15s */
@@ -83,7 +83,7 @@
     var run = useRun(), op = R.useState(false);
     return h(IK.Fragment, null,
       h(RK.ReviewBar, { title: 'Loads tray', status: 'concept', size: 'sm', plan: false, controls: [
-        { label: 'Progress', showLabel: true, value: prQ[0], onChange: prQ[1], options: [{ value: 'bar', label: 'Bar and words' }, { value: 'words', label: 'Words only' }] }] }),
+        { label: 'Progress', showLabel: true, value: prQ[0], onChange: prQ[1], options: [{ value: 'bar', label: 'Bar' }, { value: 'words', label: 'Words only' }] }] }),
       h(IK.AppShell, { chats: chats },
         h(IK.ListPage, { title: 'Loads tray', actions: h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', onClick: function () { op[1](false); run.start(); } }, 'Run a Load') },
           h('div', { className: 'grid gap-x-8 gap-y-10 pb-10 md:grid-cols-2 xl:grid-cols-3' },

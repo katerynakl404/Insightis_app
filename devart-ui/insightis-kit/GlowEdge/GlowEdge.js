@@ -7,8 +7,6 @@
    h(IK.GlowEdge, { active })   — drop it INSIDE a card that is position: relative; it takes the card's radius
      active    true: the light is on (fades in); false: fades out. Default true
      tone      'light' · 'base' (default) · 'deep' — how light the rim, the glow and the glints are
-     over      true: the card is the element just before the glow, not its parent — for a DevartUI part that takes no children
-               (a Banner): wrap the two in a relative box with the card's radius (IK.MxVerify's Fix in Chat banner)
    The rim stands still (no arc running round it); its light is a soft glow behind the card that now and then dips, and
    tiny glints in the brand's colours twinkling round the rim in turn, slowly — not a running stripe (user, 2026-12-14: «маленьких цяточків біленьких. Спокійний темп»,
    «Не треба … пробігання, краще верни легенький glow ефект ззаду»).
@@ -26,7 +24,7 @@
     /* the rim takes the card's own border: its real width (1px is 0.8px at 125% — one device pixel) and place, so it lies
        exactly over it and never beside it (user, 2026-12-15: «бордери накладаються один на одний») */
     window.React.useLayoutEffect(function () {
-      var el = ref.current, card = el && (p.over ? el.previousElementSibling : el.parentElement);
+      var el = ref.current, card = el && el.parentElement;
       if (card) el.style.setProperty('--ik-ge-bw', getComputedStyle(card).borderTopWidth || '1px');
     }, []);
     return h('span', { ref: ref, className: 'ik-glow-edge' + (p.className ? ' ' + p.className : ''), 'data-active': on ? 'true' : 'false', 'data-tone': p.tone || 'base', 'aria-hidden': true },
