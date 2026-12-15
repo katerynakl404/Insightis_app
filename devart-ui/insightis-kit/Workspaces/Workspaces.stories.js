@@ -55,4 +55,29 @@
       /* both: the owner's plan lapsed and the person's own is Free */
       h(IK.WsUnavailableMark, { name: 'Website analytics', by: 'Olena Petrenko', noun: 'connections', withAction: true, free: true, feature: 'connections', renewal: { blocked: true, owners: ['Olena Petrenko'], request: function () {} } }));
   } });
+  IK.story('Workspaces', { title: 'WsPickMark — how much of a shared connection a workspace has: all of it (new tables go too), all but the named ones, or just the named ones. The Owner is told the extent, a Member only what he has', render: function () {
+    var all = ['contacts', 'companies', 'deals', 'tickets', 'calls'];
+    /* the three forms of dsPick, and what each says on the row */
+    var cases = [
+      ['All of it, new tables included', { dsPick: {} }],
+      ['One table taken out — still "all", so later ones go', { dsPick: { 'Marketing Hub': { not: ['deals'] } } }],
+      ['Several taken out — the names live in the tooltip', { dsPick: { 'Marketing Hub': { not: ['deals', 'calls', 'tickets'] } } }],
+      ['Joined because one table was shared', { dsPick: { 'Marketing Hub': ['contacts'] } }],
+      ['Every table excepted — a new one brings it back', { dsPick: { 'Marketing Hub': { not: all } } }]
+    ];
+    var row = function (label, w, member) {
+      return h('div', { key: label + !!member, className: 'flex items-center gap-2' },
+        h(IK.ConnectorMark, { connector: 'HubSpot', size: 'xs' }),
+        h('span', { className: 'text-sm font-medium text-ink-primary' }, 'Marketing Hub'),
+        h(IK.WsPickMark, { ws: w, conn: 'Marketing Hub', datasets: all, member: member }),
+        h('span', { className: 'ms-auto text-xs text-ink-inactive' }, label));
+    };
+    return h('div', { className: 'flex flex-col gap-6' },
+      h('div', { className: 'flex flex-col gap-2' },
+        h('div', { className: 'text-xs font-semibold uppercase text-ink-secondary' }, 'Owner'),
+        cases.map(function (c) { return row(c[0], c[1]); })),
+      h('div', { className: 'flex flex-col gap-2' },
+        h('div', { className: 'text-xs font-semibold uppercase text-ink-secondary' }, 'Member — never how much is kept back'),
+        cases.slice(0, 4).map(function (c) { return row(c[0], c[1], true); })));
+  } });
 })();

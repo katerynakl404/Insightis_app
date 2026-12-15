@@ -568,15 +568,48 @@
       remove: function (id) { var s = load(world); write(world, Object.assign({}, s, { list: s.list.filter(function (w) { return w.id !== id; }) })); },
       /* a Member leaves a workspace they were invited to: it is gone from their list (the Owner's stays) */
       leave: function (id) { var s = load(world); write(world, Object.assign({}, s, { list: s.list.filter(function (w) { return w.id !== id; }) })); },
-      /* a dataset added on its own (user, 2026-12-09: «датасети можна шерити напряму» — «мала бути опція адд датасет»):
-         its id; its connection need not be in the workspace */
-      addDatasets: function (id, ids) { patch(id, function (w) { return { datasets: (w.datasets || []).concat(ids.filter(function (x) { return (w.datasets || []).indexOf(x) < 0; })) }; }); },
-      removeDataset: function (id, did) { patch(id, function (w) { return { datasets: (w.datasets || []).filter(function (x) { return x !== did; }) }; }); },
-      /* a dataset that came with its connection taken out (user, 2026-12-09: «якщо можна додавати напряму то і видаляти
-         теж»): the connection keeps the rest — its pick becomes those left (all: the ids it had) */
-      dropFromPick: function (id, conn, had, did) { patch(id, function (w) { var p = Object.assign({}, w.dsPick); p[conn] = ((w.dsPick || {})[conn] || had).filter(function (x) { return x !== did; }); return { dsPick: p }; }); },
-      /* pick: { <connection label>: [dataset ids] } — only those of its datasets go with it (user, 2026-12-09: «при додаванні
-         з'єднання можна буде обирати які датасети з ним ідуть»); a connection not in pick takes them all */
+      /* a dataset shared on its own (user, 2026-12-09: «датасети можна шерити напряму»): its connection comes with
+         it, carrying this table alone — nothing floats free of a connection (user, 2026-12-16) */
+      shareDatasets: function (id, conn, ids, c) {
+        patch(id, function (w) {
+          var has = w.connections.some(function (x) { return (x.label || x.name) === conn; });
+          var k = IK.wsPick(w, conn), p = Object.assign({}, w.dsPick), out = {};
+          if (!has) { out.connections = w.connections.concat(c ? [c] : []); p[conn] = ids.slice(); }
+          /* already shared whole: the table is simply no longer an exception */
+          else if (k.all) p[conn] = { not: k.not.filter(function (x) { return ids.indexOf(x) < 0; }) };
+          else p[conn] = k.ids.concat(ids.filter(function (x) { return k.ids.indexOf(x) < 0; }));
+          out.dsPick = p;
+          return out;
+        });
+      },
+      /* one table out of a shared connection (user, 2026-12-09: «якщо можна додавати напряму то і видаляти теж»).
+         Out of a connection shared WHOLE it becomes an exception, not the end of "all" (user, 2026-12-16: «усі,
+         крім цієї») — tables made later still go there. Out of a list it just leaves the list, and when the list
+         empties the connection goes with it: sharing tables and sharing a connection are different intents. */
+      dropFromPick: function (id, conn, had, did) {
+        patch(id, function (w) {
+          var k = IK.wsPick(w, conn), p = Object.assign({}, w.dsPick), out = {};
+          if (k.all) p[conn] = { not: k.not.indexOf(did) < 0 ? k.not.concat([did]) : k.not };
+          else {
+            var left = (k.ids || had || []).filter(function (x) { return x !== did; });
+            p[conn] = left;
+            if (!left.length) {
+              delete p[conn];
+              out.connections = w.connections.filter(function (x) { return (x.label || x.name) !== conn; });
+            }
+          }
+          out.dsPick = p;
+          return out;
+        });
+      },
+      /* the whole connection, now and later: no pick at all */
+      shareWhole: function (id, conn) { patch(id, function (w) { var p = Object.assign({}, w.dsPick); delete p[conn]; return { dsPick: p }; }); },
+      /* the owner's metrics given with the pick: their ids, read-only for a member */
+      shareMetrics: function (id, ids) { patch(id, function (w) { var m = w.metrics || []; return { metrics: m.concat(ids.filter(function (x) { return m.indexOf(x) < 0; })) }; }); },
+      unshareMetric: function (id, mid) { patch(id, function (w) { return { metrics: (w.metrics || []).filter(function (x) { return x !== mid; }) }; }); },
+      /* pick: { <connection label>: [dataset ids] | { not: [dataset ids] } } — the named tables, or every table but
+         the named ones (user, 2026-12-09: «при додаванні з'єднання можна буде обирати які датасети з ним ідуть»);
+         a connection with no pick carries them all, those made later included (user, 2026-12-16) */
       addConnections: function (id, conns, pick) { patch(id, function (w) { return { connections: w.connections.concat(conns), dsPick: Object.assign({}, w.dsPick, pick || {}) }; }); },
       removeConnection: function (id, cid) { patch(id, function (w) { return { connections: w.connections.filter(function (c) { return c.id !== cid; }) }; }); },
       invite: function (id, email) { patch(id, function (w) { return { invites: [{ email: email, sent: Date.now() }].concat(w.invites) }; }); },
@@ -1071,6 +1104,47 @@
     return h(p.href ? 'a' : 'span', { href: p.href, className: IK.cx('ik-ws-line', p.className), 'aria-label': p.href ? 'Open ' + p.name : undefined },
       glyph('ws-layers'), h('span', { className: 'min-w-0 flex-1' }, p.name), p.href ? glyph('chevron-right') : null);
   };
+  /* ── What part of a connection a workspace has ─────────────────────────────────────────────────
+     dsPick[<connection label>]:
+       undefined      every table, those made later included
+       { not: [ids] } every table but these — a table taken out of a connection shared whole is an
+                      exception, so later ones still go (user, 2026-12-16: «усі, крім цієї»)
+       [ids]          exactly these — the connection joined because a table or a metric was shared  */
+  IK.wsPick = function (w, conn) {
+    var v = ((w && w.dsPick) || {})[conn];
+    if (v === undefined || v === null) return { all: true, not: [], ids: null };
+    if (Array.isArray(v)) return { all: false, not: [], ids: v.slice() };
+    return { all: true, not: (v.not || []).slice(), ids: null };
+  };
+  /* which of the connection's tables the workspace actually sees now (a deleted one is simply gone) */
+  IK.wsPickIds = function (w, conn, all) {
+    var k = IK.wsPick(w, conn), list = all || [];
+    return k.all ? list.filter(function (x) { return k.not.indexOf(x) < 0; })
+      : k.ids.filter(function (x) { return list.indexOf(x) !== -1; });
+  };
+  /* the words on the row. The Owner is told how much of it he gave; a Member only what he has —
+     how many tables the Owner keeps back is not his business (user, 2026-12-16) */
+  IK.wsPickText = function (w, conn, all, o) {
+    var k = IK.wsPick(w, conn), ids = IK.wsPickIds(w, conn, all), n = ids.length, tot = (all || []).length;
+    if (o && o.member) return n === 1 ? '1 dataset' : n + ' datasets';
+    if (!n) return 'Nothing shared yet';          /* every table excepted: a new one brings it back */
+    if (k.all && !k.not.length) return 'All datasets';
+    if (k.all) return k.not.length === 1 ? 'All but ' + k.not[0] : 'All but ' + k.not.length + ' of ' + tot;
+    return n + ' of ' + tot + ' datasets';
+  };
+  /* beside the connection's name, as quiet as the shared mark next to it: the word "connection"
+     promises the whole account, so wherever a shared one shows, this says how much of it is there */
+  IK.WsPickMark = function WsPickMark(p) {
+    var text = p.text || IK.wsPickText(p.ws, p.conn, p.datasets, p);
+    var k = p.ws ? IK.wsPick(p.ws, p.conn) : { all: true, not: [] };
+    /* the exceptions by name, where there are too many to spell on the row */
+    var tip = !p.member && k.all && k.not.length > 1
+      ? 'Every table but ' + k.not.slice(0, -1).join(', ') + ' and ' + k.not[k.not.length - 1] : null;
+    /* the row's own quiet voice — the same body12 secondary as "N columns" under a dataset's rows */
+    var mark = h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 shrink-0 truncate' }, text);
+    return tip ? h(IK.Tip, { tip: tip }, h('span', { tabIndex: 0, className: IK.cx('inline-flex min-w-0 rounded-sm', D.focusRing) }, mark)) : mark;
+  };
+
   IK.WsOwnerMark = function WsOwnerMark(p) {
     var by = p.by || '';
     var ws = (Array.isArray(p.ws) ? p.ws : p.ws ? String(p.ws).split(/ · | and |, /) : []).filter(Boolean);
