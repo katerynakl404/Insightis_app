@@ -1,6 +1,6 @@
 ConnectorLogo from @devart/ui-react. Use via `window.DevartUI.ConnectorLogo` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `ConnectorLogo.html`): ConnectorLogo, Pack, Sizes, Fallback And Matching, Catalog Cards.
+Variants (see `ConnectorLogo.html`): ConnectorLogo, Pack, Sizes, In A Small Badge, Fallback And Matching, Catalog Cards.
 
 ## Props
 
@@ -15,7 +15,7 @@ interface ConnectorLogoProps {
   ref?: React.Ref;
   className?: string;
   id?: string;
-  size?: "sm" | "md" | "lg" | "xs";
+  size?: "sm" | "md" | "lg" | "xs" | "2xs";
 }
 ```
 
@@ -61,7 +61,7 @@ export const Pack: Story = {
 export const Sizes: Story = {
   render: (args) => (
     <div className="flex items-end gap-4">
-      {(['xs', 'sm', 'md', 'lg'] as const).map((size) => (
+      {(['2xs', 'xs', 'sm', 'md', 'lg'] as const).map((size) => (
         <ConnectorLogo {...args} key={size} size={size} />
       ))}
     </div>
@@ -69,10 +69,9 @@ export const Sizes: Story = {
 };
 
 /**
- * A connector outside the pack renders a monogram tile rather than an empty
- * box or a broken image — the row still reads as a row. The same name spelled
- * three ways resolves to the one mark, so a generated page does not have to
- * know the slug.
+ * What `2xs` is for. A `Badge` at `sm` is 20px tall and clips what it holds,
+ * so `xs` (24) came out flattened top and bottom; 16 sits inside that pill
+ * with 2px of air on each side. Beside it, the same chip at `lg` with `xs`.
  */
 ```
 
@@ -92,6 +91,12 @@ export const Sizes: Story = {
 
 ```jsx
 /* Sizes */ compose(S2, "Sizes")
+```
+
+### InASmallBadge
+
+```jsx
+/* In A Small Badge */ compose(S2, "InASmallBadge")
 ```
 
 ### FallbackAndMatching

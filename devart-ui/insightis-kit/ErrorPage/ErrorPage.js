@@ -4,7 +4,7 @@
    invented here. The product has TWO, because the two answer different questions.
 
    IK.ErrorPage — the ROOT stub: the app itself did not come up. It is the whole window (Sentry's
-     boundary and the router's both fall back to it), a card on the page surface: the halo
+     boundary and the router's both fall back to it), centred on the page surface with NO card: the halo
      illustration of the kind, the title, the message, one or two buttons. Five kinds, exactly as
      RootErrorPage/error-configs.ts declares them:
 

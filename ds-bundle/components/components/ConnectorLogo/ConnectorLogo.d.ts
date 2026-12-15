@@ -13,7 +13,7 @@ export interface ConnectorLogoProps {
   ref?: React.Ref;
   className?: string;
   id?: string;
-  size?: "sm" | "md" | "lg" | "xs";
+  size?: "sm" | "md" | "lg" | "xs" | "2xs";
 }
 
 export declare const ConnectorLogo: React.ComponentType<ConnectorLogoProps>;

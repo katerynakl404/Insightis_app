@@ -340,7 +340,7 @@ Library components carry the design language; the agent's own glue (`flex`,
 # DevartUI (@devart/ui-react@1.0.0)
 
 This design system is the published @devart/ui-react React library, bundled as a single
-browser global. All 99 components are the real upstream code.
+browser global. All 100 components are the real upstream code.
 
 ## Where things are
 
@@ -377,10 +377,10 @@ Wrap the tree in the provider — most components read theme/i18n from context:
 
 ## Tokens
 
-381 CSS custom properties from @devart/ui-react. Names are
+509 CSS custom properties from @devart/ui-react. Names are
 preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (this DS ships one compiled stylesheet rather than separate token files).
 
-- **color** (52): `--surface-card`, `--surface-card2`, `--surface-chips`, …
+- **color** (180): `--surface-card`, `--surface-card2`, `--surface-chips`, …
 - **spacing** (3): `--tw-ring-inset`, `--tw-space-x-reverse`, `--tw-space-y-reverse`
 - **typography** (33): `--font-sans`, `--font-size-xxs`, `--font-size-xs`, …
 - **radius** (7): `--radius-sm`, `--radius`, `--radius-md`, …
@@ -406,7 +406,7 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - `ClampedText`
 - `Collapsible` — The root container that manages the open/closed state.
 - `ConfirmationDialog` — A two-button confirmation over Modal. The dialog stays open while
-- `ConnectorLogo` — The brand mark for a data-source connector, at one of four tile sizes.
+- `ConnectorLogo` — The brand mark for a data-source connector, at one of five tile sizes.
 - `CopyButton`
 - `CountDisclosure`
 - `Counter`
@@ -438,6 +438,7 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - `Sidebar` — The main container for the application's sidebar.
 - `SingleDatePicker` — A complete single date picker with calendar, text input, and confirm button.
 - `Skeleton`
+- `SortableList` — Drag-to-reorder for a list of anything  a queue, a set of steps, pinned
 - `Spinner`
 - `SplitPane`
 - `StatusLine`

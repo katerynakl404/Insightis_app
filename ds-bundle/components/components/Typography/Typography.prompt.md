@@ -8,8 +8,8 @@ Variants (see `Typography.html`): Typography, Paragraph, Headings, Colors, Speci
 interface TypographyProps {
   variant?: "div" | "h2" | "h3" | "p" | "span" | "blockquote" | "code" | "h1" | "h4" | "h5" | "h6" | "large" | "lead";
   align?: "center" | "right" | "left" | "justify";
-  textStyle?: unknown;
   leading?: "none" | "normal" | "tight" | "snug" | "relaxed" | "loose";
+  textStyle?: unknown;
   textColor?: "body" | "inherit" | "success" | "warning" | "primary" | "secondary" | "destructive" | "light" | "accent" | "white";
   noWrap?: boolean;
   weight?: "light" | "normal" | "medium" | "semibold" | "bold" | "extrabold" | "black";

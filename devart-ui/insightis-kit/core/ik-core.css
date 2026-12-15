@@ -45,7 +45,8 @@ body {
 .ik-icon { flex: none; display: inline-block; }
 .ik-tip-wrap { display: inline-flex; }
 .ik-logo { flex: none; display: block; color: hsl(var(--logo-ink)); }
-.ik-logo .ik-logo-mark { fill: hsl(var(--logo-mark)); }
+.ik-logo .ik-logo-mark { fill: hsl(var(--logo-mark)); }   /* the full logo's mark and the mark alone alike — the collapsed
+   sidebar showed it in ink (user, 2026-12-15: «іконка чорна замість брендового кольору») */
 
 /* The sheen — a light sweeping across words while something works on them: the chat's Thinking (IK.ThinkingIndicator),
    a load's changing steps (IK.LoadWords) in the loads tray and in the Add Metric moment. ONE recipe for all of them

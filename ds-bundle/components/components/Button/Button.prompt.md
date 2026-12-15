@@ -20,10 +20,11 @@ interface ButtonProps {
   style?: CSSProperties;
   children?: React.ReactNode;
   variant?: "primary" | "secondary" | "transparent" | "tertiary" | "destructiveTertiary" | "destructive" | "primaryTertiary" | "outline" | "destructiveOutline" | "transparentUnderline";
-  size?: "sm" | "md" | "lg" | "xl" | "xs";
+  size?: "sm" | "md" | "lg" | "xl" | "xs" | "2xs";
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "rounded" | "full";
   align?: "center" | "right" | "left";
   fullWidth?: boolean;
+  square?: boolean;
 }
 ```
 
@@ -76,7 +77,7 @@ export const Page: Story = {
 // Primary
 export const Primary: Story = {};
 
-/** Every boxed variant. Size is independent of variant — any of the five sizes
+/** Every boxed variant. Size is independent of variant — any of the six sizes
  * pairs with any of these. */
 const BOXED_VARIANTS = [
   ['primary', 'Primary'],

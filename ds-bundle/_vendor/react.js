@@ -22,9 +22,9 @@
     }
   });
 
-  // ../../../node_modules/.pnpm/react@19.3.0/node_modules/react/cjs/react.development.js
+  // node_modules/.pnpm/react@19.3.0/node_modules/react/cjs/react.development.js
   var require_react_development = __commonJS({
-    "../../../node_modules/.pnpm/react@19.3.0/node_modules/react/cjs/react.development.js"(exports, module) {
+    "node_modules/.pnpm/react@19.3.0/node_modules/react/cjs/react.development.js"(exports, module) {
       "use strict";
       init_define_import_meta_env();
       (function() {
@@ -1020,9 +1020,9 @@
     }
   });
 
-  // ../../../node_modules/.pnpm/react@19.3.0/node_modules/react/index.js
+  // node_modules/.pnpm/react@19.3.0/node_modules/react/index.js
   var require_react = __commonJS({
-    "../../../node_modules/.pnpm/react@19.3.0/node_modules/react/index.js"(exports, module) {
+    "node_modules/.pnpm/react@19.3.0/node_modules/react/index.js"(exports, module) {
       "use strict";
       init_define_import_meta_env();
       if (false) {
@@ -1033,9 +1033,9 @@
     }
   });
 
-  // ../../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom.development.js
+  // node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom.development.js
   var require_react_dom_development = __commonJS({
-    "../../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom.development.js"(exports) {
+    "node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom.development.js"(exports) {
       "use strict";
       init_define_import_meta_env();
       (function() {
@@ -1289,9 +1289,9 @@
     }
   });
 
-  // ../../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/index.js
+  // node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/index.js
   var require_react_dom = __commonJS({
-    "../../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/index.js"(exports, module) {
+    "node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/index.js"(exports, module) {
       "use strict";
       init_define_import_meta_env();
       if (false) {
@@ -1303,9 +1303,9 @@
     }
   });
 
-  // ../../../node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.development.js
+  // node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.development.js
   var require_scheduler_development = __commonJS({
-    "../../../node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.development.js"(exports) {
+    "node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/cjs/scheduler.development.js"(exports) {
       "use strict";
       init_define_import_meta_env();
       (function() {
@@ -1563,9 +1563,9 @@
     }
   });
 
-  // ../../../node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/index.js
+  // node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/index.js
   var require_scheduler = __commonJS({
-    "../../../node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/index.js"(exports, module) {
+    "node_modules/.pnpm/scheduler@0.28.0/node_modules/scheduler/index.js"(exports, module) {
       "use strict";
       init_define_import_meta_env();
       if (false) {
@@ -1576,9 +1576,9 @@
     }
   });
 
-  // ../../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js
+  // node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js
   var require_react_dom_client_development = __commonJS({
-    "../../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js"(exports) {
+    "node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/cjs/react-dom-client.development.js"(exports) {
       "use strict";
       init_define_import_meta_env();
       (function() {
@@ -23538,9 +23538,9 @@
     }
   });
 
-  // ../../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/client.js
+  // node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/client.js
   var require_client = __commonJS({
-    "../../../node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/client.js"(exports, module) {
+    "node_modules/.pnpm/react-dom@19.3.0_react@19.3.0/node_modules/react-dom/client.js"(exports, module) {
       "use strict";
       init_define_import_meta_env();
       if (false) {

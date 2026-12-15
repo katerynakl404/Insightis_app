@@ -2,9 +2,16 @@
    ds-bundle/ does not ship yet, with the SAME API on window.DevartUI, so the kit and the pages call D.<Name>
    as they will once the bundle is re-vendored. Loaded first by the insightis-kit loader
    (tools/build-index.mjs), ahead of the product kit.
-   Re-vendored 2026-12-15, second pass (master 271eb84: StatusView kind · surface page · xl §229, GlyphIllustration §230,
-   Typography display §231, SegmentedControl md 32 / lg §232) — none of them was bridged (CVA variants a bridge cannot
-   add), so nothing here retired. First pass the same day (master 8222b05: ProgressBar indeterminate, ActivityTray placement, the row
+   Re-vendored 2026-12-15, second pass — from claude/segctrl-size-base 271eb84, §232's OWN BRANCH AND NOT MASTER
+   (StatusView kind · surface page · xl §229, GlyphIllustration §230, Typography display §231, SegmentedControl
+   md 32 / lg §232) — none of them was bridged (CVA variants a bridge cannot add), so nothing here retired.
+   §232 has since landed on master in its own right (8c2fd98), so the kit leaning on it (MxRedesign takes md 32,
+   the 38 of the old md having read «far too big») is no longer vendored against a branch — but this bundle is still
+   the branch's build. What it is missing is §233: master gave GlyphIllustration the INK half of the red/green pair,
+   and here the halo on the error pages still paints --fb-red, which does not move with the theme and reads 2.97:1
+   on the dark page. A re-vendor from master also brings §244 (SegmentedControl sm 26 → 28), SortableList, the 16px
+   ConnectorLogo tile and the ChoiceCard / Banner / Pagination / Button fixes — it is no longer a one-component step.
+   First pass the same day (master 8222b05: ProgressBar indeterminate, ActivityTray placement, the row
    actions' keyboard-focus reveal; upstream 2.0.0) — nothing here shipped with it. Before that, 2026-12-10 (master dda5b45): StatusLine, CountDisclosure, SplitPane, the Tree helpers,
    Tabs count, the action option, the Autocomplete error and the Counter fixes now ship and their bridges are gone.
    What is left here is NOT in master yet.

@@ -1,7 +1,7 @@
 {
   "global": "DevartUI",
   "pkg": "@devart/ui-react",
-  "pkgDir": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react\\.claude\\worktrees\\segctrl-size-base",
+  "pkgDir": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react\\.claude\\worktrees\\land-master",
   "extraEntries": [],
   "exported": [
     "Accordion",
@@ -177,6 +177,8 @@
     "SidebarUser",
     "SingleDatePicker",
     "Skeleton",
+    "SortHandle",
+    "SortableList",
     "Spacing",
     "Spinner",
     "SplitPane",
@@ -199,6 +201,7 @@
     "TableHead",
     "TableHeader",
     "TableRow",
+    "TableSortCell",
     "Tabs",
     "TabsContent",
     "TabsList",
@@ -225,7 +228,7 @@
     "TruncatedTitleTooltip",
     "Typography"
   ],
-  "storybookStatic": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react\\.claude\\worktrees\\segctrl-size-base\\.design-sync\\sb-reference",
+  "storybookStatic": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react\\.claude\\worktrees\\land-master\\.design-sync\\sb-reference",
   "keyRecipe": 7,
   "cfgSliceGlobal": "e51b7b2a34a16603fb8a10999a0d242441a59550e917130bb2b231703bdeda9e",
   "components": [
@@ -265,8 +268,8 @@
     {
       "name": "ActivityTray",
       "group": "components",
-      "srcSha": "fa3924a0222b",
-      "sourceKey": "0aa12ca10d79709d",
+      "srcSha": "0bf949dde7d9",
+      "sourceKey": "5f3b9b3df3fa0fa7",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -808,8 +811,8 @@
     {
       "name": "Button",
       "group": "components",
-      "srcSha": "c2610a022352",
-      "sourceKey": "487e5460c49e897b",
+      "srcSha": "70d5fe294775",
+      "sourceKey": "847febee790b6ff5",
       "cfgSlice": "747719d9d59ff6ad0a5984f423b458ca0f634c2ca2b5795db2565b5d0bb64df2",
       "stories": [
         {
@@ -991,8 +994,8 @@
     {
       "name": "ChoiceCard",
       "group": "components",
-      "srcSha": "2ebe1dc58aaa",
-      "sourceKey": "468840a5bd0d4540",
+      "srcSha": "8a3d5f5d2140",
+      "sourceKey": "0cfafd70e8dbe749",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -1006,6 +1009,18 @@
           "name": "Multiple",
           "exportKey": "Multiple",
           "emitted": "Multiple"
+        },
+        {
+          "id": "components-choicecard--icon-bare",
+          "name": "Icon Bare",
+          "exportKey": "IconBare",
+          "emitted": "IconBare"
+        },
+        {
+          "id": "components-choicecard--indicator-leading",
+          "name": "Indicator Leading",
+          "exportKey": "IndicatorLeading",
+          "emitted": "IndicatorLeading"
         },
         {
           "id": "components-choicecard--pick-moves-on",
@@ -1312,8 +1327,8 @@
     {
       "name": "ConnectorLogo",
       "group": "components",
-      "srcSha": "c6befccb86c8",
-      "sourceKey": "9713e08842f8d1f5",
+      "srcSha": "bca4ea0fe7fd",
+      "sourceKey": "eb79ff8eff208d91",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -1333,6 +1348,12 @@
           "name": "Sizes",
           "exportKey": "Sizes",
           "emitted": "Sizes"
+        },
+        {
+          "id": "components-connectorlogo--in-a-small-badge",
+          "name": "In A Small Badge",
+          "exportKey": "InASmallBadge",
+          "emitted": "InASmallBadge"
         },
         {
           "id": "components-connectorlogo--fallback-and-matching",
@@ -2521,8 +2542,8 @@
     {
       "name": "Pagination",
       "group": "components",
-      "srcSha": "35c4d3891c40",
-      "sourceKey": "a5a08c21049dab50",
+      "srcSha": "95f875441a70",
+      "sourceKey": "dfc3fb780693e1a3",
       "cfgSlice": "4ecfffd7b94a985b06f14ef221628a8a1e486320fede848b9b8471d9bebde347",
       "stories": [
         {
@@ -3788,6 +3809,33 @@
       ]
     },
     {
+      "name": "SortableList",
+      "group": "components",
+      "srcSha": "73e37b2946c0",
+      "sourceKey": "bfce0c94610d7791",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": [
+        {
+          "id": "components-sortablelist--default",
+          "name": "Default",
+          "exportKey": "Default",
+          "emitted": "Default"
+        },
+        {
+          "id": "components-sortablelist--locked-rows",
+          "name": "Locked Rows",
+          "exportKey": "LockedRows",
+          "emitted": "LockedRows"
+        },
+        {
+          "id": "components-sortablelist--in-a-table",
+          "name": "In A Table",
+          "exportKey": "InATable",
+          "emitted": "InATable"
+        }
+      ]
+    },
+    {
       "name": "Spacing",
       "group": "foundations",
       "srcSha": "b59e60a8d8b1",
@@ -4369,8 +4417,8 @@
     {
       "name": "Table",
       "group": "components",
-      "srcSha": "f12baa9968e0",
-      "sourceKey": "85607ee7d4152989",
+      "srcSha": "225509f69b37",
+      "sourceKey": "5b154cdc1f558515",
       "cfgSlice": "747719d9d59ff6ad0a5984f423b458ca0f634c2ca2b5795db2565b5d0bb64df2",
       "stories": [
         {
@@ -4450,14 +4498,20 @@
           "name": "Loading",
           "exportKey": "Loading",
           "emitted": "Loading"
+        },
+        {
+          "id": "components-table--reorderable-rows",
+          "name": "Reorderable Rows",
+          "exportKey": "ReorderableRows",
+          "emitted": "ReorderableRows"
         }
       ]
     },
     {
       "name": "Tabs",
       "group": "components",
-      "srcSha": "ffa5fc5da03b",
-      "sourceKey": "12955ca8eb50ba4f",
+      "srcSha": "6a778055edb7",
+      "sourceKey": "f1847f883b4ba054",
       "cfgSlice": "eed6908bfc8a310fdc7383f6b373b72c785441078ab92932200c3bddc6512fb0",
       "stories": [
         {

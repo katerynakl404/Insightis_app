@@ -176,6 +176,8 @@ var __dsPreview = (() => {
     DarkTheme: () => DarkTheme2,
     Disabled: () => Disabled2,
     Expandable: () => Expandable2,
+    IconBare: () => IconBare2,
+    IndicatorLeading: () => IndicatorLeading2,
     Multiple: () => Multiple2,
     PickMovesOn: () => PickMovesOn2,
     RadioIndicator: () => RadioIndicator2,
@@ -193,6 +195,8 @@ var __dsPreview = (() => {
     DarkTheme: () => DarkTheme,
     Disabled: () => Disabled,
     Expandable: () => Expandable,
+    IconBare: () => IconBare,
+    IndicatorLeading: () => IndicatorLeading,
     Multiple: () => Multiple,
     PickMovesOn: () => PickMovesOn,
     RadioIndicator: () => RadioIndicator,
@@ -203,14 +207,14 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/lucide-react.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/lucide-react.js
   init_define_import_meta_env();
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
   init_define_import_meta_env();
   var import_react2 = __toESM(require_react_shim());
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/shared/src/utils.js
   init_define_import_meta_env();
   var toKebabCase = (string) => string.replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
   var toCamelCase = (string) => string.replace(
@@ -232,11 +236,11 @@ var __dsPreview = (() => {
     }
   };
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
   init_define_import_meta_env();
   var import_react = __toESM(require_react_shim());
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/defaultAttributes.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/defaultAttributes.js
   init_define_import_meta_env();
   var defaultAttributes = {
     xmlns: "http://www.w3.org/2000/svg",
@@ -250,7 +254,7 @@ var __dsPreview = (() => {
     strokeLinejoin: "round"
   };
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/Icon.js
   var Icon = (0, import_react.forwardRef)(
     ({
       color = "currentColor",
@@ -281,7 +285,7 @@ var __dsPreview = (() => {
     )
   );
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/createLucideIcon.js
   var createLucideIcon = (iconName, iconNode) => {
     const Component = (0, import_react2.forwardRef)(
       ({ className, ...props }, ref) => (0, import_react2.createElement)(Icon, {
@@ -299,7 +303,7 @@ var __dsPreview = (() => {
     return Component;
   };
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/briefcase.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/briefcase.js
   init_define_import_meta_env();
   var __iconNode = [
     ["path", { d: "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16", key: "jecpp" }],
@@ -307,7 +311,7 @@ var __dsPreview = (() => {
   ];
   var Briefcase = createLucideIcon("briefcase", __iconNode);
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chart-column.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chart-column.js
   init_define_import_meta_env();
   var __iconNode2 = [
     ["path", { d: "M3 3v16a2 2 0 0 0 2 2h16", key: "c24i48" }],
@@ -317,7 +321,7 @@ var __dsPreview = (() => {
   ];
   var ChartColumn = createLucideIcon("chart-column", __iconNode2);
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/code-xml.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/code-xml.js
   init_define_import_meta_env();
   var __iconNode3 = [
     ["path", { d: "m18 16 4-4-4-4", key: "1inbqp" }],
@@ -326,7 +330,7 @@ var __dsPreview = (() => {
   ];
   var CodeXml = createLucideIcon("code-xml", __iconNode3);
 
-  // ../../../node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/megaphone.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/megaphone.js
   init_define_import_meta_env();
   var __iconNode4 = [
     [
@@ -346,6 +350,16 @@ var __dsPreview = (() => {
   var import_preview_api = __toESM(require_preview_api());
   var import_test = __toESM(require_test());
 
+  // ds-shim:ds:Avatar
+  var ds_Avatar_exports = {};
+  __export(ds_Avatar_exports, {
+    default: () => ds_Avatar_default
+  });
+  init_define_import_meta_env();
+  __reExport(ds_Avatar_exports, __toESM(require_ds_raw()));
+  var g = window.DevartUI;
+  var ds_Avatar_default = g["Avatar"] !== void 0 ? g["Avatar"] : g;
+
   // ds-shim:ds:TextArea
   var ds_TextArea_exports = {};
   __export(ds_TextArea_exports, {
@@ -353,8 +367,8 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
   __reExport(ds_TextArea_exports, __toESM(require_ds_raw()));
-  var g = window.DevartUI;
-  var ds_TextArea_default = g["TextArea"] !== void 0 ? g["TextArea"] : g;
+  var g2 = window.DevartUI;
+  var ds_TextArea_default = g2["TextArea"] !== void 0 ? g2["TextArea"] : g2;
 
   // ds-shim:ds:ChoiceCard
   var ds_ChoiceCard_exports = {};
@@ -363,8 +377,8 @@ var __dsPreview = (() => {
   });
   init_define_import_meta_env();
   __reExport(ds_ChoiceCard_exports, __toESM(require_ds_raw()));
-  var g2 = window.DevartUI;
-  var ds_ChoiceCard_default = g2["ChoiceCard"] !== void 0 ? g2["ChoiceCard"] : g2;
+  var g3 = window.DevartUI;
+  var ds_ChoiceCard_default = g3["ChoiceCard"] !== void 0 ? g3["ChoiceCard"] : g3;
 
   // src/components/ChoiceCard/ChoiceCard.stories.tsx
   var import_jsx_runtime = __toESM(require_react_shim());
@@ -505,9 +519,77 @@ var __dsPreview = (() => {
       ) });
     }
   };
+  var IconBare = {
+    args: { "aria-label": "People" },
+    render: function Render3(args) {
+      const [value, setValue] = (0, import_react3.useState)(["ada"]);
+      const person = (initials) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Avatar_exports.Avatar, { size: "3xs", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Avatar_exports.AvatarFallback, { className: "text-xxs", children: initials }) });
+      return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-96", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+        ds_ChoiceCard_exports.ChoiceGroup,
+        {
+          ...groupProps(args),
+          type: "multiple",
+          value,
+          onValueChange: setValue,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+              ds_ChoiceCard_exports.ChoiceCard,
+              {
+                value: "ada",
+                title: "Ada Lovelace",
+                description: "@ada.lovelace · Corporate directory",
+                icon: person("AL"),
+                iconVariant: "bare",
+                indicatorSide: "leading"
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+              ds_ChoiceCard_exports.ChoiceCard,
+              {
+                value: "grace",
+                title: "Grace Hopper",
+                description: "@grace.hopper · Corporate directory",
+                icon: person("GH"),
+                iconVariant: "bare",
+                indicatorSide: "leading"
+              }
+            )
+          ]
+        }
+      ) });
+    }
+  };
+  var IndicatorLeading = {
+    args: { "aria-label": "People" },
+    render: function Render4(args) {
+      const [value, setValue] = (0, import_react3.useState)(["ada"]);
+      return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-96", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
+        ds_ChoiceCard_exports.ChoiceGroup,
+        {
+          ...groupProps(args),
+          type: "multiple",
+          value,
+          onValueChange: setValue,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_ChoiceCard_exports.ChoiceCard, { value: "ada", title: "Ada Lovelace", indicatorSide: "leading" }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+              ds_ChoiceCard_exports.ChoiceCard,
+              {
+                value: "grace",
+                title: "Grace Hopper",
+                description: "Reads every workspace in Data Analyze",
+                indicatorSide: "leading"
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_ChoiceCard_exports.ChoiceCard, { value: "alan", title: "Alan Turing", indicatorSide: "leading" })
+          ]
+        }
+      ) });
+    }
+  };
   var PickMovesOn = {
     args: { "aria-label": "Your role" },
-    render: function Render3(args) {
+    render: function Render5(args) {
       const [value, setValue] = (0, import_react3.useState)("");
       const [picked, setPicked] = (0, import_react3.useState)(null);
       return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex w-96 flex-col gap-3", children: [
@@ -536,7 +618,7 @@ var __dsPreview = (() => {
       "aria-label": "Your role",
       className: "sm:grid-cols-2 sm:gap-3"
     },
-    render: function Render4(args) {
+    render: function Render6(args) {
       const [value, setValue] = (0, import_react3.useState)("finance");
       return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "max-w-2xl", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
         ds_ChoiceCard_exports.ChoiceGroup,
@@ -551,7 +633,7 @@ var __dsPreview = (() => {
   };
   var WithIcons = {
     parameters: { controls: { disable: true } },
-    render: function Render5() {
+    render: function Render7() {
       const [value, setValue] = (0, import_react3.useState)(["sales"]);
       return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex w-96 flex-col gap-6", children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
@@ -576,7 +658,7 @@ var __dsPreview = (() => {
   };
   var RadioIndicator = {
     args: { "aria-label": "Billing" },
-    render: function Render6(args) {
+    render: function Render8(args) {
       const [value, setValue] = (0, import_react3.useState)("monthly");
       return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-96", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
         ds_ChoiceCard_exports.ChoiceGroup,
@@ -723,7 +805,7 @@ var __dsPreview = (() => {
         ]
       }
     },
-    render: function Render7(args) {
+    render: function Render9(args) {
       const [, updateArgs] = (0, import_preview_api.useArgs)();
       return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
         StandaloneCard,
@@ -748,7 +830,7 @@ var __dsPreview = (() => {
   };
   var Expandable = {
     args: { "aria-label": "Your role" },
-    render: function Render8(args) {
+    render: function Render10(args) {
       const [value, setValue] = (0, import_react3.useState)("other");
       return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "w-96", children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(
         ds_ChoiceCard_exports.ChoiceGroup,
@@ -855,6 +937,14 @@ var __dsPreview = (() => {
   var Multiple2 = (
     /* Multiple */
     compose(ChoiceCard_stories_exports, "Multiple")
+  );
+  var IconBare2 = (
+    /* Icon Bare */
+    compose(ChoiceCard_stories_exports, "IconBare")
+  );
+  var IndicatorLeading2 = (
+    /* Indicator Leading */
+    compose(ChoiceCard_stories_exports, "IndicatorLeading")
   );
   var PickMovesOn2 = (
     /* Pick Moves On */

@@ -22,10 +22,11 @@ export interface SidebarTriggerProps {
   style?: CSSProperties;
   children?: React.ReactNode;
   variant?: "primary" | "secondary" | "transparent" | "tertiary" | "destructiveTertiary" | "destructive" | "primaryTertiary" | "outline" | "destructiveOutline" | "transparentUnderline";
-  size?: "sm" | "md" | "lg" | "xl" | "xs";
+  size?: "sm" | "md" | "lg" | "xl" | "xs" | "2xs";
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "rounded" | "full";
   align?: "center" | "right" | "left";
   fullWidth?: boolean;
+  square?: boolean;
 }
 
 export declare const SidebarTrigger: React.ComponentType<SidebarTriggerProps>;

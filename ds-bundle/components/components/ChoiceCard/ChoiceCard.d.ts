@@ -12,8 +12,12 @@ export interface ChoiceCardProps {
   badge?: React.ReactNode;
   /** A leading glyph on a 36px disc. It leads the row top-aligned; the row keeps its padding and the indicator stays on the t */
   icon?: React.ReactNode;
-  /** The mark on the right. `auto`: a checkbox in a multiple group, none everywhere else — in a single group the card itself  */
+  /** What the leading element IS. `well` (the default) is a flat glyph on a 36px brand disc, top-aligned. `bare` is a mark th */
+  iconVariant?: "well" | "bare";
+  /** The mark beside the answer. `auto`: a checkbox in a multiple group, none everywhere else — in a single group the card it */
   indicator?: "none" | "checkbox" | "radio" | "auto";
+  /** Which edge the mark stands on. `trailing` is the card's own shape and the default; `leading` is for a list of rows picke */
+  indicatorSide?: "leading" | "trailing";
   disabled?: boolean;
   /** Standalone only (no group): the chosen state. */
   selected?: boolean;

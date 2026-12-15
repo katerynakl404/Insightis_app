@@ -79,15 +79,16 @@
         h(D.Button, { variant: variant, size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }, 'Add Metric'));
     } : null;
     if (!names.length) return h(R.Fragment, null, del.dialog, h(D.StatusView, { surface: 'embedded', size: 'md', title: 'No metrics yet',
-      description: 'Add one from the library or make your own', actions: add ? add('secondary') : undefined }));
+      description: 'Add one from the library or make your own', actions: add ? add('primary') : undefined }));
     return h('div', { className: 'flex flex-col gap-3' }, del.dialog,
-      /* a secondary button at the list's right, not a tertiary link-button above it (user, 2026-12-15: «третинна кнопка … виглядає
+      /* primary, here and in the empty state — adding a metric is what this tab is for (user, 2026-12-15: «кнопка додавання
+         метрик, що тут, що в Empty State, мала би бути primary»); at the list's right, not a tertiary link-button above it (user, 2026-12-15: «третинна кнопка … виглядає
          … дивно … кнопку з заливкою, або збоку») */
       /* a line of its own over the list: what the list is on the left, Add Metric on the right — a button alone at the right
          hung unbalanced (user, 2026-12-15: «геть незбалансовано … може, додати якийсь текст») */
       add ? h('div', { className: 'flex items-center justify-between gap-3' },
         h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'min-w-0' }, 'Metrics that read this dataset'),
-        h('span', { className: 'flex flex-none' }, add('secondary'))) : null,
+        h('span', { className: 'flex flex-none' }, add('primary'))) : null,
       h('div', { className: 'flex flex-col gap-2' }, names.map(function (n) {
         var open = function () { if (o.onMetric) o.onMetric(n); };
         return h(D.Card, { key: n, variant: 'row', fullWidth: true, tabIndex: 0, onClick: open,

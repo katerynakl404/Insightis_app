@@ -99,13 +99,17 @@ export const Complete: Story = {
         icon={<Glyph />}
         title="giffycanvas.gif"
         rightSlot="1.2 MB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
       <ActivityTrayItem
         icon={<Glyph />}
         title="Grid.png"
         rightSlot="480 KB"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
     </ActivityTray>
   ),
@@ -146,11 +150,12 @@ export const Uploading: Story = {
       <ActivityTrayItem
         icon={<Glyph />}
         title="notes.txt"
-        trailingIcon={<CircleCheck aria-hidden className="text-fb-green" />}
+        trailingIcon={
+          <CircleCheck aria-hidden className="text-fb-green-text" />
+        }
       />
     </ActivityTray>
   ),
-};
 // …
 ```
 
