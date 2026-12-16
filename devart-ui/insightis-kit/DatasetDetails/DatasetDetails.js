@@ -46,7 +46,7 @@
                 /* what failed before this one, where the badge says it failed (user, 2026-12-16: «ближче до бейджа») */
                 link('View errors (' + d.errors.length + ')', function () { o.onErrors(d); }))
             : h(IK.DsDatasetStatus, { d: d }),
-          action: o.onRefresh && d.status !== 'loading' && d.status !== 'disconnected' ? { icon: 'dsd-refresh', label: 'Refresh Now', onClick: function () { o.onRefresh(d); } } : null },
+          action: o.onRefresh && d.status !== 'disconnected' ? { icon: 'dsd-refresh', label: 'Refresh Now', busy: d.status === 'loading', onClick: function () { o.onRefresh(d); } } : null },
         /* the connection: a secondary LinkButton, as Metric details' Linked to */
         { label: 'Connection', value: o.onConnection && d.status !== 'disconnected' ? h(D.LinkButton, { href: '#', variant: 'secondary', onClick: function (e) { e.preventDefault(); o.onConnection(d.connection); } }, d.connection) : d.connection },
         /* two short values share a line (half): Size · Created, Load data for · Refresh rate */
@@ -62,6 +62,7 @@
          метрик - можливо окремою табою - деталі vs метрики») */
       /* the workspaces are their own tab, after Metrics (user, 2026-12-16: «Workspace додати окрему табою») */
       accessTab: true,
+      tab: o.tab,
       tabs: [{ value: 'about', label: 'About' },
         { value: 'metrics', label: 'Metrics', count: (d.metrics || []).length, countLabel: (d.metrics || []).length + ((d.metrics || []).length === 1 ? ' metric' : ' metrics'),
           content: h(DatasetMetricsTab, { d: d, o: o }) }],

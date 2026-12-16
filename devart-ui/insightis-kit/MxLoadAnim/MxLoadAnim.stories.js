@@ -1,13 +1,8 @@
 (function () {
   var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
   var TREND = [40, 42, 41, 45, 47, 46, 50, 53, 52, 56, 59, 63];
-  /* a cell that loads for 2.4s, then arrives — Replay starts it again; the variant is the shared store (Off · A · B · C) */
-  function Pick() {
-    var v = IK.mxLoadAnim.use();
-    return h(D.SegmentedControl, { value: v, onValueChange: function (x) { if (x) IK.mxLoadAnim.set(x); }, size: 'sm' },
-      h(D.SegmentedControlList, { 'aria-label': 'Variant' }, IK.mxLoadAnim.values.map(function (x) {
-        return h(D.SegmentedControlTrigger, { key: x, value: x }, x === 'off' ? 'Off' : x.toUpperCase()); })));
-  }
+  /* a cell that loads for 2.4s, then arrives — Replay starts it again. One animation since 2026-12-16 (Rows): the
+     variants and the switch that compared them are gone. */
   function useCycle() {
     var s = R.useState(true), loading = s[0], set = s[1], n = R.useState(0);
     R.useEffect(function () { set(true); var t = setTimeout(function () { set(false); }, 2400); return function () { clearTimeout(t); }; }, [n[0]]);
@@ -15,7 +10,7 @@
   }
   function Cell() {
     var c = useCycle();
-    return h('div', { className: 'flex flex-col gap-3' }, h('div', { className: 'flex items-center gap-3' }, h(Pick), h(D.Button, { variant: 'secondary', size: 'xs', onClick: c[1] }, 'Replay')),
+    return h('div', { className: 'flex flex-col gap-3' }, h('div', { className: 'flex items-center gap-3' }, h(D.Button, { variant: 'secondary', size: 'xs', onClick: c[1] }, 'Replay')),
       h('div', { className: 'w-72 rounded-md border border-stroke p-4' },
         h(IK.MxLoadAnim, { loading: c[0], kind: 'cell', points: TREND },
           h('span', { className: 'flex items-center justify-end gap-3' },
@@ -25,7 +20,7 @@
   function Details() {
     var c = useCycle();
     var m = { id: 'mrr', name: 'MRR', value: '$48,250', trend: TREND, def: { date: 'created' } };
-    return h('div', { className: 'flex flex-col gap-3' }, h('div', { className: 'flex items-center gap-3' }, h(Pick), h(D.Button, { variant: 'secondary', size: 'xs', onClick: c[1] }, 'Replay')),
+    return h('div', { className: 'flex flex-col gap-3' }, h('div', { className: 'flex items-center gap-3' }, h(D.Button, { variant: 'secondary', size: 'xs', onClick: c[1] }, 'Replay')),
       h('div', { className: 'w-[28rem] rounded-md border border-stroke p-4' },
         h(IK.MxLoadAnim, { loading: c[0], kind: 'details' }, c[0] ? null : h(IK.MxValue, { metric: m }))));
   }
@@ -33,7 +28,7 @@
     var s = R.useState(0), pct = s[0], set = s[1];
     R.useEffect(function () { if (pct >= 100) return; var t = setTimeout(function () { set(Math.min(100, pct + 9)); }, 300); return function () { clearTimeout(t); }; }, [pct]);
     var d = { id: 'deals', rows: 15880, cols: 7, status: pct < 100 ? 'loading' : 'ready', pct: pct };
-    return h('div', { className: 'flex flex-col gap-3' }, h('div', { className: 'flex items-center gap-3' }, h(Pick), h(D.Button, { variant: 'secondary', size: 'xs', onClick: function () { set(0); } }, 'Replay')),
+    return h('div', { className: 'flex flex-col gap-3' }, h('div', { className: 'flex items-center gap-3' }, h(D.Button, { variant: 'secondary', size: 'xs', onClick: function () { set(0); } }, 'Replay')),
       h('div', { className: 'w-40 rounded-md border border-stroke p-4' }, h(IK.DsDatasetSize, { d: d })));
   }
   function PickAdd() {

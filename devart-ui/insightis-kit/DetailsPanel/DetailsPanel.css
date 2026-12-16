@@ -8,9 +8,6 @@
    однакову ширину"): 26.25rem, the Metric Details width, where its head (switch + actions) and its three foot buttons
    fit; DevartUI's Sheet caps the right side at 24rem, hence the doubled class */
 .ik-dp-sheet.ik-dp-sheet { width: 26.25rem; max-width: 90vw; }
-/* the corners the window does not cut: a panel from the right is rounded on its leading edge (user, 2026-12-16:
-   «панель виїжджає без скруглених кутів») */
-.ik-dp-sheet.ik-dp-sheet { border-start-start-radius: .75rem; border-end-start-radius: .75rem; overflow: hidden; }
 /* a phone: the whole width, as the file preview takes it — at 90vw Metric Details' Delete · Duplicate · Edit wrapped to two
    rows (responsive check, 2026-10-22) */
 @media (max-width: 639px) { .ik-dp-sheet.ik-dp-sheet { max-width: 100vw; } }

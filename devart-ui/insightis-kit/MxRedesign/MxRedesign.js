@@ -142,7 +142,7 @@
       var when = h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: t.state === 'waiting' ? (d.status === 'queued' ? 'queued' : 'loading') : t.state === 'failing' ? 'failed' : IK.dsLoadState(d),
             error: broken ? (cn.error || d.error) : d.error, text: IK.dsLast(d) });
       /* the dataset by its own name (d.id), as its row on Data Sources; the table only while there is none */
-      var name = o.onDataset ? h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); o.onDataset(d); } }, d.id) : d.id;
+      var name = o.onDataset ? h(D.LinkButton, { href: '#', variant: 'secondary', onClick: function (e) { e.preventDefault(); o.onDataset(d); } }, d.id) : d.id;
       /* the dataset it reads (user, 2026-12-08: «тейбл ?» — the link opens a dataset, not a table) */
       return { label: 'Dataset', value: h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2 break-words' }, name, when),
         /* the fix in words beside the pill — a bare glyph did not say what it does */
@@ -524,8 +524,10 @@
             h('div', { className: 'flex min-w-0 flex-1 flex-col gap-0.5' },
               h('span', { className: 'flex min-w-0 items-center gap-1' }, /* the marks close to the name (user, 2026-12-09: «задалеко») */
                 h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'ik-mxr-name min-w-0' }, m.name),
-                /* shared with the person: the people glyph after the name (who, from which workspaces, in its tooltip) */
-                m.shared ? h(IK.WsOwnerMark, { by: m.shared.by, ws: m.shared.ws }) : null,   /* a narrow table wraps the name to a 2nd line, never cuts it first (user, 2026-12-09: «при респонсиві якось дивно різати саме гілку назв») */
+                /* no shared mark on a metric: what is shared is the dataset or the connection, and the group's head
+                   already says who shared it — a mark on every row would say it twenty times (user, 2026-12-16: «в чому
+                   сенс показувати на метриці, що вона поширена, якщо шериться весь датасет або весь коннекшн?») */
+                /* a narrow table wraps the name to a 2nd line, never cuts it first (user, 2026-12-09: «при респонсиві») */
                 /* the status has its own column; a phone folds it away, so the mark by the name is the phone's */
                 m.verified ? h('span', { className: 'ik-mxr-vmark inline-flex' }, h(IK.MxVerifiedMark, { verified: m.verified })) : null,
                 /* the star: on — always shown; off — on the row's hover (IK.FavoriteToggle reveal), and in the ⋮ (user,
@@ -1104,7 +1106,6 @@
     /* does the open panel hold the load's moment right now? The review's "Load animation" switch rides on this: it is
        shown only where a flip plays something (user, 2026-12-16: «для того, щоб вибрати анімацію, мені потрібно, щоб
        при переключенні цієї анімації вона відтворювалась») */
-    var animOn = false;
     /* what brings a metric's data back — the same from its row's icon and from Data needed in its details */
     function retryLoad(d) {
       if (p.onDatasets) p.onDatasets(function (l) { return l.map(function (x) { return x.id === d.id && x.connection === d.connection ? Object.assign({}, x, { status: 'loading', pct: 0, error: null }) : x; }); });
@@ -1160,7 +1161,6 @@
       props.rows = (props.rows || []).map(function (x) { return x && x.label === 'Linked to' ? Object.assign({ half: true }, x) : x; }).concat(more.rows);
       /* the value and its months first, as the mockup's details (no chart without a number: only once it has a value) */
       /* while its first load runs, the load's magic moment holds the value's place (concept, IK.MxLoadAnim) */
-      animOn = !!(opened.added && (r.ready && opened.value && opened.value !== '—' || loadingOf(r)));
       if (opened.added && (r.ready && opened.value && opened.value !== '—' || loadingOf(r) && IK.mxLoadAnim.get() !== 'off')) props.top = h(IK.MxLoadAnim, { key: opened.id, kind: 'details', loading: loadingOf(r) }, r.ready ? h(IK.MxValue, { key: opened.id, metric: opened, muted: r.failing,
         /* why the figure is grey: it is the last good load, and when that was */
         stale: r.failing ? 'Last refresh failed · from the load ' + IK.mxrWhen((r.tables.filter(function (t) { return t.state === 'failing'; })[0] || {}).dataset).toLowerCase() : undefined }) : null);
@@ -1194,7 +1194,7 @@
     /* what is on screen, for the page's review switches (each shows only where it acts) */
     /* picker: the Add a metric picker is open (its list plays the add's moment); loading: a dataset loads (My metrics' cells play the load) */
     var anyLoading = datasets.some(function (d) { return d.status === 'loading'; });
-    R.useEffect(function () { if (p.onView) p.onView({ tab: tab, editor: !!editor, editing: !!(editor && editor.metric), builder: !!build, data: !!dataView, picker: !!picker, loading: anyLoading, anim: animOn }); }, [tab, !!editor, !!build, !!dataView, !!picker, anyLoading, animOn]);
+    R.useEffect(function () { if (p.onView) p.onView({ tab: tab, editor: !!editor, editing: !!(editor && editor.metric), builder: !!build, data: !!dataView, picker: !!picker, loading: anyLoading }); }, [tab, !!editor, !!build, !!dataView, !!picker, anyLoading]);
     return h('div', { className: 'flex flex-col gap-4' },
       /* Create Dataset is one flow everywhere (IK.DatasetCreate): here in the page, or full screen below */
       buildPage ? h(IK.DatasetCreate, { target: build, page: true, columnsAs: p.columnsAs, connections: conns, datasets: datasets,

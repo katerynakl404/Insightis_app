@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=c1a98b4d9f">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=c1a98b4d9f">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=d2e479d009">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=d2e479d009">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=c1a98b4d9f"></script>
-<script src="../../review-kit/review-kit.js?v=c1a98b4d9f"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=d2e479d009"></script>
+<script src="../../review-kit/review-kit.js?v=d2e479d009"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -149,7 +149,6 @@
        keeps the approved connections list; Cards / Rows: the datasets under each connection in My Connections */
     var ver = RK.useVersion();
     var dsL = RK.useDatasetsLayout(), dsOn = dsL.on, dsTab = dsL.tab;
-    var mlaV = IK.mxLoadAnim.use();   /* concept: the load's magic moment (IK.MxLoadAnim) — on Datasets the Rows figure (Dataset) */
     /* a dataset is never shared here: the datasets are the redesign, and the redesign has no workspaces (user,
        2026-12-10) — Share via Workspace, the form's Share with and a dataset's Access are parked with the rest of
        the workspace work, for a task of its own (_local/workspaces-on-redesign-2026-12-10/). */
@@ -474,7 +473,6 @@
           options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }] },
         /* concept: where the datasets are — a tab of their own, or under each connection (Accordion) */
         dsOn ? dsL.control : null,
-        dsOn ? { label: 'Load animation', value: mlaV, onChange: IK.mxLoadAnim.set, options: IK.mxLoadAnim.options } : null,
       ].concat(RK.workspaceControls({ here: 'data-sources' }))) }); })(),
       h(IK.AppShell, { nav: 'data-sources', /* not on the Datasets tab: each row there says it is loading itself (user, 2026-12-08: «на самій сторінці датасету нехай буде сховано») */ loadsHidden: dsOn && curTab === 'datasets', burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
         /* Create Dataset is one flow everywhere (IK.DatasetCreate, IK.datasetPageHead) — Metrics opens the same */
@@ -731,7 +729,7 @@
            where it came from (user, 2026-12-16) */
         shared: !!(dsPanel && dsById(dsPanel) && dsById(dsPanel).shared),
         wsNames: dsPanel ? wsOfDs(dsById(dsPanel)) : [],
-        onAddToWorkspace: wsOn && dsPanel && !(dsById(dsPanel) || {}).shared ? function (d) { setDsPanel(null); setAddWsDs(d.id); } : undefined,
+        onAddToWorkspace: wsOn && dsPanel && !(dsById(dsPanel) || {}).shared ? function (d) { setAddWsDs(d.id); } : undefined,
         wsLocked: free,
         /* the mockup's Metrics tab → Add metric: the library, narrowed to this dataset */
         onAddMetric: function (d, how) { location.href = IK.dsAddMetricHref(d, how); },

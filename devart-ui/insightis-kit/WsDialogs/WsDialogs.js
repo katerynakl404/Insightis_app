@@ -30,7 +30,7 @@
      already ticked and disabled ("Already in it"), a Blocked one disabled with the reason under it. It only ADDS
      (user, 2026-10-20) — taking it out is a workspace's ⋮ or a details panel's × (IK.useWsRemoveConfirm).
      + Create Workspace at the footer's leading edge: an in-dialog step with Back (name and description), the new
-     one comes back ticked. Add to Workspace / Add to N Workspaces.
+     one comes back ticked. Add, with the count when more than one is ticked: Add (2).
      { open, onOpenChange, file | files: [several], workspaces, onShare(addIds), onCreate(name, desc) → id, taken(name), createLocked }
    IK.WsAddToWorkspacesDialog — the same picker for a connection (its ⋮ on Data Sources, Connection details):
      "Share <label>"; when it carries metrics, the line under the title says they go with it.
@@ -256,7 +256,7 @@
       !offer.length ? nothing('Nothing left to add', 'Every connection you have is already in this workspace', toPage('Create Connection', 'connections', CATALOG))
         : !shown.length ? nothing('No connection matches “' + q.trim() + '”', 'Try a different term, or connect a new data source', toPage('Create Connection', 'connections', CATALOG))
         : pickList(shown.reduce(function (a, c) {
-            return a.concat([h(D.ChoiceCard, { key: c.id, indicator: 'checkbox', selected: picks.indexOf(c.id) >= 0, title: c.label, description: sub(c),
+            return a.concat([h(D.ChoiceCard, { key: c.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(c.id) >= 0, title: c.label, description: sub(c),
               onSelect: function (on) { setPicks(toggle(picks, c.id, on)); } }), dsChoice(c)]);
           }, []).filter(Boolean), 'Your connections'),
       /* their metrics go with them — said here, not in a second step (user, 2026-10-20) */
@@ -308,7 +308,7 @@
                   h(D.Typography, { element: 'span', textStyle: 'label12', textColor: 'secondary', className: 'font-semibold' }, first.connector + ' · ' + k),
                   has ? null : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, '· its connection comes too')),
                 by[k].map(function (d) {
-                  return h(D.ChoiceCard, { key: d.id, indicator: 'checkbox', selected: picks.indexOf(d.id) >= 0, title: d.id,
+                  return h(D.ChoiceCard, { key: d.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(d.id) >= 0, title: d.id,
                     description: [d.origin && d.origin !== d.id ? 'from ' + d.origin : null,
                       d.rows != null ? Number(d.rows).toLocaleString('en-US') + ' rows' : null,
                       d.metrics && d.metrics.length ? plural(d.metrics.length, 'metric', 'metrics') : null].filter(Boolean).join(' · '),
@@ -354,7 +354,7 @@
                   has ? null : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, '· its connection comes too')),
                 by[k].map(function (m) {
                   var tb = m.tables || [];
-                  return h(D.ChoiceCard, { key: m.id, indicator: 'checkbox', selected: picks.indexOf(m.id) >= 0, title: m.name,
+                  return h(D.ChoiceCard, { key: m.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(m.id) >= 0, title: m.name,
                     /* what it reads, because that is what the workspace gains with it */
                     description: [m.custom ? 'Custom' : null, tb.length ? 'reads ' + tb.join(' · ') : m.desc || null].filter(Boolean).join(' · '),
                     onSelect: function (on) { setPicks(toggle(picks, m.id, on)); } });
@@ -386,7 +386,7 @@
             : !shown.length ? nothing('No file matches “' + q.trim() + '”', 'Try a different term, or upload a new file', toPage('Upload Files', 'ds-upload', FILES))
             : pickList(shown.map(function (f) {
                 /* the origin is a Badge of its own (Artifact / Uploaded), not ChoiceCard's primary tag: it goes in the title */
-                return h(D.ChoiceCard, { key: f.id, indicator: 'checkbox', selected: picks.indexOf(f.id) >= 0,
+                return h(D.ChoiceCard, { key: f.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(f.id) >= 0,
                   title: h(IK.Fragment, null, h('span', { className: 'min-w-0 break-words' }, f.name), originBadge(f)), description: fileDesc(f),
                   onSelect: function (on) { setPicks(toggle(picks, f.id, on)); } });
               }), 'Your files')),
@@ -400,7 +400,7 @@
      "це розраховувалось як екшн додати в воркспейс — а не керувати наявністю в них"): it only ADDS. Every
      workspace is listed; the ones that already have it are ticked and disabled — "Already in it" — and taking
      it out is elsewhere (a workspace's tab ⋮ Remove from Workspace, a details panel's ×). The button counts what is added: Add to
-     Workspace / Add to N Workspaces. + Create Workspace at the footer's leading edge: the same name and
+     Workspace / Add (N). + Create Workspace at the footer's leading edge: the same name and
      description as Create workspace (user: "чому створення без опису"), and the new one comes back ticked. */
   function AddToWorkspaces(p) {
     var ps = R.useState([]), picks = ps[0], setPicks = ps[1];
@@ -450,7 +450,7 @@
             : !shown.length ? nothing('No workspace matches “' + q.trim() + '”', 'Try a different term, or create a new workspace')
             : pickList(shown.map(function (w) {
                 var blocked = w.status === 'blocked', there = p.has(w);
-                return h(D.ChoiceCard, { key: w.id, ref: w.id === fresh ? reveal : undefined, indicator: 'checkbox', selected: there || picks.indexOf(w.id) >= 0, title: w.name, disabled: blocked || there,
+                return h(D.ChoiceCard, { key: w.id, ref: w.id === fresh ? reveal : undefined, indicator: 'checkbox', indicatorSide: 'leading', selected: there || picks.indexOf(w.id) >= 0, title: w.name, disabled: blocked || there,
                   description: there ? 'Already in it' : blocked ? 'Unavailable until you upgrade to Pro' : p.sub(w),
                   onSelect: function (on) { setPicks(toggle(picks, w.id, on)); } });
               }), 'Your workspaces')),
@@ -460,7 +460,7 @@
               onClick: function () { setView('create'); } }, 'Create Workspace')) : null,
           h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: close }, 'Cancel'),
           h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !added.length,
-            onClick: function () { p.onAdd(ids(added)); } }, added.length > 1 ? 'Add to ' + added.length + ' Workspaces' : 'Add to Workspace'))));
+            onClick: function () { p.onAdd(ids(added)); } }, added.length > 1 ? 'Add (' + added.length + ')' : 'Add'))));
   }
   function ids(list) { return list.map(function (w) { return w.id; }); }
 

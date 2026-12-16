@@ -27,24 +27,12 @@
   'use strict';
   var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
 
-  var VALUES = ['off', 'a', 'b', 'c'], KEY = 'insightis.loadanim', subs = [];
-  function read() { try { var v = localStorage.getItem(KEY); return VALUES.indexOf(v) >= 0 ? v : 'a'; } catch (e) { return 'a'; } }
-  var cur = read();
-  IK.mxLoadAnim = {
-    values: VALUES,
-    /* the ReviewBar's options (plain names: what each variant does) */
-    options: [{ value: 'off', label: 'Off' }, { value: 'a', label: 'Rows' }, { value: 'b', label: 'Line' }, { value: 'c', label: 'Dataset' }],
-    get: function () { return cur; },
-    set: function (v) { cur = VALUES.indexOf(v) >= 0 ? v : 'off'; try { localStorage.setItem(KEY, cur); } catch (e) {} subs.slice().forEach(function (fn) { fn(cur); }); },
-    use: function () {
-      var s = R.useState(cur), setV = s[1];
-      R.useEffect(function () { subs.push(setV); setV(cur); return function () { subs = subs.filter(function (f) { return f !== setV; }); }; }, []);
-      return s[0];
-    }
-  };
+  /* one load animation, chosen 2026-12-16: the rows of the table stream in, press into points and the figure runs up
+     («в анімації виглядає rows найбільш валідно»). The Line and Dataset variants, and the switch that compared them,
+     are gone — a review switch exists only while there is a choice to make. */
   function still() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
 
-  var ARRIVE = 1700, VCLS = { a: 'ik-mla--a', b: 'ik-mla--b', c: 'ik-mla--c' }, SLOTS = '[data-slot=sparkline], [data-slot=line-chart-plot]';
+  var ARRIVE = 1700, VCLS = 'ik-mla--a', SLOTS = '[data-slot=sparkline], [data-slot=line-chart-plot]';
 
   /* the figure in a value string: "$1.2M" → $ · 1.2 · M, "1,234" keeps its commas */
   function parse(s) {
@@ -88,23 +76,14 @@
     }
     return d;
   }
-  function glyph(cls, i) {
-    return h('svg', { key: i, className: cls, viewBox: '0 0 12 12', 'aria-hidden': true },
-      h('rect', { x: .75, y: .75, width: 10.5, height: 10.5, rx: 2 }), h('path', { d: 'M.75 4.5h10.5M.75 8h10.5M4.5 4.5v6.75' }));
-  }
   function Pending(p) {
-    var v = p.variant, details = p.kind === 'details';
-    var art =
-      v === 'a' ? h('span', { className: 'ik-mla-rows' }, [0, 1, 2, 3].map(function (i) {
-        return h('span', { key: i, className: 'ik-mla-row', style: { '--i': i } }, h('i'), h('i'), h('i')); }))
-      : v === 'b' ? h('span', { className: 'ik-mla-search' }, h('span', { className: 'ik-mla-glow' }),
-          h('svg', { viewBox: '0 0 ' + W + ' ' + H, preserveAspectRatio: 'none', 'aria-hidden': true },
-            h('path', { d: wave(W, H, 12), vectorEffect: 'non-scaling-stroke' })))
-      : h('span', { className: 'ik-mla-forge' }, [0, 1, 2].map(function (i) { return glyph('ik-mla-g ik-mla-g' + i, i); }));
+    var details = p.kind === 'details';
+    var art = h('span', { className: 'ik-mla-rows' }, [0, 1, 2, 3].map(function (i) {
+      return h('span', { key: i, className: 'ik-mla-row', style: { '--i': i } }, h('i'), h('i'), h('i')); }));
     var label = details ? 'Loading the data' : 'Loading';
-    if (details) return h('div', { className: IK.cx('ik-mla-pend is-details', VCLS[v]), role: 'status', 'aria-label': label },
+    if (details) return h('div', { className: IK.cx('ik-mla-pend is-details', VCLS), role: 'status', 'aria-label': label },
       h('span', { className: 'ik-mla-num' }), h('span', { className: 'ik-mla-cap' }), h('span', { className: 'ik-mla-stage' }, art));
-    return h('span', { className: IK.cx('ik-mla-pend is-cell', VCLS[v]), role: 'status', 'aria-label': label },
+    return h('span', { className: IK.cx('ik-mla-pend is-cell', VCLS), role: 'status', 'aria-label': label },
       h('span', { className: 'ik-mla-num' }), h('span', { className: 'ik-mla-stage' }, art));   /* the number, then the trend, as the cell */
   }
 
@@ -258,25 +237,24 @@
   };
 
   IK.MxLoadAnim = function MxLoadAnim(p) {
-    var variant = IK.mxLoadAnim.use();
+    /* one animation, chosen 2026-12-16: it plays wherever a load has a moment to show — never in a table cell */
     /* not on My metrics' rows: their trends just show (user, 2026-12-09: «забери анімацію з графіків на My Metrics») */
-    var on = p.kind === 'rows' ? !still()   /* the Rows figure always runs up with a load, whatever the review variant (user, 2026-12-10: «при провантаженні датасета тут число змінюється + при додаванні») */
-      : variant !== 'off' && !still() && p.kind !== 'cell';
-    var ref = R.useRef(null), was = R.useRef(!!p.loading), seen = R.useRef(variant), mounted = R.useRef(false);
+    var on = !still() && p.kind !== 'cell';
+    var ref = R.useRef(null), was = R.useRef(!!p.loading), mounted = R.useRef(false);
     var ps = R.useState(0), play = ps[0], setPlay = ps[1];
     R.useLayoutEffect(function () {
       /* arriving on screen counts as a flip (user, 2026-12-09: «вона мала запускатися в момент перемикання між екранами») */
-      var arrived = was.current && !p.loading, flipped = (seen.current !== variant || !mounted.current) && !p.loading;
-      was.current = !!p.loading; seen.current = variant; mounted.current = true;
+      var arrived = was.current && !p.loading, flipped = !mounted.current && !p.loading;
+      was.current = !!p.loading; mounted.current = true;
       /* a flip replays only what has something to reveal (a trend or a chart; the Rows figure) — not a No data dash */
       var bare = flipped && p.kind !== 'rows' && !(ref.current && ref.current.querySelector(SLOTS));
       /* off for a frame first, so a reveal still running starts over */
       if (on && (arrived || flipped) && !bare) { setPlay(0); setTimeout(function () { setPlay(1); }, 20); }
-    }, [p.loading, variant]);
+    }, [p.loading]);
     R.useEffect(function () {
       if (!play || p.kind === 'rows') return;
       place(ref.current);
-      var stop = countUp(ref.current, variant === 'a' ? 500 : 250, 900);
+      var stop = countUp(ref.current, 500, 900);
       var t = setTimeout(function () { setPlay(0); }, ARRIVE);
       return function () { clearTimeout(t); stop(); };
     }, [play]);
@@ -298,12 +276,10 @@
         /* the figure alone, counting up — no pulsing glyph beside it (user, 2026-12-10: «завелика анімація»); Last load's spinner says it loads */
         h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'primary', className: 'tabular-nums' }, shown.toLocaleString('en-US')));
     }
-    if (p.loading) return h(Pending, { variant: variant, kind: p.kind });
+    if (p.loading) return h(Pending, { kind: p.kind });
     var det = p.kind === 'details', Tag = det ? 'div' : 'span';
-    return h(Tag, { ref: ref, className: IK.cx('ik-mla-in', VCLS[variant], det ? 'is-details' : 'is-cell', play && 'is-arrive') },
+    return h(Tag, { ref: ref, className: IK.cx('ik-mla-in', VCLS, det ? 'is-details' : 'is-cell', play && 'is-arrive') },
       p.children,
-      play && variant === 'a' && p.kind !== 'details' && p.points && p.points.length > 1 ? h(Points, { points: p.points }) : null,
-      play && variant === 'b' ? h('span', { className: 'ik-mla-glow ik-mla-over is-out', 'aria-hidden': true }) : null,
-      play && variant === 'c' ? h('span', { className: 'ik-mla-forge ik-mla-over is-out', 'aria-hidden': true }, [0, 1, 2].map(function (i) { return glyph('ik-mla-g ik-mla-g' + i, i); })) : null);
+      play && p.kind !== 'details' && p.points && p.points.length > 1 ? h(Points, { points: p.points }) : null);
   };
 })();

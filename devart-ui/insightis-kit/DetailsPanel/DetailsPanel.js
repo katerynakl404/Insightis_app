@@ -41,7 +41,13 @@
   function link(a) {
     if (!a) return null;
     if (a.icon) {
-      var ib = h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': a.label, onClick: a.menu ? undefined : function () { if (a.onClick && !a.locked) a.onClick(); } }, h(IK.Icon, { name: a.icon, size: 14 }));
+      /* busy: the glyph holds its place, invisible, while the thing it starts is running — the row keeps its height,
+         so the panel does not jump under the hand that pressed it (user, 2026-12-16: «при натисканні кнопкою Refresh
+         не має стрибати оця частинка … зменшується висота блочка»); the same recipe as a dataset row's ↻ */
+      var ib = h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': a.label,
+        disabled: !!a.busy, className: a.busy ? 'invisible' : undefined,
+        onClick: a.menu ? undefined : function () { if (a.onClick && !a.locked) a.onClick(); } }, h(IK.Icon, { name: a.icon, size: 14 }));
+      if (a.busy) return ib;
       /* a.menu: the glyph opens a DropdownMenu of these items (Add Metric's fork) */
       if (a.menu && !a.locked) return h(D.DropdownMenu, { modal: false }, h(D.DropdownMenuTrigger, { asChild: true }, ib),
         h(D.DropdownMenuContent, { side: 'bottom', align: 'start', sideOffset: 4, className: 'min-w-48' }, a.menu));
@@ -216,7 +222,10 @@
      others hold their content; under the hero, the rule the panel's width, the tabs as wide as their labels (a dataset's
      Details · Metrics — user, 2026-12-14: «треба додати перелік метрик - можливо окремою табою - деталі vs метрики») */
   function Tabbed(p) {
-    var st = R.useState(p.tabs[0].value), cur = st[0], setCur = st[1];
+    /* initial: the panel can open on a tab of its own choosing — a dataset's metrics count opens its Metrics
+       (user, 2026-12-16: «лінк звідси може відкривати просто бокову панель з відкритою табу метрик») */
+    var first = p.initial && p.tabs.some(function (t) { return t.value === p.initial; }) ? p.initial : p.tabs[0].value;
+    var st = R.useState(first), cur = st[0], setCur = st[1];
     var tab = p.tabs.filter(function (t) { return t.value === cur; })[0] || p.tabs[0];
     return h(R.Fragment, null,
       h(D.Tabs, { value: tab.value, onValueChange: setCur },
@@ -244,7 +253,7 @@
       h(About, { description: p.description }),
       p.preview || null,
       /* keyed by the item: another one opens on its first tab */
-      tabs && tabs.length ? h(Tabbed, { key: String(p.name), tabs: tabs, own: own }) : own);
+      tabs && tabs.length ? h(Tabbed, { key: String(p.name) + (p.tab || ''), tabs: tabs, own: own, initial: p.tab }) : own);
   }
 
   function Head(p) {

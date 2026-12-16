@@ -153,8 +153,11 @@
     var label = m.length === 1 ? '1 metric' : m.length + ' metrics';
     return h(IK.Tip, { tip: m.join(', ') },
       /* an in-row link: the secondary LinkButton, as Metric details' Linked to (user, 2026-12-08: «чому не секондарі??») */
+      /* it opens the dataset's own panel on its Metrics tab — the page it used to jump to is a page away from what
+         the person was reading (user, 2026-12-16: «лінк звідси може відкривати просто бокову панель з відкритою
+         табу метрик, замість того, щоб перекидати на окрему сторінку»); the href stays for a middle-click */
       h(D.LinkButton, { href: p.href || IK.dsMetricsHref(p.d), variant: 'secondary', className: 'tabular-nums', 'aria-label': label + ' use ' + p.d.id + ': ' + m.join(', '),
-        onClick: function (e) { e.stopPropagation(); } }, label));
+        onClick: function (e) { e.stopPropagation(); if (p.onMetrics) { e.preventDefault(); p.onMetrics(p.d); } } }, label));
   };
 
   IK.DsDatasetMenu = function DsDatasetMenu(p) {
@@ -236,7 +239,7 @@
       h(D.TableCell, { key: 'n' }, h('div', { className: 'ik-dsd-indent' }, h(IK.DsDatasetName, { d: d }))),
       /* under the connections' Data Source: left, as that column reads */
       h(D.TableCell, { key: 's' }, h(IK.DsDatasetSize, { d: d, start: true })),
-      h(D.TableCell, { key: 'm' }, h(IK.DsDatasetMetrics, { d: d, onMetric: o.onMetric, noAdd: o.noAdd })),
+      h(D.TableCell, { key: 'm' }, h(IK.DsDatasetMetrics, { d: d, onMetric: o.onMetric, onMetrics: o.onMetrics, noAdd: o.noAdd })),
       h(D.TableCell, { key: 'l' }, h(IK.DsDatasetStatus, { d: d, onRefresh: o.onRefresh }))];
   }
 
@@ -370,7 +373,7 @@
         /* Metrics before Rows (user, 2026-12-10: «поміняй місцями») */
         /* the cell is part of the row (its click opens the dataset); only its own button or link keeps the click (user,
            2026-12-15: «клік на весь рядок, окрім місць, де є інші екшени, мав би відкривати панель датасета») */
-        h(D.TableCell, null, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, noAdd: p.noAdd || shared })),
+        h(D.TableCell, null, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd || shared })),
         h(D.TableCell, { className: 'text-right' }, h(IK.DsDatasetSize, { d: d })),
         /* Last load — one cell (IK.DsDatasetStatus): the time as quiet text, the badge only when something is wrong */
         h(D.TableCell, null, h(IK.DsDatasetStatus, { d: d, onRefresh: shared ? undefined : p.onRefresh })),

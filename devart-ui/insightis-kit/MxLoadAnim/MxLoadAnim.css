@@ -27,17 +27,8 @@
   0% { background-position-x: 100%; background-position-y: 0px; }
   100% { background-position-x: -50%; background-position-y: 0px; }
 }
-.ik-mla-search { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; }
-.ik-mla-search svg { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; width: 100%; height: 100%; overflow-x: visible; overflow-y: visible; }
-.ik-mla-search path { fill: none; stroke: hsl(var(--ink-inactive)); stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 3, 4; animation-duration: 1.2s, 2.4s; animation-timing-function: linear, ease-in-out; animation-delay: 0s, 0s; animation-iteration-count: infinite, infinite; animation-direction: normal, normal; animation-fill-mode: none, none; animation-play-state: running, running; animation-name: ik-mla-dash, ik-mla-search; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
-.ik-mla-glow { position: absolute; top: -50%; bottom: -50%; left: 0px; width: 60%; border-top-left-radius: 9999px; border-top-right-radius: 9999px; border-bottom-right-radius: 9999px; border-bottom-left-radius: 9999px; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, var(--mla-glow), transparent 65%); filter: blur(0.5rem); animation-duration: 2.4s; animation-timing-function: ease-in-out; animation-delay: 0s; animation-iteration-count: infinite; animation-direction: normal; animation-fill-mode: none; animation-play-state: running; animation-name: ik-mla-sweep; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
-.is-details .ik-mla-glow { filter: blur(1.5rem); }
 @keyframes ik-mla-dash {
   100% { stroke-dashoffset: -14; }
-}
-@keyframes ik-mla-search {
-  0%, 100% { transform: translateY(0px) scaleY(1); }
-  50% { transform: translateY(-8%) scaleY(0.7); }
 }
 @keyframes ik-mla-sweep {
   0% { transform: translateX(-60%); opacity: 0; }
@@ -45,11 +36,6 @@
   80% { opacity: 1; }
   100% { transform: translateX(160%); opacity: 0; }
 }
-.ik-mla-forge { position: absolute; top: 0px; right: 0px; bottom: 0px; left: 0px; display: flex; align-items: center; justify-content: center; }
-.ik-mla-g { width: 0.75rem; height: 0.75rem; fill: none; stroke: hsl(var(--ink-inactive)); stroke-width: 1.25; flex-grow: 0; flex-shrink: 0; flex-basis: auto; }
-.is-details .ik-mla-g { width: 2rem; height: 2rem; stroke-width: 0.75; }
-.ik-mla-forge .ik-mla-g { position: absolute; left: calc(50% - 0.375rem); top: calc(50% - 0.375rem); }
-.is-details .ik-mla-forge .ik-mla-g { left: calc(50% - 1rem); top: calc(50% - 1rem); }
 
 @keyframes ik-mla-breathe {
   0%, 100% { opacity: 0.55; }
@@ -59,7 +45,6 @@
 .ik-mla-over { position: absolute; pointer-events: none; }
 .ik-mla-in.is-arrive [data-slot="sparkline"], .ik-mla-in.is-arrive [data-slot="line-chart-plot"] { animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: backwards; animation-play-state: running; animation-name: ik-mla-draw; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
 .ik-mla--a.is-arrive [data-slot="sparkline"] { animation-delay: 0.55s; }
-.ik-mla--c.is-arrive [data-slot="sparkline"], .ik-mla--c.is-arrive [data-slot="line-chart-plot"] { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); animation-delay: 0.35s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: backwards; animation-play-state: running; animation-name: ik-mla-rise; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
 .ik-mla-in.is-arrive .tabular-nums { animation-duration: 0.4s; animation-timing-function: ease-out; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: backwards; animation-play-state: running; animation-name: ik-mla-num; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
 @keyframes ik-mla-draw {
   0% { clip-path: inset(-25% 100% -25% 0px); }
@@ -83,14 +68,11 @@
 @keyframes ik-mla-out {
   100% { opacity: 0; transform: scale(0.3); }
 }
-.ik-mla-glow.is-out { animation-duration: 0.9s; animation-timing-function: ease-out; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: forwards; animation-play-state: running; animation-name: ik-mla-sweep; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
-.ik-mla--b.is-arrive [data-slot="sparkline-dot"] { transform-box: fill-box; transform-origin: center center; animation-duration: 0.7s; animation-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1); animation-delay: 0.65s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: backwards; animation-play-state: running; animation-name: ik-mla-pop; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
 @keyframes ik-mla-pop {
   0% { transform: scale(0); filter: none; }
   50% { transform: scale(1.6); filter: drop-shadow(0 0 .25rem var(--mla-brand)); }
   100% { transform: scale(1); filter: none; }
 }
-.ik-mla-forge.is-out .ik-mla-g { stroke: var(--mla-brand); animation-duration: 0.6s; animation-timing-function: ease-in; animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal; animation-fill-mode: forwards; animation-play-state: running; animation-name: ik-mla-settle; animation-timeline: auto; animation-range-start: normal; animation-range-end: normal; }
 
 @keyframes ik-mla-settle {
   0% { transform: scale(1.35); opacity: 1; }
