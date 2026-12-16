@@ -368,7 +368,7 @@
         /* Metrics before Rows (user, 2026-12-10: «поміняй місцями») */
         /* the cell is part of the row (its click opens the dataset); only its own button or link keeps the click (user,
            2026-12-15: «клік на весь рядок, окрім місць, де є інші екшени, мав би відкривати панель датасета») */
-        h(D.TableCell, null, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, noAdd: shared })),
+        h(D.TableCell, null, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, noAdd: p.noAdd || shared })),
         h(D.TableCell, { className: 'text-right' }, h(IK.DsDatasetSize, { d: d })),
         /* Last load — one cell (IK.DsDatasetStatus): the time as quiet text, the badge only when something is wrong */
         h(D.TableCell, null, h(IK.DsDatasetStatus, { d: d, onRefresh: shared ? undefined : p.onRefresh })),

@@ -611,7 +611,12 @@
          the named ones (user, 2026-12-09: «при додаванні з'єднання можна буде обирати які датасети з ним ідуть»);
          a connection with no pick carries them all, those made later included (user, 2026-12-16) */
       addConnections: function (id, conns, pick) { patch(id, function (w) { return { connections: w.connections.concat(conns), dsPick: Object.assign({}, w.dsPick, pick || {}) }; }); },
-      removeConnection: function (id, cid) { patch(id, function (w) { return { connections: w.connections.filter(function (c) { return c.id !== cid; }) }; }); },
+      /* out of the workspace: its pick goes with it, so adding it again starts whole */
+      removeConnection: function (id, cid) { patch(id, function (w) {
+        var c = w.connections.filter(function (x) { return x.id === cid; })[0], p = Object.assign({}, w.dsPick);
+        if (c) delete p[c.label || c.name];
+        return { connections: w.connections.filter(function (x) { return x.id !== cid; }), dsPick: p };
+      }); },
       invite: function (id, email) { patch(id, function (w) { return { invites: [{ email: email, sent: Date.now() }].concat(w.invites) }; }); },
       resend: function (id, email) { patch(id, function (w) { return { invites: w.invites.map(function (i) { return i.email === email ? { email: email, sent: Date.now() } : i; }) }; }); },
       revoke: function (id, email) { patch(id, function (w) { return { invites: w.invites.filter(function (i) { return i.email !== email; }) }; }); },
@@ -624,7 +629,11 @@
       addMetric: function (cid, m) { everywhere(function (w) { return { connections: w.connections.map(function (c) {
         return c.id !== cid ? c : Object.assign({}, c, Array.isArray(c.metrics) ? { metrics: c.metrics.concat([m]) } : { metrics: (c.metrics || 0) + 1, made: (c.made || []).concat([m]) });
       }) }; }); },
-      disconnect: function (cid) { everywhere(function (w) { return { connections: w.connections.filter(function (c) { return c.id !== cid; }) }; }); },
+      disconnect: function (cid) { everywhere(function (w) {
+        var c = w.connections.filter(function (x) { return x.id === cid; })[0], p = Object.assign({}, w.dsPick);
+        if (c) delete p[c.label || c.name];
+        return { connections: w.connections.filter(function (x) { return x.id !== cid; }), dsPick: p };
+      }); },
       deleteFile: function (fid) { everywhere(function (w) { return { files: w.files.filter(function (f) { return f.id !== fid; }) }; }); },
       requestRenewal: function (id) { patch(id, function () { return { requested: true }; }); }
     };

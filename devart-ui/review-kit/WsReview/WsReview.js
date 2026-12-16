@@ -46,7 +46,7 @@
          The redesign has none of it — nothing shared, nowhere to share (user, 2026-12-10): a page that declares the
          two builds (RK.versionPage) has the workspaces only on Approved. Its sidebar still keeps the Workspaces
          row, going nowhere, with a tooltip saying it is still to be worked out (IK.NAV_PENDING). */
-      on: q.get('ws') !== '0' && !RK.redesign(),
+      on: q.get('ws') !== '0',
       others: q.get('wothers') === 'blocked' ? 'blocked' : 'active',
       names: q.get('names') || 'typical',
       trial: q.get('trial') === '1',

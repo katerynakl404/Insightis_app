@@ -211,15 +211,40 @@
   IK.WsAddConnectionsDialog = function WsAddConnectionsDialog(p) {
     var ps = R.useState([]), picks = ps[0], setPicks = ps[1];
     var qs = R.useState(''), q = qs[0], setQ = qs[1];
-    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); } }, [p.open]);
+    /* p.datasetsOf(c): its tables, to leave some out. Out of a connection added whole they are exceptions
+       ({ not: [...] }), so tables made later still come (user, 2026-12-16: «усі, крім цієї») */
+    var xs = R.useState({}), out = xs[0], setOut = xs[1];
+    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); setOut({}); } }, [p.open]);
     var w = p.ws || { connections: [] };
     var inWs = {}; w.connections.forEach(function (c) { inWs[c.id] = true; });
     var offer = (p.connections || []).filter(function (c) { return !inWs[c.id]; });
     var chosen = offer.filter(function (c) { return picks.indexOf(c.id) >= 0; });
     var metrics = chosen.reduce(function (s, c) { return s + (c.metrics || 0); }, 0);
     function close() { p.onOpenChange(false); }
-    function add() { p.onAdd(chosen); }
+    function add() {
+      var pick = {};
+      if (p.datasetsOf) chosen.forEach(function (c) {
+        var list = p.datasetsOf(c), off = (out[c.id] || []).filter(function (id) { return list.some(function (d) { return d.id === id; }); });
+        if (off.length) pick[c.label || c.name] = { not: off };
+      });
+      p.onAdd(chosen, pick);
+    }
     function next() { if (chosen.length) add(); }
+    /* under a chosen connection: its tables, all ticked — unticking one makes it an exception */
+    function dsChoice(c) {
+      var list = p.datasetsOf ? p.datasetsOf(c) : [];
+      if (picks.indexOf(c.id) < 0 || !list.length) return null;
+      var off = out[c.id] || [];
+      return h('div', { key: c.id + '-ds', role: 'group', 'aria-label': 'Tables of ' + (c.label || c.name) + ' to share',
+        className: 'flex flex-col gap-2 pb-2 pl-11 pt-1' },
+        h(D.Typography, { element: 'p', textStyle: 'body12', textColor: 'secondary', className: 'm-0' },
+          off.length ? 'Tables that go with it — ' + (list.length - off.length) + ' of ' + list.length
+            : 'Tables that go with it, later ones too'),
+        list.map(function (d) {
+          return h(D.Checkbox, { key: d.id, label: d.id, checked: off.indexOf(d.id) < 0, 'data-bridge-size': 'sm',
+            onCheckedChange: function (v) { setOut(function (o) { var n = Object.assign({}, o); n[c.id] = v === true ? off.filter(function (x) { return x !== d.id; }) : off.concat([d.id]); return n; }); } });
+        }));
+    }
     function sub(c) {
       var also = p.where ? p.where(c.id) : [];
       return [c.name, c.metrics ? plural(c.metrics, 'metric', 'metrics') : null, also.length ? 'Shared in ' + IK.wsJoin(also) : null].filter(Boolean).join(' · ');
@@ -230,10 +255,10 @@
       offer.length ? search(q, setQ, 'Search connections…') : null,
       !offer.length ? nothing('Nothing left to add', 'Every connection you have is already in this workspace', toPage('Create Connection', 'connections', CATALOG))
         : !shown.length ? nothing('No connection matches “' + q.trim() + '”', 'Try a different term, or connect a new data source', toPage('Create Connection', 'connections', CATALOG))
-        : pickList(shown.map(function (c) {
-            return h(D.ChoiceCard, { key: c.id, indicator: 'checkbox', selected: picks.indexOf(c.id) >= 0, title: c.label, description: sub(c),
-              onSelect: function (on) { setPicks(toggle(picks, c.id, on)); } });
-          }), 'Your connections'),
+        : pickList(shown.reduce(function (a, c) {
+            return a.concat([h(D.ChoiceCard, { key: c.id, indicator: 'checkbox', selected: picks.indexOf(c.id) >= 0, title: c.label, description: sub(c),
+              onSelect: function (on) { setPicks(toggle(picks, c.id, on)); } }), dsChoice(c)]);
+          }, []).filter(Boolean), 'Your connections'),
       /* their metrics go with them — said here, not in a second step (user, 2026-10-20) */
       metrics > 0 ? h('div', { className: 'flex items-start gap-2' },
         h(IK.Icon, { name: 'info', size: 14, className: 'mt-0.5 flex-none text-ink-secondary' }),
@@ -253,6 +278,50 @@
   function originBadge(f) { return h(IK.DsOriginBadge, { origin: f.kind }); }
 
   /* files → this workspace: the person's own files not shared here yet */
+  /* ── Add datasets — the Owner's own tables that this workspace does not have yet, under their connections.
+     A table whose connection is not in the workspace brings the connection with it, carrying that table only
+     (user, 2026-12-16: «Чому ми не шаримо connection, якщо був пошарений датасет?») ── */
+  IK.WsAddDatasetsDialog = function WsAddDatasetsDialog(p) {
+    var ps = R.useState([]), picks = ps[0], setPicks = ps[1];
+    var qs = R.useState(''), q = qs[0], setQ = qs[1];
+    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); } }, [p.open]);
+    var w = p.ws || { name: '' };
+    var inWs = p.inWs || [];
+    var offer = (p.datasets || []).filter(function (d) { return inWs.indexOf(d.id) < 0 && d.status !== 'disconnected'; });
+    var chosen = offer.filter(function (d) { return picks.indexOf(d.id) >= 0; });
+    function close() { p.onOpenChange(false); }
+    var shown = offer.filter(function (d) { return matches(q, [d.id, d.connection, d.connector, d.origin]); });
+    var create = p.onCreate ? h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }), onClick: p.onCreate }, 'Create Dataset') : null;
+    var body = h('div', { className: 'flex min-h-0 flex-col gap-3' },
+      offer.length ? search(q, setQ, 'Search datasets…') : null,
+      !offer.length ? nothing('Nothing left to add', 'Every table you have is already in this workspace', create)
+        : !shown.length ? nothing('No dataset matches “' + q.trim() + '”', 'Try a different term, or create a new one', create)
+        /* grouped under their connection, as the Datasets tab heads its groups; a group the workspace does
+           not have yet says so once, over its tables */
+        : pickList((function () {
+            var keys = [], by = {};
+            shown.forEach(function (d) { if (!by[d.connection]) { by[d.connection] = []; keys.push(d.connection); } by[d.connection].push(d); });
+            return keys.map(function (k) {
+              var first = by[k][0], has = (p.hasConnection || function () { return true; })(k);
+              return h('div', { key: k, role: 'group', 'aria-label': first.connector + ' · ' + k, className: 'flex flex-col gap-2' },
+                h('div', { className: 'flex items-center gap-2 pt-1' }, h(IK.ConnectorMark, { connector: first.connector, size: 'xs' }),
+                  h(D.Typography, { element: 'span', textStyle: 'label12', textColor: 'secondary', className: 'font-semibold' }, first.connector + ' · ' + k),
+                  has ? null : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, '· its connection comes too')),
+                by[k].map(function (d) {
+                  return h(D.ChoiceCard, { key: d.id, indicator: 'checkbox', selected: picks.indexOf(d.id) >= 0, title: d.id,
+                    description: [d.origin && d.origin !== d.id ? 'from ' + d.origin : null,
+                      d.rows != null ? Number(d.rows).toLocaleString('en-US') + ' rows' : null,
+                      d.metrics && d.metrics.length ? plural(d.metrics.length, 'metric', 'metrics') : null].filter(Boolean).join(' · '),
+                    onSelect: function (on) { setPicks(toggle(picks, d.id, on)); } });
+                }));
+            });
+          })(), 'Your datasets'));
+    var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen); } },
+      chosen.length > 1 ? 'Add ' + chosen.length + ' Datasets' : 'Add Dataset'));
+    return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
+      h(D.ModalContent, { size: 'md' }, head('Add datasets', 'Share tables with ' + w.name), body, foot));
+  };
+
   IK.WsShareFilesDialog = function WsShareFilesDialog(p) {
     var ps = R.useState([]), picks = ps[0], setPicks = ps[1];
     var qs = R.useState(''), q = qs[0], setQ = qs[1];

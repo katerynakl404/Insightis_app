@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=9ec9bdc298">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=9ec9bdc298">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=d8bf54e740">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=d8bf54e740">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=9ec9bdc298"></script>
-<script src="../../review-kit/review-kit.js?v=9ec9bdc298"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=d8bf54e740"></script>
+<script src="../../review-kit/review-kit.js?v=d8bf54e740"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -48,7 +48,7 @@
   var IK = window.InsightisKit, RK = window.ReviewKit, D = window.DevartUI, R = window.React, h = IK.h;
 
   /* the workspaces are the approved app: this page never follows a Redesigned choice made elsewhere (user, 2026-12-10) */
-  RK.approvedPage();
+  RK.versionPage();
 
   /* this page is the feature: it is always on */
   (function () {
@@ -76,6 +76,7 @@
   function ListView() {
     var q = RK.useWsQuery();
     var ws = IK.useWorkspaces(RK.wsStore(q));
+    var lver = RK.useVersion();
     var plan = IK.usePlan()[0], free = plan === 'free', trial = q.trial && !free;
     /* the details panels are the very ones Data Sources, Files and Metrics open — their actions and dialogs (user,
        2026-10-22: "всі панелі не залежно від місця мали виглядати однаково!", "лишаєм нову панель всюди") */
@@ -168,7 +169,8 @@
     var leaveList = leaving ? leaving.ids.map(function (id) { return ws.find(id); }).filter(Boolean) : [];
 
     return h(IK.Fragment, null,
-      h(RK.ReviewBar, { title: 'Workspaces', status: 'approved', size: 'sm', autoHeight: true, plan: false, controls: RK.workspaceControls({ here: 'workspaces' }) }),
+      h(RK.ReviewBar, { title: 'Workspaces', status: lver.redesign ? 'wip' : 'approved', size: 'sm', autoHeight: true, plan: false,
+        controls: [lver.control].concat(RK.workspaceControls({ here: 'workspaces' })) }),
       h(IK.AppShell, { nav: 'workspaces', burger: false, scroll: false, workspaces: ws, trialDays: trial ? 3 : undefined },
         h('div', { className: 'pg-split' }, /* the standard head: the title wraps beside its action (wrap is Metrics' own original) — user, 2026-10-22 */
         h(IK.ListPage, { title: 'Workspaces', actions: all.length ? headerAction : null /* empty: the empty state's Create Workspace is the one */ },
@@ -261,6 +263,7 @@
   function WorkspaceView() {
     var q = RK.useWsQuery();
     var ws = IK.useWorkspaces(RK.wsStore(q));
+    var ver = RK.useVersion();   /* Redesigned carries the datasets; Approved is the build on GitHub */
     var plan = IK.usePlan()[0], free = plan === 'free', trial = q.trial && !free;
     /* the details panels are the very ones Data Sources, Files and Metrics open — their actions and dialogs (user,
        2026-10-22: "всі панелі не залежно від місця мали виглядати однаково!", "лишаєм нову панель всюди") */
@@ -371,13 +374,19 @@
       if (dsPanel === d.id) setDsPanel(null);
       D.toast(d.id + ' is no longer in ' + w.name);
     }
+    function wsDsIds() { return conns.reduce(function (a, c) { return a.concat(wsDatasetsOf(c).map(function (d) { return d.id; })); }, []); }
     /* the datasets as Data Sources' own tab shows them, read here — they are changed where they live */
     function datasetsTab() {
       if (!dsOn || !dsL.tab) return null;
       var withDs = conns.filter(function (c) { return wsDatasetsOf(c).length; });
-      var groups = withDs.map(function (c) { return owner ? c : Object.assign({}, c, { shared: c.shared || { by: w.owner.name } }); });
+      /* the Owner's own connections are not "shared by" him — that line belongs to a member's view */
+      var groups = withDs.map(function (c) {
+        return owner ? Object.assign({}, c, { by: undefined, shared: undefined, wsName: undefined })
+          : Object.assign({}, c, { shared: c.shared || { by: w.owner.name } });
+      });
       return { value: 'datasets', label: 'Datasets', body: withDs.length
-        ? h(IK.DsDatasetGroups, { connections: groups, datasetsOf: wsDatasetsOf, selected: dsPanel,
+        /* no Add Metric here: a metric is made on Metrics, on one's own connection (rule 23) */
+        ? h(IK.DsDatasetGroups, { connections: groups, datasetsOf: wsDatasetsOf, selected: dsPanel, noAdd: true,
             onOpen: function (d) { setPanel(null); setDsPanel(d.id); },
             onConnection: owner ? function (c) { setDsPanel(null); setPanel(c.id); } : undefined,
             /* the Owner's one action here; everything else about a dataset is done on Data Sources */
@@ -484,7 +493,9 @@
       /* every Add takes the plus, as Add Connection (user, 2026-10-19: 'чому різні іконки') */
       files: ['Add Files', 'plus', shareFiles],
       /* as Metrics' title action: Create metric, in place */
-      metrics: ['Create Metric', 'plus', function () { pa.createMetric(null, w); }]
+      metrics: ['Create Metric', 'plus', function () { pa.createMetric(null, w); }],
+      /* a table of one's own into the workspace — its connection comes along if it is not there yet */
+      datasets: ['Add Datasets', 'plus', function () { setDlg({ kind: 'datasets' }); }]
     };
     var ta = owner ? TAB_ACTION[cur] : null;
     var titleAction = ta ? h(IK.Locked, lockWs,
@@ -526,7 +537,9 @@
           D.toast.success(h(IK.Fragment, null, 'You left ', strong(name)));
         }
       }),
-      h(RK.ReviewBar, { title: 'Workspaces', status: 'approved', size: 'sm', autoHeight: true, plan: false, controls: RK.workspaceControls({ here: 'workspace', ws: ws, w: w, tab: cur }) }),
+      h(RK.ReviewBar, { title: 'Workspaces', status: ver.redesign ? 'wip' : 'approved', size: 'sm', autoHeight: true, plan: false,
+        controls: [ver.control].concat(dsOn && (cur === 'connections' || cur === 'datasets') ? [dsL.control] : [])
+          .concat(RK.workspaceControls({ here: 'workspace', ws: ws, w: w, tab: cur })) }),
       h(IK.AppShell, { nav: 'workspaces', burger: false, scroll: false, workspaces: ws, trialDays: trial ? 3 : undefined },
         h('div', { className: 'pg-split' }, h(IK.ListPage, { title: w.name, truncate: true, actions: titleAction, backLabel: 'Back to workspaces', onBack: function () { RK.setWs({ w: null, tab: null }); } },
           notices.length ? IK.wsAlertStack(notices) : null,
@@ -556,9 +569,27 @@
       owner ? h(IK.WsAddConnectionsDialog, {
         open: !!dlg && dlg.kind === 'add', onOpenChange: function (o) { if (!o) close(); }, ws: w,
         connections: IK.WS_CONNECTIONS, where: other,
-        onAdd: function (list) {
-          ws.addConnections(w.id, list); close(); setTab('connections');
+        /* the redesign: a connection carries its tables, and the Owner may leave some out */
+        datasetsOf: dsOn ? function (c) { return wdsData.filter(function (d) { return d.connection === (c.label || c.name); }); } : undefined,
+        onAdd: function (list, pick) {
+          ws.addConnections(w.id, list, pick); close(); setTab('connections');
           IK.wsToast.added(ws, [w.id], { kind: 'connection', name: list[0].label, count: list.length, link: false, metrics: list.reduce(function (s, c) { return s + (c.metrics || 0); }, 0) });
+        }
+      }) : null,
+      owner && dsOn ? h(IK.WsAddDatasetsDialog, {
+        open: !!dlg && dlg.kind === 'datasets', onOpenChange: function (o) { if (!o) close(); }, ws: w,
+        datasets: wdsData, inWs: wsDsIds(),
+        hasConnection: function (k) { return w.connections.some(function (c) { return (c.label || c.name) === k; }); },
+        onAdd: function (list) {
+          /* each table to its own connection's pick; a connection not here yet joins, carrying these only */
+          var by = {};
+          list.forEach(function (d) { (by[d.connection] = by[d.connection] || []).push(d.id); });
+          Object.keys(by).forEach(function (k) {
+            var mine = (IK.WS_CONNECTIONS || []).filter(function (c) { return (c.label || c.name) === k; })[0];
+            ws.shareDatasets(w.id, k, by[k], mine);
+          });
+          close(); setTab('datasets');
+          D.toast.success(list.length > 1 ? list.length + ' datasets added' : list[0].id + ' added', { description: 'Shared with ' + w.name });
         }
       }) : null,
       owner ? h(IK.WsShareFilesDialog, {
@@ -577,6 +608,19 @@
         /* an invited one's: as Data Sources shows a shared connection — its metrics a link to them */
         return h(IK.ConnectionDetails, { connection: item, onOpenChange: close, mode: 'shared', metricsHref: IK.wsMetricsHref, renewal: IK.wsRenewal(ws, [w.id]) });
       })(),
+      /* a dataset opened here: the one Dataset details panel, read-only — a shared table is loaded,
+         edited and deleted where it lives, by its owner (user, 2026-12-16). Open Data opens over it. */
+      (function () {
+        var d = dsPanel && wdsData.filter(function (x) { return x.id === dsPanel; })[0];
+        if (!d) return null;
+        return h(IK.DatasetDetails, { dataset: d, onOpenChange: function (o) { if (!o) setDsPanel(null); },
+          onConnection: owner ? function () { var c = w.connections.filter(function (x) { return (x.label || x.name) === d.connection; })[0]; if (c) { setDsPanel(null); setPanel(c.id); } } : undefined,
+          onOpenData: function () { setDsData(d.id); },
+          /* the Owner's only action on it here, as on its row */
+          onRemoveHere: owner ? function () { dropDs(d); } : undefined });
+      })(),
+      dsData ? h(IK.DsDataView, { dataset: wdsData.filter(function (x) { return x.id === dsData; })[0],
+        onClose: function () { setDsData(null); }, onDetails: function () { setDsData(null); setDsPanel(dsData); } }) : null,
       pa.dialogs,
       owner ? h(IK.WsEditDialog, {
         open: !!dlg && dlg.kind === 'edit', onOpenChange: function (o) { if (!o) close(); }, name: w.name, desc: w.desc,

@@ -5,7 +5,7 @@
                           each given the row's id) + Remove from Workspace (onRemoveHere)
      variant 'shared'     a Member's — IK.DsConnections 'shared': who · which workspace, no actions
 
-   h(IK.WsConnections, { variant, noWs, connections, onOpen(c), selected, label,
+   h(IK.WsConnections, { variant, noWs, connections, onOpen(c), selected, label, pick(c) — IK.WsPickMark, how much of it is here,
      onEdit, onTest, onDetails, onDisconnect, onAddMetric, onAddToWorkspace, wsLocked, locked, onRemoveHere })   noWs: no Workspace column (a workspace's own page)                 */
 (function () {
   'use strict';
@@ -14,6 +14,6 @@
   IK.WsConnections = function WsConnections(p) {
     return h(IK.DsConnections, { metricsHref: p.metricsHref || IK.connMetricsHref, variant: p.variant, noWs: p.noWs, tag: p.tag, ownerMark: p.ownerMark, connections: p.connections || [], 'aria-label': p.label, onOpen: p.onOpen, selected: p.selected, menu: p.menu,
       onEdit: p.onEdit, onTest: p.onTest, onDetails: p.onDetails, onDisconnect: p.onDisconnect, onAddMetric: p.onAddMetric, onAddToWorkspace: p.onAddToWorkspace,
-      wsLocked: p.wsLocked, locked: p.locked, onRemoveHere: p.onRemoveHere });
+      wsLocked: p.wsLocked, locked: p.locked, onRemoveHere: p.onRemoveHere, pick: p.pick });
   };
 })();

@@ -141,7 +141,7 @@
             sub ? h(IK.DsDatasetToggle, { open: sub.open, name: c.label || c.name, onToggle: sub.onToggle }) : null,
             h('span', { className: 'flex min-w-0' }, h(D.TruncatedTitleTooltip, { title: c.label || c.name, getTruncationTarget: function (t) { return t; } },
               h(D.TableRowName, { name: c.label || c.name }))),
-            subCount(sub),
+            subCount(sub), p.pick ? p.pick(c) : null,
             p.tag ? h(IK.SharedBadge, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName }) : p.ownerMark ? h(IK.WsOwnerMark, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName }) : null,
             mark(c)));
           if (col.key === 'source') return h(D.TableCell, { key: 's' },
@@ -171,7 +171,9 @@
             h('span', { className: 'flex-none text-sm text-ink-inactive', 'aria-hidden': 'true' }, '·'),
             h('span', { className: 'flex min-w-0 items-center gap-1 overflow-hidden text-sm text-ink-secondary' },
               h(IK.ConnectorMark, { connector: c.connector || c.name, size: 'xs', label: c.name + ' logo', className: 'size-3.5' }),
-              h('span', { className: 'truncate' }, c.name))),
+              h('span', { className: 'truncate' }, c.name),
+              /* on a card the pick follows the source, after a dot — the name's line stays the name's */
+              p.pick ? h(IK.Fragment, null, h('span', { 'aria-hidden': 'true' }, '·'), p.pick(c)) : null)),
           p.variant === 'shared' && !p.noWs ? h(IK.WsNames, { names: c.wsNames || [c.wsName], links: c.links, className: 'text-xs text-ink-secondary' }) : null,
           h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'tabular-nums' }, p.datasetsOf ? dsCell(c, p, 'text-xs') : metricsLink(c, p.metricsHref ? p.metricsHref(c) : null, metricsText(count(c)), 'text-xs')),
           p.tag ? h('div', null, h(IK.SharedBadge, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName })) : null,
@@ -285,10 +287,10 @@
                 /* where the rows unfold, a shared one keeps the chevron's place: the names line up */
                 p.sub ? h('span', { className: 'ik-dsd-toggle-space', 'aria-hidden': 'true' }) : null,
                 h(D.TableRowName, { name: c.label || c.name }), tag ? sharedTag(c) : sh && p.ownerMark ? h(IK.WsOwnerMark, { by: c.shared.by, ws: c.wsNames || c.shared.ws }) : null,
-                mark(c))
+                mark(c), p.pick ? p.pick(c) : null)
             : h('div', { className: 'flex min-w-0 items-center gap-2' },
                 sub ? h(IK.DsDatasetToggle, { open: sub.open, name: c.label || c.name, onToggle: sub.onToggle }) : null,
-                h(D.TableRowName, { name: c.label || c.name }), subCount(sub), mark(c))),
+                h(D.TableRowName, { name: c.label || c.name }), subCount(sub), mark(c), p.pick ? p.pick(c) : null)),
           h(D.TableCell, null,
             h('div', { className: 'flex min-w-0 items-center gap-1.5' },
               h(IK.ConnectorMark, { connector: c.connector || c.name, size: 'xs', label: c.name + ' logo' }),
