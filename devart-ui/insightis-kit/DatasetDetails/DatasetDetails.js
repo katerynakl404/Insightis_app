@@ -27,6 +27,12 @@
       mark: h(IK.ConnectorMark, { connector: d.connector, size: 'md' }), name: d.id,
       /* where it comes from, once: the table here, the connection in its own row (a link) — not both twice */
       meta: 'from ' + d.origin,
+      /* shared with the person: the same two marks its row carries — who shared it, and the warning when their
+         workspace is Blocked (user, 2026-12-17: «до панелі деталей не доїхали дві іконки про шерінг і іконка
+         ворнінгу»); in a panel the warning opens the ask to renew, as a connection's panel does */
+      after: !d.shared && !o.shared ? null : h(IK.Fragment, null,
+        d.by ? h(IK.WsOwnerMark, { by: d.by, ws: o.wsNames }) : null,
+        d.muted ? h(IK.WsUnavailableMark, { name: d.id, by: d.by, noun: 'datasets', feature: 'connections', renewal: o.renewal, withAction: true }) : null),
       notice: notice,
       /* where it is shared, and the way to share it: its connection goes with it, carrying this table
          (user, 2026-12-16). A shared one (mode 'shared') only says which workspaces it came through. */
@@ -48,7 +54,7 @@
             : h(IK.DsDatasetStatus, { d: d }),
           action: o.onRefresh && d.status !== 'disconnected' ? { icon: 'dsd-refresh', label: 'Refresh Now', busy: d.status === 'loading', onClick: function () { o.onRefresh(d); } } : null },
         /* the connection: a secondary LinkButton, as Metric details' Linked to */
-        { label: 'Connection', value: o.onConnection && d.status !== 'disconnected' ? h(D.LinkButton, { href: '#', variant: 'secondary', onClick: function (e) { e.preventDefault(); o.onConnection(d.connection); } }, d.connection) : d.connection },
+        { label: 'Connection', value: o.onConnection && d.status !== 'disconnected' ? IK.dpLink(d.connection, function () { o.onConnection(d.connection); }) : d.connection },
         /* two short values share a line (half): Size · Created, Load data for · Refresh rate */
         /* the longest values decide the panel's length (user, 2026-12-08: «оптимізуй … дуже довгим»): rows and columns one
            line, Created one word with its why in the hint, the earlier failures on the Last load line itself */

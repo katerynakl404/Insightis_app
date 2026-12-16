@@ -142,7 +142,7 @@
       var when = h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: t.state === 'waiting' ? (d.status === 'queued' ? 'queued' : 'loading') : t.state === 'failing' ? 'failed' : IK.dsLoadState(d),
             error: broken ? (cn.error || d.error) : d.error, text: IK.dsLast(d) });
       /* the dataset by its own name (d.id), as its row on Data Sources; the table only while there is none */
-      var name = o.onDataset ? h(D.LinkButton, { href: '#', variant: 'secondary', onClick: function (e) { e.preventDefault(); o.onDataset(d); } }, d.id) : d.id;
+      var name = o.onDataset ? IK.dpLink(d.id, function () { o.onDataset(d); }) : d.id;
       /* the dataset it reads (user, 2026-12-08: «тейбл ?» — the link opens a dataset, not a table) */
       return { label: 'Dataset', value: h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2 break-words' }, name, when),
         /* the fix in words beside the pill — a bare glyph did not say what it does */
@@ -494,7 +494,13 @@
           onNameClick: p.onConnection ? function () { p.onConnection(name); }
             : p.onSharedConnection ? function () { p.onSharedConnection(); } : function () { setOpen(!open); },
           count: rows.length, countLabel: rows.length === 1 ? '1 metric' : rows.length + ' metrics',
-          actions: p.readOnly ? undefined : h(IK.Locked, { feature: 'metrics', surface: 'modal', marker: 'none' }, h(IK.MxAddMenu, { menu: p.addMenu, onLibrary: p.onAddFor, onCatalog: p.onCatalogFor, onCustom: p.onCustomFor },
+          /* a shared group says so at its head, always — who shared it, and the warning when their workspace is
+             Blocked (user, 2026-12-17: «зверху мала бути інформація про шерінг, якщо це поширений якийсь
+             коннекшн»); before, only a Blocked one was marked */
+          actions: p.by ? h('span', { className: 'flex items-center gap-2' },
+            h(IK.WsOwnerMark, { by: p.by }),
+            p.muted ? h(IK.WsUnavailableMark, { name: p.title, by: p.by, noun: 'metrics' }) : null)
+            : p.readOnly ? undefined : h(IK.Locked, { feature: 'metrics', surface: 'modal', marker: 'none' }, h(IK.MxAddMenu, { menu: p.addMenu, onLibrary: p.onAddFor, onCatalog: p.onCatalogFor, onCustom: p.onCustomFor },
             /* flush end: the label's last letter on the Actions column's end edge (user, 2026-12-08: «бракує вирівнювання по тексту») */
             /* tertiary, as Create Dataset in the same place (user, 2026-12-09: «зроби такі кнопки тертіарі») */
             /* on a phone the + alone in the corner, as the approved Metrics' group head (user, 2026-12-11) */
@@ -655,8 +661,13 @@
       (Array.isArray(c.metrics) ? c.metrics : []).forEach(function (m, i) {
         var alias = String(m.alias || '').replace(/^@/, '');
         var lib = IK.MXR_METRICS.filter(function (x) { return x.alias === alias && x.source === c.name; })[0] || {};
+        /* what it reads: its library twin's table, or (a custom one of the owner's) the first table the shared
+           connection brought — so a shared metric says how it is counted, as every other metric does
+           (user, 2026-12-17: «чому в поширеній метриці немає інформації про те, як воно калькулюється») */
+        var dsOf = (IK.DS_SHARED_DATASETS || []).filter(function (d) { return d.connection === c.label && d.tableId; })[0];
+        var tbl = (lib.tables || [])[0] || (dsOf ? dsOf.tableId : null);
         out.push({ id: 'ws-' + c.id + '-' + i, name: m.name, alias: alias, desc: m.desc, source: c.name, connection: c.label,
-          category: lib.category || 'Other', kind: lib.kind || 'Value', tables: [], added: true, active: m.active !== false,
+          category: lib.category || 'Other', kind: lib.kind || 'Value', tables: tbl ? [tbl] : [], added: true, active: m.active !== false,
           custom: !!m.custom, value: lib.value, trend: lib.trend,
           lastAt: c.lastSync /* Last load: when the owner's connection last brought data — the one time the member can know */ });
       });
@@ -674,18 +685,19 @@
   IK.mxrSharedOf = function (list) {
     var at = {}, out = [];
     (list || []).forEach(function (w) {
-      if (w.role !== 'member' || w.status === 'blocked') return;
+      if (w.role !== 'member') return;
       (w.connections || []).forEach(function (c) {
         var k = w.owner.email + '/' + c.id;
-        if (at[k]) { at[k].ws.push(w.name); return; }
-        at[k] = { c: c, by: w.owner.name, ws: [w.name] };
+        if (at[k]) { at[k].ws.push(w.name); at[k].muted = at[k].muted && w.status === 'blocked'; return; }
+        at[k] = { c: c, by: w.owner.name, ws: [w.name], muted: w.status === 'blocked' };
         out.push(at[k]);
       });
     });
     var ms = [];
     out.forEach(function (x, n) {
       IK.mxrFromShared([x.c]).forEach(function (m, i) {
-        ms.push(Object.assign(m, { shared: { by: x.by, ws: x.ws }, value: m.value || SHARED_VALUES[m.alias], trend: m.trend || T(5 + n * 2 + i) }));
+        ms.push(Object.assign(m, { shared: { by: x.by, ws: x.ws, muted: !!x.muted }, muted: !!x.muted,
+          value: m.value || SHARED_VALUES[m.alias], trend: m.trend || T(5 + n * 2 + i) }));
       });
     });
     return ms;
@@ -987,7 +999,8 @@
     groups.sort(function (a, b) { return order.indexOf(a.connector) - order.indexOf(b.connector); });
     sharedMx.forEach(function (m) {
       var key = 'shared:' + m.connection, g = groups.filter(function (x) { return x.key === key; })[0];
-      if (!g) { g = { key: key, title: m.connection, connector: m.source, sub: m.source, shared: true, metrics: [] }; groups.push(g); }
+      if (!g) { g = { key: key, title: m.connection, connector: m.source, sub: m.source, shared: true, metrics: [],
+        by: m.shared && m.shared.by, muted: !!(m.shared && m.shared.muted) }; groups.push(g); }
       g.metrics.push(m);
     });
     /* the page's Create Metric: each press bumps createTick — the picker first, as the mockup */
@@ -1134,6 +1147,9 @@
         custom: !!(opened.custom || opened.edited), active: !!opened.active, kind: p.readOnly || opened.shared ? 'readonly' : opened.added ? 'custom' : 'library',
         /* shared with the person: read-only, its Access the workspaces it came through */
         by: opened.shared ? opened.shared.by : undefined,
+        /* Blocked: the panel keeps the same Problem popover its row has (user, 2026-12-17: «при відкритті
+           деталей загубилася іконка про те, що втратились дані до workspaces») */
+        muted: !!opened.muted,
         /* where it is read: a shared one names the workspace it came through, one's own the workspaces it is in
            (user, 2026-12-16: «Раніше у нас була отака от секція, яка зараз повністю відсутня») */
         wsNames: opened.shared ? opened.shared.ws : (p.wsOf ? p.wsOf(opened, connectionOf(opened)) : undefined) }, {
@@ -1216,7 +1232,7 @@
           /* the Alias column as wide as the longest alias here, the same in every group's table — no fixed stretch (user, 2026-12-09:
              «забагато розтяжку»): ~6.6px a character at 12px, + Copy (28) + the cell's sides (32), from 7.5rem to 15rem */
           : h('div', { className: 'flex flex-col gap-4', style: { '--mxr-alias-w': Math.min(240, Math.max(120, Math.ceil(allMine.reduce(function (n, m) { return Math.max(n, (m.alias || '').length + 1); }, 0) * 6.6) + 60)) + 'px' } }, shownGroups.map(function (g) {
-            return h(MyGroup, { key: g.key, title: g.title || g.key,
+            return h(MyGroup, { key: g.key, title: g.title || g.key, by: g.by, muted: !!g.muted,
               /* a shared group's head is a connection too: it opens the shared connection's own details (user,
                  2026-12-16: «чому connection не працює на клік? Він би мав відкривати прев'ю connection») */
               onSharedConnection: g.shared && p.onSharedConnection ? function () { setOpen(null); p.onSharedConnection(g.title || g.key.replace(/^shared:/, '')); } : undefined,

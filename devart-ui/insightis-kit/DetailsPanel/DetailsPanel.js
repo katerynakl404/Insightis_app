@@ -58,6 +58,12 @@
     return h('span', { className: 'shrink-0 text-sm' },
       a.lockFeature ? h(IK.Locked, { feature: a.lockFeature, clickOnly: true, locked: !!a.locked }, b) : b);
   }
+  /* IK.dpLink(text, onClick) — the one link a panel row uses, whatever it points at: secondary (the row's own ink,
+     a rule on hover), 14px like every other value. Bare, a LinkButton would read 16px and look like another thing. */
+  IK.dpLink = function (text, onClick, href) {
+    return h(D.LinkButton, { href: href || '#', variant: 'secondary', className: 'text-sm',
+      onClick: function (e) { if (!href) e.preventDefault(); if (onClick) onClick(e); } }, text);
+  };
   /* every value sits in the row's 14px — a LinkButton takes the size of its text, so a bare one would read 16px */
   function valueNode(p) {
     return typeof p.value === 'string' || typeof p.value === 'number'

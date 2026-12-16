@@ -55,13 +55,20 @@
          connector type after it stays text, nothing to open */
       rows: [{ label: 'Linked to', value: !m.connector ? m.provider
         : own && o.onOpenConnection
-        ? h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'primary', className: 'min-w-0 break-words' },
-            h(D.LinkButton, { href: '#', variant: 'secondary', onClick: function (e) { e.preventDefault(); o.onOpenConnection(); } }, m.connector),
-            ' \u00b7 ' + m.provider)
+        /* the link keeps the link's own ink — inside a primary Typography it inherited that ink instead, so the
+           connection read darker than the Dataset link right under it (user, 2026-12-17: «що за проблема вічно з
+           кольором шрифта? … всі одного кольору, особливо коли це в межах одної деталі») */
+        ? h('span', { className: 'min-w-0 break-words' },
+            IK.dpLink(m.connector, function () { o.onOpenConnection(); }),
+            h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'primary' }, ' \u00b7 ' + m.provider))
         : m.connector + ' \u00b7 ' + m.provider }],
       access: kind === 'readonly' ? (names.length ? { names: names, links: m.links } : null)
         /* Link: no "Not shared yet" — the note and its link say it (user, 2026-10-22: "забери текст нот шерд") */
-        : own && (o.workspaces || names.length) ? { names: names, links: m.links, empty: o.onOpenConnection ? false : 'Not shared yet',
+        /* always on one's own metric, in none as in many: the section is where a person learns that a metric
+           travels with its connection — hiding it until something is shared left the question unanswered
+           (user, 2026-12-16: «чого нема досі секції про шерінги в метриках … була секція про те, що ти можеш
+           пошерити разом з сетом») */
+        : own ? { names: names, links: m.links, empty: names.length ? false : 'In no workspace yet',
             note: o.onOpenConnection && conn
               ? { label: h(IK.Fragment, null, 'Goes with its connection, ', h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); o.onOpenConnection(); } }, conn)),
                   text: 'Every workspace ' + conn + ' is in sees this metric — open the connection to share it or take it out of a workspace' }

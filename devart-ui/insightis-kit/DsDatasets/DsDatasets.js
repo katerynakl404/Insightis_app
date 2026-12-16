@@ -42,6 +42,9 @@
     var same = String(d.origin || '').toLowerCase().replace(/[^a-z0-9]/g, '') === String(d.id).toLowerCase().replace(/[^a-z0-9]/g, '');
     /* loading too: no bar under the name — the Rows figure runs up and Last load says Loading… (user, 2026-12-10:
        «прогреса не видно», «в статусі просто лоадінг з лоадером») */
+    /* nothing about sharing on the row: a shared connection shares all of its datasets, so its group head says it
+       once for all of them, and the panel says it again when one is opened (user, 2026-12-17: «в чому сенс тут на
+       кожному датасеті в коннекшені давати іконку? … можна винести на верхній рівень … в деталях треба давати іконку») */
     return h(D.TableRowName, { name: d.id, second: same ? undefined : 'from ' + d.origin });
   };
   /* Rows — the mockup's column (user, 2026-12-08: «чому ти не забрав ці данні?»): the row count, its columns under it;
@@ -358,6 +361,13 @@
           count: list.length || undefined, countLabel: list.length === 1 ? '1 dataset' : list.length + ' datasets',
           actions: h(R.Fragment, null,
             shared ? h('span', { className: 'text-xs text-ink-secondary' }, 'Shared by ' + ((c.shared && c.shared.by) || c.by)) : null,
+            /* its owner's plan lapsed: the warning every other list carries */
+            shared && c.muted ? h(IK.WsUnavailableMark, { name: c.label || c.name, by: (c.shared && c.shared.by) || c.by, noun: 'datasets' }) : null,
+            /* one of the person's own, shared into workspaces: which ones — the Connections table's Workspaces column,
+               said here where that table has no column (user, 2026-12-17: «full connection не показує, що він
+               поширений. Це ж логіка, яка була в попередній версії») */
+            !shared && (c.sharedWith || []).length
+              ? h(IK.WsNames, { names: c.sharedWith, links: c.links, className: 'text-xs text-ink-secondary' }) : null,
             canAdd ? addDatasetBtn(c, p.onAdd, null, !shared && !c.removed && p.menu ? true : 'end', phone) : null,
             !shared && !c.removed && p.menu ? p.menu(c) : null) })));
     /* what is wrong with the connection, said once under its head (connNotice — the rows layout's too); a shared one's

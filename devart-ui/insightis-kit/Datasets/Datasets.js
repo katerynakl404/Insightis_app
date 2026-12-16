@@ -217,13 +217,14 @@
     (rows || []).forEach(function (c) {
       var k = c.label || c.name;
       var all = IK.DS_SHARED_DATASETS.filter(function (d) { return d.connection === k; });
-      if (!list) { out = out.concat(all.map(function (d) { return Object.assign({ shared: true }, d); })); return; }
+      var from = { shared: true, by: (c.shared && c.shared.by) || c.by, muted: !!c.muted };
+      if (!list) { out = out.concat(all.map(function (d) { return Object.assign({}, from, d); })); return; }
       var ids = {}, every = all.map(function (d) { return d.id; });
       list.forEach(function (w) {
         if (w.role !== 'member' || !w.connections.some(function (x) { return (x.label || x.name) === k; })) return;
         IK.wsPickIds(w, k, every).forEach(function (id) { ids[id] = true; });
       });
-      out = out.concat(all.filter(function (d) { return ids[d.id]; }).map(function (d) { return Object.assign({ shared: true }, d); }));
+      out = out.concat(all.filter(function (d) { return ids[d.id]; }).map(function (d) { return Object.assign({}, from, d); }));
     });
     return out;
   };

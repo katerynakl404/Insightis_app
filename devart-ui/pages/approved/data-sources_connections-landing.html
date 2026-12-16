@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6fe18ed9d2">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6fe18ed9d2">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=57302d12ff">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=57302d12ff">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=6fe18ed9d2"></script>
-<script src="../../review-kit/review-kit.js?v=6fe18ed9d2"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=57302d12ff"></script>
+<script src="../../review-kit/review-kit.js?v=57302d12ff"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -171,14 +171,21 @@
     /* the datasets of what others shared (IK.dsSharedDatasets): their owner's, read-only, never stored with the person's */
     /* only the tables his workspaces gave him (the pick) */
     var sharedDs = IK.dsSharedDatasets(sharedRows, wsOn ? ws.list : null);
-    /* beside a shared connection's name: how many of its tables he has — never how many are kept back */
-    function sharedPick(c) {
+    /* how many of a shared connection's tables he has — a line in the sharing glyph's own tooltip, never a
+       second label on the row beside the Datasets column (user, 2026-12-17: «в чому сенс у цього дубляжу? …
+       мало би сенс написати … в поповері до самого шерінгу, до іконки шерінгу») */
+    function sharedPickText(c) {
       if (!wsOn || !dsOn || !c.shared) return null;
       var k = c.label || c.name;
       var every = IK.DS_SHARED_DATASETS.filter(function (d) { return d.connection === k; }).map(function (d) { return d.id; });
       if (!every.length) return null;
-      var w = ws.list.filter(function (x) { return x.role === 'member' && x.connections.some(function (y) { return (y.label || y.name) === k; }); })[0];
-      return w ? h(IK.WsPickMark, { ws: w, conn: k, datasets: every, member: true }) : null;
+      var has = {};
+      ws.list.forEach(function (w) {
+        if (w.role !== 'member' || !w.connections.some(function (y) { return (y.label || y.name) === k; })) return;
+        IK.wsPickIds(w, k, every).forEach(function (id) { has[id] = true; });
+      });
+      var n = Object.keys(has).length;
+      return n >= every.length ? 'All ' + every.length + ' datasets' : n + ' of ' + every.length + ' datasets';
     }
     /* a shared one's panel reads only: its metrics and Open Data — no Refresh Now, Edit, Delete, Add Metric */
     function wsOfDs(d) {
@@ -638,7 +645,7 @@
                   wsCol: false,
                   ownerMark: true,
                   /* a shared connection says how much of it he has, beside its name */
-                  pick: sharedPick,
+                  pickTip: sharedPickText,
                   /* Owner only where the list mixes others' connections with one's own: alone, every row is You */
                   /* no Owner column in the one list: who shared it is in the people glyph's tooltip */
                   ownerCol: false,

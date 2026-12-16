@@ -50,6 +50,8 @@
      onOpen: function (c), selected: id     // a row opens IK.ConnectionDetails (shared: read-only)
 
    Shared rows in the default list (Data Sources): a connection with shared: { by, ws } and an id sits among the
+   pickTip(c) → one line for that glyph's tooltip: how much of the connection the person has (the row itself must
+   not repeat it — user, 2026-12-17: «в чому сенс у цього дубляжу?»).
    person's own; ownerMark → the people glyph after its name (IK.WsOwnerMark — who shared it and where, in its
    tooltip; user, 2026-10-20: Owner is the one way). Its Last check shows, no ⋮ — read-only, absent; one that
    can't be used carries the warning (IK.WsUnavailableMark). onOpen / selected take its id (the connector name can
@@ -286,7 +288,7 @@
             ? h('div', { className: 'flex min-w-0 items-center gap-2' },
                 /* where the rows unfold, a shared one keeps the chevron's place: the names line up */
                 p.sub ? h('span', { className: 'ik-dsd-toggle-space', 'aria-hidden': 'true' }) : null,
-                h(D.TableRowName, { name: c.label || c.name }), tag ? sharedTag(c) : sh && p.ownerMark ? h(IK.WsOwnerMark, { by: c.shared.by, ws: c.wsNames || c.shared.ws }) : null,
+                h(D.TableRowName, { name: c.label || c.name }), tag ? sharedTag(c) : sh && p.ownerMark ? h(IK.WsOwnerMark, { by: c.shared.by, ws: c.wsNames || c.shared.ws, pick: p.pickTip ? p.pickTip(c) : null }) : null,
                 mark(c), p.pick ? p.pick(c) : null)
             : h('div', { className: 'flex min-w-0 items-center gap-2' },
                 sub ? h(IK.DsDatasetToggle, { open: sub.open, name: c.label || c.name, onToggle: sub.onToggle }) : null,
@@ -329,7 +331,7 @@
             sub ? h('span', { className: 'inline-flex', onClick: stop }, h(IK.DsDatasetToggle, { open: sub.open, name: c.label || c.name, onToggle: sub.onToggle })) : null,
             h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, c.label || c.name),
             /* Owner: the people glyph after a shared one's name, as in the table (user, 2026-10-20) */
-            sh && p.ownerMark ? h(IK.WsOwnerMark, { by: c.shared.by, ws: c.wsNames || c.shared.ws }) : null,
+            sh && p.ownerMark ? h(IK.WsOwnerMark, { by: c.shared.by, ws: c.wsNames || c.shared.ws, pick: p.pickTip ? p.pickTip(c) : null }) : null,
             mark(c),
             h('span', { className: 'flex-none text-sm text-ink-inactive', 'aria-hidden': 'true' }, '·'),
             h('span', { className: 'flex flex-none items-center gap-1 overflow-hidden text-sm text-ink-secondary' },

@@ -1221,7 +1221,8 @@
        '\u0446\u0435\u043d\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f \u0456\u043a\u043e\u043d\u043a\u0438 \u043c\u0430\u043b\u043e \u0431\u0443\u0442\u0438 \u043f\u043e \u0432\u0435\u0440\u0445\u043d\u044c\u043e\u043c\u0443 \u0440\u044f\u0434\u043a\u0443'); a long name wraps, nothing is cut */
     var tip = h('span', { className: 'flex flex-col gap-1' },
       h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, by)),
-      ws.map(function (n) { return h(IK.WsLine, { key: n, name: n }); }));
+      ws.map(function (n) { return h(IK.WsLine, { key: n, name: n }); }),
+      p.pick ? h('span', { className: 'opacity-80' }, p.pick) : null);
     return h(IK.Tip, { tip: tip, wrap: true },
       /* the people glyph after the name (Drive's and Dropbox's shared mark), secondary ink — seen at a glance,
          quieter than an avatar (user, 2026-10-19: the initial bubble read wrong; the filter alone hid it) */
