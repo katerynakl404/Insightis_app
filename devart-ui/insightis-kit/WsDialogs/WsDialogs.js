@@ -486,8 +486,8 @@
         has: function (w) { return IK.wsPickIds(w, d.connection, p.tables || [d.id]).indexOf(d.id) >= 0
           && w.connections.some(function (x) { return (x.label || x.name) === d.connection; }); },
         sub: function (w) { return plural(w.members.length, 'member', 'members') + ' · ' + plural(w.connections.length, 'connection', 'connections'); },
-        subtitle: 'Its connection, ' + d.connection + ', goes with it — carrying this table only' +
-          (d.metrics && d.metrics.length ? ', and the ' + plural(d.metrics.length, 'metric', 'metrics') + ' on it' : ''),
+        subtitle: d.connection + ' goes with it — the workspace reads this table' +
+          (d.metrics && d.metrics.length ? ' and the ' + plural(d.metrics.length, 'metric', 'metrics') + ' on it' : ' and nothing else'),
         onAdd: function (added) { p.onAdd(added, []); } });
     }
     /* p.metric — one metric: its connection and the tables it reads go with it */

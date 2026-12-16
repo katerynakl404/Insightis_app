@@ -129,7 +129,10 @@
         note ? h('span', { className: 'flex min-w-0 items-center gap-1' },
           h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0' }, note.label),
           note.text ? IK.InfoHint({ text: note.text }) : null) : null),
-      h(IK.WsWorkspaceList, { items: a.items, names: a.names, links: a.links, onRemove: a.onRemove }));
+      /* the approved card: the layers mark in its outlined square, the name in the row's own ink, the owner and the
+         members under it — IK.WsWorkspaceList's blocks, the same ones the Workspaces section shows everywhere
+         (user, 2026-12-16: «ми ж вже їх заапрували, що отак виглядатимуть картки про workspaces») */
+      h(IK.WsWorkspaceList, { blocks: true, items: a.items, names: a.names, links: a.links, onRemove: a.onRemove }));
   }
   function section(layout, title, body, rule, note) {
     if (layout === 'cards') return h(D.Card, { variant: 'outline', className: 'flex flex-col gap-3 p-4' },
@@ -152,6 +155,7 @@
             /* room under the last control before the bar's rule (user, 2026-10-20: "бракує відступу від кнопки") */
             h('div', { className: 'flex flex-col gap-5 pb-3' }, rows, access)))));
   }
+
   /* the preview as the file preview draws it: its strip (previewBanner) flush on top, full-bleed; the body with the
      preview's own 16px, nothing else in it (user, 2026-10-20: "алерт був до верху прикріплений, а превью на все боді") */
   function PreviewBody(p) {
@@ -398,7 +402,7 @@
   function call(fn, x) { return fn ? function () { fn(x); } : undefined; }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
   function shareBtn(label, locked, onClick, variant) {
-    var b = h(D.Button, { variant: variant || 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share', size: 16 }), onClick: onClick }, label);
+    var b = h(D.Button, { variant: variant || 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share', size: 14 }), onClick: onClick }, label);
     return h(IK.Locked, { feature: 'workspaces', surface: 'modal', tip: 'Available on Pro', locked: !!locked }, b);
   }
 

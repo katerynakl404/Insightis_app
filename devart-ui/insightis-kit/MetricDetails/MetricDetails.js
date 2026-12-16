@@ -61,13 +61,6 @@
         : m.connector + ' \u00b7 ' + m.provider }],
       access: kind === 'readonly' ? (names.length ? { names: names, links: m.links } : null)
         /* Link: no "Not shared yet" — the note and its link say it (user, 2026-10-22: "забери текст нот шерд") */
-        /* the redesign: a metric IS shared on its own — its connection goes with it, carrying the tables it
-           reads (user, 2026-12-16). The approved build keeps the locked note below: there a metric only ever
-           travels with its connection. */
-        : own && o.shareMetric ? { names: names, links: m.links, empty: 'Not shared yet',
-            note: { label: 'Goes with its connection' + (conn ? ', ' + conn : ''),
-              text: 'Sharing it adds ' + (conn || 'its connection') + ' to the workspace, carrying the tables it reads — members read it, they cannot edit it' },
-            action: o.onShare ? shareBtn('Share Metric', o.shareLocked, o.onShare) : null }
         : own && (o.workspaces || names.length) ? { names: names, links: m.links, empty: o.onOpenConnection ? false : 'Not shared yet',
             note: o.onOpenConnection && conn
               ? { label: h(IK.Fragment, null, 'Goes with its connection, ', h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); o.onOpenConnection(); } }, conn)),

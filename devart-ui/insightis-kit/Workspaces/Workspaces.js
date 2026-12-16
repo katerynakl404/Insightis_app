@@ -1096,7 +1096,7 @@
           h(IK.Icon, { name: 'ws-layers', size: 16 })),
         h('span', { key: 't', className: 'flex min-w-0 flex-1 flex-col items-start text-sm' },
           h(D.TruncatedTitleTooltip, { title: it.name, getTruncationTarget: function (t) { return t; } },
-            it.href ? h(D.LinkButton, { href: it.href, className: 'min-w-0 max-w-full truncate' }, it.name)
+            it.href ? h(D.LinkButton, { href: it.href, variant: 'secondary', className: 'min-w-0 max-w-full truncate font-medium' }, it.name)
               : h('span', { className: 'min-w-0 max-w-full truncate font-medium text-ink-primary' }, it.name)),
           meta ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 max-w-full truncate' }, meta) : null)];
       return h('li', { key: it.name, className: 'flex min-w-0 items-center gap-3' }, body);

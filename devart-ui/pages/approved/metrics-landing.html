@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7ae615523f">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7ae615523f">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=c1a98b4d9f">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=c1a98b4d9f">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=7ae615523f"></script>
-<script src="../../review-kit/review-kit.js?v=7ae615523f"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=c1a98b4d9f"></script>
+<script src="../../review-kit/review-kit.js?v=c1a98b4d9f"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -571,7 +571,6 @@
     }
     /* the connection's Share dialog (from its details, opened over a metric's), as on Data Sources */
     var shs = R.useState(null), shareFor = shs[0], setShareFor = shs[1];
-    var shm = R.useState(null), shareMx = shm[0], setShareMx = shm[1];   /* a metric on its way into a workspace */
     /* Remove from Workspace asks first, as everywhere (IK.useWsRemoveConfirm) */
     var rm = IK.useWsRemoveConfirm();
     /* a metric is not added to or taken out of a workspace by itself: in Metric Details the connection's name in "Goes with
@@ -913,8 +912,8 @@
             h(IK.MxRedesign, { mode: mxdQ[0] === 'none' ? 'none' : 'filled', onConnectSource: openConnect,
               /* what others shared with the person (workspaces on): read-only groups after their own, the Owner filter */
               shared: wsOn ? IK.mxrSharedOf(ws.list) : undefined,
-              /* a metric of one's own into a workspace: its connection and the tables it reads go with it */
-              onShareWs: wsOn ? function (m, conn) { setShareMx({ metric: m, conn: conn || m.connection }); } : undefined,
+              /* a metric is not shared on its own: sharing happens on the dataset it reads, or on its connection
+                 (user, 2026-12-16: «метрики окремо від датасету не шеряться») */
               /* its details say where it is already read — the workspaces holding its connection */
               wsOf: wsOn ? function (m, conn) { return IK.wsWhereMetric(ws.list, conn, m.alias); } : undefined, shareLocked: free,
               /* the head of a shared group: the connection someone shared, read-only (user, 2026-12-16) */
@@ -937,7 +936,6 @@
             /* one's own: Workspaces always — it goes with its connection (its name opens the connection's details), where that is */
             workspaces: wsOn, shareLocked: free,
             /* the redesign: the metric is shared from here, on its own — its connection goes with it */
-            shareMetric: wsOn && redesign,
             onShare: wsOn && redesign && sheetRow ? function () { setShareMx({ metric: sheetRow, conn: (connOf(sheetRow) || {}).label }); } : undefined,
             onOpenConnection: wsOn && !redesign && sheetRow ? function () { setConnPrev(connOf(sheetRow)); } : undefined,
             onActive: function (on) { if (sheetRow) patch(sheetRow.id, { active: on }); },
@@ -995,32 +993,6 @@
         onOpenChange: function (o) { if (!o) setDiscC(null); },
         onConfirm: function () { var c = discC; setDiscC(null); connRemove(c); }
       }) : null,
-      wsOn ? h(IK.WsAddToWorkspacesDialog, (function () {
-        var m = shareMx ? shareMx.metric : null, k = shareMx ? shareMx.conn : null;
-        /* the tables it reads — what has to be in the workspace for it to run there */
-        var tables = m ? (m.datasets || m.tables || (m.dataset ? [m.dataset] : [])).slice() : [];
-        var mine = k ? (IK.WS_CONNECTIONS || []).filter(function (c) { return (c.label || c.name) === k; })[0] : null;
-        return {
-          open: !!shareMx, onOpenChange: function (o) { if (!o) setShareMx(null); },
-          metric: m ? Object.assign({}, m, { connection: k }) : null, tables: tables,
-          workspaces: ws.owned, createLocked: free,
-          taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, d) { return ws.create(n, d); },
-          onAdd: function (ids, out) {
-            /* the metric as a shared connection carries it (IK.mxrFromShared reads exactly this) */
-            var one = [{ name: m.name, alias: m.alias, desc: m.desc, custom: !!m.custom, active: m.active !== false }];
-            (out || []).forEach(function (id) { ws.unshareMetric(id, k, m.alias); });
-            ids.forEach(function (id) {
-              /* the connection joins with the tables the metric reads, carrying this metric only;
-                 a connection already there keeps what it has and gains the metric */
-              if (tables.length) ws.shareDatasets(id, k, tables, mine, one);
-              else if (mine) ws.addConnections(id, [Object.assign({}, mine, { metrics: one })]);
-              ws.shareMetrics(id, k, one);
-            });
-            setShareMx(null);
-            IK.wsToast.added(ws, ids, { kind: 'metric', name: m.name, link: true });
-          }
-        };
-      })()) : null,
       wsOn ? h(IK.WsAddToWorkspacesDialog, {
         open: !!shareFor, onOpenChange: function (o) { if (!o) setShareFor(null); }, connection: shareFor, workspaces: ws.owned, createLocked: free,
         taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, d) { return ws.create(n, d); },

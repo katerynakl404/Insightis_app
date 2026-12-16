@@ -494,6 +494,9 @@
     R.useEffect(function () { if (p.open) setRateSet(false); }, [p.open]);
     var dirty = !!p.open && (p.dataset ? (editRate != null && editRate !== (p.dataset.rate || 'never')) : ch.touched || rateSet);
     var guard = IK.useUnsavedGuard(dirty, { title: p.dataset ? 'Discard your changes?' : 'Discard this dataset?' });
+    /* every hook of the builder is called before the Edit branch returns: one component serves Create and Edit, and a
+       hook after that return would be skipped in Edit — React then renders the screen blank */
+    var trd = R.useState(false), tried = trd[0], setTried = trd[1];
     function close() { guard.ask(p.onClose); }
     function out(x) { return h(IK.Fragment, null, x, guard.dialog); }
     function setRateByHand(v) { setRateSet(true); setRate(v); }
@@ -531,7 +534,6 @@
     /* Save Dataset / Use This Data are never disabled (user, 2026-12-08): pressed with a required choice missing, it says
        which — the table, or at least one column — under that field (DevartUI StatusLine error: DevartUI's Autocomplete
        has no error state of its own yet) */
-    var trd = R.useState(false), tried = trd[0], setTried = trd[1];
     var missTable = tried && !t, missCols = tried && !!t && chosenCount(ch.sel, t) === 0;
     function needs() { if (canUse) return false; setTried(true); return true; }
     function use() {

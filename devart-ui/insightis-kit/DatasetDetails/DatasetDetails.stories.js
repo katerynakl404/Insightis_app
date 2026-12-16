@@ -16,16 +16,25 @@
       h(IK.DatasetDetails, { dataset: ds('companies'), inline: true, style: { width: '28rem' }, onConnection: noop, onMetric: noop, onRefresh: noop,
         onOpenData: noop, wsNames: [], onAddToWorkspace: noop, wsLocked: true }));
   } });
-  IK.story('DatasetDetails', { title: 'The preview’s head — Share via Workspace, then Details', description: 'What IK.dsDataHead puts in the corner of Open Data. Without onShare the Details button stands alone, as before.', render: function () {
-    var row = function (label, o) {
+  IK.story('DatasetDetails', { title: 'The preview’s head — Share via Workspace', description: 'What IK.dsDataHead puts in the corner of Open Data. The full-screen view carries its own Details strip, so it passes no onDetails and no button is drawn; a caller that keeps the details elsewhere (the data in the page) still passes one and gets Details beside Share.', render: function () {
+    var row = function (label, o, det) {
       return h('div', { className: 'flex items-center justify-between gap-6 rounded-xl border border-stroke px-4 py-3' },
         h(window.DevartUI.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary' }, label),
-        IK.dsDataHead(ds('contacts'), noop, noop, null, o).actions);
+        IK.dsDataHead(ds('contacts'), noop, det, null, o).actions);
     };
     return h('div', { className: 'flex flex-col gap-3' },
-      row('One’s own', { onShare: noop }),
-      row('One’s own, on Free', { onShare: noop, wsLocked: true }),
-      row('Shared with you', {}));
+      row('Full screen — one’s own', { onShare: noop }, null),
+      row('Full screen — on Free', { onShare: noop, wsLocked: true }, null),
+      row('Full screen — shared with you', {}, null),
+      row('In the page — the details are a panel', { onShare: noop }, noop));
+  } });
+  /* the details are not swapped for the data: the same panel, docked on the edge of Open Data, folded by Details in
+     the head (user, 2026-12-16: «не треба деталі пхати на прев'ю даних. Вона має бути збоку і схлопуєма») */
+  IK.story('DatasetDetails', { title: 'Open Data — the panel docked on the edge', description: 'The very panel the list opens, inline, at the trailing edge of the full-screen view (.ik-dp-dock, 28rem): the same head, the same About · Metrics · Workspaces, the same actions. Details in the head folds it away and brings it back; under 900px it goes under the data.', render: function () {
+    return h('div', { className: 'flex overflow-hidden rounded-xl border border-stroke', style: { height: '26rem' } },
+      h('div', { className: 'ik-dsb-main' }, h(IK.DataPreviewGrid, { label: 'Rows of contacts', columns: IK.mxeColumnsOf(ds('contacts')).slice(0, 4), rows: 8 })),
+      h(IK.DatasetDetails, { dataset: ds('contacts'), inline: true, className: 'ik-dp-dock', onClose: noop,
+        onConnection: noop, onMetric: noop, wsNames: ['Sales', 'Support'], onAddToWorkspace: noop }));
   } });
   /* shared with the person (IK.DS_SHARED_DATASETS): the owner's — no Refresh Now, no Edit, no Delete; Open Data stays */
   IK.story('DatasetDetails', { title: 'Shared with you — read-only: Open Data alone', render: function () {

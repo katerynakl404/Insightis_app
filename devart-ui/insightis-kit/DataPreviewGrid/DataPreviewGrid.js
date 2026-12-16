@@ -28,8 +28,11 @@
           h(D.TableRow, null,
             h(D.TableHead, { className: 'ik-dpg-num' }, '#'),
             cols.map(function (c) {
-              return h(D.TableHead, { key: c.n, className: num(c) ? 'ik-dpg-right' : undefined },
-                h('span', { className: IK.cx('ik-dpg-head', num(c) && 'ik-dpg-head-right') },
+              /* the type mark leads the header cell, at its start, whatever the column holds — the way every data tool
+                 places it (dbForge, BigQuery, Snowsight, Power Query): the marks then read as one column down the head.
+                 Only the values of a number column align right (user, 2026-12-16: «розмісти їх в стандартному місці») */
+              return h(D.TableHead, { key: c.n },
+                h('span', { className: 'ik-dpg-head' },
                   /* the mark first, then the name, on one line — the sm mark the column list beside it uses (user, 2026-12-08: «чому ці позначки такі величезні … чому не поставити їх на початок») */
                   h(IK.DataTypeMark, { type: IK.dsTypeOf(c.t), size: 'sm' }),
                   h('span', { className: 'ik-dpg-name' }, c.n)));

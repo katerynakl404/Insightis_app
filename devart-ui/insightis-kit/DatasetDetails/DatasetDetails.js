@@ -66,7 +66,8 @@
         { value: 'metrics', label: 'Metrics', count: (d.metrics || []).length, countLabel: (d.metrics || []).length + ((d.metrics || []).length === 1 ? ' metric' : ' metrics'),
           content: h(DatasetMetricsTab, { d: d, o: o }) }],
       acts: {
-        main: [act('Open Data', 'dsd-table-open', { onClick: function () { if (o.onOpenData) o.onOpenData(d); } })],
+        /* no Open Data where the data is already open: the panel docked beside it gets no handler (user, 2026-12-16) */
+        main: o.onOpenData ? [act('Open Data', 'dsd-table-open', { onClick: function () { o.onOpenData(d); } })] : [],
         more: o.onEdit && d.status !== 'loading' && d.status !== 'stale' && d.status !== 'disconnected' ? [act('Edit', 'rename', { onClick: function () { o.onEdit(d); } })] : [],
         /* no onDelete (one shared with the person, a workspace's tab): nothing to delete here, so no Delete */
         danger: o.onDelete ? [act('Delete', 'delete', { onClick: function () { o.onDelete(d); } })] : [],
@@ -149,14 +150,25 @@
     var share = o.onShare ? h(IK.Locked, { key: 's', feature: 'workspaces', locked: !!o.wsLocked, surface: 'modal', tip: 'Available on Pro' },
       h(D.Button, { variant: 'secondary', size: 'sm', rounded: 'full', leftSlot: h(IK.Icon, { name: 'ws-share', size: 16 }),
         onClick: function () { o.onShare(d); } }, 'Share via Workspace')) : null;
+    /* where the details are docked beside the data, the head carries the panel's own fold — a chevron, not a button
+       saying Details (user, 2026-12-16: «мала бути не кнопка Details, а іконка схоплення і розгортання»). Where they
+       are elsewhere (the data in the page), Details is still the button that opens them. */
+    var fold = o.detailsOn != null;
+    var det = !onDetails ? null
+      : fold ? h(IK.Tip, { key: 'd', tip: o.detailsOn ? 'Hide the details' : 'Show the details' },
+          h(D.IconButton, { variant: 'tertiary', size: 'sm', type: 'button', 'aria-pressed': !!o.detailsOn,
+            'aria-label': o.detailsOn ? 'Hide the details' : 'Show the details', onClick: function () { onDetails(d); } },
+            h(IK.Icon, { name: o.detailsOn ? 'chevron-right' : 'chevron-left' })))
+      : h(D.Button, { key: 'd', variant: 'secondary', size: 'sm', rounded: 'full', onClick: function () { onDetails(d); } }, 'Details');
     return { title: d.id, onBack: onBack, backLabel: backLabel || 'Back to the datasets', fixedHead: true,
       badge: d.connection, badgeIcon: h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }),
-      actions: share
-        ? h('div', { className: 'flex items-center gap-2' }, share,
-            h(D.Button, { key: 'd', variant: 'secondary', size: 'sm', rounded: 'full', onClick: function () { onDetails(d); } }, 'Details'))
-        : h(D.Button, { variant: 'secondary', size: 'sm', rounded: 'full', onClick: function () { onDetails(d); } }, 'Details') };
+      actions: share && det ? h('div', { className: 'flex items-center gap-2' }, share, det) : share || det };
   };
   IK.DsDataView = function DsDataView(p) {
+    /* the details are docked beside the data, not swapped for it: the very panel the list opens, inline, on the
+       trailing edge; the head's Details folds it away (user, 2026-12-16: «коли ми відкриваємо дані, в нас зникає
+       повністю ця панель з деталями» · «дати ці деталі збоку») */
+    var dk = R.useState(true), dock = dk[0], setDock = dk[1];
     var d = p.dataset;
     if (p.page && !d) return null;
     if (!d) return h(IK.FullScreenLayer, { open: false, title: '', onClose: p.onClose });
@@ -172,9 +184,18 @@
         first ? h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No data yet', description: 'The rows appear when the first load finishes' })
           : h(IK.DataPreviewGrid, { label: 'Rows of ' + d.id, columns: shownCols, rows: 16 }));
     if (p.page) return body;
-    var head = IK.dsDataHead(d, p.onClose, p.onDetails, null, { onShare: p.onShare, wsLocked: p.wsLocked });
+    /* Details is the switch of that panel, beside Share via Workspace */
+    var head = IK.dsDataHead(d, p.onClose, function () { setDock(!dock); }, null, { onShare: p.onShare, wsLocked: p.wsLocked, detailsOn: dock });
     return h(IK.FullScreenLayer, { open: true, onClose: p.onClose, backLabel: head.backLabel, title: d.id,
-      mark: h(IK.ConnectorMark, { connector: d.connector, size: 'sm' }), badge: d.connection, actions: head.actions }, body);
+      mark: h(IK.ConnectorMark, { connector: d.connector, size: 'sm' }), badge: d.connection, actions: head.actions },
+      body,
+      dock ? h(IK.DatasetDetails, { dataset: d, inline: true, className: 'ik-dp-dock',
+        onClose: function () { setDock(false); }, onConnection: p.onConnection, onMetric: p.onMetric, onErrors: p.onErrors,
+        /* a metric is made from here, where the data is in front of the person (user, 2026-12-16: «чому б одразу не дати
+           можливість створити … метрику для цього датасету? В цьому ж і була суть створення цього датасету») */
+        onAddMetric: p.onAddMetric, onOpenData: undefined,
+        wsNames: p.wsNames, shared: p.shared, links: p.links, free: p.free,
+        onAddToWorkspace: p.onShare, wsLocked: p.wsLocked }) : null);
   };
 
   IK.DatasetDetails = function DatasetDetails(p) {

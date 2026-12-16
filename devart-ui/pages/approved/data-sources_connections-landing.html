@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7ae615523f">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7ae615523f">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=c1a98b4d9f">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=c1a98b4d9f">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=7ae615523f"></script>
-<script src="../../review-kit/review-kit.js?v=7ae615523f"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=c1a98b4d9f"></script>
+<script src="../../review-kit/review-kit.js?v=c1a98b4d9f"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -182,6 +182,14 @@
       return w ? h(IK.WsPickMark, { ws: w, conn: k, datasets: every, member: true }) : null;
     }
     /* a shared one's panel reads only: its metrics and Open Data — no Refresh Now, Edit, Delete, Add Metric */
+    function wsOfDs(d) {
+      if (!wsOn || !d) return [];
+      return ws.list.filter(function (w) {
+        if (!w.connections.some(function (c) { return (c.label || c.name) === d.connection; })) return false;
+        var every = (d.shared ? IK.DS_SHARED_DATASETS : datasets).filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
+        return IK.wsPickIds(w, d.connection, every).indexOf(d.id) >= 0;
+      }).map(function (w) { return w.name; });
+    }
     var SHARED_DS_RO = { onConnection: undefined, onRefresh: undefined, onDelete: undefined, onEdit: undefined, onErrors: undefined, onAddMetric: undefined, onEditMetric: undefined, onDeleteMetric: undefined };
     function dsById(id) { return datasets.concat(sharedDs).filter(function (d) { return d.id === id; })[0] || null; }
     /* "N metrics": the stored metrics that read this connection (IK.ownMetricCount) — the one count Metrics, the workspaces
@@ -434,7 +442,10 @@
        «чому едіт та адд не зробити однаково») */
     function editBuilder(inline) {
         var d = dsEdit ? datasets.filter(function (x) { return x.id === dsEdit; })[0] : null, c = d ? connOf(d.connection) : null;
-        return h(IK.DatasetBuilder, { inline: inline, open: !!d, dataset: d, connector: d ? d.connector : 'HubSpot', connection: d ? d.connection : '',
+        return h(IK.DatasetBuilder, { inline: inline, open: !!d, dataset: d,
+          /* its strip says where the table is read, as the preview's does */
+          wsNames: d ? wsOfDs(d) : [], shared: !!(d && d.shared), free: free,
+          connector: d ? d.connector : 'HubSpot', connection: d ? d.connection : '',
           failure: c && c.status === 'error' ? c.error : null, onClose: function () { setDsEdit(null); },
           /* the connection's name is a link to its details (nothing to lose here but the refresh rate) */
           onConnection: function (label) { var cc = connOf(label); setDsEdit(null); if (cc) setPanel(keyC(cc)); },
@@ -719,14 +730,7 @@
         /* Access: the workspaces this table is in, and the way into one more — a shared one only says
            where it came from (user, 2026-12-16) */
         shared: !!(dsPanel && dsById(dsPanel) && dsById(dsPanel).shared),
-        wsNames: wsOn && dsPanel ? (function () {
-          var d = dsById(dsPanel); if (!d) return [];
-          return ws.list.filter(function (w) {
-            if (!w.connections.some(function (c) { return (c.label || c.name) === d.connection; })) return false;
-            var every = (d.shared ? IK.DS_SHARED_DATASETS : datasets).filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
-            return IK.wsPickIds(w, d.connection, every).indexOf(d.id) >= 0;
-          }).map(function (w) { return w.name; });
-        })() : [],
+        wsNames: dsPanel ? wsOfDs(dsById(dsPanel)) : [],
         onAddToWorkspace: wsOn && dsPanel && !(dsById(dsPanel) || {}).shared ? function (d) { setDsPanel(null); setAddWsDs(d.id); } : undefined,
         wsLocked: free,
         /* the mockup's Metrics tab → Add metric: the library, narrowed to this dataset */
@@ -743,7 +747,12 @@
         /* Share via Workspace beside Details: a table is shared from its preview and its details, as a
            connection always was — never from the form that makes one (user, 2026-12-16) */
         /* the picker opens OVER the preview, as Details does — sharing does not throw the person back to the list */
-        onShare: wsOn && dsView && !(dsById(dsView) || {}).shared ? function (d) { setAddWsDs(d.id); } : undefined, wsLocked: free }) : null,
+        onShare: wsOn && dsView && !(dsById(dsView) || {}).shared ? function (d) { setAddWsDs(d.id); } : undefined, wsLocked: free,
+        /* its strip holds the same details as the panel, Workspaces included */
+        onConnection: function (label) { var c = connOf(label); setDsView(null); if (c) setPanel(keyC(c)); },
+        onMetric: dsHandlers.onMetric, onErrors: function (d) { setDsErr(d.id); },
+        onAddMetric: function (d, how) { location.href = IK.dsAddMetricHref(d, how); },
+        wsNames: dsView ? wsOfDs(dsById(dsView)) : [], shared: !!(dsView && (dsById(dsView) || {}).shared), free: free }) : null,
       dsOn ? h(IK.DsRefreshErrors, { dataset: dsErr ? datasets.filter(function (d) { return d.id === dsErr; })[0] || null : null, onOpenChange: function (o) { if (!o) setDsErr(null); } }) : null,
       dsOn && !(dsEdit && dsInline) ? editBuilder(false) : null,
       dsOn ? h(D.ConfirmationDialog, {
