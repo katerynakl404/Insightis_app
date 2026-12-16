@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=76f3c45a90">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=76f3c45a90">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=10084c1f7b">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=10084c1f7b">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=76f3c45a90"></script>
-<script src="../../review-kit/review-kit.js?v=76f3c45a90"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=10084c1f7b"></script>
+<script src="../../review-kit/review-kit.js?v=10084c1f7b"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -108,9 +108,13 @@
       /* the first-run banner's action: secondary, as the Data Sources banner's Browse Catalog */
       h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }), onClick: create }, 'Create Workspace'));
     /* the title row's action is round, as every Insightis page's is (Create Connection, Create
-       Metric); on a phone it keeps its label and drops under the title (ListPage wrap, as Metrics) */
+       Metric); as the room runs out it says Create, then the + alone with the name in its tooltip
+       (IK.useCreateLabel — user, 2026-12-17) */
+    var cl = IK.useCreateLabel('Create Workspace', 'Create');
     var headerAction = h(IK.Locked, { feature: 'workspaces', locked: free, surface: 'modal', tip: 'Available on Pro' },
-      h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }), onClick: create }, 'Create Workspace'));
+      cl.only
+        ? h(D.IconButton, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', 'aria-label': cl.label, tooltip: true, onClick: create }, h(IK.Icon, { name: 'plus' }))
+        : h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }), onClick: create }, cl.text));
 
     var both = ws.owned.length > 0 && ws.shared.length > 0;
     var all = ws.owned.concat(ws.shared);

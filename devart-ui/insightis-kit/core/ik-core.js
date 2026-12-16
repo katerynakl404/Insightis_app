@@ -34,6 +34,16 @@
     return h(D.Toaster, Object.assign({ duration: IK.TOAST_MS }, p));
   };
 
+  /* IK.useCreateLabel(full, short) — a page's title-row create action as the room allows: its whole name, the
+     short one, then the glyph alone, the name in its tooltip (user, 2026-12-17: «кнопка Create Workspace …
+     потім просто Create з плюсом … потім лише іконка, як на link.ai»). One ladder for every page's create. */
+  IK.useCreateLabel = function (full, short) {
+    var D = window.DevartUI;
+    var narrow = D.useMaxWidth ? D.useMaxWidth(1100) : false;
+    var tight = D.useMaxWidth ? D.useMaxWidth(840) : false;
+    return { text: tight ? null : narrow ? (short || full) : full, only: !!tight, label: full };
+  };
+
   /* cx('a', cond && 'b', ['c', null]) → "a b c" */
   IK.cx = function () {
     var out = [];

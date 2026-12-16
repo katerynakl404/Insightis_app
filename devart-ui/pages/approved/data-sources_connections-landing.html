@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=76f3c45a90">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=76f3c45a90">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=10084c1f7b">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=10084c1f7b">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=76f3c45a90"></script>
-<script src="../../review-kit/review-kit.js?v=76f3c45a90"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=10084c1f7b"></script>
+<script src="../../review-kit/review-kit.js?v=10084c1f7b"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -386,6 +386,14 @@
       }, 250);
     }
     function openCatalog() { if (catPage) setConnectPage({ step: 'pick' }); else setTab('catalog'); }
+    /* a title-row create as the room allows: its whole name, the short one, then the glyph alone with the name
+       in its tooltip (IK.useCreateLabel — user, 2026-12-17: «кнопка Create Workspace … потім лише іконка») */
+    var headLabel = IK.useCreateLabel('full', 'short');
+    function headCreate(variant, icon, full, short, onClick) {
+      return headLabel.only
+        ? h(D.IconButton, { variant: variant, size: 'sm', rounded: 'full', type: 'button', 'aria-label': full, tooltip: true, onClick: onClick }, h(IK.Icon, { name: icon }))
+        : h(D.Button, { variant: variant, size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: icon }), onClick: onClick }, headLabel.text === 'full' ? full : short);
+    }
     /* a source's form: the connection popup (IK.ConnectDialog), over the catalog page or the list (user, 2026-12-09: «в нас же конекшн попапом») */
     function openForm(name) { setConnectFor(name); setWizOpen(true); }
     /* nothing connected yet: the way in is a source itself, not a placeholder (user, 2026-12-09: «емпті стейт має бути краще - більш
@@ -537,16 +545,16 @@
                'Create Connection — locked + PlanLock Starter'; lost in the rebuild, restored 2026-10-19) */
             /* the Datasets tab: Create Dataset alone, where Create Connection is on My Connections */
             /* no connection yet: nothing to load a dataset from, so no Create Dataset here — the empty state below says connect first */
-            actions: curTab === 'datasets' ? (!hasConn ? null : h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button',
-                leftSlot: h(IK.Icon, { name: 'plus' }) /* a create button leads with +, as Create Metric and the group head's Create Dataset (user, 2026-12-15: «в чому сенс … інша лідінг-іконка») */, onClick: function () { setDsStart(true); } }, 'Create Dataset')))
+            /* a create button leads with +, as Create Metric and the group head's Create Dataset (user, 2026-12-15: «в чому сенс … інша лідінг-іконка») */
+            actions: curTab === 'datasets' ? (!hasConn ? null : h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free },
+                headCreate('primary', 'plus', 'Create Dataset', 'Create', function () { setDsStart(true); })))
               : curTab === 'connections' ? h('div', { className: 'flex flex-wrap items-center gap-2' },
               /* concept: a dataset can come first — the source, then connect it or pick the account (IK.DsDatasetStart) */
-              dsOn && !dsTab && hasConn ? h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, { variant: 'secondary', size: 'sm', rounded: 'full', type: 'button',
-                leftSlot: h(IK.Icon, { name: 'dsd-dataset' }) /* two creates side by side: each its own object's glyph; + only where a create stands alone (user, 2026-12-15: «плюс там де це один екшен … кілька екшенів … іншу лідінг іконку») */, onClick: function () { setDsStart(true); } }, 'Create Dataset')) : null,
-              h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, {
-              variant: 'primary', size: 'sm', rounded: 'full', type: 'button',
-              leftSlot: h(IK.Icon, { name: dsOn && !dsTab && hasConn ? 'pg-link' : 'plus' }) /* beside Create Dataset: the connection's glyph; alone: + (user, 2026-12-15: «кілька екшенів … іншу лідінг іконку») */, onClick: openCatalog
-            }, 'Create Connection'))) : null
+              /* two creates side by side: each its own object's glyph; + only where a create stands alone (user, 2026-12-15: «плюс там де це один екшен … кілька екшенів … іншу лідінг іконку») */
+              dsOn && !dsTab && hasConn ? h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free },
+                headCreate('secondary', 'dsd-dataset', 'Create Dataset', 'Dataset', function () { setDsStart(true); })) : null,
+              h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free },
+                headCreate('primary', dsOn && !dsTab && hasConn ? 'pg-link' : 'plus', 'Create Connection', 'Connection', openCatalog))) : null
           },
           /* nothing connected and nothing shared: no tabs to choose between, the way in alone (user, 2026-12-09: «в порожній нема сенсу в табах») */
           connTabDisabled && !loading ? emptyConnect() : h(D.Tabs, { value: curTab, onValueChange: switchTab, className: 'flex flex-col gap-4' },

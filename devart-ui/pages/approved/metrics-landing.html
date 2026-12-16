@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=76f3c45a90">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=76f3c45a90">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=10084c1f7b">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=10084c1f7b">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=76f3c45a90"></script>
-<script src="../../review-kit/review-kit.js?v=76f3c45a90"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=10084c1f7b"></script>
+<script src="../../review-kit/review-kit.js?v=10084c1f7b"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -681,6 +681,17 @@
     function openChip(card, m) {
       setSheet({ open: true, metric: { kind: 'library', name: m[1], alias: m[2], prov: m[3], desc: m[4], provider: card.name, logo: card.connector } });
     }
+    /* the title-row create as the room allows: its whole name, the short one, then the glyph alone with the
+       name in its tooltip (IK.useCreateLabel — one ladder with Workspaces and Data Sources) */
+    var headLabel = IK.useCreateLabel('full', 'short');
+    function headCreate(lock, full, short) {
+      var props = lock && lock.locked ? lock.props : null;
+      return headLabel.only
+        ? h(D.IconButton, Object.assign({ variant: 'primary', size: 'sm', rounded: 'full', type: 'button', 'aria-label': full, tooltip: true }, props),
+            lock && lock.locked ? lock.glyph : h(IK.Icon, { name: 'pg-plus' }))
+        : h(D.Button, Object.assign({ variant: 'primary', size: 'sm', rounded: 'full', type: 'button',
+            leftSlot: lock && lock.locked ? lock.glyph : h(IK.Icon, { name: 'pg-plus' }) }, props), headLabel.text === 'full' ? full : short);
+    }
     function openCreate() { setDlg({ open: true, mode: 'create', initial: {} }); }
     /* Add Metric on a data source (its heading, its empty row) or a connection (its sub-header): Create metric for it —
        no Link to, no picker (user, 2026-11-09) */
@@ -903,16 +914,14 @@
                menu never opens — a menu cannot carry the lock, so the locked state is the plain button (user,
                2026-12-17: «блокування на створення датасетів, метрик, як в нас вже було заапровано») */
             actions: redesign && mxHead ? mxHead.actions : (redesign ? mxdQ[0] !== 'none' && mxView.tab === 'mine' : showList) ? h(IK.Locked, { feature: 'metrics', surface: 'modal' }, function (lock) {
-              var btn = h(D.Button, Object.assign({ variant: 'primary', size: 'sm', rounded: 'full', type: 'button',
-                leftSlot: lock.locked ? lock.glyph : h(IK.Icon, { name: 'pg-plus' }) }, lock.locked ? lock.props : null), redesign ? 'Add Metric' : 'Create Metric');
+              var btn = headCreate(lock, redesign ? 'Add Metric' : 'Create Metric', redesign ? 'Add' : 'Create');
               if (lock.locked) return btn;
               return redesign ? h(IK.MxAddMenu, { menu: true, onLibrary: function () { setMxCreate(function (n) { return n + 1; }); }, onCustom: function () { setMxCustom(function (n) { return n + 1; }); } }, btn)
                 : h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }), onClick: openCreate }, 'Create Metric');
             })
               /* the Library: Create Metric, one's own — its cards add the library's (user, 2026-12-09: «додай кнопку створити метрику») */
               : redesign && mxView.tab === 'library' && !mxView.editor && !mxView.data ? h(IK.Locked, { feature: 'metrics', surface: 'modal' }, function (lock) {
-                var btn = h(D.Button, Object.assign({ variant: 'primary', size: 'sm', rounded: 'full', type: 'button',
-                  leftSlot: lock.locked ? lock.glyph : h(IK.Icon, { name: 'pg-plus' }) }, lock.locked ? lock.props : null), 'Create Metric');
+                var btn = headCreate(lock, 'Create Metric', 'Create');
                 return lock.locked ? btn
                   : h(IK.MxCreateMenu, { onManual: function () { setMxCustom(function (n) { return n + 1; }); } }, btn);   /* Manually or In Chat (user, 2026-12-10) */
               }) : null
