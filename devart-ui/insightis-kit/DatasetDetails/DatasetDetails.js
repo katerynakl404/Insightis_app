@@ -101,9 +101,10 @@
          … дивно … кнопку з заливкою, або збоку») */
       /* a line of its own over the list: what the list is on the left, Add Metric on the right — a button alone at the right
          hung unbalanced (user, 2026-12-15: «геть незбалансовано … може, додати якийсь текст») */
-      add ? h('div', { className: 'flex items-center justify-between gap-3' },
-        h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'min-w-0' }, 'Metrics that read this dataset'),
-        h('span', { className: 'flex flex-none' }, add('primary'))) : null,
+      /* the Workspaces tab's shape: what the list is, the list, then the action under it (user, 2026-12-17:
+         «ось це місце, де у нас текст і кнопка з правого боку, що на метриках, що на workspaces, має бути
+         уніфіковано … кнопку Add Metric ставити не справа, а вниз») */
+      h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'min-w-0' }, 'Metrics that read this dataset'),
       h('div', { className: 'flex flex-col gap-2' }, names.map(function (n) {
         var open = function () { if (o.onMetric) o.onMetric(n); };
         return h(D.Card, { key: n, variant: 'row', fullWidth: true, tabIndex: 0, onClick: open,
@@ -117,7 +118,9 @@
             h(D.RowMenuButton, { className: '-my-0.5' },
               o.onEditMetric ? h(D.DropdownMenuItem, { onSelect: function () { o.onEditMetric(d, n); } }, h(IK.Icon, { name: 'rename' }), 'Edit') : null,
               o.onDeleteMetric ? h(D.DropdownMenuItem, { variant: 'danger', onSelect: function () { var mm = metricOf(n); del.ask(mm, function () { o.onDeleteMetric(d, n); }, { remove: false }); } }, h(IK.Icon, { name: 'delete' }), 'Delete') : null)) : null);
-      })));
+      })),
+      /* the action under the list, as the Workspaces tab has it */
+      add ? h('div', { className: 'flex' }, add('primary')) : null);
   }
 
   IK.defineIcons({ 'dsd-table-open': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/>' });

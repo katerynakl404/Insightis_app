@@ -127,10 +127,9 @@
     return h('div', { className: 'flex flex-col gap-3' },
       a.notice || null,
       h('div', { className: 'flex flex-col gap-1' },
-        /* the line Metrics has: what the list is on the left, the action on the right — short, so the button keeps its line */
-        h('div', { className: 'flex items-center justify-between gap-3' },
-          h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'min-w-0' }, a.listLabel || 'Where it is read'),
-          a.action ? h('span', { className: 'flex flex-none' }, a.action) : null),
+        /* what the list is, on a line of its own: a long action beside a short label left neither enough room
+           (user, 2026-12-17: «ні тайтлу ні норм текст не влазить» · «кнопку … ставити не справа, а вниз») */
+        h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'min-w-0' }, a.listLabel || 'Where it is read'),
         /* under it, what travels with it — the sentence wraps across the panel, not into a column beside the button */
         note ? h('span', { className: 'flex min-w-0 items-center gap-1' },
           h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0' }, note.label),
@@ -138,7 +137,9 @@
       /* the approved card: the layers mark in its outlined square, the name in the row's own ink, the owner and the
          members under it — IK.WsWorkspaceList's blocks, the same ones the Workspaces section shows everywhere
          (user, 2026-12-16: «ми ж вже їх заапрували, що отак виглядатимуть картки про workspaces») */
-      h(IK.WsWorkspaceList, { blocks: true, items: a.items, names: a.names, links: a.links, onRemove: a.onRemove }));
+      h(IK.WsWorkspaceList, { blocks: true, items: a.items, names: a.names, links: a.links, onRemove: a.onRemove }),
+      /* the action under the list it acts on, at its natural width — the shape the approved panel had */
+      a.action ? h('div', { className: 'flex' }, a.action) : null);
   }
   function section(layout, title, body, rule, note) {
     if (layout === 'cards') return h(D.Card, { variant: 'outline', className: 'flex flex-col gap-3 p-4' },

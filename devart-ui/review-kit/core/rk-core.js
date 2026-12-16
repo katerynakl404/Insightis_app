@@ -96,8 +96,8 @@
       history.replaceState(null, '', u);
     }, []);
     var on = RK.redesign();   /* the approved build has no datasets at all */
-    return { value: v, on: on, tab: on && v === 'tab', rows: on && v === 'rows', set: update,
-      control: { label: 'Datasets', value: v, onChange: update,
-        options: [{ value: 'tab', label: 'Tabs' }, { value: 'rows', label: 'Accordion' }] } };
+    /* Tabs is the decision, taken long ago — so there is no switch left to flip, only the layout it chose
+       (user, 2026-12-17: «давно узгоджене рішення про таби»); a review switch lives only while a choice is open */
+    return { value: 'tab', on: on, tab: on, rows: false, set: update, control: null };
   };
 })();

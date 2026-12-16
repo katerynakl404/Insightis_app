@@ -300,7 +300,10 @@
       t && IK.dsDateColumn(t.cols) ? h(LoadDataFor, { value: histOf(ch.sel, t), onChange: function (v) { ch.setHist(t, v); } }) : null,
       t ? h(ColumnList, { key: t.id, table: t, sel: ch.sel, look: p.look, miss: p.missCols,
         onToggle: function (n, v) { ch.toggle(t, n, v); }, onSelectAll: function () { ch.selectAll(t); }, onClear: function () { ch.clear(t); } }) : null,
-      t ? h(LargeLoad, { table: t, hist: histOf(ch.sel, t) }) : null);
+      t ? h(LargeLoad, { table: t, hist: histOf(ch.sel, t) }) : null,
+      /* when it loads, on the same screen — the rate was a step of its own, and a dataset is made in one
+         (user, 2026-12-17: «попередній крок мав мати кнопку Create Dataset») */
+      t ? p.when : null);
   }
 
   /* ── variant TREE — tables → columns, as LinkAI's data model draws a source ── */
@@ -367,7 +370,7 @@
       h(D.SplitPane, { head: head, viewHeight: BODY_H, listWidth: '24rem', stackBelow: D.BREAKPOINTS ? D.BREAKPOINTS.lg : 1024,
         list: rows.length ? h(D.Tree, { inset: 16 }, rows)
           : h('p', { className: 'p-4 text-sm text-ink-secondary' }, only === 'included' && !query ? 'Nothing included yet — tick the columns to load' : 'No tables or columns match') },
-        h(PreviewPane, { table: ch.sel.table ? IK.dsTable(ch.sel.table) : null, choices: ch, connector: p.connector, withHistory: true, failure: p.failure })));
+        h(PreviewPane, { table: ch.sel.table ? IK.dsTable(ch.sel.table) : null, choices: ch, connector: p.connector, withHistory: true, failure: p.failure, when: p.when })));
   }
 
   /* ── the preview, the right side of step 1 ── */
@@ -392,7 +395,8 @@
     var bar = p.withHistory ? h('div', { className: 'flex flex-wrap items-center gap-3' },
       h(D.Typography, { element: 'h2', textStyle: 'title16', textColor: 'primary' }, t.src),
       IK.dsDateColumn(t.cols) ? h(LoadDataFor, { label: false, value: histOf(ch.sel, t), onChange: function (v) { ch.setHist(t, v); }, className: 'w-48' }) : null) : null;
-    var tail = p.withHistory ? h(LargeLoad, { table: t, hist: histOf(ch.sel, t) }) : null;
+    /* the tree variant keeps its settings here, beside the data they act on — one screen, as the list variant */
+    var tail = p.withHistory ? h(IK.Fragment, null, h(LargeLoad, { table: t, hist: histOf(ch.sel, t) }), p.when || null) : null;
     var body;
     if (chosenCount(ch.sel, t) === 0) {
       /* what to do and why, with the quick way in (user, 2026-12-07: «потрібен змістовніший плейсхолдер») */
@@ -536,17 +540,14 @@
        has no error state of its own yet) */
     var missTable = tried && !t, missCols = tried && !!t && chosenCount(ch.sel, t) === 0;
     function needs() { if (canUse) return false; setTried(true); return true; }
-    function use() {
-      if (needs()) return;
-      setRate(IK.dsStrategy(t).kind === 'cursor' ? '24h' : 'never');
-      setStep('edit');
-    }
+    /* kept for the rate's default when a table is picked — there is no second step to carry it any more */
+    function pickedRate() { return t && IK.dsStrategy(t).kind === 'full' ? 'never' : rate; }
     function save() {
       if (needs()) return;
       var cols = selectedCols(ch.sel, t);
       p.onSave && p.onSave({
         id: t.id, table: t, connector: p.connector, connection: p.connection, columns: cols,
-        hist: histOf(ch.sel, t), rate: rate, runNow: runNow, rows: IK.dsFilteredRows(t, histOf(ch.sel, t))
+        hist: histOf(ch.sel, t), rate: pickedRate(), runNow: runNow, rows: IK.dsFilteredRows(t, histOf(ch.sel, t))
       });
     }
     var mark = h(IK.ConnectorMark, { connector: p.connector, size: 'sm' });
@@ -604,15 +605,26 @@
 
     /* List: the form on the left, the preview on the right from the start — a static layout, as Tree (no centred form
        sliding aside, no fade-in); the preview pane's own Preview Data reads the rows */
+    var strat = t ? IK.dsStrategy(t) : null;
+    /* when it loads — the rate, why a table loads in full, the first load: the in-page form's own group, here on the
+       same screen as the table and its columns, so a dataset is made in ONE step (user, 2026-12-17) */
+    var whenNode = !t ? null : h('div', { className: 'flex flex-col gap-2' },
+      h(D.Select, { size: 'md', label: 'Refresh rate', value: strat && strat.kind === 'full' ? 'never' : rate,
+        disabled: !!(strat && strat.kind === 'full'), onValueChange: function (v) { setRateByHand(v); },
+        options: IK.DS_RATES.map(function (r) { return { id: r[0], label: r[1] }; }) }),
+      strat && strat.kind === 'full' ? h(D.StatusLine, { variant: 'neutral' }, 'Loaded in full each time: ' + strat.reason.toLowerCase() + ' — it refreshes when you ask') : null,
+      h('label', { className: 'flex items-start gap-2 text-sm text-ink-primary' },
+        h(D.Checkbox, { checked: runNow, onCheckedChange: function (v) { setRunNowByHand(v === true); }, 'data-bridge-size': 'sm', className: 'mt-0.5' }),
+        'Start the first load after saving'));
     var body = p.variant === 'tree'
-      ? h(TreeChooser, { choices: ch, connector: p.connector, taken: taken, failure: p.failure })
+      ? h(TreeChooser, { choices: ch, connector: p.connector, taken: taken, failure: p.failure, when: whenNode })
       : h('div', { className: 'ik-dsb-stage' },
-        h(ListChooser, { choices: ch, connector: p.connector, taken: taken, look: p.columnsAs, missTable: missTable, missCols: missCols }),
+        h(ListChooser, { choices: ch, connector: p.connector, taken: taken, look: p.columnsAs, missTable: missTable, missCols: missCols, when: whenNode }),
         h(PreviewPane, { table: t, choices: ch, connector: p.connector, failure: p.failure }));
     return out(h(IK.FullScreenLayer, {
       open: !!p.open, onClose: close,
       title: 'Choose data for your dataset', mark: mark, badge: p.connection,   /* the connection's name; the mark already says the source */
-      actions: [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'), h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: use }, 'Use This Data')]
+      actions: [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'), h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: save }, 'Create Dataset')]
     }, body));
   };
 

@@ -709,6 +709,14 @@
   function severalOf(o) { return (o.count || 1) > 1; }
   function itemOf(o) { return severalOf(o) ? o.count + (o.kind === 'connection' ? ' connections' : o.kind === 'dataset' ? ' datasets' : o.kind === 'metric' ? ' metrics' : ' files') : h('strong', null, o.name); }
   function metricsN(n) { return n + (n === 1 ? ' metric' : ' metrics'); }
+  function datasetsN(n) { return n + (n === 1 ? ' dataset' : ' datasets'); }
+  /* the tables and metrics a connection takes with it, named when their number is known */
+  function withIt(x) {
+    var p = [];
+    if (x.datasets) p.push(datasetsN(x.datasets));
+    if (x.metrics) p.push(metricsN(x.metrics));
+    return p.length ? p.join(' and ') : 'datasets and the metrics on them';
+  }
   IK.wsToast = {
     added: function (ws, ids, o) {
       var it = severalOf(o) ? 'them' : 'it';
@@ -786,7 +794,11 @@
       description: !q ? '' : x.kind === 'dataset'
         ? 'Members lose this dataset' + (x.metrics ? ' and ' + metricsN(x.metrics) : '') + ' in their chats. The dataset stays yours — nothing is deleted.'
         : x.kind === 'connection'
-        ? 'Members lose ' + (them ? 'them' : 'this connection') + (x.metrics ? ' and ' + (them ? 'their ' : 'its ') + metricsN(x.metrics) : '') + ' in their chats. ' + (them ? 'The connections stay' : 'The connection stays') + ' yours — nothing is deleted.'
+        /* what goes with it, said in full: a connection carries its tables and the metrics on them, and a person
+           deciding needs to see that (user, 2026-12-17: «бракує інформації про те, що втратить і доступ до
+           датасетів і метрик») */
+        ? 'Members lose ' + (them ? 'them' : 'this connection') + ' in their chats, with ' + (them ? 'their ' : 'its ')
+          + withIt(x) + '. ' + (them ? 'The connections stay' : 'The connection stays') + ' yours — nothing is deleted.'
         : 'Members of ' + x.wsName + ' lose access to ' + (them ? 'them' : 'it') + '. ' + (them ? 'The files stay' : 'The file stays') + ' in your Files.',
       onOpenChange: function (o) { if (!o) set(null); },
       onConfirm: function () { set(null); x.run(); IK.wsToast.removed(x); } }) };

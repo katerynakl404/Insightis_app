@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=91d75ec784">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=91d75ec784">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6fe18ed9d2">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6fe18ed9d2">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=91d75ec784"></script>
-<script src="../../review-kit/review-kit.js?v=91d75ec784"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6fe18ed9d2"></script>
+<script src="../../review-kit/review-kit.js?v=6fe18ed9d2"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -189,6 +189,11 @@
         return IK.wsPickIds(w, d.connection, every).indexOf(d.id) >= 0;
       }).map(function (w) { return w.name; });
     }
+    /* the workspaces a table is read in, as links — the panel's Workspaces cards open them */
+    function dsWsLinks(d) {
+      var names = wsOfDs(d);
+      return IK.wsLinks(ws.list.filter(function (w) { return names.indexOf(w.name) >= 0; }));
+    }
     var SHARED_DS_RO = { onConnection: undefined, onRefresh: undefined, onDelete: undefined, onEdit: undefined, onErrors: undefined, onAddMetric: undefined, onEditMetric: undefined, onDeleteMetric: undefined };
     function dsById(id) { return datasets.concat(sharedDs).filter(function (d) { return d.id === id; })[0] || null; }
     /* "N metrics": the stored metrics that read this connection (IK.ownMetricCount) — the one count Metrics, the workspaces
@@ -288,6 +293,13 @@
     var dpt = R.useState(undefined), dsPanelTab = dpt[0], setDsPanelTab = dpt[1];
     /* the data screen in page: its details dock open (the head's fold) */
     var dkp = R.useState(true), dsDock = dkp[0], setDsDock = dkp[1];
+    /* taking a table out of a workspace: the connection it came with leaves that workspace, so the members lose
+       the table they were reading (user, 2026-12-17) */
+    function dsRemove(it, d) {
+      var cc = wsConn(find(d.connection));
+      rm.ask({ kind: 'dataset', name: d.id, metrics: (d.metrics || []).length, wsName: it.name,
+        run: function () { if (it.id && cc) ws.removeConnection(it.id, cc.id); } });
+    }
     var dsHandlers = {
       onOpen: function (d) { setPanel(null); setDsPanel(d.id); }, onRefresh: function (d) { startLoad(d.id); }, onDelete: setDsDel,
       onEdit: function (d) { setDsPanel(null); setDsEdit(d.id); },
@@ -298,7 +310,8 @@
       /* the metrics count: this dataset's panel, open on Metrics (user, 2026-12-16) */
       onMetrics: function (d) { setPanel(null); setDsPanel(d.id); setDsPanelTab('metrics'); },
       /* one of one's own tables into a workspace — its connection joins carrying this table (user, 2026-12-16) */
-      onAddToWorkspace: function (d) { setAddWsDs(d.id); }, wsLocked: free
+      onAddToWorkspace: function (d) { setAddWsDs(d.id); }, wsLocked: free,
+      onRemoveFromWorkspace: dsRemove
     };
     /* the next opening starts on the panel's own first tab again */
     R.useEffect(function () { if (!dsPanel) setDsPanelTab(undefined); }, [dsPanel]);
@@ -480,8 +493,7 @@
           options: [{ value: 'empty', label: 'Empty' }, { value: 'connected', label: 'Connected' }] },
         { label: 'Page state', value: load[0], onChange: load[1],
           options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }] },
-        /* concept: where the datasets are — a tab of their own, or under each connection (Accordion) */
-        dsOn ? dsL.control : null,
+        /* where the datasets are was settled: a tab of their own (no switch) */
       ].concat(RK.workspaceControls({ here: 'data-sources' }))) }); })(),
       h(IK.AppShell, { nav: 'data-sources', /* not on the Datasets tab: each row there says it is loading itself (user, 2026-12-08: «на самій сторінці датасету нехай буде сховано») */ loadsHidden: dsOn && curTab === 'datasets', burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
         /* Create Dataset is one flow everywhere (IK.DatasetCreate, IK.datasetPageHead) — Metrics opens the same */
@@ -499,8 +511,8 @@
                 onConnection: function (label) { var c = connOf(label); setDsView(null); if (c) setPanel(keyC(c)); },
                 onMetric: dsHandlers.onMetric, onErrors: function (x) { setDsErr(x.id); },
                 onAddMetric: function (x, how) { location.href = IK.dsAddMetricHref(x, how); },
-                onShare: shareDs, wsLocked: free,
-                wsNames: wsOfDs(d), shared: !!d.shared, free: free })); })()
+                onShare: shareDs, onRemoveFromWorkspace: wsOn ? dsRemove : undefined, wsLocked: free,
+                wsNames: wsOfDs(d), links: dsWsLinks(d), shared: !!d.shared, free: free })); })()
         : dsOn && dsEdit && dsInline && !dsFor ? h(IK.ListPage, IK.datasetEditHead(datasets.filter(function (x) { return x.id === dsEdit; })[0] || { id: dsEdit }, function () { setDsEdit(null); }, 'Back to Data Sources'), editBuilder(true))
         : dsOn && dsFor && dsInline ? h(IK.ListPage, IK.datasetPageHead(dsFor, function () { setDsFor(null); }, 'Back to Data Sources'),
             h(IK.DatasetCreate, { target: dsFor, page: true, columnsAs: dcQ[0], connections: list, datasets: datasets, onClose: function () { setDsFor(null); }, onSave: saveDataset }))
@@ -657,7 +669,8 @@
           onTest: test, onDetails: errToast, onAddToWorkspace: wsOn ? function (n) { setAddWs(n); } : undefined, wsLocked: free, onAddMetric: addMetric,
           onRemoveFromWorkspace: wsOn ? function (it, x) {
             var cc = wsConn(find(x.name));
-            rm.ask({ kind: 'connection', name: x.label || x.name, metrics: x.metrics, wsName: it.name, run: function () { if (it.id && cc) ws.removeConnection(it.id, cc.id); } });
+            var dsN = datasets.filter(function (y) { return y.connection === (x.label || x.name); }).length;
+            rm.ask({ kind: 'connection', name: x.label || x.name, metrics: x.metrics, datasets: dsN, wsName: it.name, run: function () { if (it.id && cc) ws.removeConnection(it.id, cc.id); } });
           } : undefined })),
       hasShared ? (function () {
         var c = sharedRows.filter(function (x) { return x.id === sharedPanel; })[0];
@@ -769,7 +782,9 @@
         onConnection: function (label) { var c = connOf(label); setDsView(null); if (c) setPanel(keyC(c)); },
         onMetric: dsHandlers.onMetric, onErrors: function (d) { setDsErr(d.id); },
         onAddMetric: function (d, how) { location.href = IK.dsAddMetricHref(d, how); },
-        wsNames: dsView ? wsOfDs(dsById(dsView)) : [], shared: !!(dsView && (dsById(dsView) || {}).shared), free: free }) : null,
+        onRemoveFromWorkspace: wsOn ? dsRemove : undefined,
+        wsNames: dsView ? wsOfDs(dsById(dsView)) : [], links: dsView ? dsWsLinks(dsById(dsView)) : [],
+        shared: !!(dsView && (dsById(dsView) || {}).shared), free: free }) : null,
       dsOn ? h(IK.DsRefreshErrors, { dataset: dsErr ? datasets.filter(function (d) { return d.id === dsErr; })[0] || null : null, onOpenChange: function (o) { if (!o) setDsErr(null); } }) : null,
       dsOn && !(dsEdit && dsInline) ? editBuilder(false) : null,
       dsOn ? h(D.ConfirmationDialog, {
