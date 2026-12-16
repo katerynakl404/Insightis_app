@@ -41,8 +41,12 @@
       /* shared with the person: the people glyph by the name, who and where in its tooltip — the same mark its row
          carries, so the panel says it too (user, 2026-12-16: «чому тут абсолютно не показано, що це поширена метрика
          в прев'ю?»); when it cannot be used, the unavailable mark takes that place and says the same */
-      after: off ? h(IK.WsUnavailableMark, { by: by, locked: !m.muted, noun: 'metrics', feature: 'metrics', renewal: o.renewal, withAction: true })
-        : kind === 'readonly' && by ? h(IK.WsOwnerMark, { by: by, ws: names }) : null,
+      /* one mark, not two: the sharing glyph while it can be read, the warning with Ask Owner to Renew when
+         the owner's plan lapsed (user, 2026-12-17: «розглянь перспективу об'єднання іконки шейру і іконки
+         ворнінгу») */
+      after: kind === 'readonly' && by
+        ? h(IK.WsSharedMark, { name: m.name, by: by, ws: names, muted: !!(m.locked || m.muted), noun: 'metrics', renewal: o.renewal })
+        : null,
       description: m.desc ? { label: 'Definition', text: m.desc } : null,
       /* every metric reads a dataset, and a dataset belongs to a connection, so Linked to names that connection and
          it is always a link — built-in metrics too (user, 2026-12-16: «якщо метрика є до датасету, то в такому

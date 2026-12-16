@@ -113,9 +113,7 @@
   function unusable(c) { return !!(c.shared || c.by) && !!(c.muted || c.locked); }
   /* the row's mark: only the amber triangle, when a shared one can't be used — no description ⓘ, and a failed
      check stays in Last check (user, 2026-10-20) */
-  function mark(c) {
-    return unusable(c) ? h(IK.WsUnavailableMark, { name: c.label || c.name, by: (c.shared && c.shared.by) || c.by, locked: !c.muted, noun: 'connections' }) : null;
-  }
+  function mark() { return null; }   /* the sharing glyph itself turns into the warning (IK.WsSharedMark) */
   /* Last check; with the Owner's handlers, as on Data Sources: the re-test icon (not on Free) and the failed check's Details */
   function lastCheck(c, hd) {
     var k = c.id || c.name;
@@ -144,7 +142,7 @@
             h('span', { className: 'flex min-w-0' }, h(D.TruncatedTitleTooltip, { title: c.label || c.name, getTruncationTarget: function (t) { return t; } },
               h(D.TableRowName, { name: c.label || c.name }))),
             subCount(sub), p.pick ? p.pick(c) : null,
-            p.tag ? h(IK.SharedBadge, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName }) : p.ownerMark ? h(IK.WsOwnerMark, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName }) : null,
+            p.tag ? h(IK.SharedBadge, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName }) : p.ownerMark ? h(IK.WsSharedMark, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName }) : null,
             mark(c)));
           if (col.key === 'source') return h(D.TableCell, { key: 's' },
             h('div', { className: 'flex min-w-0 items-center gap-1.5' },
@@ -288,7 +286,7 @@
             ? h('div', { className: 'flex min-w-0 items-center gap-2' },
                 /* where the rows unfold, a shared one keeps the chevron's place: the names line up */
                 p.sub ? h('span', { className: 'ik-dsd-toggle-space', 'aria-hidden': 'true' }) : null,
-                h(D.TableRowName, { name: c.label || c.name }), tag ? sharedTag(c) : sh && p.ownerMark ? h(IK.WsOwnerMark, { by: c.shared.by, ws: c.wsNames || c.shared.ws, pick: p.pickTip ? p.pickTip(c) : null }) : null,
+                h(D.TableRowName, { name: c.label || c.name }), tag ? sharedTag(c) : sh && p.ownerMark ? h(IK.WsSharedMark, { name: c.label || c.name, by: c.shared.by, ws: c.wsNames || c.shared.ws, pick: p.pickTip ? p.pickTip(c) : null, muted: !!c.muted, noun: 'connections' }) : null,
                 mark(c), p.pick ? p.pick(c) : null)
             : h('div', { className: 'flex min-w-0 items-center gap-2' },
                 sub ? h(IK.DsDatasetToggle, { open: sub.open, name: c.label || c.name, onToggle: sub.onToggle }) : null,
@@ -331,7 +329,7 @@
             sub ? h('span', { className: 'inline-flex', onClick: stop }, h(IK.DsDatasetToggle, { open: sub.open, name: c.label || c.name, onToggle: sub.onToggle })) : null,
             h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, c.label || c.name),
             /* Owner: the people glyph after a shared one's name, as in the table (user, 2026-10-20) */
-            sh && p.ownerMark ? h(IK.WsOwnerMark, { by: c.shared.by, ws: c.wsNames || c.shared.ws, pick: p.pickTip ? p.pickTip(c) : null }) : null,
+            sh && p.ownerMark ? h(IK.WsSharedMark, { name: c.label || c.name, by: c.shared.by, ws: c.wsNames || c.shared.ws, pick: p.pickTip ? p.pickTip(c) : null, muted: !!c.muted, noun: 'connections' }) : null,
             mark(c),
             h('span', { className: 'flex-none text-sm text-ink-inactive', 'aria-hidden': 'true' }, '·'),
             h('span', { className: 'flex flex-none items-center gap-1 overflow-hidden text-sm text-ink-secondary' },

@@ -135,7 +135,7 @@
       h('div', { className: 'flex flex-col gap-1' },
         /* what the list is, on a line of its own: a long action beside a short label left neither enough room
            (user, 2026-12-17: «ні тайтлу ні норм текст не влазить» · «кнопку … ставити не справа, а вниз») */
-        h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'min-w-0' }, a.listLabel || 'Where it is read'),
+        h(D.Typography, { element: 'h3', textStyle: 'title14', textColor: 'primary', className: 'm-0 min-w-0' }, a.listLabel || 'Where it is read'),
         /* under it, what travels with it — the sentence wraps across the panel, not into a column beside the button */
         note ? h('span', { className: 'flex min-w-0 items-center gap-1' },
           h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0' }, note.label),
@@ -254,13 +254,22 @@
       countLabel: wsCount === 1 ? '1 workspace' : wsCount + ' workspaces',
       content: h(AccessTab, { access: p.access }) }]) : p.tabs;
     return h('div', { className: 'flex flex-col gap-5 py-5' },
-      hero(p),
+      /* docked beside the data (noHead): the page's own head already carries the name, the source mark and the
+         connection — the panel starts at its tabs (user, 2026-12-17: «хедер дублює верхню частину панелі …
+         в details потрібно було тільки інформація, яка починається з tab») */
+      p.noHead ? null : hero(p),
       /* top: what the item is about at a glance, right under its name (a metric's value and its months) */
       p.top || null,
       h(About, { description: p.description }),
       p.preview || null,
+      /* p.sections — the docked panel: so little is left beside the data that tabs would split three short
+         blocks, so they stand one under another, each parted by a rule (user, 2026-12-17: «є сенс на датасеті
+         просто секціями розбити about, секція для метрик і секція workspaces») */
+      p.sections && tabs && tabs.length
+        ? h(R.Fragment, null, own, tabs.slice(1).map(function (t) {
+            return h('section', { key: t.value, className: 'flex flex-col gap-3 border-t border-stroke pt-5' }, t.content); }))
       /* keyed by the item: another one opens on its first tab */
-      tabs && tabs.length ? h(Tabbed, { key: String(p.name) + (p.tab || ''), tabs: tabs, own: own, initial: p.tab }) : own);
+      : tabs && tabs.length ? h(Tabbed, { key: String(p.name) + (p.tab || ''), tabs: tabs, own: own, initial: p.tab }) : own);
   }
 
   function Head(p) {

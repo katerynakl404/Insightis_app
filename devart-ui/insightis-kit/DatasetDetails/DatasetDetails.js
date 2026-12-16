@@ -30,13 +30,13 @@
       /* shared with the person: the same two marks its row carries — who shared it, and the warning when their
          workspace is Blocked (user, 2026-12-17: «до панелі деталей не доїхали дві іконки про шерінг і іконка
          ворнінгу»); in a panel the warning opens the ask to renew, as a connection's panel does */
-      after: !d.shared && !o.shared ? null : h(IK.Fragment, null,
-        d.by ? h(IK.WsOwnerMark, { by: d.by, ws: o.wsNames }) : null,
-        d.muted ? h(IK.WsUnavailableMark, { name: d.id, by: d.by, noun: 'datasets', feature: 'connections', renewal: o.renewal, withAction: true }) : null),
+      after: !d.shared && !o.shared ? null
+        : h(IK.WsSharedMark, { name: d.id, by: d.by || o.by, ws: o.wsNames, muted: !!d.muted, noun: 'datasets', renewal: o.renewal }),
       notice: notice,
       /* where it is shared, and the way to share it: its connection goes with it, carrying this table
          (user, 2026-12-16). A shared one (mode 'shared') only says which workspaces it came through. */
-      access: o.shared ? (o.wsNames && o.wsNames.length ? { names: o.wsNames, links: o.links } : null)
+      access: o.shared ? { names: o.wsNames || [], links: o.links,
+          listLabel: 'Where you read it', empty: 'It came with a connection shared with you' }
         : o.onAddToWorkspace || (o.wsNames && o.wsNames.length)
           ? { names: o.wsNames || [], links: o.links,
               onRemove: o.onRemoveFromWorkspace ? function (it) { o.onRemoveFromWorkspace(it, d); } : undefined,
@@ -47,14 +47,18 @@
       rows: [
         /* Refresh Now is the last load's own action (a row action, as Metrics' Add Metric): the footer keeps one primary
            (user, 2026-12-07: «ти думаєш це ок?» — two filled buttons that wrapped under Delete) */
-        { label: 'Last load', value: (d.errors || []).length && o.onErrors
+        /* docked beside the data (o.noLastLoad): the strip over the table says when it last loaded and carries
+           Refresh — the panel does not say it twice (user, 2026-12-17: «ця інформація також дублюється … логічніше
+           було б тоді поставити кнопку рефреш над таблицею, а в панелі з деталями забрати цю інформацію») */
+        o.noLastLoad ? null : { label: 'Last load', value: (d.errors || []).length && o.onErrors
             ? h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2' }, h(IK.DsDatasetStatus, { d: d }),
                 /* what failed before this one, where the badge says it failed (user, 2026-12-16: «ближче до бейджа») */
                 link('View errors (' + d.errors.length + ')', function () { o.onErrors(d); }))
             : h(IK.DsDatasetStatus, { d: d }),
           action: o.onRefresh && d.status !== 'disconnected' ? { icon: 'dsd-refresh', label: 'Refresh Now', busy: d.status === 'loading', onClick: function () { o.onRefresh(d); } } : null },
-        /* the connection: a secondary LinkButton, as Metric details' Linked to */
-        { label: 'Connection', value: o.onConnection && d.status !== 'disconnected' ? IK.dpLink(d.connection, function () { o.onConnection(d.connection); }) : d.connection },
+        /* the connection: a secondary LinkButton, as Metric details' Linked to; docked beside the data, the
+           page's head already carries it (user, 2026-12-17: «виглядає так, що connection також дублюється») */
+        o.noLastLoad ? null : { label: 'Connection', value: o.onConnection && d.status !== 'disconnected' ? IK.dpLink(d.connection, function () { o.onConnection(d.connection); }) : d.connection },
         /* two short values share a line (half): Size · Created, Load data for · Refresh rate */
         /* the longest values decide the panel's length (user, 2026-12-08: «оптимізуй … дуже довгим»): rows and columns one
            line, Created one word with its why in the hint, the earlier failures on the Last load line itself */
@@ -110,7 +114,7 @@
       /* the Workspaces tab's shape: what the list is, the list, then the action under it (user, 2026-12-17:
          «ось це місце, де у нас текст і кнопка з правого боку, що на метриках, що на workspaces, має бути
          уніфіковано … кнопку Add Metric ставити не справа, а вниз») */
-      h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'min-w-0' }, 'Metrics that read this dataset'),
+      h(D.Typography, { element: 'h3', textStyle: 'title14', textColor: 'primary', className: 'm-0 min-w-0' }, 'Metrics that read this dataset'),
       h('div', { className: 'flex flex-col gap-2' }, names.map(function (n) {
         var open = function () { if (o.onMetric) o.onMetric(n); };
         return h(D.Card, { key: n, variant: 'row', fullWidth: true, tabIndex: 0, onClick: open,
@@ -126,7 +130,7 @@
               o.onDeleteMetric ? h(D.DropdownMenuItem, { variant: 'danger', onSelect: function () { var mm = metricOf(n); del.ask(mm, function () { o.onDeleteMetric(d, n); }, { remove: false }); } }, h(IK.Icon, { name: 'delete' }), 'Delete') : null)) : null);
       })),
       /* the action under the list, as the Workspaces tab has it */
-      add ? h('div', { className: 'flex' }, add('primary')) : null);
+      add ? h('div', { className: 'flex' }, add('secondary')) : null);
   }
 
   IK.defineIcons({ 'dsd-table-open': '<rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/>' });
@@ -192,8 +196,16 @@
     var first = d.status === 'queued' || (d.status === 'loading' && d.last === 'Never');
     var shownCols = cols.slice(0, 8), more = cols.length - shownCols.length;
     var body = h(p.page ? 'div' : 'main', { className: p.page ? 'flex flex-col gap-4' : 'ik-dsb-main' },
-        h('div', { className: 'flex flex-wrap items-center gap-3' }, h(IK.DsDatasetStatus, { d: d }),
+        h('div', { className: 'flex flex-wrap items-center gap-3' },
+          h('span', { className: 'flex min-w-0 flex-1 flex-wrap items-center gap-3' }, h(IK.DsDatasetStatus, { d: d }),
           first ? null : h(D.MetaRowCount, { className: 'tabular-nums' }, 'Showing 16 of ' + d.rows.toLocaleString('en-US') + ' rows' + (more > 0 ? ' · ' + more + ' more columns' : ''))),
+          /* Refresh in the right corner over the table, as the dataset form's preview has it (user, 2026-12-17:
+             «ти забув додати кнопку Refresh … в правому куті над таблицею»): the data's own action, not only a
+             line in a panel that can be folded away */
+          p.onRefresh && d.status !== 'disconnected'
+            ? h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', className: 'ml-auto flex-none',
+                isLoading: d.status === 'loading', leftSlot: h(IK.Icon, { name: 'dsd-refresh', size: 14 }),
+                onClick: function () { p.onRefresh(d); } }, 'Refresh') : null),
         d.status === 'failed' ? h(IK.Alert, { variant: 'error', size: 'sm', title: 'Last load failed', description: (d.error ? d.error + '. ' : '') + 'These rows are from ' + IK.dsLast(d) }) : null,
         d.status === 'stale' ? h(IK.Alert, { variant: 'warning', size: 'sm', title: 'The source changed', description: d.note }) : null,
         d.status === 'disconnected' ? h(IK.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed', description: 'These rows are from ' + IK.dsLast(d) + ' and do not update' }) : null,
@@ -215,6 +227,8 @@
         /* a metric is made from here, where the data is in front of the person (user, 2026-12-16: «чому б одразу не дати
            можливість створити … метрику для цього датасету? В цьому ж і була суть створення цього датасету») */
         onAddMetric: p.onAddMetric, onOpenData: undefined, onEdit: undefined,
+        /* the strip over the table says when it last loaded and refreshes it: not a second time here */
+        noLastLoad: true, onRefresh: undefined, sections: true,
         wsNames: p.wsNames, shared: p.shared, links: p.links, free: p.free,
         onAddToWorkspace: p.onShare, wsLocked: p.wsLocked });
   }

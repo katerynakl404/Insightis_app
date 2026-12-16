@@ -10,3 +10,4 @@
    however the name wraps (user, 2026-10-28: 'центрування іконки мало бути по верхньому рядку') */
 .ik-ws-line { display: flex; min-width: 0; align-items: flex-start; gap: .375rem; }
 .ik-ws-line-glyph { display: flex; flex: none; align-items: center; height: 1lh; }
+.ik-ws-line-ink { color: hsl(var(--text-ink-primary)); }

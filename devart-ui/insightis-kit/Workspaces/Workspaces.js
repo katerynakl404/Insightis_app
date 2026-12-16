@@ -1052,7 +1052,7 @@
       h('span', { tabIndex: 0, role: 'img', 'aria-label': IK.wsUnavailableTip(p), className: IK.cx('inline-flex flex-none rounded-sm align-middle', IK.statusTone.warning.ink, D.focusRing) },
         h(IK.Icon, { name: 'warning', size: 14 })));
     /* withAction — a details panel's name: the Problem popover with the way back under it */
-    return h(IK.StatusMark, { name: p.name, description: p.description, problems: [{ kind: 'warning', text: IK.wsUnavailableReason(p) }],
+    return h(IK.StatusMark, { name: p.name, description: p.description, descLabel: p.descLabel, problems: [{ kind: 'warning', text: IK.wsUnavailableReason(p) }],
       action: p.withAction ? IK.wsUnavailableAction(Object.assign({ size: 'sm' }, p)) : null });
   };
   /* IK.InfoHint({ text }) — the info glyph (14px, secondary) whose tooltip says the why of the line it sits on */
@@ -1169,7 +1169,8 @@
      after. The shared mark's tooltip and the chat's token card list workspaces with it (user, 2026-10-28) */
   IK.WsLine = function WsLine(p) {
     function glyph(name) { return h('span', { className: 'ik-ws-line-glyph', 'aria-hidden': 'true' }, h(IK.Icon, { name: name, size: 14 })); }
-    return h(p.href ? 'a' : 'span', { href: p.href, className: IK.cx('ik-ws-line', p.className), 'aria-label': p.href ? 'Open ' + p.name : undefined },
+    var onLight = p.tone === 'ink';   /* in a popover, not in the inverse tooltip */
+    return h(p.href ? 'a' : 'span', { href: p.href, className: IK.cx('ik-ws-line', onLight && 'ik-ws-line-ink', p.className), 'aria-label': p.href ? 'Open ' + p.name : undefined },
       glyph('ws-layers'), h('span', { className: 'min-w-0 flex-1' }, p.name), p.href ? glyph('chevron-right') : null);
   };
   /* ── What part of a connection a workspace has ─────────────────────────────────────────────────
@@ -1213,21 +1214,41 @@
     return tip ? h(IK.Tip, { tip: tip }, h('span', { tabIndex: 0, className: IK.cx('inline-flex min-w-0 rounded-sm', D.focusRing) }, mark)) : mark;
   };
 
+  /* IK.WsSharedMark({ by, ws, pick, mine, muted, name, noun, renewal }) — ONE mark for a shared thing, not two
+     beside each other (user, 2026-12-17: «розглянь перспективу об'єднання іконки шейру і іконки ворнінгу. Тому
+     що якщо доступно, значить іконка шейру. Якщо недоступно, значить іконка ворнінгу»): the people glyph with
+     its tooltip while it can be used; the amber warning with the Problem popover — who shared it, where, what
+     is wrong, and Ask Owner to Renew — when the owner's plan lapsed. */
+  IK.WsSharedMark = function WsSharedMark(p) {
+    if (!p.muted) return h(IK.WsOwnerMark, p);
+    var ws = (Array.isArray(p.ws) ? p.ws : p.ws ? String(p.ws).split(/ · | and |, /) : []).filter(Boolean);
+    /* the sharing tooltip's own lines, now the popover's description: the warning replaces the glyph, so it
+       carries everything that glyph said */
+    var desc = h('span', { className: 'flex flex-col gap-1' },
+      h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, p.by || '')),
+      ws.map(function (n) { return h(IK.WsLine, { key: n, name: n, tone: 'ink' }); }),
+      p.pick ? h('span', { className: 'text-ink-secondary' }, p.pick) : null);
+    return h(IK.WsUnavailableMark, { name: p.name, by: p.by, noun: p.noun, renewal: p.renewal,
+      descLabel: 'Shared with you', description: desc, withAction: true });
+  };
   IK.WsOwnerMark = function WsOwnerMark(p) {
     var by = p.by || '';
     var ws = (Array.isArray(p.ws) ? p.ws : p.ws ? String(p.ws).split(/ · | and |, /) : []).filter(Boolean);
     /* who, then each workspace on its own line with the workspace glyph, centred on its first line \u2014 the same list the
        chat's token card shows (user, 2026-10-28: '\u0442\u0438 \u043f\u043e-\u0440\u0456\u0437\u043d\u043e\u043c\u0443 \u043f\u0435\u0440\u0435\u043b\u0456\u0447\u0443\u0454\u0448 \u0432\u043e\u0440\u043a\u0441\u043f\u0435\u0439\u0441\u0438, \u0431\u0440\u0430\u043a\u0443\u0454 \u0456\u043a\u043e\u043d\u043a\u0438 \u0432\u043e\u0440\u043a\u0441\u043f\u0435\u0439\u0441\u0456\u0432',
        '\u0446\u0435\u043d\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f \u0456\u043a\u043e\u043d\u043a\u0438 \u043c\u0430\u043b\u043e \u0431\u0443\u0442\u0438 \u043f\u043e \u0432\u0435\u0440\u0445\u043d\u044c\u043e\u043c\u0443 \u0440\u044f\u0434\u043a\u0443'); a long name wraps, nothing is cut */
+    /* mine: the person's own thing, shared INTO these workspaces — "Shared in", no owner's name; the names
+       belong in this tooltip, not spelled across the row (user, 2026-12-17: «звідки ти це взяв і верни туди,
+       цього не треба») */
     var tip = h('span', { className: 'flex flex-col gap-1' },
-      h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, by)),
+      p.mine ? h('span', null, 'Shared in') : h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, by)),
       ws.map(function (n) { return h(IK.WsLine, { key: n, name: n }); }),
       p.pick ? h('span', { className: 'opacity-80' }, p.pick) : null);
     return h(IK.Tip, { tip: tip, wrap: true },
       /* the people glyph after the name (Drive's and Dropbox's shared mark), secondary ink — seen at a glance,
          quieter than an avatar (user, 2026-10-19: the initial bubble read wrong; the filter alone hid it) */
       /* inert: inside a row that takes the keys itself (the chat's @-list) — the tooltip on hover, no tab stop */
-      h('span', { tabIndex: p.inert ? undefined : 0, role: 'img', className: IK.cx('inline-flex shrink-0 rounded-sm text-ink-secondary', !p.inert && D.focusRing), 'aria-label': 'Shared by ' + by + (ws.length ? ' in ' + ws.join(', ') : '') },
+      h('span', { tabIndex: p.inert ? undefined : 0, role: 'img', className: IK.cx('inline-flex shrink-0 rounded-sm text-ink-secondary', !p.inert && D.focusRing), 'aria-label': (p.mine ? 'Shared in' : 'Shared by ' + by) + (ws.length ? ' in ' + ws.join(', ') : '') },
         h(IK.Icon, { name: 'ws-users', size: 14 })));
   };
   /* the filters are DevartUI FilterMenu pills — "Type: All ▾", "Owner: Anyone ▾", "Provider: Main CRM ✕ ▾" — each choice

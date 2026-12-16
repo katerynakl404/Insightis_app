@@ -50,7 +50,7 @@
         onOpenAutoFocus: function (e) { e.preventDefault(); }, onCloseAutoFocus: function (e) { e.preventDefault(); },
         onMouseEnter: show, onMouseLeave: hide, onClick: stop },
         h('div', { className: 'flex flex-col gap-3' },
-          desc ? h('div', { className: 'flex flex-col gap-1' }, label('Description'),
+          desc ? h('div', { className: 'flex flex-col gap-1' }, label(p.descLabel || 'Description'),
             h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'primary', className: 'ik-statusmark-desc m-0 break-words' }, desc)) : null,
           desc && problems.length ? h(D.Separator, null) : null,
           problems.length ? h('div', { className: 'flex flex-col gap-2' }, label(problems.length === 1 ? 'Problem' : 'Problems (' + problems.length + ')'),

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=57302d12ff">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=57302d12ff">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7aaee1b535">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7aaee1b535">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=57302d12ff"></script>
-<script src="../../review-kit/review-kit.js?v=57302d12ff"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=7aaee1b535"></script>
+<script src="../../review-kit/review-kit.js?v=7aaee1b535"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -517,6 +517,8 @@
                 onClose: function () { setDsView(null); }, onDockClose: function () { setDsDock(false); },
                 onConnection: function (label) { var c = connOf(label); setDsView(null); if (c) setPanel(keyC(c)); },
                 onMetric: dsHandlers.onMetric, onErrors: function (x) { setDsErr(x.id); },
+                /* Refresh stands over the table, beside the last load it acts on (user, 2026-12-17) */
+                onRefresh: d.shared ? undefined : dsHandlers.onRefresh,
                 onAddMetric: function (x, how) { location.href = IK.dsAddMetricHref(x, how); },
                 onShare: shareDs, onRemoveFromWorkspace: wsOn ? dsRemove : undefined, wsLocked: free,
                 wsNames: wsOfDs(d), links: dsWsLinks(d), shared: !!d.shared, free: free })); })()
@@ -781,6 +783,8 @@
       }, dsById(dsPanel) && dsById(dsPanel).shared ? SHARED_DS_RO : null)) : null,
       dsOn && !dsInline ? h(IK.DsDataView, { dataset: dsView ? dsById(dsView) : null,
         onClose: function () { setDsView(null); }, onDetails: function (d) { setDsPanel(d.id); } /* over the data, as in page */,
+        /* Refresh over the table, beside the last load it acts on — the full screen has it too */
+        onRefresh: (dsById(dsView) || {}).shared ? undefined : dsHandlers.onRefresh,
         /* Share via Workspace beside Details: a table is shared from its preview and its details, as a
            connection always was — never from the form that makes one (user, 2026-12-16) */
         /* the picker opens OVER the preview, as Details does — sharing does not throw the person back to the list */
