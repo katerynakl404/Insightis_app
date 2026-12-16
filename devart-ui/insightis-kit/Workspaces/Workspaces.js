@@ -415,6 +415,18 @@
   IK.wsWhereShared = function (list, connId) {
     return list.filter(function (w) { return w.role === 'owner' && w.connections.some(function (c) { return c.id === connId; }); });
   };
+  /* the workspaces that read one metric: those holding its connection — whole, so every metric it brings, or with
+     a pick that names this one (user, 2026-12-16: the Workspaces section of a metric's details) */
+  IK.wsWhereMetric = function (list, conn, alias) {
+    if (!conn) return [];
+    var want = normName(alias || '');
+    return (list || []).filter(function (w) {
+      var c = (w.connections || []).filter(function (x) { return (x.label || x.name) === conn; })[0];
+      if (!c) return false;
+      if (!Array.isArray(c.metrics)) return true;   /* shared whole: every metric of it, those made later too */
+      return c.metrics.some(function (m) { return normName(m.alias || m.name) === want; });
+    }).map(function (w) { return w.name; });
+  };
   IK.wsJoin = function (names) {
     if (names.length < 2) return names[0] || '';
     return names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1];

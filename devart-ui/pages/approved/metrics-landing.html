@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=5858ffd630">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=5858ffd630">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7419f9cd1c">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7419f9cd1c">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=5858ffd630"></script>
-<script src="../../review-kit/review-kit.js?v=5858ffd630"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=7419f9cd1c"></script>
+<script src="../../review-kit/review-kit.js?v=7419f9cd1c"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -407,7 +407,6 @@
     /* the dataset builder as Data Sources has it: Full screen or In page, and the List's columns (the same query keys) */
     var mxeQ = RK.useQueryState('mxform', 'empty'); R.useEffect(function () { IK.setMxEditorFill(mxeQ[0]); }, [mxeQ[0]]);   /* a new metric's form: Empty · Filled (IK.setMxEditorFill) */
     var mxfQ = RK.useQueryState('dsform', 'screen' /* default Full screen (user, 2026-12-15: «по дефолту … full page view … датасет, метрика і верифікація через full page») */), mxcQ = RK.useQueryState('dscols', 'table');   /* defaults: In page · Table, as Data Sources (user, 2026-12-08: «дефолт») */
-    var mxgQ = RK.useQueryState('group', 'connection' /* metrics are grouped by connection (user, 2026-12-10: «метрики групуємо по конекшенах») */);
     /* the metric editor as a page of its own (user, 2026-12-07: «Редактор — сторінкою») or over the page, full screen */
     var mxh = R.useState(null), mxHead = mxh[0], setMxHead = mxh[1];   /* the editor's head while it is the page */
     var mxvw = R.useState({ tab: 'mine' }), mxView = mxvw[0], setMxView = mxvw[1];   /* what MxRedesign shows */
@@ -416,7 +415,6 @@
     var mxds = IK.useShared('datasets', IK.dsSeedDatasets), mxDatasets = mxds[0], setMxDatasets = mxds[1];
     var mxct = R.useState(0), mxCreate = mxct[0], setMxCreate = mxct[1];
     /* Add Metric: the window (library + Your own) or a menu that forks into the two (user, 2026-12-08: «дай опцію попапа») */
-    var mxaQ = RK.useQueryState('mxadd', 'menu' /* default: Menu (user, 2026-12-09: «дефолт») */);
     var mxcu = R.useState(new URLSearchParams(location.search).get('mxnew') ? 1 : 0),   /* ?mxnew: arrive in Create Metric (a workspace's title action) */
       mxCustom = mxcu[0], setMxCustom = mxcu[1];
     /* the loads go to the app's one tray (IK.loads → IK.LoadsTray in IK.AppShell), a dataset's metrics under it; the kit's ticker
@@ -580,6 +578,7 @@
        its connection, …" opens the connection's details over it, where that is done (user, 2026-10-22: "метрики не можна
        видаляти напряму з воркспейсу …", then "лишаєм нову панель всюди (з лінком на сорс)") */
     var cps = R.useState(null), connPrev = cps[0], setConnPrev = cps[1];
+    var scs = R.useState(null), sharedConn = scs[0], setSharedConn = scs[1];   /* a connection someone shared, by its label */
     /* one's own sub-headers name no workspaces either: the metric's details say where (Access) */
     var ownShown = rows;
     /* a shared connection sits in its source's group, beside the person's own connections of that source */
@@ -870,8 +869,6 @@
         mxView.editor || mxView.builder || mxView.data ? null : { label: 'Data', value: mxdQ[0], onChange: mxdQ[1], options: [{ value: 'filled', label: 'Filled' }, { value: 'first', label: 'First load' }, { value: 'none', label: 'Nothing connected' }] },
         /* each only where it acts (user, 2026-12-07): Group by on My metrics, Library on the Library, Builder while the dataset
            builder is open, Editor while the metric editor is */
-        mxView.tab === 'mine' && !mxView.editor && !mxView.data && mxdQ[0] !== 'none' ? { label: 'Group by', value: mxgQ[0], onChange: mxgQ[1], options: [{ value: 'source', label: 'Source' }, { value: 'connection', label: 'Connection' }] } : null,
-        mxView.tab === 'mine' && !mxView.editor && !mxView.data && mxdQ[0] !== 'none' ? { label: 'Add Metric', value: mxaQ[0], onChange: mxaQ[1], options: [{ value: 'dialog', label: 'Window' }, { value: 'menu', label: 'Menu' }] } : null,
         /* a switch only where it changes something (user, 2026-12-09: «пам'ятай що додаємо тільки там де міняє щось»): the load plays in
            My metrics' cells while a dataset loads; the add's moment on the Library's cards and in the Add a metric picker */
         !mxView.editor && !mxView.builder && !mxView.data && mxView.tab === 'mine' && (mxdQ[0] === 'first' || mxView.loading) ? { label: 'Load animation', value: mlaV, onChange: IK.mxLoadAnim.set, options: IK.mxLoadAnim.options } : null,
@@ -902,7 +899,7 @@
             badgeIcon: redesign && mxHead && mxHead.badgeIcon ? mxHead.badgeIcon : undefined, fixedHead: !!(redesign && mxHead && mxHead.fixedHead),   /* the title's chip: DevartUI PageHeader titleBadge */
             /* Add Metric on My metrics only — the Library adds from each card (user, 2026-12-08: «на бібліотеці зайва») */
             actions: redesign && mxHead ? mxHead.actions : (redesign ? mxdQ[0] !== 'none' && mxView.tab === 'mine' : showList) ? h(IK.Locked, { feature: 'metrics', surface: 'modal' },
-              redesign ? h(IK.MxAddMenu, { menu: mxaQ[0] === 'menu', onLibrary: function () { setMxCreate(function (n) { return n + 1; }); }, onCustom: function () { setMxCustom(function (n) { return n + 1; }); } },
+              redesign ? h(IK.MxAddMenu, { menu: true, onLibrary: function () { setMxCreate(function (n) { return n + 1; }); }, onCustom: function () { setMxCustom(function (n) { return n + 1; }); } },
                 h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }) }, 'Add Metric'))
               : h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }), onClick: openCreate }, 'Create Metric'))
               /* the Library: Create Metric, one's own — its cards add the library's (user, 2026-12-09: «додай кнопку створити метрику») */
@@ -916,11 +913,15 @@
               shared: wsOn ? IK.mxrSharedOf(ws.list) : undefined,
               /* a metric of one's own into a workspace: its connection and the tables it reads go with it */
               onShareWs: wsOn ? function (m, conn) { setShareMx({ metric: m, conn: conn || m.connection }); } : undefined,
+              /* its details say where it is already read — the workspaces holding its connection */
+              wsOf: wsOn ? function (m, conn) { return IK.wsWhereMetric(ws.list, conn, m.alias); } : undefined, shareLocked: free,
+              /* the head of a shared group: the connection someone shared, read-only (user, 2026-12-16) */
+              onSharedConnection: wsOn ? function (label) { setSharedConn(label); } : undefined,
               /* a dataset's Add Metric (Data Sources) lands here with the library narrowed to it */
               /* a "N metrics" link elsewhere lands here searched (IK.mxMetricsHref: a dataset, a connection, a metric) */
               find: new URLSearchParams(location.search).get('mxfind') || undefined, edit: new URLSearchParams(location.search).get('mxedit') || undefined,
-              libraryTable: new URLSearchParams(location.search).get('mxtable') || undefined, librarySource: new URLSearchParams(location.search).get('mxnew') ? undefined : new URLSearchParams(location.search).get('mxsource') || undefined, connections: mxConns, builder: mxbQ[0], builderAs: mxfQ[0], columnsAs: mxcQ[0], groupBy: mxgQ[0], editorAs: mxfQ[0] === 'page' ? 'page' : 'overlay', onHead: setMxHead, onView: setMxView,
-              datasets: mxShown, createTick: mxCreate, customTick: mxCustom, customSource: new URLSearchParams(location.search).get('mxnew') ? new URLSearchParams(location.search).get('mxsource') || undefined : undefined, addAs: mxaQ[0], onSaveDataset: mxSaveDataset, connectionPanel: mxConnPanel,
+              libraryTable: new URLSearchParams(location.search).get('mxtable') || undefined, librarySource: new URLSearchParams(location.search).get('mxnew') ? undefined : new URLSearchParams(location.search).get('mxsource') || undefined, connections: mxConns, builder: mxbQ[0], builderAs: mxfQ[0], columnsAs: mxcQ[0], editorAs: mxfQ[0] === 'page' ? 'page' : 'overlay', onHead: setMxHead, onView: setMxView,
+              datasets: mxShown, createTick: mxCreate, customTick: mxCustom, customSource: new URLSearchParams(location.search).get('mxnew') ? new URLSearchParams(location.search).get('mxsource') || undefined : undefined, onSaveDataset: mxSaveDataset, connectionPanel: mxConnPanel,
               onDatasets: setMxDatasets, onLoads: function (ids) { ids.forEach(function (id) { IK.loads.addDataset(id); }); } }))
           /* loading: the library is the toolbar's ghosts over collapsed group bands — the product
              swaps the whole filled state for it, notices included */
@@ -968,6 +969,15 @@
             onRemoveFromWorkspace: function (it) {
               rm.ask({ kind: 'connection', name: c.label, metrics: c.metrics, wsName: it.name, run: function () { ws.removeConnection(it.id, c.id); } });
             } });
+      })() : null,
+      /* a shared connection's details: what it is and who shared it, nothing to change — IK.ConnectionDetails' own
+         shared mode, as Data Sources opens it */
+      wsOn ? (function () {
+        var rows = IK.wsSharedConnections(ws.list, { locked: free });
+        var c = sharedConn ? rows.filter(function (x) { return (x.label || x.name) === sharedConn; })[0] : null;
+        return h(IK.ConnectionDetails, { connection: c ? Object.assign({}, c, { shared: { by: c.by, ws: c.wsName }, links: IK.wsLinks((c.wsIds || []).map(function (id) { return ws.find(id); }).filter(Boolean)) }) : null,
+          onOpenChange: function (o) { if (!o) setSharedConn(null); },
+          mode: 'shared', metricsHref: IK.connMetricsHref, renewal: c ? IK.wsRenewal(ws, c.wsIds) : null });
       })() : null,
       rm.dialog,
       del.dialog,

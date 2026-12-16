@@ -24,13 +24,17 @@
 }
 
 /* My metrics: the alias's Copy shows on the alias's own hover, not the row's (user, 2026-12-09: «іконку копіювання показуй тільки на ховер аліаса») */
+/* it comes with the ROW's hover, not only when the pointer is on the alias itself — a 12px string was a small
+   target, so the icon seemed to flicker in and out (user, 2026-12-16: «іконка копіювання Еліаса має якось
+   повніше з'являтись») */
+.ik-mxr-my tr:hover .ik-mxr-alias-copy,
 .ik-mxr-alias:hover .ik-mxr-alias-copy { opacity: 1; }
 /* the name wraps to two lines in a narrow table, then cuts (user, 2026-12-09: «при респонсиві якось дивно різати саме гілку назв»); the cell is nowrap, Typography is flow-root */
 .ik-mxr-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; white-space: normal; overflow-wrap: break-word; }
 /* the alias's Copy takes no room until the row is hovered or it has the focus: no gap between the cut alias and Value (user, 2026-12-09: «величезний геп між транкейтом та значенням») */
 @media (hover: hover) {
-  .ik-mxr-alias:not(:hover):not(:focus-within) { gap: 0; }
-  .ik-mxr-alias:not(:hover):not(:focus-within) .ik-mxr-alias-copy { width: 0; min-width: 0; padding: 0; border-width: 0; overflow: hidden; }
+  tr:not(:hover) .ik-mxr-alias:not(:hover):not(:focus-within) { gap: 0; }
+  tr:not(:hover) .ik-mxr-alias:not(:hover):not(:focus-within) .ik-mxr-alias-copy { width: 0; min-width: 0; padding: 0; border-width: 0; overflow: hidden; }
 }
 
 /* Status (verified or not) sized by its badge; the mark by the name only where the column folds away (a phone) */

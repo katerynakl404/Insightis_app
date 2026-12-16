@@ -38,14 +38,22 @@
       meta: h('span', { className: 'flex flex-wrap items-center gap-2' },
         h(D.Badge, { variant: 'secondary', size: 'sm' }, m.alias || '—'),
         h(D.Badge, { variant: m.custom ? 'brand' : 'secondary', size: 'sm' }, m.custom ? 'Custom' : 'Built-in')),
-      after: off ? h(IK.WsUnavailableMark, { by: by, locked: !m.muted, noun: 'metrics', feature: 'metrics', renewal: o.renewal, withAction: true }) : null,
+      /* shared with the person: the people glyph by the name, who and where in its tooltip — the same mark its row
+         carries, so the panel says it too (user, 2026-12-16: «чому тут абсолютно не показано, що це поширена метрика
+         в прев'ю?»); when it cannot be used, the unavailable mark takes that place and says the same */
+      after: off ? h(IK.WsUnavailableMark, { by: by, locked: !m.muted, noun: 'metrics', feature: 'metrics', renewal: o.renewal, withAction: true })
+        : kind === 'readonly' && by ? h(IK.WsOwnerMark, { by: by, ws: names }) : null,
       description: m.desc ? { label: 'Definition', text: m.desc } : null,
-      /* a built-in metric is only ever on its source (user, 2026-12-02: "built-in \u043c\u0435\u0442\u0440\u0438\u043a\u0438 \u043c\u043e\u0436\u0443\u0442\u044c \u0431\u0443\u0442\u0438 \u0442\u0456\u043b\u044c\u043a\u0438
+      /* every metric reads a dataset, and a dataset belongs to a connection, so Linked to names that connection and
+         it is always a link — built-in metrics too (user, 2026-12-16: «якщо метрика є до датасету, то в такому
+         випадку завжди connection мав би бути лінком»); this replaces the 2026-12-02 rule that a built-in one names
+         its source alone. The source stays after it as plain text, and a metric with no connection yet (one in the
+         library) still shows the source alone. The rule it replaces — a built-in metric only ever on its source (user, 2026-12-02: "built-in \u043c\u0435\u0442\u0440\u0438\u043a\u0438 \u043c\u043e\u0436\u0443\u0442\u044c \u0431\u0443\u0442\u0438 \u0442\u0456\u043b\u044c\u043a\u0438
          \u043d\u0430 \u0441\u043e\u0440\u0441\u0456"): Linked to names the source alone, whichever connection brings it. A custom one on a connection, one's
          own, where Connection details can open: the connection's name is a link \u2014 the secondary LinkButton, the row's
          ink with a rule on hover, not the highlight (user, 2026-11-30: "\u043b\u0456\u043d\u043a\u043e\u043c \u0437 \u043f\u0456\u0434\u043a\u0440\u0435\u0441\u043b\u0435\u043d\u043d\u044f\u043c \u043d\u0430 \u0445\u043e\u0432\u0435\u0440"); the
          connector type after it stays text, nothing to open */
-      rows: [{ label: 'Linked to', value: !m.custom || !m.connector ? m.provider
+      rows: [{ label: 'Linked to', value: !m.connector ? m.provider
         : own && o.onOpenConnection
         ? h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'primary', className: 'min-w-0 break-words' },
             h(D.LinkButton, { href: '#', variant: 'secondary', onClick: function (e) { e.preventDefault(); o.onOpenConnection(); } }, m.connector),

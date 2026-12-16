@@ -5,7 +5,7 @@
     return h(IK.MxRedesign, { mode: 'filled', connections: IK.DS_DEMO_CONNECTIONS, datasets: data() });
   } });
   IK.story('MxRedesign', { title: 'Grouped by connection (the mockup) — Marketing Hub and Support Hub apart', render: function () {
-    return h(IK.MxRedesign, { mode: 'filled', groupBy: 'connection', connections: IK.DS_DEMO_CONNECTIONS, datasets: data() });
+    return h(IK.MxRedesign, { mode: 'filled', connections: IK.DS_DEMO_CONNECTIONS, datasets: data() });
   } });
   IK.story('MxRedesign', { title: 'First load — the tables are loading for the first time: Loading, no values yet', render: function () {
     return h(IK.MxRedesign, { mode: 'filled', connections: IK.DS_DEMO_CONNECTIONS, datasets: data().map(function (d) { return d.connector === 'HubSpot' ? Object.assign({}, d, { status: 'loading', last: 'Never', pct: 14 }) : d; }) });

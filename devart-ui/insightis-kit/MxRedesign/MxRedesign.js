@@ -20,7 +20,8 @@
    DevartUI Sparkline. Adding a metric whose source is connected makes the datasets it needs (Auto) and starts their loads.
 
      h(IK.MxRedesign, { mode: 'filled' | 'none', connections: [{ name, label }], datasets, builder: 'list' | 'tree',
-       groupBy: 'source' | 'connection',   // My metrics grouped by source (rule 11) or by connection (the mockup)
+       // My metrics are grouped by connection, and Add Metric is a menu — both settled, so neither is a prop any
+       // more (user, 2026-12-16: «оці сегмент-контролі виглядають взагалі зайвими, і треба почистити код»)
        library: 'cards' | 'table',        // the Library as the mockup's grid of cards (default) or tables by source
        shared: IK.mxrSharedOf(ws.list),   // what others shared: read-only groups, one per connection, the Owner filter
        createTick: n, onSaveDataset(d), onDatasets(fn) — the page's setter (Auto datasets, metric links), onLoads(ids) — its tray,
@@ -472,7 +473,7 @@
     var small = D.useMaxWidth(640);   /* the phone layout (MxRedesign.css, max-width 639px) */
     var head = h(D.TableRow, null,
       /* the group band: DevartUI's table-header fill, as the approved MxMetricsTable's GroupRow */
-      h(D.TableCell, { colSpan: p.readOnly ? 5 : 6 /* + the Status column (user, 2026-12-10: «в тебе поломка» — the band stopped short) */, className: 'bg-table-header-bg' },
+      h(D.TableCell, { colSpan: 6 /* + the Status column (user, 2026-12-10: «в тебе поломка» — the band stopped short) */, className: 'bg-table-header-bg' },
         /* DevartUI TableGroupTitle, as the Datasets group head: the connection's name links to its details (user,
            2026-12-08: «чому знов не лінк і не праймарі текст???»), its count the tabs' Counter; the source is said by its
            mark — no connector name after the connection's (user, 2026-12-07) */
@@ -481,7 +482,8 @@
           icon: h(IK.ConnectorMark, { connector: p.connector, size: 'xs' }),
           className: small ? 'flex-nowrap' : undefined,   /* one line on a phone, as Datasets' head */
           /* a source group (Group by: Source) has no details of its own: its name folds the group, as the chevron (user, 2026-12-09: «чому не клікабельний?») */
-          onNameClick: p.onConnection ? function () { p.onConnection(name); } : function () { setOpen(!open); },
+          onNameClick: p.onConnection ? function () { p.onConnection(name); }
+            : p.onSharedConnection ? function () { p.onSharedConnection(); } : function () { setOpen(!open); },
           count: rows.length, countLabel: rows.length === 1 ? '1 metric' : rows.length + ' metrics',
           actions: p.readOnly ? undefined : h(IK.Locked, { feature: 'metrics', surface: 'modal', marker: 'none' }, h(IK.MxAddMenu, { menu: p.addMenu, onLibrary: p.onAddFor, onCatalog: p.onCatalogFor, onCustom: p.onCustomFor },
             /* flush end: the label's last letter on the Actions column's end edge (user, 2026-12-08: «бракує вирівнювання по тексту») */
@@ -494,11 +496,14 @@
        carries its own, as the Connections table's (Actions included) */
     var cols = h(D.TableRow, null, h(D.TableHead, null, 'Metric'), h(D.TableHead, null, 'Alias'), h(D.TableHead, { className: 'text-right' }, 'Value'),
       h(D.TableHead, null, 'Status'), h(D.TableHead, null, 'Last load'),
-      /* a phone: the column is the ⋮ alone, its head for the screen reader only (as WsList's); read-only: no column */
-      p.readOnly ? null : h(D.TableHead, { className: 'text-right' }, small ? h('span', { className: 'sr-only' }, 'Actions') : 'Actions'));
+      /* a phone: the column is the ⋮ alone, its head for the screen reader only (as WsList's). A read-only group keeps
+         the column, empty and unnamed: the groups are tables stacked on one another, and one column short made every
+         column under it sit differently (user, 2026-12-16: «чому в тебе знов все з'їхало?») */
+      h(D.TableHead, { className: 'text-right' },
+        p.readOnly || small ? h('span', { className: 'sr-only' }, 'Actions') : 'Actions'));
     return h(D.Table, { layout: 'fixed', className: 'ik-mxr-my', 'aria-label': name + ' metrics' },
       h('colgroup', null, h('col', { className: 'ik-mxr-c-name' }), h('col', { className: 'ik-mxr-c-alias ik-mxr-c-opt' }), h('col', { className: 'ik-mxr-c-val' }), h('col', { className: 'ik-mxr-c-ver ik-mxr-c-opt' }), h('col', { className: 'ik-mxr-c-last ik-mxr-c-opt' }),
-        p.readOnly ? null : h('col', { className: 'ik-mxr-c-act' })),
+        h('col', { className: 'ik-mxr-c-act' })),
       h(D.TableHeader, null, head, open ? cols : null),
       h(D.TableBody, null, open ? rows.map(function (m) {
         var r = IK.mxrReadiness(m, p.datasets, p.connections);
@@ -516,8 +521,9 @@
                 m.verified ? h('span', { className: 'ik-mxr-vmark inline-flex' }, h(IK.MxVerifiedMark, { verified: m.verified })) : null,
                 /* the star: on — always shown; off — on the row's hover (IK.FavoriteToggle reveal), and in the ⋮ (user,
                    2026-12-09: «незрозуміло, як зафейворити») */
-                /* a shared one is its owner's: no star */
-                m.shared ? null : h('span', { className: 'inline-flex flex-none', onClick: stop }, h(IK.FavoriteToggle, { pressed: !!m.fav, reveal: true, label: m.name, className: '-my-1', onPressedChange: function (on) { p.onFavorite(m, on); } }))),
+                /* a shared one too: the star is the person's own shortcut, not a change to someone else's metric
+                   (user, 2026-12-16: «чому поширену метрику не можна зафейворити?») */
+                h('span', { className: 'inline-flex flex-none', onClick: stop }, h(IK.FavoriteToggle, { pressed: !!m.fav, reveal: true, label: m.name, className: '-my-1', onPressedChange: function (on) { p.onFavorite(m, on); } }))),
               m.desc ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, m.desc) : null,
               /* a phone folds Last load away: its status goes under the name, the same mark · word · fix */
               statusOf(r, m.name) ? h('span', { className: 'ik-mxr-phone mt-1 text-xs' }, statusCell(r, m.name)) : null))),
@@ -556,7 +562,7 @@
             return statusOf(r, m.name) ? statusCell(r)
               : h(IK.DsLoadPill, { state: loadingOf(r) ? (d0 && d0.status === 'queued' ? 'queued' : 'loading') : null, text: lastOf });
           })()),
-          p.readOnly ? null : h(D.TableActionsCell, { reveal: !small /* a phone: ⋮ at rest, nothing to hover with */, onClick: stop }, h(D.RowMenuButton, { reveal: false },
+          p.readOnly ? h(D.TableCell, null) : h(D.TableActionsCell, { reveal: !small /* a phone: ⋮ at rest, nothing to hover with */, onClick: stop }, h(D.RowMenuButton, { reveal: false },
             fixOf(m, r),
             /* grouped, a separator between the groups (user, 2026-12-09: «якщо в меню більше 3 елементів підряд, то їх треба
                розділяти»): change it · keep it · take it away */
@@ -961,13 +967,12 @@
     var allMine = mine.concat(sharedMx);
     var del = IK.useMxDeleteConfirm();
     function connectionOf(m) { return m.shared ? m.connection : IK.ownConnectionOf(m, conns, datasets); }
-    var byConn = p.groupBy === 'connection';
     var groups = [];
     var order = sourcesOf(mine).concat(sourcesOf(metrics));   /* the sources in My metrics' order — both tabs */
     mine.forEach(function (m) {
-      var key = byConn ? connectionOf(m) : m.source;
+      var key = connectionOf(m);
       var g = groups.filter(function (x) { return x.key === key; })[0];
-      if (!g) { g = { key: key, connector: m.source, sub: byConn && key !== m.source ? m.source : null, metrics: [] }; groups.push(g); }
+      if (!g) { g = { key: key, connector: m.source, sub: key !== m.source ? m.source : null, metrics: [] }; groups.push(g); }
       g.metrics.push(m);
     });
     groups.sort(function (a, b) { return order.indexOf(a.connector) - order.indexOf(b.connector); });
@@ -977,7 +982,7 @@
       g.metrics.push(m);
     });
     /* the page's Create Metric: each press bumps createTick — the picker first, as the mockup */
-    R.useEffect(function () { if (!p.createTick) return; if (p.addAs === 'menu') toLibrary(null); else setPicker({ source: null }); }, [p.createTick]);
+    R.useEffect(function () { if (!p.createTick) return; toLibrary(null); }, [p.createTick]);
     /* the page's menu: Create Metric */
     R.useEffect(function () { if (p.customTick) setEditor({ metric: null, source: p.customSource || null }); }, [p.customTick]);
     function patch(id, o) { setMetrics(function (l) { return l.map(function (m) { return m.id === id ? Object.assign({}, m, o) : m; }); }); }
@@ -1112,10 +1117,19 @@
       /* Linked to: a custom metric names its connection (a link to Connection details) then its source; a built-in one its
          source alone (MetricDetails' locked rule, user 2026-12-02) */
       props = IK.metricDetails({ name: opened.name, alias: '@' + opened.alias, desc: opened.desc, provider: opened.source, logo: opened.source,
-        connector: opened.added && (opened.custom || opened.edited) ? connectionOf(opened) : undefined,
+        /* Linked to names the connection whose tables it reads, built-in metrics too (user, 2026-12-16) */
+        connector: opened.added ? connectionOf(opened) : undefined,
         custom: !!(opened.custom || opened.edited), active: !!opened.active, kind: p.readOnly || opened.shared ? 'readonly' : opened.added ? 'custom' : 'library',
         /* shared with the person: read-only, its Access the workspaces it came through */
-        by: opened.shared ? opened.shared.by : undefined, wsNames: opened.shared ? opened.shared.ws : undefined }, {
+        by: opened.shared ? opened.shared.by : undefined,
+        /* where it is read: a shared one names the workspace it came through, one's own the workspaces it is in
+           (user, 2026-12-16: «Раніше у нас була отака от секція, яка зараз повністю відсутня») */
+        wsNames: opened.shared ? opened.shared.ws : (p.wsOf ? p.wsOf(opened, connectionOf(opened)) : undefined) }, {
+        /* Workspaces: the section the approved build has, here too — the metric is shared on its own, its connection
+           going with it (IK.metricDetails' shareMetric branch) */
+        shareMetric: !!(p.onShareWs && opened.added && !opened.shared),
+        shareLocked: p.shareLocked,
+        onShare: p.onShareWs && opened.added && !opened.shared ? function () { p.onShareWs(opened, connectionOf(opened)); } : undefined,
         noActive: true,   /* no inactive metrics any more (user, 2026-12-09) */
         onOpenConnection: function () { var k = connectionOf(opened); setOpen(null); setConnPanel({ key: k, metrics: countFor(k) }); },
         /* one press does both: connects the source, then adds the metric and makes its dataset (user, 2026-12-09: «зміни назву кнопки,
@@ -1191,7 +1205,11 @@
           /* the Alias column as wide as the longest alias here, the same in every group's table — no fixed stretch (user, 2026-12-09:
              «забагато розтяжку»): ~6.6px a character at 12px, + Copy (28) + the cell's sides (32), from 7.5rem to 15rem */
           : h('div', { className: 'flex flex-col gap-4', style: { '--mxr-alias-w': Math.min(240, Math.max(120, Math.ceil(allMine.reduce(function (n, m) { return Math.max(n, (m.alias || '').length + 1); }, 0) * 6.6) + 60)) + 'px' } }, shownGroups.map(function (g) {
-            return h(MyGroup, { key: g.key, title: g.title || g.key, onConnection: conns.some(function (c) { return (c.label || c.name) === g.key; }) ? function (k) { setOpen(null); setConnPanel({ key: k, metrics: countFor(k) }); } : undefined, connector: g.connector, sub: g.sub, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
+            return h(MyGroup, { key: g.key, title: g.title || g.key,
+              /* a shared group's head is a connection too: it opens the shared connection's own details (user,
+                 2026-12-16: «чому connection не працює на клік? Він би мав відкривати прев'ю connection») */
+              onSharedConnection: g.shared && p.onSharedConnection ? function () { setOpen(null); p.onSharedConnection(g.title || g.key.replace(/^shared:/, '')); } : undefined,
+              onConnection: conns.some(function (c) { return (c.label || c.name) === g.key; }) ? function (k) { setOpen(null); setConnPanel({ key: k, metrics: countFor(k) }); } : undefined, connector: g.connector, sub: g.sub, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
               onOpen: function (m) { setOpen(m.id); }, onFavorite: function (m, on) { patch(m.id, { fav: on }); },
               onEdit: function (m) { setEditor({ metric: m }); },
               onDuplicate: duplicate,
@@ -1202,15 +1220,15 @@
               onShareWs: p.onShareWs && !g.shared ? function (m) { p.onShareWs(m, g.key); } : undefined,
               /* grouped by connection, the metric goes with THAT connection: the picker carries it to add() */
               readOnly: !!p.readOnly || !!g.shared,   /* shared: no Add, no ⋮ */
-              onAddFor: function () { setPicker({ source: g.connector, connection: byConn ? g.key : null, menu: p.addAs === 'menu' }); },
+              onAddFor: function () { setPicker({ source: g.connector, connection: g.key, menu: true }); },
               onCatalogFor: function () { toLibrary(g.connector); },
-              addMenu: p.addAs === 'menu', onCustomFor: function () { setEditor({ metric: null, source: g.connector, connection: byConn ? g.key : null }); } });
+              addMenu: true, onCustomFor: function () { setEditor({ metric: null, source: g.connector, connection: g.key }); } });
           })))
           : p.mode === 'none' ? h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No metrics yet', description: 'Connect a data source — its built-in metrics come with it',
               actions: h(D.Button, { variant: 'primary', size: 'sm', onClick: function () { dsGo({}); } }, 'Connect a Data Source') })
           : h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No metrics added yet', description: p.readOnly ? 'Its owner has not added any yet' : 'Add them from the library, or make your own',
               /* read-only (a member's workspace): nothing to offer */
-              actions: p.readOnly ? undefined : h(IK.MxAddMenu, { menu: p.addAs === 'menu', onLibrary: function () { setPicker({ source: null, menu: p.addAs === 'menu' }); }, onCatalog: function () { toLibrary(null); }, onCustom: function () { setEditor({ metric: null }); } },
+              actions: p.readOnly ? undefined : h(IK.MxAddMenu, { menu: true, onLibrary: function () { setPicker({ source: null, menu: true }); }, onCatalog: function () { toLibrary(null); }, onCustom: function () { setEditor({ metric: null }); } },
                 h(D.Button, { variant: 'secondary', size: 'sm' }, 'Add Metric')) }))
         : h(Library, { key: 'lib' + libSeed.n, order: order, connections: conns, datasets: datasets, metrics: metrics, table: libSeed.n ? undefined : p.libraryTable, source: libSeed.source,
             mine: function (id) { return mine.some(function (m) { return m.id === id; }); },
