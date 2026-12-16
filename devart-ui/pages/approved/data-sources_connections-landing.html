@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=bea34edda5">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=bea34edda5">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=9eacd8be56">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=9eacd8be56">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=bea34edda5"></script>
-<script src="../../review-kit/review-kit.js?v=bea34edda5"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=9eacd8be56"></script>
+<script src="../../review-kit/review-kit.js?v=9eacd8be56"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -471,7 +471,9 @@
             var d = dsById(dsView) || { id: dsView };
             /* Details opens over the data it was called from; closing it returns there (user, 2026-12-09: «панель деталей чи попап відкривається поверх контенту на якому був виклик») */
             function det(x) { setDsPanel(x.id); }
-            return h(IK.ListPage, IK.dsDataHead(d, function () { setDsView(null); }, det, 'Back to Data Sources'), h(IK.DsDataView, { page: true, dataset: d.connector ? d : null, onClose: function () { setDsView(null); }, onDetails: det })); })()
+            /* shared from here too, as from its details — one's own only (user, 2026-12-16) */
+            var shareDs = wsOn && dsOn && !d.shared ? function (x) { setAddWsDs(x.id); } : undefined;
+            return h(IK.ListPage, IK.dsDataHead(d, function () { setDsView(null); }, det, 'Back to Data Sources', { onShare: shareDs, wsLocked: free }), h(IK.DsDataView, { page: true, dataset: d.connector ? d : null, onClose: function () { setDsView(null); }, onDetails: det })); })()
         : dsOn && dsEdit && dsInline && !dsFor ? h(IK.ListPage, IK.datasetEditHead(datasets.filter(function (x) { return x.id === dsEdit; })[0] || { id: dsEdit }, function () { setDsEdit(null); }, 'Back to Data Sources'), editBuilder(true))
         : dsOn && dsFor && dsInline ? h(IK.ListPage, IK.datasetPageHead(dsFor, function () { setDsFor(null); }, 'Back to Data Sources'),
             h(IK.DatasetCreate, { target: dsFor, page: true, columnsAs: dcQ[0], connections: list, datasets: datasets, onClose: function () { setDsFor(null); }, onSave: saveDataset }))
@@ -737,7 +739,11 @@
           return Object.assign({}, o || m, { added: false, edited: false, def: null, verified: null, connection: null }); }); }); }
       }, dsById(dsPanel) && dsById(dsPanel).shared ? SHARED_DS_RO : null)) : null,
       dsOn && !dsInline ? h(IK.DsDataView, { dataset: dsView ? dsById(dsView) : null,
-        onClose: function () { setDsView(null); }, onDetails: function (d) { setDsPanel(d.id); } /* over the data, as in page */ }) : null,
+        onClose: function () { setDsView(null); }, onDetails: function (d) { setDsPanel(d.id); } /* over the data, as in page */,
+        /* Share via Workspace beside Details: a table is shared from its preview and its details, as a
+           connection always was — never from the form that makes one (user, 2026-12-16) */
+        /* the picker opens OVER the preview, as Details does — sharing does not throw the person back to the list */
+        onShare: wsOn && dsView && !(dsById(dsView) || {}).shared ? function (d) { setAddWsDs(d.id); } : undefined, wsLocked: free }) : null,
       dsOn ? h(IK.DsRefreshErrors, { dataset: dsErr ? datasets.filter(function (d) { return d.id === dsErr; })[0] || null : null, onOpenChange: function (o) { if (!o) setDsErr(null); } }) : null,
       dsOn && !(dsEdit && dsInline) ? editBuilder(false) : null,
       dsOn ? h(D.ConfirmationDialog, {

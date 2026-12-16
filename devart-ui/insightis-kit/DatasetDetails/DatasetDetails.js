@@ -7,7 +7,7 @@
      h(IK.DatasetDetails, { dataset, onOpenChange, onConnection(name), onMetric(name), onRefresh(d), onDelete(d),
        onEdit(d), onOpenData(d), onErrors(d), onAddMetric(d),
        onEditMetric(d, name), onDeleteMetric(d, name) })   the Metrics tab's ⋮; Delete confirms first
-     IK.DsRefreshErrors({ dataset, onOpenChange }) · IK.DsDataView({ dataset, page?, onClose, onDetails(d) }) · IK.dsDataHead(d, onBack, onDetails)
+     IK.DsRefreshErrors({ dataset, onOpenChange }) · IK.DsDataView({ dataset, page?, onClose, onDetails(d), onShare(d), wsLocked }) · IK.dsDataHead(d, onBack, onDetails, backLabel, { onShare, wsLocked })
        dataset null → closed (it keeps the last one while it slides out)                                          */
 (function () {
   'use strict';
@@ -137,10 +137,19 @@
   /* In the page (page: true): the same body, its head the page's (IK.dsDataHead) — as Create and Edit dataset in the
      page; one review switch decides for all three (user, 2026-12-08: «якщо все працює модалкою, то все модалкою… якщо в
      рамках сторінки, то все в рамках сторінки») */
-  IK.dsDataHead = function (d, onBack, onDetails, backLabel) {
+  IK.dsDataHead = function (d, onBack, onDetails, backLabel, o) {
+    o = o || {};
+    /* Share via Workspace stands before Details, as a connection's panel has it (user, 2026-12-16:
+       sharing happens from the preview and the details, never from the form that makes a dataset) */
+    var share = o.onShare ? h(IK.Locked, { key: 's', feature: 'workspaces', locked: !!o.wsLocked, surface: 'modal', tip: 'Available on Pro' },
+      h(D.Button, { variant: 'secondary', size: 'sm', rounded: 'full', leftSlot: h(IK.Icon, { name: 'ws-share', size: 16 }),
+        onClick: function () { o.onShare(d); } }, 'Share via Workspace')) : null;
     return { title: d.id, onBack: onBack, backLabel: backLabel || 'Back to the datasets', fixedHead: true,
       badge: d.connection, badgeIcon: h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }),
-      actions: h(D.Button, { variant: 'secondary', size: 'sm', rounded: 'full', onClick: function () { onDetails(d); } }, 'Details') };
+      actions: share
+        ? h('div', { className: 'flex items-center gap-2' }, share,
+            h(D.Button, { key: 'd', variant: 'secondary', size: 'sm', rounded: 'full', onClick: function () { onDetails(d); } }, 'Details'))
+        : h(D.Button, { variant: 'secondary', size: 'sm', rounded: 'full', onClick: function () { onDetails(d); } }, 'Details') };
   };
   IK.DsDataView = function DsDataView(p) {
     var d = p.dataset;
@@ -158,7 +167,7 @@
         first ? h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No data yet', description: 'The rows appear when the first load finishes' })
           : h(IK.DataPreviewGrid, { label: 'Rows of ' + d.id, columns: shownCols, rows: 16 }));
     if (p.page) return body;
-    var head = IK.dsDataHead(d, p.onClose, p.onDetails);
+    var head = IK.dsDataHead(d, p.onClose, p.onDetails, null, { onShare: p.onShare, wsLocked: p.wsLocked });
     return h(IK.FullScreenLayer, { open: true, onClose: p.onClose, backLabel: head.backLabel, title: d.id,
       mark: h(IK.ConnectorMark, { connector: d.connector, size: 'sm' }), badge: d.connection, actions: head.actions }, body);
   };
