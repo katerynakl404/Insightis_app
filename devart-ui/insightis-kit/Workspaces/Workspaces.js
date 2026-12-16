@@ -1026,7 +1026,7 @@
   IK.wsUnavailableTip = function (p) {
     p = p || {};
     if (p.locked) return 'Your plan doesn’t include shared ' + (p.noun || 'items');
-    var lapsed = (p.by || 'Its owner') + '’s plan no longer includes Workspaces';
+    var lapsed = (p.by || 'Its owner') + '’s plan no longer includes Workspaces, so what was shared there cannot be read';
     return alsoMine(p) ? lapsed + '. ' + ownPlan(p) : lapsed;
   };
   /* IK.WsUnavailableMark({ by, locked, noun }) — the one sign of a shared row that can't be used, the same on
@@ -1222,13 +1222,20 @@
   IK.WsSharedMark = function WsSharedMark(p) {
     if (!p.muted) return h(IK.WsOwnerMark, p);
     var ws = (Array.isArray(p.ws) ? p.ws : p.ws ? String(p.ws).split(/ · | and |, /) : []).filter(Boolean);
-    /* the sharing tooltip's own lines, now the popover's description: the warning replaces the glyph, so it
-       carries everything that glyph said */
-    var desc = h('span', { className: 'flex flex-col gap-1' },
-      h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, p.by || '')),
-      ws.map(function (n) { return h(IK.WsLine, { key: n, name: n, tone: 'ink' }); }),
+    var by = p.by || 'Its owner';
+    /* it reads as one short story, not as two piles of labels (user, 2026-12-17: «зробив прям легкий для
+       сприйняття … чітко буде сказано, що така-то людина поширила в таких-то workspaces, але по такій-то
+       причині доступу нема. Можна зареквестити»): who shared it and where, then why it cannot be read,
+       then the way back under it */
+    var desc = h('span', { className: 'flex flex-col gap-2' },
+      h('span', null, h('span', { className: 'font-semibold' }, by), ' shared this with you in'),
+      ws.length ? h('span', { className: 'flex flex-col gap-1' },
+        ws.map(function (n) { return h(IK.WsLine, { key: n, name: n, tone: 'ink' }); })) : null,
       p.pick ? h('span', { className: 'text-ink-secondary' }, p.pick) : null);
-    return h(IK.WsUnavailableMark, { name: p.name, by: p.by, noun: p.noun, renewal: p.renewal,
+    /* the ask the page gives every mark (IK.wsMarks.renewal), so the popover always has its way back */
+    var opt = IK.wsMarks || {};
+    var renewal = p.renewal || (opt.renewal ? opt.renewal(by) : null);
+    return h(IK.WsUnavailableMark, { name: p.name, by: p.by, noun: p.noun, feature: p.feature, renewal: renewal,
       descLabel: 'Shared with you', description: desc, withAction: true });
   };
   IK.WsOwnerMark = function WsOwnerMark(p) {
@@ -1237,18 +1244,15 @@
     /* who, then each workspace on its own line with the workspace glyph, centred on its first line \u2014 the same list the
        chat's token card shows (user, 2026-10-28: '\u0442\u0438 \u043f\u043e-\u0440\u0456\u0437\u043d\u043e\u043c\u0443 \u043f\u0435\u0440\u0435\u043b\u0456\u0447\u0443\u0454\u0448 \u0432\u043e\u0440\u043a\u0441\u043f\u0435\u0439\u0441\u0438, \u0431\u0440\u0430\u043a\u0443\u0454 \u0456\u043a\u043e\u043d\u043a\u0438 \u0432\u043e\u0440\u043a\u0441\u043f\u0435\u0439\u0441\u0456\u0432',
        '\u0446\u0435\u043d\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f \u0456\u043a\u043e\u043d\u043a\u0438 \u043c\u0430\u043b\u043e \u0431\u0443\u0442\u0438 \u043f\u043e \u0432\u0435\u0440\u0445\u043d\u044c\u043e\u043c\u0443 \u0440\u044f\u0434\u043a\u0443'); a long name wraps, nothing is cut */
-    /* mine: the person's own thing, shared INTO these workspaces — "Shared in", no owner's name; the names
-       belong in this tooltip, not spelled across the row (user, 2026-12-17: «звідки ти це взяв і верни туди,
-       цього не треба») */
     var tip = h('span', { className: 'flex flex-col gap-1' },
-      p.mine ? h('span', null, 'Shared in') : h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, by)),
+      h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, by)),
       ws.map(function (n) { return h(IK.WsLine, { key: n, name: n }); }),
       p.pick ? h('span', { className: 'opacity-80' }, p.pick) : null);
     return h(IK.Tip, { tip: tip, wrap: true },
       /* the people glyph after the name (Drive's and Dropbox's shared mark), secondary ink — seen at a glance,
          quieter than an avatar (user, 2026-10-19: the initial bubble read wrong; the filter alone hid it) */
       /* inert: inside a row that takes the keys itself (the chat's @-list) — the tooltip on hover, no tab stop */
-      h('span', { tabIndex: p.inert ? undefined : 0, role: 'img', className: IK.cx('inline-flex shrink-0 rounded-sm text-ink-secondary', !p.inert && D.focusRing), 'aria-label': (p.mine ? 'Shared in' : 'Shared by ' + by) + (ws.length ? ' in ' + ws.join(', ') : '') },
+      h('span', { tabIndex: p.inert ? undefined : 0, role: 'img', className: IK.cx('inline-flex shrink-0 rounded-sm text-ink-secondary', !p.inert && D.focusRing), 'aria-label': 'Shared by ' + by + (ws.length ? ' in ' + ws.join(', ') : '') },
         h(IK.Icon, { name: 'ws-users', size: 14 })));
   };
   /* the filters are DevartUI FilterMenu pills — "Type: All ▾", "Owner: Anyone ▾", "Provider: Main CRM ✕ ▾" — each choice

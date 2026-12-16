@@ -362,12 +362,8 @@
           actions: h(R.Fragment, null,
             shared ? h('span', { className: 'text-xs text-ink-secondary' }, 'Shared by ' + ((c.shared && c.shared.by) || c.by)) : null,
             /* its owner's plan lapsed: the warning every other list carries */
-            shared && c.muted ? h(IK.WsUnavailableMark, { name: c.label || c.name, by: (c.shared && c.shared.by) || c.by, noun: 'datasets' }) : null,
-            /* one of the person's own, shared into workspaces: which ones — the Connections table's Workspaces column,
-               said here where that table has no column (user, 2026-12-17: «full connection не показує, що він
-               поширений. Це ж логіка, яка була в попередній версії») */
-            !shared && (c.sharedWith || []).length
-              ? h(IK.WsNames, { names: c.sharedWith, links: c.links, className: 'text-xs text-ink-secondary' }) : null,
+            shared && c.muted ? h(IK.WsSharedMark, { name: c.label || c.name, by: (c.shared && c.shared.by) || c.by,
+              ws: c.wsNames || (c.shared && c.shared.ws), muted: true, noun: 'datasets' }) : null,
             canAdd ? addDatasetBtn(c, p.onAdd, null, !shared && !c.removed && p.menu ? true : 'end', phone) : null,
             !shared && !c.removed && p.menu ? p.menu(c) : null) })));
     /* what is wrong with the connection, said once under its head (connNotice — the rows layout's too); a shared one's

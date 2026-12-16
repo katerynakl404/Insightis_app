@@ -72,6 +72,10 @@
          метрик - можливо окремою табою - деталі vs метрики») */
       /* the workspaces are their own tab, after Metrics (user, 2026-12-16: «Workspace додати окрему табою») */
       accessTab: true,
+      /* one list, not tabs: a dataset's details, its metrics and where it is read are three short blocks —
+         they stand one under another wherever the panel opens (user, 2026-12-17: «щоб там були не таби, а все
+         одним списком»), the docked one included */
+      sections: true,
       tab: o.tab,
       tabs: [{ value: 'about', label: 'About' },
         { value: 'metrics', label: 'Metrics', count: (d.metrics || []).length, countLabel: (d.metrics || []).length + ((d.metrics || []).length === 1 ? ' metric' : ' metrics'),
@@ -119,9 +123,18 @@
         var open = function () { if (o.onMetric) o.onMetric(n); };
         return h(D.Card, { key: n, variant: 'row', fullWidth: true, tabIndex: 0, onClick: open,
             onKeyDown: function (e) { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); open(); } } },
-          h('span', { className: 'flex min-w-0 flex-1 items-center gap-2' },
-            h(IK.Icon, { name: 'onb-chart-pie', size: 16, className: 'flex-none text-ink-secondary' }),
-            h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, n)),
+          /* the card says what the Metrics list says about a metric: its name, its alias — how it is called in a
+             chat — and what it reads now (user, 2026-12-17: «картку метрики можна було цікавіше візуалізувати …
+             додати там оцей еліас або ще якусь інформацію») */
+          (function () {
+            var m = metricOf(n), val = m.value || (IK.mxrValueFor ? IK.mxrValueFor(m) : null);
+            return h('span', { className: 'flex min-w-0 flex-1 items-center gap-2' },
+              h(IK.Icon, { name: 'onb-chart-pie', size: 16, className: 'flex-none text-ink-secondary' }),
+              h('span', { className: 'flex min-w-0 flex-1 flex-col' },
+                h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, n),
+                m.alias ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, '@' + m.alias) : null),
+              val ? h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'flex-none tabular-nums' }, val) : null);
+          })(),
           /* ⋮ Edit · Delete — the metric is changed or deleted from its dataset too (user, 2026-12-14: «додай 3 крапки, її можна
              буде едітати з датасету. Або видалити»); the metrics list's ⋮ (RowMenuButton) */
           o.onEditMetric || o.onDeleteMetric ? h('span', { className: 'flex flex-none', onClick: function (e) { e.stopPropagation(); }, onKeyDown: function (e) { e.stopPropagation(); } },
@@ -228,7 +241,7 @@
            можливість створити … метрику для цього датасету? В цьому ж і була суть створення цього датасету») */
         onAddMetric: p.onAddMetric, onOpenData: undefined, onEdit: undefined,
         /* the strip over the table says when it last loaded and refreshes it: not a second time here */
-        noLastLoad: true, onRefresh: undefined, sections: true,
+        noLastLoad: true, onRefresh: undefined,
         wsNames: p.wsNames, shared: p.shared, links: p.links, free: p.free,
         onAddToWorkspace: p.onShare, wsLocked: p.wsLocked });
   }

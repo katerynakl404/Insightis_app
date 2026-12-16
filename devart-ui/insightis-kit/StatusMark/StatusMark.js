@@ -46,7 +46,8 @@
           className: IK.cx('inline-flex flex-none cursor-pointer rounded-sm border-0 bg-transparent p-0 align-middle', worst ? TONE[worst].ink : 'text-ink-secondary', D.focusRing),
           onMouseEnter: show, onMouseLeave: hide, onFocus: show, onBlur: hide, onClick: stop },
           h(IK.Icon, { name: worst ? TONE[worst].icon : 'rm-info', size: 14 }))),
-      h(D.PopoverContent, { align: 'start', className: 'w-80',
+      /* never into the screen's edge: it flips and shifts to stay in view (user, 2026-12-17: «не має впиратися в край екрану») */
+      h(D.PopoverContent, { align: 'start', collisionPadding: 16, avoidCollisions: true, className: 'ik-statusmark-pop w-80',
         onOpenAutoFocus: function (e) { e.preventDefault(); }, onCloseAutoFocus: function (e) { e.preventDefault(); },
         onMouseEnter: show, onMouseLeave: hide, onClick: stop },
         h('div', { className: 'flex flex-col gap-3' },

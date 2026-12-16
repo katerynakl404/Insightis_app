@@ -1,2 +1,5 @@
 /* StatusMark — the description in its popover stops at five lines (the item's own panel holds the whole of it) */
 .ik-statusmark-desc { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* never wider than the screen it has to fit on (user, 2026-12-17: «не має впиратися в край екрану») */
+.ik-statusmark-pop { max-width: calc(100vw - 2rem); }

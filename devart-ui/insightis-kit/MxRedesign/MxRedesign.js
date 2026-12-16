@@ -497,9 +497,7 @@
           /* a shared group says so at its head, always — who shared it, and the warning when their workspace is
              Blocked (user, 2026-12-17: «зверху мала бути інформація про шерінг, якщо це поширений якийсь
              коннекшн»); before, only a Blocked one was marked */
-          actions: p.by ? h('span', { className: 'flex items-center gap-2' },
-            h(IK.WsOwnerMark, { by: p.by }),
-            p.muted ? h(IK.WsUnavailableMark, { name: p.title, by: p.by, noun: 'metrics' }) : null)
+          actions: p.by ? h(IK.WsSharedMark, { name: p.title, by: p.by, ws: p.ws, muted: !!p.muted, noun: 'metrics' })
             : p.readOnly ? undefined : h(IK.Locked, { feature: 'metrics', surface: 'modal', marker: 'none' }, h(IK.MxAddMenu, { menu: p.addMenu, onLibrary: p.onAddFor, onCatalog: p.onCatalogFor, onCustom: p.onCustomFor },
             /* flush end: the label's last letter on the Actions column's end edge (user, 2026-12-08: «бракує вирівнювання по тексту») */
             /* tertiary, as Create Dataset in the same place (user, 2026-12-09: «зроби такі кнопки тертіарі») */
@@ -619,6 +617,12 @@
      чат. Перекидає на чат»): Manually — the editor, as before; In Chat — the new chat, its composer started for a metric,
      where the person says all of it in their own words
        IK.mxCreateItems(onManual, source, sep) → [DropdownMenuItem]   IK.mxCreateChatHref(source) → the chat's address */
+  /* IK.mxUseChatHref(m) — a new chat with the metric already in the question, by its alias: how a metric is
+     actually used (user, 2026-12-17: «куди пропала опція використати метрику в чаті»). The same shape Files'
+     Add to Chat has — the metric's own row action and its panel's. */
+  IK.mxUseChatHref = function (m) {
+    return IK.wsHref('approved/chat-landing.html', { ask: 'Show me @' + String(m && m.alias || '').replace(/^@/, '') + ' ', w: null, tab: null });
+  };
   IK.mxCreateChatHref = function (source) {
     return IK.wsHref('approved/chat-landing.html', { ask: 'Create a metric' + (source ? ' on ' + source : '') + ': ', w: null, tab: null });
   };
@@ -1000,7 +1004,7 @@
     sharedMx.forEach(function (m) {
       var key = 'shared:' + m.connection, g = groups.filter(function (x) { return x.key === key; })[0];
       if (!g) { g = { key: key, title: m.connection, connector: m.source, sub: m.source, shared: true, metrics: [],
-        by: m.shared && m.shared.by, muted: !!(m.shared && m.shared.muted) }; groups.push(g); }
+        by: m.shared && m.shared.by, ws: (m.shared && m.shared.ws) || null, muted: !!(m.shared && m.shared.muted) }; groups.push(g); }
       g.metrics.push(m);
     });
     /* the page's Create Metric: each press bumps createTick — the picker first, as the mockup */

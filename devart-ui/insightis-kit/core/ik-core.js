@@ -25,6 +25,15 @@
   var h = IK.h = R.createElement;
   IK.Fragment = R.Fragment;
 
+  /* IK.Toaster — the product's one toaster: DevartUI's, with the time a toast stays on screen. 4s (sonner's
+     default) read as a flash — what a toast says is often the only record of what just happened
+     (user, 2026-12-17: «тости зникають зараз дуже швидко, як мінімум вдвічі треба збільшити час») */
+  IK.TOAST_MS = 8000;
+  IK.Toaster = function Toaster(p) {
+    var D = window.DevartUI;
+    return h(D.Toaster, Object.assign({ duration: IK.TOAST_MS }, p));
+  };
+
   /* cx('a', cond && 'b', ['c', null]) → "a b c" */
   IK.cx = function () {
     var out = [];
