@@ -55,6 +55,23 @@
       /* both: the owner's plan lapsed and the person's own is Free */
       h(IK.WsUnavailableMark, { name: 'Website analytics', by: 'Olena Petrenko', noun: 'connections', withAction: true, free: true, feature: 'connections', renewal: { blocked: true, owners: ['Olena Petrenko'], request: function () {} } }));
   } });
+  IK.story('Workspaces', { title: 'WsSharedMark — one mark for a shared thing: the people glyph while it can be read, the warning when it can’t, and that one popover tells the whole story', render: function () {
+    var ws = ['Marketing analytics — EMEA regional team', 'Brand'];
+    var row = function (label, mark) {
+      return h('div', { className: 'flex items-center gap-2 text-sm' },
+        h('span', { className: 'w-44 shrink-0 text-ink-secondary' }, label),
+        h('span', { className: 'font-medium' }, 'Campaigns HubSpot'), mark);
+    };
+    return h('div', { className: 'flex max-w-xl flex-col gap-4' },
+      /* it can be read: the glyph, who shared it and where in its tooltip */
+      row('Shared, readable', h(IK.WsSharedMark, { name: 'Campaigns HubSpot', by: 'Olena Petrenko', ws: ws, noun: 'metrics' })),
+      /* it can’t: the warning takes the glyph’s place and says everything the glyph said, then why and the ask */
+      row('Shared, blocked', h(IK.WsSharedMark, { name: 'Campaigns HubSpot', by: 'Olena Petrenko', ws: ws, muted: true, noun: 'metrics',
+        renewal: { blocked: true, owners: ['Olena Petrenko'], request: function () {} } })),
+      /* only part of the connection came: the pick in the same popover */
+      row('Blocked, part of it', h(IK.WsSharedMark, { name: 'Campaigns HubSpot', by: 'Olena Petrenko', ws: ws, muted: true, noun: 'metrics',
+        pick: '2 of 5 datasets', renewal: { blocked: true, owners: ['Olena Petrenko'], request: function () {} } })));
+  } });
   IK.story('Workspaces', { title: 'WsPickMark — how much of a shared connection a workspace has: all of it (new tables go too), all but the named ones, or just the named ones. The Owner is told the extent, a Member only what he has', render: function () {
     var all = ['contacts', 'companies', 'deals', 'tickets', 'calls'];
     /* the three forms of dsPick, and what each says on the row */
