@@ -1,6 +1,6 @@
 Tree from @devart/ui-react. Use via `window.DevartUI.Tree` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Tree.html`): Default, With Actions, Searched, Loading, Search Filter And Load.
+Variants (see `Tree.html`): Default, With Actions, Searched, Loading, Search Filter And Load, Narrow Screen, Narrow Indent.
 
 ## Props
 
@@ -136,4 +136,16 @@ export const Searched: Story = {
 
 ```jsx
 /* Search Filter And Load */ compose(S, "SearchFilterAndLoad")
+```
+
+### NarrowScreen
+
+```jsx
+/* Narrow Screen */ compose(S, "NarrowScreen")
+```
+
+### NarrowIndent
+
+```jsx
+/* Narrow Indent */ compose(S, "NarrowIndent")
 ```

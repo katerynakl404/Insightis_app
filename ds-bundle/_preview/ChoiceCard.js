@@ -571,7 +571,14 @@ var __dsPreview = (() => {
           value,
           onValueChange: setValue,
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_ChoiceCard_exports.ChoiceCard, { value: "ada", title: "Ada Lovelace", indicatorSide: "leading" }),
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+              ds_ChoiceCard_exports.ChoiceCard,
+              {
+                value: "ada",
+                title: "Ada Lovelace",
+                indicatorSide: "leading"
+              }
+            ),
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
               ds_ChoiceCard_exports.ChoiceCard,
               {
@@ -581,7 +588,14 @@ var __dsPreview = (() => {
                 indicatorSide: "leading"
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_ChoiceCard_exports.ChoiceCard, { value: "alan", title: "Alan Turing", indicatorSide: "leading" })
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+              ds_ChoiceCard_exports.ChoiceCard,
+              {
+                value: "alan",
+                title: "Alan Turing",
+                indicatorSide: "leading"
+              }
+            )
           ]
         }
       ) });

@@ -1,6 +1,6 @@
 StatusView from @devart/ui-react. Use via `window.DevartUI.StatusView` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `StatusView.html`): StatusView, Neutral, Error State, Error State Custom Retry, Info, Success, Sizes, Tones, Empty State, With Custom Icon, With Action, Part Sizes, Illustrations, Glyph Illustration Rungs, Page, Page Kinds, Page On A Phone, Failed Panel.
+Variants (see `StatusView.html`): StatusView, Neutral, Error State, Error State Custom Retry, Info, Success, Sizes, Tones, Empty State, With Custom Icon, With Action, Part Sizes, Illustrations, Glyph Illustration Rungs, Page, Page Kinds, Page On A Phone, Failed Panel, Two Actions, Two Actions On A Phone, Two Actions In A Narrow Block, One Action On A Phone.
 
 ## Props
 
@@ -19,6 +19,8 @@ interface StatusViewProps {
   description?: React.ReactNode;
   actions?: React.ReactNode;
   actionsOrientation?: "inline" | "stacked";
+  /** Below `sm` a pair of inline actions stacks, each at the row's full width; one action keeps its own. Opted into, as on `M */
+  actionsFill?: boolean;
   retryLabel?: string;
   retryButton?: ButtonProps;
   ref?: React.Ref;
@@ -198,4 +200,28 @@ export const ErrorState: Story = {
 
 ```jsx
 /* Failed Panel */ compose(S2, "FailedPanel")
+```
+
+### TwoActions
+
+```jsx
+/* Two Actions */ compose(S2, "TwoActions")
+```
+
+### TwoActionsOnAPhone
+
+```jsx
+/* Two Actions On A Phone */ compose(S2, "TwoActionsOnAPhone")
+```
+
+### TwoActionsInANarrowBlock
+
+```jsx
+/* Two Actions In A Narrow Block */ compose(S2, "TwoActionsInANarrowBlock")
+```
+
+### OneActionOnAPhone
+
+```jsx
+/* One Action On A Phone */ compose(S2, "OneActionOnAPhone")
 ```

@@ -17,6 +17,8 @@ export interface StatusViewProps {
   description?: React.ReactNode;
   actions?: React.ReactNode;
   actionsOrientation?: "inline" | "stacked";
+  /** Below `sm` a pair of inline actions stacks, each at the row's full width; one action keeps its own. Opted into, as on `M */
+  actionsFill?: boolean;
   retryLabel?: string;
   retryButton?: ButtonProps;
   ref?: React.Ref;

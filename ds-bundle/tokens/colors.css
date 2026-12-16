@@ -49,6 +49,7 @@
   --color-fb-error-hover: #991b1b;
   --color-fb-error-press: #7f1d1d;
   --color-fb-attention: #f97316;
+  --color-fb-attention-text: #ea580c;
   --color-fb-green: #047857;
   --color-fb-green-text: #065f46;
   --color-fb-info: #2563eb;
@@ -119,15 +120,15 @@
   --color-switch-off-bg-hover: #94a3b8;
   --color-alert-border-success: #065f464d;
   --color-alert-border-info: #0d8e974d;
-  --color-alert-border-warning: #f973164d;
+  --color-alert-border-warning: #ea580c4d;
   --color-alert-border-error: #b91c1c4d;
   --color-toast-bg-success: #f3f7f6;
   --color-toast-bg-info: #f3f9f9;
-  --color-toast-bg-warning: #fff8f3;
+  --color-toast-bg-warning: #fef7f3;
   --color-toast-bg-error: #fcf4f4;
   --color-toast-border-success: #065f464d;
   --color-toast-border-info: #07807e4d;
-  --color-toast-border-warning: #f973164d;
+  --color-toast-border-warning: #ea580c4d;
   --color-toast-border-error: #b91c1c4d;
   --color-segctrl-btn-hover-bg: #f8fafc;
   --color-tbl-row-hover: #46a6b90a;
@@ -180,6 +181,7 @@
   --color-fb-error-hover: #991b1b;
   --color-fb-error-press: #7f1d1d;
   --color-fb-attention: #f97316;
+  --color-fb-attention-text: #f97316;
   --color-fb-green: #047857;
   --color-fb-green-text: #10b981;
   --color-fb-info: #60a5fa;

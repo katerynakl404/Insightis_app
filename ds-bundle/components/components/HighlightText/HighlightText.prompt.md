@@ -1,6 +1,6 @@
 HighlightText from @devart/ui-react. Use via `window.DevartUI.HighlightText` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `HighlightText.html`): Default, In A Tree.
+Variants (see `HighlightText.html`): Breaks After Separators, Default, In A Tree.
 
 ## Props
 
@@ -10,6 +10,8 @@ interface HighlightTextProps {
   text: string;
   /** What was searched for. Empty, or only spaces: the text as it is. */
   query?: string;
+  /** A line break allowed after every `_` and `.`. */
+  breakAfterSeparators?: boolean;
   /** Added to each marked part. */
   className?: string;
 }
@@ -18,6 +20,29 @@ interface HighlightTextProps {
 ## Examples
 
 ```jsx
+// Breaks After Separators
+export const BreaksAfterSeparators: Story = {
+  args: {
+    text: 'customer_order_line_items_archive_2023',
+    query: 'line',
+    breakAfterSeparators: true,
+  },
+  render: (args) => (
+    <Typography
+      element="p"
+      textStyle="body14"
+      textColor="primary"
+      className="w-40 rounded border border-stroke p-2"
+    >
+      <HighlightText {...args} />
+    </Typography>
+  ),
+  /* A break after every separator, those at the edges of the match too. */
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll('wbr')).toHaveLength(5);
+  },
+};
+
 // Default
 export const Default: Story = {
   render: (args) => (
@@ -85,6 +110,12 @@ export const InATree: Story = {
                   textColor="primary"
                 >
 // …
+```
+
+### BreaksAfterSeparators
+
+```jsx
+/* Breaks After Separators */ compose(S, "BreaksAfterSeparators")
 ```
 
 ### Default

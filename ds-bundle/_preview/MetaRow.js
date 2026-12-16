@@ -6,10 +6,10 @@ var __dsPreview = (() => {
   var __getOwnPropNames = Object.getOwnPropertyNames;
   var __getProtoOf = Object.getPrototypeOf;
   var __hasOwnProp = Object.prototype.hasOwnProperty;
-  var __esm = (fn, res, err) => function __init() {
+  var __esm = (fn2, res, err) => function __init() {
     if (err) throw err[0];
     try {
-      return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+      return fn2 && (res = (0, fn2[__getOwnPropNames(fn2)[0]])(fn2 = 0)), res;
     } catch (e) {
       throw err = [e], e;
     }
@@ -175,6 +175,9 @@ var __dsPreview = (() => {
     AboveAList: () => AboveAList2,
     Between: () => Between2,
     Default: () => Default2,
+    NarrowActions: () => NarrowActions2,
+    NarrowActionsOnAPhone: () => NarrowActionsOnAPhone2,
+    NarrowActionsTooltipOnAPhone: () => NarrowActionsTooltipOnAPhone2,
     Playground: () => Playground2,
     StableHeight: () => StableHeight2,
     StableHeightCheck: () => StableHeightCheck2,
@@ -191,6 +194,9 @@ var __dsPreview = (() => {
     AboveAList: () => AboveAList,
     Between: () => Between,
     Default: () => Default,
+    NarrowActions: () => NarrowActions,
+    NarrowActionsOnAPhone: () => NarrowActionsOnAPhone,
+    NarrowActionsTooltipOnAPhone: () => NarrowActionsTooltipOnAPhone,
     Playground: () => Playground,
     StableHeight: () => StableHeight,
     StableHeightCheck: () => StableHeightCheck,
@@ -297,16 +303,26 @@ var __dsPreview = (() => {
     return Component;
   };
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/trash-2.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/refresh-cw.js
   init_define_import_meta_env();
   var __iconNode = [
+    ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8", key: "v9h5vc" }],
+    ["path", { d: "M21 3v5h-5", key: "1q7to0" }],
+    ["path", { d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16", key: "3uifl3" }],
+    ["path", { d: "M8 16H3v5", key: "1cv678" }]
+  ];
+  var RefreshCw = createLucideIcon("refresh-cw", __iconNode);
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/trash-2.js
+  init_define_import_meta_env();
+  var __iconNode2 = [
     ["path", { d: "M10 11v6", key: "nco0om" }],
     ["path", { d: "M14 11v6", key: "outv1u" }],
     ["path", { d: "M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6", key: "miytrc" }],
     ["path", { d: "M3 6h18", key: "d0wm0j" }],
     ["path", { d: "M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2", key: "e791ji" }]
   ];
-  var Trash2 = createLucideIcon("trash-2", __iconNode);
+  var Trash2 = createLucideIcon("trash-2", __iconNode2);
 
   // src/components/MetaRow/MetaRow.stories.tsx
   var import_react3 = __toESM(require_react_shim());
@@ -445,6 +461,58 @@ var __dsPreview = (() => {
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_LinkButton_exports.LinkButton, { children: "Deselect all" }),
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_MetaRow_exports.MetaRowActions, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Button_exports.Button, { size: "sm", variant: "destructiveTertiary", leftSlot: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, {}), children: "Delete" }) })
     ] })
+  };
+  var NarrowActions = {
+    play: async ({ canvas }) => {
+      await import_test.userEvent.tab();
+      await import_test.userEvent.tab();
+      await import_test.userEvent.tab();
+      await (0, import_test.expect)(
+        canvas.getByRole("button", { name: "Delete 20 selected" })
+      ).toHaveFocus();
+    },
+    render: (args) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ds_MetaRow_exports.MetaRow, { ...args, className: "w-full max-w-2xl", onClear: (0, import_test.fn)(), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_MetaRow_exports.MetaRowCount, { children: "20 selected" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_LinkButton_exports.LinkButton, { children: "Deselect all" }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ds_MetaRow_exports.MetaRowActions, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_MetaRow_exports.MetaRowAction, { icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, {}), "aria-label": "Test 20 selected", children: "Test" }),
+        /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+          ds_MetaRow_exports.MetaRowAction,
+          {
+            icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, {}),
+            variant: "destructiveTertiary",
+            "aria-label": "Delete 20 selected",
+            children: "Delete"
+          }
+        )
+      ] })
+    ] })
+  };
+  var onAPhone = {
+    globals: { viewport: { value: "mobile1", isRotated: false } }
+  };
+  var belowMd = () => (0, import_test.expect)(window.matchMedia("(max-width: 767px)").matches).toBe(true);
+  var NarrowActionsOnAPhone = {
+    ...NarrowActions,
+    ...onAPhone,
+    play: async ({ canvas }) => {
+      await belowMd();
+      const del = canvas.getByRole("button", { name: "Delete 20 selected" });
+      await (0, import_test.expect)(del.getBoundingClientRect().width).toBe(32);
+    }
+  };
+  var NarrowActionsTooltipOnAPhone = {
+    ...NarrowActions,
+    ...onAPhone,
+    play: async ({ canvas }) => {
+      await belowMd();
+      await import_test.userEvent.hover(
+        canvas.getByRole("button", { name: "Delete 20 selected" })
+      );
+      await (0, import_test.expect)(await import_test.screen.findByRole("tooltip")).toHaveTextContent(
+        "Delete"
+      );
+    }
   };
   var AboveAList = {
     render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "flex w-full max-w-2xl flex-col gap-1", children: [
@@ -585,6 +653,18 @@ var __dsPreview = (() => {
     /* With Selection */
     compose(MetaRow_stories_exports, "WithSelection")
   );
+  var NarrowActions2 = (
+    /* Narrow Actions */
+    compose(MetaRow_stories_exports, "NarrowActions")
+  );
+  var NarrowActionsOnAPhone2 = (
+    /* Narrow Actions On A Phone */
+    compose(MetaRow_stories_exports, "NarrowActionsOnAPhone")
+  );
+  var NarrowActionsTooltipOnAPhone2 = (
+    /* Narrow Actions Tooltip On A Phone */
+    compose(MetaRow_stories_exports, "NarrowActionsTooltipOnAPhone")
+  );
   var AboveAList2 = (
     /* Above A List */
     compose(MetaRow_stories_exports, "AboveAList")
@@ -617,6 +697,7 @@ lucide-react/dist/esm/shared/src/utils.js:
 lucide-react/dist/esm/defaultAttributes.js:
 lucide-react/dist/esm/Icon.js:
 lucide-react/dist/esm/createLucideIcon.js:
+lucide-react/dist/esm/icons/refresh-cw.js:
 lucide-react/dist/esm/icons/trash-2.js:
 lucide-react/dist/esm/lucide-react.js:
   (**

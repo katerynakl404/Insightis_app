@@ -78,6 +78,39 @@ var __dsPreview = (() => {
     }
   });
 
+  // sb-stub:storybook/test
+  var require_test = __commonJS({
+    "sb-stub:storybook/test"(exports, module) {
+      init_define_import_meta_env();
+      var inert = new Proxy(function() {
+      }, { get: function(t, k) {
+        if (k === "then") return void 0;
+        if (k === "prototype") return t.prototype;
+        if (k === "valueOf" || k === "toString" || k === Symbol.toPrimitive) return function() {
+          return "";
+        };
+        return inert;
+      }, apply: function() {
+        return inert;
+      }, construct: function() {
+        return {};
+      } });
+      var m = {};
+      "fn action actions expect userEvent within waitFor screen fireEvent spyOn mocked jest vi configureActions decorateAction setupWorker http HttpResponse graphql rest".split(" ").forEach(function(k) {
+        m[k] = inert;
+      });
+      var def = function(p) {
+        return p && p.children !== void 0 ? p.children : null;
+      };
+      Object.assign(def, m);
+      module.exports = new Proxy(def, { get: function(t, k) {
+        if (k === "then") return void 0;
+        if (k === "prototype") return t.prototype;
+        return k in m ? m[k] : k === "__esModule" ? void 0 : inert;
+      } });
+    }
+  });
+
   // ds-raw:__ds_raw__
   var require_ds_raw = __commonJS({
     "ds-raw:__ds_raw__"(exports, module) {
@@ -89,6 +122,7 @@ var __dsPreview = (() => {
   // .design-sync/.cache/previews/HighlightText.tsx
   var HighlightText_exports = {};
   __export(HighlightText_exports, {
+    BreaksAfterSeparators: () => BreaksAfterSeparators2,
     Default: () => Default2,
     InATree: () => InATree2
   });
@@ -98,6 +132,7 @@ var __dsPreview = (() => {
   // src/components/HighlightText/HighlightText.stories.tsx
   var HighlightText_stories_exports = {};
   __export(HighlightText_stories_exports, {
+    BreaksAfterSeparators: () => BreaksAfterSeparators,
     Default: () => Default,
     InATree: () => InATree,
     default: () => HighlightText_stories_default
@@ -210,6 +245,7 @@ var __dsPreview = (() => {
 
   // src/components/HighlightText/HighlightText.stories.tsx
   var import_react3 = __toESM(require_react_shim());
+  var import_test = __toESM(require_test());
 
   // ds-shim:ds:InputGroup
   var ds_InputGroup_exports = {};
@@ -255,12 +291,33 @@ var __dsPreview = (() => {
     parameters: {
       docs: {
         description: {
-          component: "The part of a name a search matched, marked where the name is shown. For a tree, or text long enough to hide the match — not a flat list of short names filtered by name, where the filter already says why a row stayed. A highlighter: the `brand` badge’s fill (`--badge-brand-bg`) under the name’s own ink, one weight step up (`font-medium`) so it does not rest on colour alone; AA in both themes. Every occurrence, case-insensitive, plain substring — the same test that kept the row. An empty query renders the text as it is."
+          component: "The part of a name a search matched, marked where the name is shown. For a tree, or text long enough to hide the match — not a flat list of short names filtered by name, where the filter already says why a row stayed. A highlighter: the `brand` badge’s fill (`--badge-brand-bg`) under the name’s own ink, one weight step up (`font-medium`) so it does not rest on colour alone; AA in both themes. Every occurrence, case-insensitive, plain substring — the same test that kept the row. An empty query renders the text as it is. `breakAfterSeparators` lets an identifier wrap after `_` and `.` before it wraps inside a word."
         }
       }
     }
   };
   var HighlightText_stories_default = meta;
+  var BreaksAfterSeparators = {
+    args: {
+      text: "customer_order_line_items_archive_2023",
+      query: "line",
+      breakAfterSeparators: true
+    },
+    render: (args) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+      ds_Typography_exports.Typography,
+      {
+        element: "p",
+        textStyle: "body14",
+        textColor: "primary",
+        className: "w-40 rounded border border-stroke p-2",
+        children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_HighlightText_exports.HighlightText, { ...args })
+      }
+    ),
+    /* A break after every separator, those at the edges of the match too. */
+    play: async ({ canvasElement }) => {
+      await (0, import_test.expect)(canvasElement.querySelectorAll("wbr")).toHaveLength(5);
+    }
+  };
   var Default = {
     render: (args) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Typography_exports.Typography, { element: "span", textStyle: "body14", textColor: "primary", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_HighlightText_exports.HighlightText, { ...args }) })
   };
@@ -361,6 +418,10 @@ var __dsPreview = (() => {
       return out === void 0 ? inner() : out;
     }, render);
   }
+  var BreaksAfterSeparators2 = (
+    /* Breaks After Separators */
+    compose(HighlightText_stories_exports, "BreaksAfterSeparators")
+  );
   var Default2 = (
     /* Default */
     compose(HighlightText_stories_exports, "Default")

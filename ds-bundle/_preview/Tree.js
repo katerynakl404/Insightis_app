@@ -78,6 +78,39 @@ var __dsPreview = (() => {
     }
   });
 
+  // sb-stub:storybook/test
+  var require_test = __commonJS({
+    "sb-stub:storybook/test"(exports, module) {
+      init_define_import_meta_env();
+      var inert = new Proxy(function() {
+      }, { get: function(t, k) {
+        if (k === "then") return void 0;
+        if (k === "prototype") return t.prototype;
+        if (k === "valueOf" || k === "toString" || k === Symbol.toPrimitive) return function() {
+          return "";
+        };
+        return inert;
+      }, apply: function() {
+        return inert;
+      }, construct: function() {
+        return {};
+      } });
+      var m = {};
+      "fn action actions expect userEvent within waitFor screen fireEvent spyOn mocked jest vi configureActions decorateAction setupWorker http HttpResponse graphql rest".split(" ").forEach(function(k) {
+        m[k] = inert;
+      });
+      var def = function(p) {
+        return p && p.children !== void 0 ? p.children : null;
+      };
+      Object.assign(def, m);
+      module.exports = new Proxy(def, { get: function(t, k) {
+        if (k === "then") return void 0;
+        if (k === "prototype") return t.prototype;
+        return k in m ? m[k] : k === "__esModule" ? void 0 : inert;
+      } });
+    }
+  });
+
   // ds-raw:__ds_raw__
   var require_ds_raw = __commonJS({
     "ds-raw:__ds_raw__"(exports, module) {
@@ -91,6 +124,8 @@ var __dsPreview = (() => {
   __export(Tree_exports, {
     Default: () => Default2,
     Loading: () => Loading2,
+    NarrowIndent: () => NarrowIndent2,
+    NarrowScreen: () => NarrowScreen2,
     SearchFilterAndLoad: () => SearchFilterAndLoad2,
     Searched: () => Searched2,
     WithActions: () => WithActions2
@@ -103,6 +138,8 @@ var __dsPreview = (() => {
   __export(Tree_stories_exports, {
     Default: () => Default,
     Loading: () => Loading,
+    NarrowIndent: () => NarrowIndent,
+    NarrowScreen: () => NarrowScreen,
     SearchFilterAndLoad: () => SearchFilterAndLoad,
     Searched: () => Searched,
     WithActions: () => WithActions,
@@ -275,6 +312,7 @@ var __dsPreview = (() => {
 
   // src/components/Tree/Tree.stories.tsx
   var import_react3 = __toESM(require_react_shim());
+  var import_test = __toESM(require_test());
 
   // ds-shim:ds:Badge
   var ds_Badge_exports = {};
@@ -346,7 +384,7 @@ var __dsPreview = (() => {
     parameters: {
       docs: {
         description: {
-          component: "A hierarchy read row by row — a data source’s catalogs, schemas, tables and columns. Every row has the same height, the same toggle column and the same right edge at every level; depth changes the indent only, one toggle and its gap (`TREE_INDENT`, 28px) a level, so a level’s +/− starts under the icon above it. Every level carries its icon, and every row keeps the toggle’s slot — empty where it cannot open, a column — so each level’s icon stands one full step in from its parent’s. The whole row opens; `actions` at the right edge never fold it. `query` marks what a search matched (`HighlightText`), `struck` is a node gone from the source, `loading` a name being read again. The tree holds no data: which rows exist and which are open is the caller’s."
+          component: "A hierarchy read row by row — a data source’s catalogs, schemas, tables and columns. Every row has the same height, the same toggle column and the same right edge at every level; depth changes the indent only, one toggle and its gap (`TREE_INDENT`, 28px) a level, so a level’s toggle starts under the icon above it; below `sm` a level is 12px (`--tree-indent`). The toggle is a +/− in a box at every width. A long name truncates on the desktop and wraps whole below `sm`, breaking after `_` and `.` first, with the row standing on its first line. Every level carries its icon, and every row keeps the toggle’s slot — empty where it cannot open, a column — so each level’s icon stands one full step in from its parent’s. The whole row opens; `actions` at the right edge never fold it. `query` marks what a search matched (`HighlightText`), `struck` is a node gone from the source, `loading` a name being read again. The tree holds no data: which rows exist and which are open is the caller’s."
         }
       }
     }
@@ -453,7 +491,7 @@ var __dsPreview = (() => {
           onOpenChange: (next) => set(n.id, next),
           query,
           struck: n.deleted,
-          after: n.deleted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex text-fb-attention [&_svg]:size-3.5", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, {}) }) : null,
+          after: n.deleted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "flex text-fb-attention-text [&_svg]:size-3.5", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, {}) }) : null,
           actions: actions?.(n)
         }
       ),
@@ -704,6 +742,72 @@ var __dsPreview = (() => {
       ] });
     }
   };
+  var LONG = [
+    {
+      id: "erp",
+      kind: "catalog",
+      name: "erp_production_replica_eu",
+      children: [
+        {
+          id: "sales",
+          kind: "schema",
+          name: "sales_and_distribution",
+          children: [
+            {
+              id: "lines",
+              kind: "table",
+              name: "customer_order_line_items_archive_2023",
+              children: [
+                {
+                  id: "lines.discount",
+                  kind: "column",
+                  name: "applied_promotional_discount_amount"
+                },
+                { id: "lines.id", kind: "column", name: "line_id" }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ];
+  var NarrowTree = () => {
+    const { open, set } = useOpen(["erp", "sales", "lines"]);
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Card_exports.Card, { variant: "outline", className: "w-full overflow-clip p-0", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Tree_exports.Tree, { inset: 16, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
+      Rows,
+      {
+        nodes: LONG,
+        level: 0,
+        open,
+        set,
+        actions: (n) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Switch_exports.Switch, { defaultChecked: true, "aria-label": `Include ${n.name}` })
+      }
+    ) }) });
+  };
+  var NarrowScreen = {
+    globals: { viewport: { value: "mobile1", isRotated: false } },
+    render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NarrowTree, {}),
+    play: async ({ canvas }) => {
+      const name = canvas.getByText("applied_promotional_discount_amount");
+      await (0, import_test.expect)(
+        getComputedStyle(name.closest("span") ?? name).whiteSpace
+      ).not.toBe("nowrap");
+    }
+  };
+  var NarrowIndent = {
+    globals: { viewport: { value: "mobile1", isRotated: false } },
+    render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NarrowTree, {}),
+    play: async ({ canvas }) => {
+      const rows = canvasRows(canvas.getByText("erp_production_replica_eu"));
+      const [first, second] = rows.map(
+        (r) => Number.parseFloat(getComputedStyle(r).paddingInlineStart)
+      );
+      await (0, import_test.expect)((second ?? 0) - (first ?? 0)).toBe(12);
+    }
+  };
+  var canvasRows = (inside) => Array.from(
+    inside.closest('[data-slot="tree"]')?.querySelectorAll('[data-slot="tree-item"]') ?? []
+  );
 
   // .design-sync/.cache/previews/Tree.tsx
   function compose(S, key) {
@@ -761,6 +865,14 @@ var __dsPreview = (() => {
   var SearchFilterAndLoad2 = (
     /* Search Filter And Load */
     compose(Tree_stories_exports, "SearchFilterAndLoad")
+  );
+  var NarrowScreen2 = (
+    /* Narrow Screen */
+    compose(Tree_stories_exports, "NarrowScreen")
+  );
+  var NarrowIndent2 = (
+    /* Narrow Indent */
+    compose(Tree_stories_exports, "NarrowIndent")
   );
   return __toCommonJS(Tree_exports);
 })();

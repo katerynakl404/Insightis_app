@@ -1,7 +1,7 @@
 {
   "global": "DevartUI",
   "pkg": "@devart/ui-react",
-  "pkgDir": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react\\.claude\\worktrees\\land-master",
+  "pkgDir": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react",
   "extraEntries": [],
   "exported": [
     "Accordion",
@@ -92,6 +92,7 @@
     "ListSelectionBar",
     "ListSkeleton",
     "MetaRow",
+    "MetaRowAction",
     "MetaRowActions",
     "MetaRowCount",
     "Modal",
@@ -228,7 +229,7 @@
     "TruncatedTitleTooltip",
     "Typography"
   ],
-  "storybookStatic": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react\\.claude\\worktrees\\land-master\\.design-sync\\sb-reference",
+  "storybookStatic": "C:\\Users\\katerynak\\Documents\\Claude\\Projects\\Design system\\devart.ui.react\\.design-sync\\sb-reference",
   "keyRecipe": 7,
   "cfgSliceGlobal": "e51b7b2a34a16603fb8a10999a0d242441a59550e917130bb2b231703bdeda9e",
   "components": [
@@ -994,8 +995,8 @@
     {
       "name": "ChoiceCard",
       "group": "components",
-      "srcSha": "8a3d5f5d2140",
-      "sourceKey": "0cfafd70e8dbe749",
+      "srcSha": "358a312ed0d0",
+      "sourceKey": "f936f01a3355aeca",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -1288,8 +1289,8 @@
     {
       "name": "ConfirmationDialog",
       "group": "components",
-      "srcSha": "dc69cacf993d",
-      "sourceKey": "8195b08a47078eb8",
+      "srcSha": "2c4c366a356d",
+      "sourceKey": "e742736aa113601b",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -1327,8 +1328,8 @@
     {
       "name": "ConnectorLogo",
       "group": "components",
-      "srcSha": "bca4ea0fe7fd",
-      "sourceKey": "eb79ff8eff208d91",
+      "srcSha": "614b39186299",
+      "sourceKey": "036a2bc1a8c0630b",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -1510,8 +1511,8 @@
     {
       "name": "DropdownMenu",
       "group": "components",
-      "srcSha": "9a2521029a6c",
-      "sourceKey": "91fde108358108c4",
+      "srcSha": "ec1368957ffb",
+      "sourceKey": "57612366e635649e",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -1537,6 +1538,12 @@
           "name": "With Selection Items",
           "exportKey": "WithSelectionItems",
           "emitted": "WithSelectionItems"
+        },
+        {
+          "id": "components-dropdownmenu--radio-with-end-indicator",
+          "name": "Radio With End Indicator",
+          "exportKey": "RadioWithEndIndicator",
+          "emitted": "RadioWithEndIndicator"
         },
         {
           "id": "components-dropdownmenu--item-states",
@@ -1681,8 +1688,8 @@
     {
       "name": "FilterMenu",
       "group": "compositions",
-      "srcSha": "109a740261ba",
-      "sourceKey": "f252b3895906879f",
+      "srcSha": "2b8253875c68",
+      "sourceKey": "416df5e9538c5168",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -1807,10 +1814,16 @@
     {
       "name": "HighlightText",
       "group": "components",
-      "srcSha": "3a420013b3bd",
-      "sourceKey": "2d3430766d93cfcd",
+      "srcSha": "5ee60f6e7294",
+      "sourceKey": "452f03f6e0f28de4",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
+        {
+          "id": "components-highlighttext--breaks-after-separators",
+          "name": "Breaks After Separators",
+          "exportKey": "BreaksAfterSeparators",
+          "emitted": "BreaksAfterSeparators"
+        },
         {
           "id": "components-highlighttext--default",
           "name": "Default",
@@ -2314,8 +2327,8 @@
     {
       "name": "MetaRow",
       "group": "compositions",
-      "srcSha": "a529d5c745f5",
-      "sourceKey": "f93b43d0c1f48214",
+      "srcSha": "cba25592faf1",
+      "sourceKey": "b3cd814b35903b77",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -2335,6 +2348,24 @@
           "name": "With Selection",
           "exportKey": "WithSelection",
           "emitted": "WithSelection"
+        },
+        {
+          "id": "compositions-metarow--narrow-actions",
+          "name": "Narrow Actions",
+          "exportKey": "NarrowActions",
+          "emitted": "NarrowActions"
+        },
+        {
+          "id": "compositions-metarow--narrow-actions-on-a-phone",
+          "name": "Narrow Actions On A Phone",
+          "exportKey": "NarrowActionsOnAPhone",
+          "emitted": "NarrowActionsOnAPhone"
+        },
+        {
+          "id": "compositions-metarow--narrow-actions-tooltip-on-a-phone",
+          "name": "Narrow Actions Tooltip On A Phone",
+          "exportKey": "NarrowActionsTooltipOnAPhone",
+          "emitted": "NarrowActionsTooltipOnAPhone"
         },
         {
           "id": "compositions-metarow--above-a-list",
@@ -4063,8 +4094,8 @@
     {
       "name": "StatusView",
       "group": "components",
-      "srcSha": "43eb84bddf6f",
-      "sourceKey": "583d5cdef1184449",
+      "srcSha": "d77a446fd275",
+      "sourceKey": "98a1468c4c86d612",
       "cfgSlice": "747719d9d59ff6ad0a5984f423b458ca0f634c2ca2b5795db2565b5d0bb64df2",
       "stories": [
         {
@@ -4174,6 +4205,30 @@
           "name": "Failed Panel",
           "exportKey": "FailedPanel",
           "emitted": "FailedPanel"
+        },
+        {
+          "id": "compositions-statusview--two-actions",
+          "name": "Two Actions",
+          "exportKey": "TwoActions",
+          "emitted": "TwoActions"
+        },
+        {
+          "id": "compositions-statusview--two-actions-on-a-phone",
+          "name": "Two Actions On A Phone",
+          "exportKey": "TwoActionsOnAPhone",
+          "emitted": "TwoActionsOnAPhone"
+        },
+        {
+          "id": "compositions-statusview--two-actions-in-a-narrow-block",
+          "name": "Two Actions In A Narrow Block",
+          "exportKey": "TwoActionsInANarrowBlock",
+          "emitted": "TwoActionsInANarrowBlock"
+        },
+        {
+          "id": "compositions-statusview--one-action-on-a-phone",
+          "name": "One Action On A Phone",
+          "exportKey": "OneActionOnAPhone",
+          "emitted": "OneActionOnAPhone"
         }
       ]
     },
@@ -4972,8 +5027,8 @@
     {
       "name": "Tree",
       "group": "components",
-      "srcSha": "8f44952d14da",
-      "sourceKey": "c2a4a0bd8fedc6d1",
+      "srcSha": "f80dfade1021",
+      "sourceKey": "93fbd7870e5fd13c",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -5005,6 +5060,18 @@
           "name": "Search Filter And Load",
           "exportKey": "SearchFilterAndLoad",
           "emitted": "SearchFilterAndLoad"
+        },
+        {
+          "id": "components-tree--narrow-screen",
+          "name": "Narrow Screen",
+          "exportKey": "NarrowScreen",
+          "emitted": "NarrowScreen"
+        },
+        {
+          "id": "components-tree--narrow-indent",
+          "name": "Narrow Indent",
+          "exportKey": "NarrowIndent",
+          "emitted": "NarrowIndent"
         }
       ]
     },
