@@ -203,6 +203,14 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
     layout; a surface that waits on data has one, lists and tables included. User: «мені не подобаються оці
     скелетони з зеленим переливом», «ти ж мав намалювати скелетони до існуючих сторінок».
 
+14. **Review chrome never disturbs what the product is showing** (locked 2026-12-16). The ReviewBar marks
+    itself `data-ik-review`, and a press inside it is not a press "outside" a panel or an overlay:
+    `IK.DetailsPanel` keeps the sheet open for it. A switch must be judgeable — flip it and watch the
+    thing it changes — so a flip that closed the panel the change plays in made the switch useless (the
+    Load animation, user 2026-12-16: «зараз вона не відтворюється»). A switch is also shown only where it
+    acts: Load animation appears on My metrics while a metric's details are open, because that is where
+    the moment plays.
+
 ## Verifying a page
 
 1. `node devart-ui/tools/check.mjs` — clean.

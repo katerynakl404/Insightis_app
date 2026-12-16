@@ -157,6 +157,11 @@
   function PreviewBody(p) {
     return h('div', { className: 'flex min-h-full flex-col py-4' }, p.preview);
   }
+  /* a press inside the review bar (data-ik-review) does not dismiss the panel */
+  function reviewChrome(e) {
+    var t = e && e.detail && e.detail.originalEvent ? e.detail.originalEvent.target : e && e.target;
+    if (t && t.closest && t.closest('[data-ik-review]')) e.preventDefault();
+  }
   function hero(p) {
     return h('div', { className: 'flex flex-col gap-3' },
       h('div', { className: 'flex min-w-0 items-center gap-3' },
@@ -293,6 +298,10 @@
     if (p.bare) return h('div', { className: 'flex min-h-0 w-full flex-1 flex-col', 'aria-label': p.title }, inner);
     return h(D.Sheet, { open: !!p.open, onOpenChange: p.onOpenChange },
       h(D.SheetContent, { side: 'right', isCloseButtonVisible: false, className: IK.cx('ik-dp-sheet flex flex-col gap-0 p-0', p.sheetClassName), 'aria-describedby': undefined,
+        /* a press on the review bar is not a press outside the product: the panel stays open, so a reviewer can flip a
+           switch and watch what it changes (user, 2026-12-16: the Load animation could not be compared — every flip
+           closed the panel it plays in). Review chrome marks itself with data-ik-review. */
+        onPointerDownOutside: reviewChrome, onInteractOutside: reviewChrome,
         onOpenAutoFocus: function (e) { e.preventDefault(); if (e.currentTarget && e.currentTarget.focus) e.currentTarget.focus(); } }, inner));
   };
 

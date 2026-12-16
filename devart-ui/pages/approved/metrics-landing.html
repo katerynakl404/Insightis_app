@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=d1e7f89c99">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=d1e7f89c99">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7ae615523f">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7ae615523f">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=d1e7f89c99"></script>
-<script src="../../review-kit/review-kit.js?v=d1e7f89c99"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=7ae615523f"></script>
+<script src="../../review-kit/review-kit.js?v=7ae615523f"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -871,7 +871,9 @@
            builder is open, Editor while the metric editor is */
         /* a switch only where it changes something (user, 2026-12-09: «пам'ятай що додаємо тільки там де міняє щось»): the load plays in
            My metrics' cells while a dataset loads; the add's moment on the Library's cards and in the Add a metric picker */
-        !mxView.editor && !mxView.builder && !mxView.data && mxView.tab === 'mine' && (mxdQ[0] === 'first' || mxView.loading) ? { label: 'Load animation', value: mlaV, onChange: IK.mxLoadAnim.set, options: IK.mxLoadAnim.options } : null,
+        /* only while a metric's details are open: that is where the moment plays, and flipping the switch there replays
+           it at once, so the variants can be compared (user, 2026-12-16: «зараз вона не відтворюється») */
+        !mxView.editor && !mxView.builder && !mxView.data && mxView.tab === 'mine' && mxView.anim ? { label: 'Load animation', value: mlaV, onChange: IK.mxLoadAnim.set, options: IK.mxLoadAnim.options } : null,
         /* Add animation: no switch — one look left, Glow light (user, 2026-12-15: «на add-metric залишаємо light версію») */
         /* one switch for every view that opens over the list — the metric editor, Create Dataset, Open Data: all full screen
            or all in the page (user, 2026-12-08: «це мав бути спільний сегмент») */
