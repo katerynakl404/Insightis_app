@@ -50,6 +50,32 @@
         onCreate: function () {}, onAdd: close(set) });
     } });
   } });
+  /* the metrics the Owner can give from inside the workspace — each under the connection it reads through */
+  function myMx(only) {
+    var ds = IK.DS_SEED_DATASETS || [], cs = IK.WS_CONNECTIONS || [];
+    return (IK.MXR_METRICS || []).filter(function (m) { return m.added; }).map(function (m) {
+      var k = IK.ownConnectionOf(m, cs, ds);
+      return Object.assign({}, m, { connection: k,
+        tables: (m.tables || []).filter(function (t) { return ds.some(function (d) { return IK.mxrTableOf(d) === t && d.connection === k; }); }) });
+    }).filter(function (m) { return m.tables.length && (!only || m.connection === only); });
+  }
+  IK.story('WsDialogs', { title: 'Add metrics — one’s own, under the connection each reads through; what it reads comes too', render: function () {
+    return h(Opener, { label: 'Add Metrics', render: function (o, set, ws) {
+      var w = ws.owned[0], mx = myMx();
+      return h(IK.WsAddMetricsDialog, { open: o, onOpenChange: set, ws: w, metrics: mx,
+        /* two already there, so the list shows what adding one more looks like */
+        inWs: mx.slice(0, 2).map(function (m) { return m.connection + '|' + m.alias; }),
+        hasConnection: function (k) { return w.connections.some(function (c) { return (c.label || c.name) === k; }); },
+        onCreate: function () {}, onAdd: close(set) });
+    } });
+  } });
+  IK.story('WsDialogs', { title: 'Add metrics — nothing left: every metric is already in this workspace, and the way to make one', render: function () {
+    return h(Opener, { label: 'Add Metrics', render: function (o, set, ws) {
+      var w = ws.owned[0], mx = myMx();
+      return h(IK.WsAddMetricsDialog, { open: o, onOpenChange: set, ws: w, metrics: mx,
+        inWs: mx.map(function (m) { return m.connection + '|' + m.alias; }), onCreate: function () {}, onAdd: close(set) });
+    } });
+  } });
   IK.story('WsDialogs', { title: 'Share a table, and share a metric — the two the Add-to-Workspaces dialog learnt: what goes with each', render: function () {
     var ds = (IK.DS_SEED_DATASETS || []).filter(function (d) { return d.connection === 'Marketing Hub'; });
     return h('div', { className: 'flex flex-wrap gap-2' },

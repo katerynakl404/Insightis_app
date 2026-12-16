@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=9eacd8be56">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=9eacd8be56">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=d8acc23aaf">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=d8acc23aaf">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=9eacd8be56"></script>
-<script src="../../review-kit/review-kit.js?v=9eacd8be56"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=d8acc23aaf"></script>
+<script src="../../review-kit/review-kit.js?v=d8acc23aaf"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -277,6 +277,9 @@
        never a copy of its own (user, 2026-12-16). The layout is the one switch Data Sources has. */
     var dsL = RK.useDatasetsLayout(), dsOn = dsL.on;
     var wdsData = IK.useDatasetsWithMetrics(IK.useShared('datasets', IK.dsSeedDatasets)[0]);
+    /* the person's own metrics live where the Metrics page keeps them (IK.useShared('metrics')), so one added
+       there can be given from here the moment it exists */
+    var mxAll = IK.useShared('metrics', function () { return (IK.MXR_METRICS || []).map(function (m) { return Object.assign({}, m); }); })[0];
     var wdp = R.useState(null), dsPanel = wdp[0], setDsPanel = wdp[1];
     var wdv = R.useState(null), dsData = wdv[0], setDsData = wdv[1];   /* Open Data over the panel */
     var w = ws.find(q.w);
@@ -371,6 +374,24 @@
     }
     /* one table out of the pick: out of a connection shared whole it becomes an exception, so later
        tables still come (user, 2026-12-16: «усі, крім цієї») */
+    /* one's own metrics, each under the connection it reads through (IK.ownConnectionOf, as Metrics groups them) */
+    function myMetrics() {
+      var cs = IK.WS_CONNECTIONS || [];
+      return (mxAll || []).filter(function (m) { return m.added; }).map(function (m) {
+        var k = IK.ownConnectionOf(m, cs, wdsData);
+        /* only the tables that connection really holds: what the workspace would gain. A metric reading
+           none of them has nothing to give here, so it is not offered */
+        var tb = (m.tables || []).filter(function (t) {
+          return wdsData.some(function (d) { return IK.mxrTableOf(d) === t && d.connection === k; });
+        });
+        return Object.assign({}, m, { connection: k, tables: tb });
+      }).filter(function (m) { return m.tables.length; });
+    }
+    /* what this workspace already reads: <connection>|<alias>, the key the picker leaves out */
+    function wsMxKeys() {
+      return IK.wsOwnMetricRows(w).filter(function (r) { return r.kind === 'metric'; })
+        .map(function (r) { return r.connector + '|' + r.alias; });
+    }
     function dropDs(d) {
       var had = dsPool.filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
       ws.dropFromPick(w.id, d.connection, had, d.id);
@@ -443,7 +464,9 @@
         { value: 'metrics', label: 'Metrics', body: ownMx.some(function (r) { return r.kind === 'metric'; })
           /* Metric Details as on Metrics: its connection's name opens the connection's details over it */
           ? h(IK.WsMetrics, { rows: ownMx, owner: true, ws: ws, free: free, onOpenConnection: function (cid) { setPanel(cid); }, onCreate: function (c) { pa.createMetric(c || null, w); } })
-          : emptyState({ title: 'No metrics yet', description: 'Metrics come with the connections you add', action: addBtn }) },
+          : emptyState({ title: 'No metrics yet', description: dsOn ? 'Add one of yours, or they come with the connections you add' : 'Metrics come with the connections you add',
+              action: dsOn ? h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }),
+                onClick: function () { setDlg({ kind: 'metrics' }); } }, 'Add Metrics')) : addBtn }) },
         { value: 'files', label: 'Files', body: files.length
           ? h(IK.WsFiles, { files: files, owner: true, onOpen: openFile, previewId: filePrev && filePrev.id, shareLocked: free,
               /* Files' actions on one's own files, + Remove from Workspace */
@@ -498,8 +521,10 @@
       members: ['Invite Members', 'ws-users', function () { setDlg({ kind: 'invite' }); }],
       /* every Add takes the plus, as Add Connection (user, 2026-10-19: 'чому різні іконки') */
       files: ['Add Files', 'plus', shareFiles],
-      /* as Metrics' title action: Create metric, in place */
-      metrics: ['Create Metric', 'plus', function () { pa.createMetric(null, w); }],
+      /* as Metrics' title action: Create metric, in place — on the redesign the picker first, since a metric
+         of one's own can be given from here too (user, 2026-12-16); Create Metric is in its footer */
+      metrics: dsOn ? ['Add Metrics', 'plus', function () { setDlg({ kind: 'metrics' }); }]
+        : ['Create Metric', 'plus', function () { pa.createMetric(null, w); }],
       /* a table of one's own into the workspace — its connection comes along if it is not there yet */
       datasets: ['Add Datasets', 'plus', function () { setDlg({ kind: 'datasets' }); }]
     };
@@ -600,6 +625,28 @@
           });
           close(); setTab('datasets');
           D.toast.success(list.length > 1 ? list.length + ' datasets added' : list[0].id + ' added', { description: 'Shared with ' + w.name });
+        }
+      }) : null,
+      owner && dsOn ? h(IK.WsAddMetricsDialog, {
+        open: !!dlg && dlg.kind === 'metrics', onOpenChange: function (o) { if (!o) close(); }, ws: w,
+        metrics: myMetrics(), inWs: wsMxKeys(),
+        hasConnection: function (k) { return w.connections.some(function (c) { return (c.label || c.name) === k; }); },
+        onCreate: function () { close(); pa.createMetric(null, w); },
+        onAdd: function (list) {
+          /* per connection: it joins with the tables its metrics read, carrying exactly these metrics */
+          var by = {};
+          list.forEach(function (m) { (by[m.connection] = by[m.connection] || []).push(m); });
+          Object.keys(by).forEach(function (k) {
+            var mine = (IK.WS_CONNECTIONS || []).filter(function (c) { return (c.label || c.name) === k; })[0];
+            var defs = by[k].map(function (m) { return { name: m.name, alias: m.alias, desc: m.desc, custom: !!m.custom, active: m.active !== false }; });
+            var tables = [];
+            by[k].forEach(function (m) { (m.tables || []).forEach(function (t) { if (tables.indexOf(t) < 0) tables.push(t); }); });
+            if (tables.length) ws.shareDatasets(w.id, k, tables, mine, defs);
+            else if (mine) ws.addConnections(w.id, [Object.assign({}, mine, { metrics: defs })]);
+            ws.shareMetrics(w.id, k, defs);
+          });
+          close(); setTab('metrics');
+          D.toast.success(list.length > 1 ? list.length + ' metrics added' : list[0].name + ' added', { description: 'Shared with ' + w.name });
         }
       }) : null,
       owner ? h(IK.WsShareFilesDialog, {

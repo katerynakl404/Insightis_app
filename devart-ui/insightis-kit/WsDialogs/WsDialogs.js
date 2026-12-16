@@ -322,6 +322,51 @@
       h(D.ModalContent, { size: 'md' }, head('Add datasets', 'Share tables with ' + w.name), body, foot));
   };
 
+  /* ── Add metrics — the Owner's own metrics this workspace does not have yet, under their connections.
+     A metric never travels alone: its connection joins if it is not here, carrying the tables it reads
+     (rule 29). The Metrics tab's own picker, so a metric can be given from the workspace as well as
+     from the Metrics page (user, 2026-12-16) ── */
+  IK.WsAddMetricsDialog = function WsAddMetricsDialog(p) {
+    var ps = R.useState([]), picks = ps[0], setPicks = ps[1];
+    var qs = R.useState(''), q = qs[0], setQ = qs[1];
+    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); } }, [p.open]);
+    var w = p.ws || { name: '' };
+    var inWs = p.inWs || [];
+    function key(m) { return m.connection + '|' + m.alias; }
+    var offer = (p.metrics || []).filter(function (m) { return inWs.indexOf(key(m)) < 0; });
+    var chosen = offer.filter(function (m) { return picks.indexOf(m.id) >= 0; });
+    function close() { p.onOpenChange(false); }
+    var shown = offer.filter(function (m) { return matches(q, [m.name, m.alias, m.connection, m.source].concat(m.tables || [])); });
+    var create = p.onCreate ? h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }), onClick: p.onCreate }, 'Create Metric') : null;
+    var body = h('div', { className: 'flex min-h-0 flex-col gap-3' },
+      offer.length ? search(q, setQ, 'Search metrics…') : null,
+      !offer.length ? nothing('Nothing left to add', 'Every metric you have is already in this workspace', create)
+        : !shown.length ? nothing('No metric matches “' + q.trim() + '”', 'Try a different term, or create a new one', create)
+        /* under their connection, as the Metrics tab heads its groups */
+        : pickList((function () {
+            var keys = [], by = {};
+            shown.forEach(function (m) { if (!by[m.connection]) { by[m.connection] = []; keys.push(m.connection); } by[m.connection].push(m); });
+            return keys.map(function (k) {
+              var first = by[k][0], has = (p.hasConnection || function () { return true; })(k);
+              return h('div', { key: k, role: 'group', 'aria-label': first.source + ' · ' + k, className: 'flex flex-col gap-2' },
+                h('div', { className: 'flex items-center gap-2 pt-1' }, h(IK.ConnectorMark, { connector: first.source, size: 'xs' }),
+                  h(D.Typography, { element: 'span', textStyle: 'label12', textColor: 'secondary', className: 'font-semibold' }, first.source + ' · ' + k),
+                  has ? null : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, '· its connection comes too')),
+                by[k].map(function (m) {
+                  var tb = m.tables || [];
+                  return h(D.ChoiceCard, { key: m.id, indicator: 'checkbox', selected: picks.indexOf(m.id) >= 0, title: m.name,
+                    /* what it reads, because that is what the workspace gains with it */
+                    description: [m.custom ? 'Custom' : null, tb.length ? 'reads ' + tb.join(' · ') : m.desc || null].filter(Boolean).join(' · '),
+                    onSelect: function (on) { setPicks(toggle(picks, m.id, on)); } });
+                }));
+            });
+          })(), 'Your metrics'));
+    var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen); } },
+      chosen.length > 1 ? 'Add ' + chosen.length + ' Metrics' : 'Add Metric'));
+    return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
+      h(D.ModalContent, { size: 'md' }, head('Add metrics', 'Share metrics with ' + w.name + ' — with the tables they read'), body, foot));
+  };
+
   IK.WsShareFilesDialog = function WsShareFilesDialog(p) {
     var ps = R.useState([]), picks = ps[0], setPicks = ps[1];
     var qs = R.useState(''), q = qs[0], setQ = qs[1];
