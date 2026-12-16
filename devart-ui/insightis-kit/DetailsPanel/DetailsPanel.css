@@ -15,7 +15,18 @@
 
 /* the panel docked in a full-screen screen (Open Data): the same panel the list opens, inline, on the trailing edge
    of .ik-fsl-body, at the sheet's width — the data keeps the rest of the row */
-.ik-dp-dock { order: 1; flex: 0 0 auto; width: 28rem; min-height: 0; border-left: 1px solid hsl(var(--stroke-border)); }
+/* the sheet's own width, not a wider one — the same panel, so the same column (user, 2026-12-17: «питання до
+   ширини панелі. Чому вона ширша, ніж коли в нас панель звичайна»); square corners, as every panel here */
+/* a panel's own surface under it, not the page's grey (user, 2026-12-17: «чому весь фон сірий під нею?») */
+.ik-dp-dock { order: 1; flex: 0 0 auto; width: 26.25rem; min-height: 0; border-radius: 0;
+  background: hsl(var(--surface-card)); border-left: 1px solid hsl(var(--stroke-border)); }
+.ik-dp-dock > * { border-radius: 0; }
 @media (max-width: 900px) {
   .ik-dp-dock { width: 100%; border-left: 0; border-top: 1px solid hsl(var(--stroke-border)); }
 }
+
+/* the data screen in page: the rows on the left, the details docked on the trailing edge — the same pair the
+   full-screen one shows, so one screen does not read differently from the other (user, 2026-12-17) */
+.ik-dsv-page { display: flex; align-items: stretch; gap: 1.5rem; min-height: 0; }
+.ik-dsv-data { min-width: 0; flex: 1 1 auto; }
+@media (max-width: 900px) { .ik-dsv-page { flex-direction: column; } }

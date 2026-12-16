@@ -21,7 +21,7 @@
               the right; nothing to do → no foot
 
    h(IK.DetailsPanel, {
-     title, control, actions: node (head), inline, layout: 'rows' | 'stacked' | 'cards',
+     title, control, actions: node (head), inline, bare, noHead, layout: 'rows' | 'stacked' | 'cards',
      open, onOpenChange,                  // the Sheet (when not inline)
      mark, name, after, meta, notice, preview,
      description: { label, text }, foldDetails (a file: the preview takes the room, previewBanner a strip on top of it, the
@@ -304,11 +304,11 @@
          p.previewBanner ? h(R.Fragment, { key: 'n' }, p.previewBanner) : null,
          h(D.SheetBody, { key: 'b', className: 'mx-0' }, h(PreviewBody, p)),
          h(Foot, Object.assign({ key: 'f' }, p))]
-      : [h(Head, Object.assign({ key: 'h' }, p)),
+      : [p.noHead ? null : h(Head, Object.assign({ key: 'h' }, p)),
          h(D.SheetBody, { key: 'b', className: 'mx-0' }, h(Body, p)),
          h(Foot, Object.assign({ key: 'f' }, p))];
     if (p.inline) return h(D.Card, { variant: 'outline', className: IK.cx('flex w-full flex-col gap-0 overflow-hidden p-0', p.className), style: p.style, 'aria-label': p.title }, inner);
-    if (p.bare) return h('div', { className: 'flex min-h-0 w-full flex-1 flex-col', 'aria-label': p.title }, inner);
+    if (p.bare) return h('div', { className: IK.cx('flex min-h-0 w-full flex-1 flex-col', p.className), style: p.style, 'aria-label': p.title }, inner);
     return h(D.Sheet, { open: !!p.open, onOpenChange: p.onOpenChange },
       h(D.SheetContent, { side: 'right', isCloseButtonVisible: false, className: IK.cx('ik-dp-sheet flex flex-col gap-0 p-0', p.sheetClassName), 'aria-describedby': undefined,
         /* a press on the review bar is not a press outside the product: the panel stays open, so a reviewer can flip a

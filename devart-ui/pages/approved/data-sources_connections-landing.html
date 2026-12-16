@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=d2e479d009">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=d2e479d009">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=91d75ec784">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=91d75ec784">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=d2e479d009"></script>
-<script src="../../review-kit/review-kit.js?v=d2e479d009"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=91d75ec784"></script>
+<script src="../../review-kit/review-kit.js?v=91d75ec784"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -284,6 +284,10 @@
       IK.loads.removeDataset(d.id);
       D.toast.success('Dataset deleted', { description: d.id + ' and its loaded data are removed' });
     }
+    /* which tab a dataset's panel opens on — not dsTab, which is the page's own My datasets tab */
+    var dpt = R.useState(undefined), dsPanelTab = dpt[0], setDsPanelTab = dpt[1];
+    /* the data screen in page: its details dock open (the head's fold) */
+    var dkp = R.useState(true), dsDock = dkp[0], setDsDock = dkp[1];
     var dsHandlers = {
       onOpen: function (d) { setPanel(null); setDsPanel(d.id); }, onRefresh: function (d) { startLoad(d.id); }, onDelete: setDsDel,
       onEdit: function (d) { setDsPanel(null); setDsEdit(d.id); },
@@ -291,9 +295,14 @@
       onReconnect: function (c) { setReauthFor({ name: c.name, label: c.label || c.name, back: true }); },
       onAdd: function (name, label) { var c = label ? connOf(label) : list.filter(function (x) { return x.name === name; })[0]; if (c) setDsFor({ name: c.name, label: c.label || c.name }); },
       onMetric: function (m) { location.href = IK.mxMetricsHref(m); },
+      /* the metrics count: this dataset's panel, open on Metrics (user, 2026-12-16) */
+      onMetrics: function (d) { setPanel(null); setDsPanel(d.id); setDsPanelTab('metrics'); },
       /* one of one's own tables into a workspace — its connection joins carrying this table (user, 2026-12-16) */
       onAddToWorkspace: function (d) { setAddWsDs(d.id); }, wsLocked: free
     };
+    /* the next opening starts on the panel's own first tab again */
+    R.useEffect(function () { if (!dsPanel) setDsPanelTab(undefined); }, [dsPanel]);
+    /* which tab a dataset's panel opens on: Metrics when the count was pressed, its first otherwise */
     function openRow(k) { if (sharedRows.some(function (c) { return c.id === k; })) { setPanel(null); setSharedPanel(k); } else { setSharedPanel(null); setPanel(k); } }
     /* the person's own connection → the workspaces it is shared into (the Disconnect warning) */
     function sharedInto(c) {
@@ -482,7 +491,16 @@
             function det(x) { setDsPanel(x.id); }
             /* shared from here too, as from its details — one's own only (user, 2026-12-16) */
             var shareDs = wsOn && dsOn && !d.shared ? function (x) { setAddWsDs(x.id); } : undefined;
-            return h(IK.ListPage, IK.dsDataHead(d, function () { setDsView(null); }, det, 'Back to Data Sources', { onShare: shareDs, wsLocked: free }), h(IK.DsDataView, { page: true, dataset: d.connector ? d : null, onClose: function () { setDsView(null); }, onDetails: det })); })()
+            return h(IK.ListPage,
+              IK.dsDataHead(d, function () { setDsView(null); }, function () { setDsDock(!dsDock); }, 'Back to Data Sources',
+                { onEdit: function (x) { setDsEdit(x.id); }, wsLocked: free, detailsOn: dsDock }),
+              h(IK.DsDataView, { page: true, dock: dsDock, dataset: d.connector ? d : null,
+                onClose: function () { setDsView(null); }, onDockClose: function () { setDsDock(false); },
+                onConnection: function (label) { var c = connOf(label); setDsView(null); if (c) setPanel(keyC(c)); },
+                onMetric: dsHandlers.onMetric, onErrors: function (x) { setDsErr(x.id); },
+                onAddMetric: function (x, how) { location.href = IK.dsAddMetricHref(x, how); },
+                onShare: shareDs, wsLocked: free,
+                wsNames: wsOfDs(d), shared: !!d.shared, free: free })); })()
         : dsOn && dsEdit && dsInline && !dsFor ? h(IK.ListPage, IK.datasetEditHead(datasets.filter(function (x) { return x.id === dsEdit; })[0] || { id: dsEdit }, function () { setDsEdit(null); }, 'Back to Data Sources'), editBuilder(true))
         : dsOn && dsFor && dsInline ? h(IK.ListPage, IK.datasetPageHead(dsFor, function () { setDsFor(null); }, 'Back to Data Sources'),
             h(IK.DatasetCreate, { target: dsFor, page: true, columnsAs: dcQ[0], connections: list, datasets: datasets, onClose: function () { setDsFor(null); }, onSave: saveDataset }))
@@ -730,6 +748,7 @@
         shared: !!(dsPanel && dsById(dsPanel) && dsById(dsPanel).shared),
         wsNames: dsPanel ? wsOfDs(dsById(dsPanel)) : [],
         onAddToWorkspace: wsOn && dsPanel && !(dsById(dsPanel) || {}).shared ? function (d) { setAddWsDs(d.id); } : undefined,
+        tab: dsPanelTab,
         wsLocked: free,
         /* the mockup's Metrics tab → Add metric: the library, narrowed to this dataset */
         onAddMetric: function (d, how) { location.href = IK.dsAddMetricHref(d, how); },

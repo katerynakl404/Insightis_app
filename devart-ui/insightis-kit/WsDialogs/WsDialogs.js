@@ -459,8 +459,14 @@
             h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', className: 'me-auto', leftSlot: h(IK.Icon, { name: 'plus' }),
               onClick: function () { setView('create'); } }, 'Create Workspace')) : null,
           h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: close }, 'Cancel'),
-          h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !added.length,
-            onClick: function () { p.onAdd(ids(added)); } }, added.length > 1 ? 'Add (' + added.length + ')' : 'Add'))));
+          /* nothing new ticked — the tick marks it is already in those, so Add has nothing to do and says so on
+             hover, instead of standing dead with no reason (user, 2026-12-17: «чому тут задізейблено? Яка в цьому
+             взагалі логіка?») */
+          added.length ? h(D.Button, { variant: 'primary', size: 'sm', type: 'button',
+              onClick: function () { p.onAdd(ids(added)); } }, added.length > 1 ? 'Add (' + added.length + ')' : 'Add')
+            : h(IK.Tip, { tip: 'Tick a workspace it is not in yet' },
+                h('span', { className: 'inline-flex' },
+                  h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: true }, 'Add'))))));
   }
   function ids(list) { return list.map(function (w) { return w.id; }); }
 

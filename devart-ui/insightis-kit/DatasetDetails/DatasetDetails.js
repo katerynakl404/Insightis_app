@@ -53,7 +53,7 @@
         /* the longest values decide the panel's length (user, 2026-12-08: «оптимізуй … дуже довгим»): rows and columns one
            line, Created one word with its why in the hint, the earlier failures on the Last load line itself */
         { label: 'Size', value: d.rows.toLocaleString('en-US') + ' rows · ' + d.cols + ' columns', half: true },
-        { label: 'Created', value: d.mode === 'auto' ? 'Auto' : 'Manual', hint: d.mode === 'auto' ? 'Made by Insightis for built-in metrics' : 'Added by hand', half: true },
+        { label: 'Created', value: h(IK.DsDatasetCreated, { d: d }), half: true },
         { label: 'Load data for', value: IK.dsHistLabel(d.hist), half: true },
         { label: 'Refresh rate', value: IK.dsRateLabel(d.rate), half: true },
         { label: 'Queried as', value: 'prep.' + d.id }
@@ -157,13 +157,19 @@
     var fold = o.detailsOn != null;
     var det = !onDetails ? null
       : fold ? h(IK.Tip, { key: 'd', tip: o.detailsOn ? 'Hide the details' : 'Show the details' },
+          /* the dock's own switch: the panel glyph, as the sidebar's trigger — a chevron says "next", not "a panel
+             on the right" (user, 2026-12-17: «мала бути іконка розгортування, згортування») */
           h(D.IconButton, { variant: 'tertiary', size: 'sm', type: 'button', 'aria-pressed': !!o.detailsOn,
             'aria-label': o.detailsOn ? 'Hide the details' : 'Show the details', onClick: function () { onDetails(d); } },
-            h(IK.Icon, { name: o.detailsOn ? 'chevron-right' : 'chevron-left' })))
-      : h(D.Button, { key: 'd', variant: 'secondary', size: 'sm', rounded: 'full', onClick: function () { onDetails(d); } }, 'Details');
+            h(IK.Icon, { name: 'panel-right' })))
+      : h(D.Button, { key: 'd', variant: 'secondary', size: 'sm', onClick: function () { onDetails(d); } }, 'Details');
+    var edit = !o.onEdit || d.status === 'loading' || d.status === 'disconnected' ? null
+      : h(D.Button, { key: 'e', variant: 'secondary', size: 'sm', leftSlot: h(IK.Icon, { name: 'rename', size: 16 }),
+          onClick: function () { o.onEdit(d); } }, 'Edit');
+    var right = [edit, det].filter(Boolean);
     return { title: d.id, onBack: onBack, backLabel: backLabel || 'Back to the datasets', fixedHead: true,
       badge: d.connection, badgeIcon: h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }),
-      actions: share && det ? h('div', { className: 'flex items-center gap-2' }, share, det) : share || det };
+      actions: right.length > 1 ? h('div', { className: 'flex items-center gap-2' }, right) : right[0] || null };
   };
   IK.DsDataView = function DsDataView(p) {
     /* the details are docked beside the data, not swapped for it: the very panel the list opens, inline, on the
@@ -184,28 +190,34 @@
         d.status === 'disconnected' ? h(IK.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed', description: 'These rows are from ' + IK.dsLast(d) + ' and do not update' }) : null,
         first ? h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No data yet', description: 'The rows appear when the first load finishes' })
           : h(IK.DataPreviewGrid, { label: 'Rows of ' + d.id, columns: shownCols, rows: 16 }));
-    if (p.page) return body;
+    if (p.page) return !p.dock ? body
+      : h('div', { className: 'ik-dsv-page' }, h('div', { className: 'ik-dsv-data' }, body), dockPanel(p, d, p.onDockClose));
     /* Details is the switch of that panel, beside Share via Workspace */
-    var head = IK.dsDataHead(d, p.onClose, function () { setDock(!dock); }, null, { onShare: p.onShare, wsLocked: p.wsLocked, detailsOn: dock });
+    var head = IK.dsDataHead(d, p.onClose, function () { setDock(!dock); }, null, { onEdit: p.onEdit, wsLocked: p.wsLocked, detailsOn: dock });
     return h(IK.FullScreenLayer, { open: true, onClose: p.onClose, backLabel: head.backLabel, title: d.id,
       mark: h(IK.ConnectorMark, { connector: d.connector, size: 'sm' }), badge: d.connection, actions: head.actions },
       body,
-      dock ? h(IK.DatasetDetails, { dataset: d, inline: true, className: 'ik-dp-dock',
-        onClose: function () { setDock(false); }, onConnection: p.onConnection, onMetric: p.onMetric, onErrors: p.onErrors,
+      dock ? dockPanel(p, d, function () { setDock(false); }) : null);
+  };
+  /* the details docked beside the data — the same panel the list opens, bare and headless */
+  function dockPanel(p, d, onClose) {
+    return h(IK.DatasetDetails, { dataset: d, bare: true, noHead: true, className: 'ik-dp-dock',
+        onClose: onClose, onConnection: p.onConnection, onMetric: p.onMetric, onErrors: p.onErrors,
         /* a metric is made from here, where the data is in front of the person (user, 2026-12-16: «чому б одразу не дати
            можливість створити … метрику для цього датасету? В цьому ж і була суть створення цього датасету») */
-        onAddMetric: p.onAddMetric, onOpenData: undefined,
+        onAddMetric: p.onAddMetric, onOpenData: undefined, onEdit: undefined,
         wsNames: p.wsNames, shared: p.shared, links: p.links, free: p.free,
-        onAddToWorkspace: p.onShare, wsLocked: p.wsLocked }) : null);
-  };
+        onAddToWorkspace: p.onShare, wsLocked: p.wsLocked });
+  }
 
   IK.DatasetDetails = function DatasetDetails(p) {
     var last = R.useRef(null);
     var o = Object.assign({}, p);
-    ['dataset', 'onOpenChange', 'inline', 'style', 'className'].forEach(function (x) { delete o[x]; });
+    ['dataset', 'onOpenChange', 'inline', 'bare', 'noHead', 'style', 'className'].forEach(function (x) { delete o[x]; });
     if (p.dataset) last.current = { it: p.dataset, o: o };
     if (!last.current) return null;
     var props = IK.datasetDetails(last.current.it, p.dataset ? o : last.current.o);
+    if (p.bare) return h(IK.DetailsPanel, Object.assign({ bare: true, noHead: !!p.noHead, style: p.style, className: p.className }, props));
     if (p.inline) return h(IK.DetailsPanel, Object.assign({ inline: true, style: p.style, className: p.className }, props));
     return h(IK.DetailsPanel, Object.assign({ open: !!p.dataset, onOpenChange: p.onOpenChange }, props));
   };
