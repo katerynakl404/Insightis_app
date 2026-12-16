@@ -127,7 +127,9 @@
              chat — and what it reads now (user, 2026-12-17: «картку метрики можна було цікавіше візуалізувати …
              додати там оцей еліас або ще якусь інформацію») */
           (function () {
-            var m = metricOf(n), val = m.value || (IK.mxrValueFor ? IK.mxrValueFor(m) : null);
+            /* only a metric the store knows has a number to show — a name alone (one made here, not stored yet)
+               has none, and mxrValueFor needs an id */
+            var m = metricOf(n), v = m.id && IK.mxrValueFor ? IK.mxrValueFor(m) : null, val = (v && v.value) || m.value || null;
             return h('span', { className: 'flex min-w-0 flex-1 items-center gap-2' },
               h(IK.Icon, { name: 'onb-chart-pie', size: 16, className: 'flex-none text-ink-secondary' }),
               h('span', { className: 'flex min-w-0 flex-1 flex-col' },

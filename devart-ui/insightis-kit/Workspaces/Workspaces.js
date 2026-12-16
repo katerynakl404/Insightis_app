@@ -1228,7 +1228,7 @@
        причині доступу нема. Можна зареквестити»): who shared it and where, then why it cannot be read,
        then the way back under it */
     var desc = h('span', { className: 'flex flex-col gap-2' },
-      h('span', null, h('span', { className: 'font-semibold' }, by), ' shared this with you in'),
+      h('span', null, h('span', { className: 'font-semibold' }, by), ws.length ? ' shared this with you in' : ' shared this with you'),
       ws.length ? h('span', { className: 'flex flex-col gap-1' },
         ws.map(function (n) { return h(IK.WsLine, { key: n, name: n, tone: 'ink' }); })) : null,
       p.pick ? h('span', { className: 'text-ink-secondary' }, p.pick) : null);

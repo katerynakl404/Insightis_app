@@ -115,10 +115,10 @@
         p.metric && p.sqlAs === 'popup' ? h(SqlPopup, { metric: p.metric, size: 'xs' }) : null,
         p.onEdit ? h(D.Button, { variant: 'secondary', size: 'xs', leftSlot: h(IK.Icon, { name: 'rename', size: 14 }), onClick: p.onEdit }, 'Edit') : null) : null);
     /* DevartUI Accordion, divided — not a button that opens a list (user, 2026-12-10: «нашо то кнопка а не акордеон») */
-    /* open from the start: how a metric is counted is how a person chooses it, so it is never folded away
-       (user, 2026-12-17: «на нових метриках не варто ховати, як вони калькулюються. Це ж основа, як ми можемо
-       вибрати метрику») — the fold stays, to put it away once read */
-    return h(D.Accordion, { type: 'single', collapsible: true, defaultValue: 'how', className: 'ik-mxv-how' },
+    /* open where the metric is still being chosen — the library's, not yet added (p.open): how it is counted is
+       how a person picks it (user, 2026-12-17: «на нових метриках не варто ховати, як вони калькулюються»). One
+       of their own, or one shared with them, they already know: it opens folded, a press away */
+    return h(D.Accordion, { type: 'single', collapsible: true, defaultValue: p.open ? 'how' : undefined, className: 'ik-mxv-how' },
       h(D.AccordionItem, { value: 'how' },
         /* in a details panel (p.inPanel) the block keeps the panel's edge — no inset of the Accordion's own, so its words line up
            with the properties above (user, 2026-12-10: «з'їхав текст») */

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=528953c749">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=528953c749">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=4e3a75a189">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=4e3a75a189">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=528953c749"></script>
-<script src="../../review-kit/review-kit.js?v=528953c749"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=4e3a75a189"></script>
+<script src="../../review-kit/review-kit.js?v=4e3a75a189"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -865,7 +865,9 @@
       /* onboarding mode: no Plan (the free trial) and no Demo state (the library of the source just connected) */
       h(RK.ReviewBar, { title: 'Metrics', status: redesign ? 'wip' : 'approved', plan: !onbQ[0] && !RK.wsOwnsPlan(wsq), size: 'sm', controls: redesign ? [
         ver.control,
-        mxView.editor || mxView.builder || mxView.data ? null : { label: 'Data', value: mxdQ[0], onChange: mxdQ[1], options: [{ value: 'filled', label: 'Filled' }, { value: 'first', label: 'First load' }, { value: 'none', label: 'Nothing connected' }] },
+        /* two states to review: the list with data, and nothing connected — the first load plays on its own,
+           in the tray, and needed no option of its own (user, 2026-12-17: «first load зайве») */
+        mxView.editor || mxView.builder || mxView.data ? null : { label: 'Data', value: mxdQ[0], onChange: mxdQ[1], options: [{ value: 'filled', label: 'Filled' }, { value: 'none', label: 'Nothing connected' }] },
         /* each only where it acts (user, 2026-12-07): Group by on My metrics, Library on the Library, Builder while the dataset
            builder is open, Editor while the metric editor is */
         /* a switch only where it changes something (user, 2026-12-09: «пам'ятай що додаємо тільки там де міняє щось»): the load plays in
@@ -897,14 +899,23 @@
             badge: redesign && mxHead && mxHead.badge ? mxHead.badge : undefined,
             badgeIcon: redesign && mxHead && mxHead.badgeIcon ? mxHead.badgeIcon : undefined, fixedHead: !!(redesign && mxHead && mxHead.fixedHead),   /* the title's chip: DevartUI PageHeader titleBadge */
             /* Add Metric on My metrics only — the Library adds from each card (user, 2026-12-08: «на бібліотеці зайва») */
-            actions: redesign && mxHead ? mxHead.actions : (redesign ? mxdQ[0] !== 'none' && mxView.tab === 'mine' : showList) ? h(IK.Locked, { feature: 'metrics', surface: 'modal' },
-              redesign ? h(IK.MxAddMenu, { menu: true, onLibrary: function () { setMxCreate(function (n) { return n + 1; }); }, onCustom: function () { setMxCustom(function (n) { return n + 1; }); } },
-                h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }) }, 'Add Metric'))
-              : h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }), onClick: openCreate }, 'Create Metric'))
+            /* on Free these are locked, as the approved page locks them: the press opens the upgrade window and the
+               menu never opens — a menu cannot carry the lock, so the locked state is the plain button (user,
+               2026-12-17: «блокування на створення датасетів, метрик, як в нас вже було заапровано») */
+            actions: redesign && mxHead ? mxHead.actions : (redesign ? mxdQ[0] !== 'none' && mxView.tab === 'mine' : showList) ? h(IK.Locked, { feature: 'metrics', surface: 'modal' }, function (lock) {
+              var btn = h(D.Button, Object.assign({ variant: 'primary', size: 'sm', rounded: 'full', type: 'button',
+                leftSlot: lock.locked ? lock.glyph : h(IK.Icon, { name: 'pg-plus' }) }, lock.locked ? lock.props : null), redesign ? 'Add Metric' : 'Create Metric');
+              if (lock.locked) return btn;
+              return redesign ? h(IK.MxAddMenu, { menu: true, onLibrary: function () { setMxCreate(function (n) { return n + 1; }); }, onCustom: function () { setMxCustom(function (n) { return n + 1; }); } }, btn)
+                : h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }), onClick: openCreate }, 'Create Metric');
+            })
               /* the Library: Create Metric, one's own — its cards add the library's (user, 2026-12-09: «додай кнопку створити метрику») */
-              : redesign && mxView.tab === 'library' && !mxView.editor && !mxView.data ? h(IK.Locked, { feature: 'metrics', surface: 'modal' },
-                h(IK.MxCreateMenu, { onManual: function () { setMxCustom(function (n) { return n + 1; }); } },   /* Manually or In Chat (user, 2026-12-10) */
-                  h(D.Button, { variant: 'primary', size: 'sm', rounded: 'full', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-plus' }) }, 'Create Metric'))) : null
+              : redesign && mxView.tab === 'library' && !mxView.editor && !mxView.data ? h(IK.Locked, { feature: 'metrics', surface: 'modal' }, function (lock) {
+                var btn = h(D.Button, Object.assign({ variant: 'primary', size: 'sm', rounded: 'full', type: 'button',
+                  leftSlot: lock.locked ? lock.glyph : h(IK.Icon, { name: 'pg-plus' }) }, lock.locked ? lock.props : null), 'Create Metric');
+                return lock.locked ? btn
+                  : h(IK.MxCreateMenu, { onManual: function () { setMxCustom(function (n) { return n + 1; }); } }, btn);   /* Manually or In Chat (user, 2026-12-10) */
+              }) : null
           },
           redesign ? h(IK.Fragment, null,
             h(IK.MxRedesign, { mode: mxdQ[0] === 'none' ? 'none' : 'filled', onConnectSource: openConnect,

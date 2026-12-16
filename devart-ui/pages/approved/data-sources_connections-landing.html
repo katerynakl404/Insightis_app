@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=528953c749">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=528953c749">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=4e3a75a189">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=4e3a75a189">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=528953c749"></script>
-<script src="../../review-kit/review-kit.js?v=528953c749"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=4e3a75a189"></script>
+<script src="../../review-kit/review-kit.js?v=4e3a75a189"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -502,7 +502,10 @@
           options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }] },
         /* where the datasets are was settled: a tab of their own (no switch) */
       ].concat(RK.workspaceControls({ here: 'data-sources' }))) }); })(),
-      h(IK.AppShell, { nav: 'data-sources', /* not on the Datasets tab: each row there says it is loading itself (user, 2026-12-08: «на самій сторінці датасету нехай буде сховано») */ loadsHidden: dsOn && curTab === 'datasets', burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
+      /* every load is in the tray, a refresh too — the row's own pill says it in place, the tray says it wherever
+         the person goes next (user, 2026-12-17: «перезавантаження теж мало йти в аплоад трей»; it supersedes the
+         2026-12-08 «на самій сторінці датасету нехай буде сховано», which left a refresh with no trace) */
+      h(IK.AppShell, { nav: 'data-sources', burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
         /* Create Dataset is one flow everywhere (IK.DatasetCreate, IK.datasetPageHead) — Metrics opens the same */
         connectPage ? connectView() : dsOn && dsView && dsInline && !dsFor && !dsEdit ? (function () {
             var d = dsById(dsView) || { id: dsView };

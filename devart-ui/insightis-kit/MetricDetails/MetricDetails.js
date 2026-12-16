@@ -58,7 +58,9 @@
          ink with a rule on hover, not the highlight (user, 2026-11-30: "\u043b\u0456\u043d\u043a\u043e\u043c \u0437 \u043f\u0456\u0434\u043a\u0440\u0435\u0441\u043b\u0435\u043d\u043d\u044f\u043c \u043d\u0430 \u0445\u043e\u0432\u0435\u0440"); the
          connector type after it stays text, nothing to open */
       rows: [{ label: 'Linked to', value: !m.connector ? m.provider
-        : own && o.onOpenConnection
+        /* a shared one opens too: its connection's read-only details (user, 2026-12-17: «чому не залінкований
+           connection, який можна відкрити») */
+        : o.onOpenConnection
         /* the link keeps the link's own ink — inside a primary Typography it inherited that ink instead, so the
            connection read darker than the Dataset link right under it (user, 2026-12-17: «що за проблема вічно з
            кольором шрифта? … всі одного кольору, особливо коли це в межах одної деталі») */

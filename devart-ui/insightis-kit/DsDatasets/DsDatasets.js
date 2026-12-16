@@ -149,10 +149,16 @@
           /* the same shape as the menu it waits to be — its label and a chevron, no + — so a loading row matches its
              neighbours (user, 2026-12-15: «Create Metric … справа, а Add Metric … зліва. Воно … конфліктує в одній таблиці») */
           h(D.Button, { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, disabled: true, rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }, IK.mxHasLibrary && !IK.mxHasLibrary(p.d.connector) ? 'Create Metric' : 'Add Metric')))
-      /* the connections list's Add Metric cell: primaryTertiary xs, a button */
-      : h('span', { className: 'flex', onClick: function (e) { e.stopPropagation(); } }, h(IK.MxAddMenu, { menu: true, source: p.d.connector,
-          onLibrary: function () { location.href = IK.dsAddMetricHref(p.d); }, onCustom: function () { location.href = IK.dsAddMetricHref(p.d, 'custom'); } },
-          h(D.Button, { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }, 'Add Metric')));
+      /* the connections list's Add Metric cell: primaryTertiary xs, a button; metrics are a Starter feature, so on
+         Free it is locked here as it is on Metrics (user, 2026-12-17: «чому ти не зробив таке саме блокування на
+         створення датасетів, метрик, як в нас вже було заапровано») */
+      : h('span', { className: 'flex', onClick: function (e) { e.stopPropagation(); } }, h(IK.Locked, { feature: 'metrics', surface: 'modal' }, function (lock) {
+          var btn = h(D.Button, Object.assign({ variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true,
+            leftSlot: lock.locked ? lock.glyph : h(IK.Icon, { name: 'plus', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }, lock.locked ? lock.props : null), 'Add Metric');
+          /* locked: the button alone, the press opens the upgrade window — no menu of things the plan cannot do */
+          return lock.locked ? btn : h(IK.MxAddMenu, { menu: true, source: p.d.connector,
+            onLibrary: function () { location.href = IK.dsAddMetricHref(p.d); }, onCustom: function () { location.href = IK.dsAddMetricHref(p.d, 'custom'); } }, btn);
+        }));
     var label = m.length === 1 ? '1 metric' : m.length + ' metrics';
     return h(IK.Tip, { tip: m.join(', ') },
       /* an in-row link: the secondary LinkButton, as Metric details' Linked to (user, 2026-12-08: «чому не секондарі??») */
