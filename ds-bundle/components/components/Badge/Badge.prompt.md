@@ -1,6 +1,6 @@
 Badge from @devart/ui-react. Use via `window.DevartUI.Badge` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Badge.html`): Badge, Primary, Variants, Sizes, With Dot, With Icon, Removable, Flat.
+Variants (see `Badge.html`): Badge, Primary, Variants, Sizes, With Dot, With Icon, Removable, Flat, Colour Set.
 
 ## Props
 
@@ -156,4 +156,10 @@ export const Variants: Story = {
 
 ```jsx
 /* Flat */ compose(S2, "Flat")
+```
+
+### ColourSet
+
+```jsx
+/* Colour Set */ compose(S2, "ColourSet")
 ```

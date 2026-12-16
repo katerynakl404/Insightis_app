@@ -704,8 +704,8 @@
     {
       "name": "Badge",
       "group": "components",
-      "srcSha": "34eda03462f4",
-      "sourceKey": "7562bfda435f351b",
+      "srcSha": "0b625a9de18a",
+      "sourceKey": "0f29a48c84b35b7f",
       "cfgSlice": "eed6908bfc8a310fdc7383f6b373b72c785441078ab92932200c3bddc6512fb0",
       "stories": [
         {
@@ -755,6 +755,12 @@
           "name": "Flat",
           "exportKey": "Flat",
           "emitted": "Flat"
+        },
+        {
+          "id": "components-badge--colour-set",
+          "name": "Colour Set",
+          "exportKey": "ColourSet",
+          "emitted": "ColourSet"
         }
       ]
     },
