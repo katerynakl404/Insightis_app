@@ -115,7 +115,11 @@
           person([
             h('div', { key: 'n', className: 'flex min-w-0' }, fit(i.email, 'font-medium text-ink-primary')),
             h(D.Typography, { key: 's', element: 'span', textStyle: 'body12', textColor: daysLeft(i.sent) <= SOON ? undefined : 'secondary',
-              className: daysLeft(i.sent) <= SOON ? 'font-medium text-fb-attention' : undefined }, left(i.sent))
+              /* the ink half since §245, not the fill — but this one is TEXT, not a mark, so 3:1 is not its bar:
+                 Orange-600 on the card is 3.56:1 against the 4.5:1 real text owes. It is the same open gap дизайн
+                 DevartUI recorded for Badge's label, and it closes the same way, when the badges get their own
+                 colour set. The urgency is not carried by this line alone: the Status column beside it is a badge. */
+              className: daysLeft(i.sent) <= SOON ? 'font-medium text-fb-attention-text' : undefined }, left(i.sent))
           ], null, true)),
         h(D.TableCell, { className: 'whitespace-nowrap max-sm:hidden' },
           h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body' }, 'Member')),

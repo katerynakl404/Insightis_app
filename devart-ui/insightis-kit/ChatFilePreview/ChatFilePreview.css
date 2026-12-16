@@ -24,7 +24,7 @@
   border-top: 1px solid var(--toast-border-warning); border-bottom: 1px solid var(--toast-border-warning);
   background: var(--toast-bg-warning); font-size: var(--font-size-sm); line-height: var(--line-height-sm); color: hsl(var(--ink-body));
 }
-.ik-fp-banner-ic { flex: none; margin-top: .0625rem; color: hsl(var(--fb-attention)); }
+.ik-fp-banner-ic { flex: none; margin-top: .0625rem; color: hsl(var(--fb-attention-text)); }
 .ik-fp-body {
   flex: 1; min-height: 0; overflow: auto; padding: 1rem;
   scrollbar-width: thin; scrollbar-color: hsl(var(--stroke-border)) transparent;

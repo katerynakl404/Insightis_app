@@ -19,7 +19,7 @@
   });
   var TONE = IK.statusTone = {
     error: { ink: 'text-fb-red-text', icon: 'rm-error' },
-    warning: { ink: 'text-fb-attention', icon: 'warning' },
+    warning: { ink: 'text-fb-attention-text', icon: 'warning' },
     info: { ink: 'text-fb-info', icon: 'rm-info' }
   };
 

@@ -152,7 +152,10 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
    utilities cannot express goes in the component's CSS file with DS tokens:
    `hsl(var(--x))` when the token is a bare HSL triplet (most colours), `var(--x)` when it is
    already a colour (`--state-hover`, `--badge-*`, anything `color-mix`) — check
-   `ds-bundle/tokens/globals.css`. **No raw colours, no arbitrary values, 4px step.**
+   `ds-bundle/_ds_bundle.css`, which is where the token declarations ship (the bundle used to copy
+   them to `tokens/globals.css` as well; the 2026-12-16 build stopped, and nothing ever loaded that
+   copy — `styles.css` imports the fonts and `_ds_bundle.css`, nothing else).
+   **No raw colours, no arbitrary values, 4px step.**
 4. **Page-owned CSS is layout only**, in one `<style>` block, every class prefixed `pg-`.
    No colour, type or component appearance in a page.
 5. **Every state of the original.** The ReviewBar carries the original topbar's switches

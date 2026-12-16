@@ -152,7 +152,7 @@
 
   function DlgTitle(p) {
     return h(D.ModalHeader, { className: 'flex-row items-center gap-3 pe-10' },
-      p.warn ? h(IK.Icon, { name: 'acctp-warn', size: 20, className: 'text-fb-attention' }) : null,
+      p.warn ? h(IK.Icon, { name: 'acctp-warn', size: 20, className: 'text-fb-attention-text' }) : null,
       h(D.ModalTitle, { className: 'min-w-0 flex-1' }, p.children));
   }
 

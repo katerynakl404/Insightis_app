@@ -74,7 +74,7 @@
     /* the glyph in the warning tone of the mark by the name — grey read as "no preview", not as a problem (user,
        2026-10-20: "іконка виглядає наче не того кольору") */
     return h('div', { className: 'ik-dsfp-empty' },
-      h(IK.Icon, { name: 'ds-doc', size: 40, strokeWidth: 1.5, className: 'text-fb-attention' }),
+      h(IK.Icon, { name: 'ds-doc', size: 40, strokeWidth: 1.5, className: 'text-fb-attention-text' }),
       h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', align: 'center' }, 'Unavailable'),
       h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', align: 'center', className: 'm-0 max-w-64' }, IK.wsUnavailableReason(u)),
       IK.wsUnavailableAction(Object.assign({ size: 'sm' }, u)));

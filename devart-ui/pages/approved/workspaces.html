@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=4ca1b38f99">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=4ca1b38f99">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=9ec9bdc298">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=9ec9bdc298">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=4ca1b38f99"></script>
-<script src="../../review-kit/review-kit.js?v=4ca1b38f99"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=9ec9bdc298"></script>
+<script src="../../review-kit/review-kit.js?v=9ec9bdc298"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -270,6 +270,12 @@
       return IK.wsRenewal(ws, ws.list.filter(function (x) { return x.role === 'member' && x.owner.name === by; }).map(function (x) { return x.id; }));
     } };
     var small = D.useMaxWidth(640);
+    /* the datasets live where Data Sources keeps them: a workspace shows the tables of its connections,
+       never a copy of its own (user, 2026-12-16). The layout is the one switch Data Sources has. */
+    var dsL = RK.useDatasetsLayout(), dsOn = dsL.on;
+    var wdsData = IK.useDatasetsWithMetrics(IK.useShared('datasets', IK.dsSeedDatasets)[0]);
+    var wdp = R.useState(null), dsPanel = wdp[0], setDsPanel = wdp[1];
+    var wdv = R.useState(null), dsData = wdv[0], setDsData = wdv[1];   /* Open Data over the panel */
     var w = ws.find(q.w);
     var owner = !!w && w.role === 'owner', blocked = !!w && w.status === 'blocked';
     var tabQ = RK.useQueryState('tab', 'overview'), tab = tabQ[0], setTab = tabQ[1];
@@ -342,6 +348,43 @@
       /* its own check time, as Data Sources shows it (user, 2026-10-19: 'чому ласт чек різний') */
       return { id: c.id, name: c.name, label: c.label, desc: c.desc, metrics: n, lastSync: c.lastSync, status: c.status, error: c.error, busy: c.busy, by: w.owner.name, wsName: w.name, locked: !owner && free, muted: !owner && blocked };
     });
+    /* the tables of a connection this workspace has: its pick (IK.wsPickIds — all, all but, or the named
+       ones). A table the owner deleted is simply not there any more. */
+    function wsKey(c) { return c.label || c.name; }
+    function wsDatasetsOf(c) {
+      var all = wdsData.filter(function (d) { return d.connection === wsKey(c); });
+      var ids = IK.wsPickIds(w, wsKey(c), all.map(function (d) { return d.id; }));
+      return all.filter(function (d) { return ids.indexOf(d.id) !== -1; });
+    }
+    /* beside a connection's name, how much of it is here (IK.WsPickMark): the Owner is told the extent,
+       a Member only what he has */
+    function pickMark(c) {
+      var all = wdsData.filter(function (d) { return d.connection === wsKey(c); }).map(function (d) { return d.id; });
+      if (!dsOn || !all.length) return null;
+      return h(IK.WsPickMark, { ws: w, conn: wsKey(c), datasets: all, member: !owner });
+    }
+    /* one table out of the pick: out of a connection shared whole it becomes an exception, so later
+       tables still come (user, 2026-12-16: «усі, крім цієї») */
+    function dropDs(d) {
+      var had = wdsData.filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
+      ws.dropFromPick(w.id, d.connection, had, d.id);
+      if (dsPanel === d.id) setDsPanel(null);
+      D.toast(d.id + ' is no longer in ' + w.name);
+    }
+    /* the datasets as Data Sources' own tab shows them, read here — they are changed where they live */
+    function datasetsTab() {
+      if (!dsOn || !dsL.tab) return null;
+      var withDs = conns.filter(function (c) { return wsDatasetsOf(c).length; });
+      var groups = withDs.map(function (c) { return owner ? c : Object.assign({}, c, { shared: c.shared || { by: w.owner.name } }); });
+      return { value: 'datasets', label: 'Datasets', body: withDs.length
+        ? h(IK.DsDatasetGroups, { connections: groups, datasetsOf: wsDatasetsOf, selected: dsPanel,
+            onOpen: function (d) { setPanel(null); setDsPanel(d.id); },
+            onConnection: owner ? function (c) { setDsPanel(null); setPanel(c.id); } : undefined,
+            /* the Owner's one action here; everything else about a dataset is done on Data Sources */
+            onRemoveHere: owner ? function (d) { dropDs(d); } : undefined })
+        : emptyState({ title: 'No datasets yet',
+            description: owner ? 'The tables of the connections you add show here' : 'The tables ' + w.owner.name + ' shares show here' }) };
+    }
     /* the Owner's rows: Data Sources' ⋮ and cells through the very handlers its panel gets, + Remove from Workspace
        (user, 2026-10-22: "⋮ і клітинки як на власних сторінках, Remove from Workspace лишається додатковою дією") */
     function connActs() {
@@ -376,8 +419,9 @@
       tabs = [overview,
         { value: 'connections', label: 'Connections', body: conns.length
           ? h(IK.WsConnections, Object.assign({ variant: 'workspace', connections: conns, label: 'Connections in ' + w.name,
-              onOpen: function (c) { setPanel(c.id); }, selected: panel }, connActs()))
+              onOpen: function (c) { setPanel(c.id); }, selected: panel, pick: pickMark }, connActs()))
           : emptyState({ title: 'No connections yet', description: 'Add one so members can use it in their chats', action: addBtn }) },
+        datasetsTab(),
         /* what its connections share with it — read-only, managed on Metrics (user, 2026-10-19: "де таба метрик?"); the
            Owner's is there before anything is added, with Create Metric — its picker then says no connections are added
            (user, 2026-11-09) */
@@ -410,8 +454,9 @@
       tabs = [overview,
         { value: 'connections', label: 'Connections', body: conns.length
           ? h(IK.WsConnections, { variant: 'shared', noWs: true, connections: conns, label: 'Connections shared in ' + w.name,
-              onOpen: function (c) { setPanel(c.id); }, selected: panel })
+              onOpen: function (c) { setPanel(c.id); }, selected: panel, pick: pickMark })
           : emptyState({ title: 'No connections yet', description: w.owner.name + ' hasn’t added any yet' }) },
+        datasetsTab(),
         /* there once the owner has added a connection (user, 2026-11-09) */
         conns.length ? { value: 'metrics', label: 'Metrics', body: nMetrics
           ? h(IK.WsMetrics, { ws: ws, rows: rows })
