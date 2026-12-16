@@ -139,7 +139,7 @@
       ref: wrap, onKeyDown: onKey,
       className: IK.cx('ik-qb', IK.scrollFadeClass(fade), folded && 'is-folded', (fade.clipped || tallOn) && 'has-expand')
     },
-      pause ? h(D.Alert, {
+      pause ? h(IK.Alert, {
         variant: pause.variant, size: 'sm', title: pause.title, description: pause.description,
         icon: h(IK.Icon, { name: 'qb-v-' + pause.variant }), actions: acts, actionsClassName: 'ik-qb-acts'
       }) : null,

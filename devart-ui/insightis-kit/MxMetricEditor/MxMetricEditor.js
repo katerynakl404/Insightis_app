@@ -407,7 +407,7 @@
     /* a built-in metric: editing it makes it the person's own (user, 2026-12-07) — said once over the whole form, above the
        card, not inside its left column; with its glyph, as every Alert of the kit (user, 2026-12-08: «оцей меседж виведи
        над таблицею, над взагалі білою частиною і верни іконку») */
-    var ownNotice = existing && !existing.custom && !existing.edited ? h(D.Alert, { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }),
+    var ownNotice = existing && !existing.custom && !existing.edited ? h(IK.Alert, { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }),
       title: 'Saving makes it your custom metric', description: 'Delete it later to get the built-in one back from the Library' }) : null;
 
     /* ── About ── */
@@ -466,7 +466,7 @@
         actions: fsCommit },
         h('div', { className: 'flex min-h-0 min-w-0 flex-1 flex-col' },
           /* full screen: the notice is a band flush under the head, edge to edge — DevartUI Alert bleed, no frame or padding around it (user, 2026-12-09: «alert приблизно під хедером, а не оце зайвий якийсь простір навколо нього») */
-          ownNotice ? h(D.Alert, D.bleed({ variant: 'info', size: 'sm', bleed: true, icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' })) : null,
+          ownNotice ? h(IK.Alert, D.bleed({ variant: 'info', size: 'sm', bleed: true, icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' })) : null,
           vstep.stage(h('div', { className: 'ik-mxe-body' },
             h('main', { className: 'ik-dsb-main' }, preview),
             h('aside', { className: 'ik-mxe-side' }, data, PART, about)), verifyCtx),

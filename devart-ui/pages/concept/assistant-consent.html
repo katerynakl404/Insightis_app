@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Assistant consent</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=d8acc23aaf">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=d8acc23aaf">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=c46816afba">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=c46816afba">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=d8acc23aaf"></script>
-<script src="../../review-kit/review-kit.js?v=d8acc23aaf"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=c46816afba"></script>
+<script src="../../review-kit/review-kit.js?v=c46816afba"></script>
 <script>
   /* An Identity page: always dark, like sign-in and the onboarding's setup (AuthLayout). */
   InsightisKit.AuthLayout.initTheme();
@@ -123,7 +123,7 @@
         /* the warning glyph as the card's other alerts carry theirs (no plate); the copy says what Pro opens, not only
            what is blocked (user, 2026-10-29: "з попередженням а не гаманцем … більш залучальним") */
         /* the card's context alerts are DevartUI Alert md (sm was tried and reverted the same day, user 2026-10-29) */
-        h(D.Alert, { variant: 'warning', size: 'md', role: 'note', icon: h(IK.Icon, { name: 'cs-warning' }),
+        h(IK.Alert, { variant: 'warning', size: 'md', role: 'note', icon: h(IK.Icon, { name: 'cs-warning' }),
           description: 'You’re on Starter. Upgrade to Pro so ' + APP + ' can work with your data and metrics in your chats. Nothing has been shared yet' }),
         h(Scopes, { lead: 'With Pro, ' + APP + ' will be able to' }),
         /* side by side, as Deny / Allow: one decision, the way back first, the upgrade last (user, 2026-10-29: "чому тут
@@ -139,10 +139,10 @@
         title: h(IK.Fragment, null, h(IK.AuthStatus.Strong, null, APP), ' wants to access your Insightis account'),
         subtitle: h(SignedIn)
       },
-        st === 'save-failed' ? h(D.Alert, { variant: 'error', size: 'md', role: 'alert', icon: h(IK.Icon, { name: 'cs-alert' }),
+        st === 'save-failed' ? h(IK.Alert, { variant: 'error', size: 'md', role: 'alert', icon: h(IK.Icon, { name: 'cs-alert' }),
           /* one line in the 36rem card: what failed, what it means, what to do */
           description: 'Couldn’t connect ' + APP + ', so nothing was shared. Try again' }) : null,
-        st === 'no-sources' ? h(D.Alert, { variant: 'info', size: 'md', icon: h(IK.Icon, { name: 'cs-info' }),
+        st === 'no-sources' ? h(IK.Alert, { variant: 'info', size: 'md', icon: h(IK.Icon, { name: 'cs-info' }),
           description: h(IK.Fragment, null, 'You haven’t connected a data source yet. ' + APP + ' can work with your metrics now. To query data, ',
             h(D.LinkButton, { href: '../approved/data-sources_connections-landing.html' }, 'connect a source'), ' in Insightis') }) : null,
         h(Scopes, { lead: APP + ' will be able to' }),

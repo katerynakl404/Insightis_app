@@ -18,9 +18,9 @@
   IK.datasetDetails = function (d, o) {
     o = o || {};
     var link = function (text, fn) { return h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); fn(); } }, text); };
-    var notice = d.status === 'failed' ? h(D.Alert, { variant: 'error', size: 'sm', title: 'Last load failed', description: d.error })
-      : d.status === 'stale' ? h(D.Alert, { variant: 'warning', size: 'sm', title: 'The source changed', description: d.note })
-      : d.status === 'disconnected' ? h(D.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed', description: 'Its datasets keep their last data and do not update' })
+    var notice = d.status === 'failed' ? h(IK.Alert, { variant: 'error', size: 'sm', title: 'Last load failed', description: d.error })
+      : d.status === 'stale' ? h(IK.Alert, { variant: 'warning', size: 'sm', title: 'The source changed', description: d.note })
+      : d.status === 'disconnected' ? h(IK.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed', description: 'Its datasets keep their last data and do not update' })
       : null;
     return {
       title: 'Dataset details',
@@ -161,9 +161,9 @@
     var body = h(p.page ? 'div' : 'main', { className: p.page ? 'flex flex-col gap-4' : 'ik-dsb-main' },
         h('div', { className: 'flex flex-wrap items-center gap-3' }, h(IK.DsDatasetStatus, { d: d }),
           first ? null : h(D.MetaRowCount, { className: 'tabular-nums' }, 'Showing 16 of ' + d.rows.toLocaleString('en-US') + ' rows' + (more > 0 ? ' · ' + more + ' more columns' : ''))),
-        d.status === 'failed' ? h(D.Alert, { variant: 'error', size: 'sm', title: 'Last load failed', description: (d.error ? d.error + '. ' : '') + 'These rows are from ' + IK.dsLast(d) }) : null,
-        d.status === 'stale' ? h(D.Alert, { variant: 'warning', size: 'sm', title: 'The source changed', description: d.note }) : null,
-        d.status === 'disconnected' ? h(D.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed', description: 'These rows are from ' + IK.dsLast(d) + ' and do not update' }) : null,
+        d.status === 'failed' ? h(IK.Alert, { variant: 'error', size: 'sm', title: 'Last load failed', description: (d.error ? d.error + '. ' : '') + 'These rows are from ' + IK.dsLast(d) }) : null,
+        d.status === 'stale' ? h(IK.Alert, { variant: 'warning', size: 'sm', title: 'The source changed', description: d.note }) : null,
+        d.status === 'disconnected' ? h(IK.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed', description: 'These rows are from ' + IK.dsLast(d) + ' and do not update' }) : null,
         first ? h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No data yet', description: 'The rows appear when the first load finishes' })
           : h(IK.DataPreviewGrid, { label: 'Rows of ' + d.id, columns: shownCols, rows: 16 }));
     if (p.page) return body;

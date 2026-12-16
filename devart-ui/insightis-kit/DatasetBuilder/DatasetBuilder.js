@@ -137,7 +137,7 @@
 
   function LargeLoad(p) {
     if (IK.dsFilteredRows(p.table, p.hist) <= IK.DS_LARGE_LOAD) return null;
-    return h(D.Alert, { variant: 'warning', size: 'sm', title: 'Large load: it takes hours. Choose a shorter history' });
+    return h(IK.Alert, { variant: 'warning', size: 'sm', title: 'Large load: it takes hours. Choose a shorter history' });
   }
 
   function RolePill(p) {
@@ -416,7 +416,7 @@
       var stale = ch.sel.preview.sig !== sigOf(ch.sel, t);
       var cols = ch.sel.preview.cols.map(function (n) { return t.cols.filter(function (c) { return c.n === n; })[0]; }).filter(Boolean);
       body = h('div', { ref: gridRef, className: 'flex min-w-0 flex-col gap-3' },
-        stale ? h(D.Alert, { variant: 'warning', size: 'sm', title: 'Out of date: the selection changed',
+        stale ? h(IK.Alert, { variant: 'warning', size: 'sm', title: 'Out of date: the selection changed',
           actions: h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { ch.preview(t); } }, 'Update Preview') }) : null,
         /* DevartUI MetaRow: the count, the act at its end */
         h(D.MetaRow, null, h(D.MetaRowCount, null, 'First ' + PREVIEW_ROWS + ' rows'),

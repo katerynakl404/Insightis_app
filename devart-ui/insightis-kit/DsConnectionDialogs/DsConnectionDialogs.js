@@ -67,7 +67,7 @@
           /* its datasets go with it (user, 2026-12-08: «видалений коннекшн мав видаляти і датасети … попередити») — p.datasets: how many */
           p.datasets ? 'This connection and its ' + (p.datasets === 1 ? 'dataset' : p.datasets + ' datasets') + ' will be deleted, with the data loaded into them. You can connect it again at any time.'
             : 'This connection will be removed. Your existing metric data will be preserved and a new connection can be created at any time.'),
-        p.sharedIn && p.sharedIn.length ? h(D.Alert, {
+        p.sharedIn && p.sharedIn.length ? h(IK.Alert, {
           variant: 'warning', size: 'sm', role: 'note', icon: h(IK.Icon, { name: 'warning' }),
           title: 'Shared in ' + IK.wsJoin(p.sharedIn),
           description: 'Their members lose this connection and its metrics. If you connect it again, add it to these workspaces again.'

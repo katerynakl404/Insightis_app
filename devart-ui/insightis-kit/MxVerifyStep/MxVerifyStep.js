@@ -169,7 +169,7 @@
     var ex = p.existing;
     if (!ex || !ex.verified) return null;
     return p.changed
-      ? h(D.Alert, { variant: 'warning', size: 'sm', icon: h(IK.Icon, { name: 'warning' }), title: 'The data this metric reads changed',
+      ? h(IK.Alert, { variant: 'warning', size: 'sm', icon: h(IK.Icon, { name: 'warning' }), title: 'The data this metric reads changed',
           description: ex.verified.by + ' verified it ' + String(ex.verified.at).toLowerCase() + '. Saved without verifying, it loses the mark' })
       : h(D.StatusLine, { variant: 'neutral' }, 'Verified by ' + ex.verified.by + ' · ' + ex.verified.at + '. Its data did not change');
   }

@@ -252,7 +252,7 @@
 
   IK.ChatPausedNotice = function ChatPausedNotice(p) {
     return h('div', { className: 'ik-paused-notice' },
-      h(D.Alert, {
+      h(IK.Alert, {
         variant: 'warning', role: 'note', actionsClassName: 'ik-paused-notice-acts',
         /* a subscription that ended: the wallet illustration, as on Data Sources and Metrics (user, 2026-10-21) */
         illustration: h(IK.Icon, { name: 'wallet', size: 16 }),

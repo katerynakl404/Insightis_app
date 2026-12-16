@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=d8acc23aaf">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=d8acc23aaf">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=c46816afba">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=c46816afba">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=d8acc23aaf"></script>
-<script src="../../review-kit/review-kit.js?v=d8acc23aaf"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=c46816afba"></script>
+<script src="../../review-kit/review-kit.js?v=c46816afba"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -550,7 +550,7 @@
               /* the notices first, as one stack (the plan's own, then what was shared), then the chips: the
                  notices never depend on the chip, so filtering moves nothing (user, 2026-10-19) */
               (function () {
-                var u4 = free && hasConn && !u4Off ? h(D.Alert, {
+                var u4 = free && hasConn && !u4Off ? h(IK.Alert, {
                 key: 'u4',
                 /* the × stays on the first line on a phone (DevartUI lays actions full width there) */
                 variant: 'warning', size: 'md', role: 'note', actionsClassName: 'max-sm:w-auto',

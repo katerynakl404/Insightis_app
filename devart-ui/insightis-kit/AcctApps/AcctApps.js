@@ -123,7 +123,7 @@
       title: target ? 'Revoke ' + target.name + '’s access?' : '',
       description: target ? target.name + ' loses access to your Insightis account immediately, and its next request is refused. To use it again, connect it from ' + target.name + '.' : '',
       bodySlot: failed && target ? h('div', { className: 'mt-3' },
-        h(D.Alert, { variant: 'error', size: 'md', role: 'alert', icon: h(IK.Icon, { name: 'apps-alert' }),
+        h(IK.Alert, { variant: 'error', size: 'md', role: 'alert', icon: h(IK.Icon, { name: 'apps-alert' }),
           title: 'Couldn’t revoke access', description: target.name + ' still has access. Check your connection and try again.' })) : null,
       cancelLabel: 'Cancel', confirmLabel: failed ? 'Try Again' : 'Revoke Access', variant: 'destructive',
       isCloseButtonVisible: true, isLoading: busy, onConfirm: revoke
@@ -172,7 +172,7 @@
     return h('div', null,
       locked && !noticeOff
         /* the plan notice of Connections and Metrics, word for word in its shape: a subscription, not a fault */
-        ? h(D.Alert, {
+        ? h(IK.Alert, {
             variant: 'warning', size: 'md', role: 'note', actionsClassName: 'max-sm:w-auto',
             illustration: h(IK.Icon, { name: 'wallet', size: 20 }),
             title: 'Your subscription ended, so these assistants can’t reach your account',

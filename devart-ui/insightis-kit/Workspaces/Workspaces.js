@@ -1420,7 +1420,7 @@
     var kids = !a.actions ? [] : a.actions.type === IK.Fragment ? R.Children.toArray(a.actions.props.children) : [a.actions];
     var x = kids.filter(function (k) { return k && k.type === IK.Tip; }), btns = kids.filter(function (k) { return k && k.type !== IK.Tip; });
     var below = phone && x.length && btns.length;
-    return h(D.Alert, {
+    return h(IK.Alert, {
       variant: a.variant, size: p.size || 'md', role: 'note', className: IK.cx('ik-ws-notice', btns.length && !x.length && 'is-wrap', p.className),
       icon: a.illu ? undefined : h(IK.Icon, { name: a.icon }), illustration: a.illu ? h(IK.Icon, { name: a.illu, size: 20 }) : undefined,
       title: a.title,

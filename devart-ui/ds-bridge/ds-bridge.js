@@ -340,6 +340,10 @@
      Without searchable — or once the bundle's FilterMenu takes it — it is h(D.FilterMenu, props) untouched. When the
      bundle ships it: replace D.filterMenu({…}) with h(D.FilterMenu, {…}) (grep "D.filterMenu(") and drop this bridge.
      A port of FilterMenu.tsx + FilterMenuOptions.tsx + filter-options.ts there. */
+  /* Alert icon: NOT bridged here — D.Alert is a non-configurable getter on the bundle's export, so it cannot be
+     wrapped (as the bleed note above says). The glyph default lives in the kit instead, IK.Alert (insightis-kit/core),
+     and belongs in дизайн DevartUI's own Alert. */
+
   bridge('filterMenu', function () {
     var native = /onValuesChange/.test(String(D.FilterMenu)) && /Clear selection/.test(String(D.FilterMenu));   /* master has searchable + multiple, but not the multiple foot ("N chosen · Clear", branch claude/filtermenu-multi-clear) — bridged until it merges */
     function svg(d, cls) { return h('svg', { xmlns: 'http://www.w3.org/2000/svg', width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',

@@ -156,7 +156,7 @@
     /* said as one band flush with the panel's bottom (DetailsPanel footNotice): a DevartUI Alert, bleed — what is wrong and
        the way out in words; the fix itself is the Dataset row's action above (user, 2026-12-08: «дай просто впритик
        червоний меседж») */
-    function band(variant, text) { return h(D.Alert, D.bleed({ variant: variant, size: 'sm', bleed: true, description: text })); }
+    function band(variant, text) { return h(IK.Alert, D.bleed({ variant: variant, size: 'sm', bleed: true, description: text })); }
     /* the Dataset rows' pills say loading, not loaded and failed, the row's action fixes it; only a source that is not
        connected (no dataset row to carry it) keeps a band */
     var note = !r.connected && !o.connectFoot ? band('warning', m.source + ' is not connected. Connect it to load the tables this metric reads.') : null;

@@ -134,7 +134,7 @@
                an error: theirs wins the short form, the shared one keeps a long one */
             (function () {
               var hit = p.sharedAlias && !err.alias ? p.sharedAlias(f.alias) : null;
-              return hit ? h(D.Alert, { variant: 'warning', size: 'sm', role: 'status', icon: h(IK.Icon, { name: 'warning' }),
+              return hit ? h(IK.Alert, { variant: 'warning', size: 'sm', role: 'status', icon: h(IK.Icon, { name: 'warning' }),
                 title: hit.alias + ' is already shared in ' + hit.ws,
                 description: 'Yours will be ' + hit.alias + '; the shared one stays available as ' + hit.long + '.' }) : null;
             })()),

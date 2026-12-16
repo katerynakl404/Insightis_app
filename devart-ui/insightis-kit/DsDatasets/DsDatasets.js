@@ -189,13 +189,13 @@
      Alert (sm), the way back in its actions (user, 2026-12-08: «може треба було просто алерт дати з кнопкою під
      плашкою»); the words are Dataset details' own notice. o: { onReauth(c), onReconnect(c) } */
   function connNotice(c, o) {
-    if (c.removed) return h(D.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed',
+    if (c.removed) return h(IK.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed',
       description: 'Its datasets keep their last data and do not update',
       actions: o.onReconnect ? h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { o.onReconnect(c); } }, 'Reconnect') : undefined });
     /* o.bleed: a strip across the group card, edge to edge, one line (DevartUI Alert bleed — as a file preview's
        "Preview truncated"; user, 2026-12-08: «чому не впритик від краю до краю … міг бути в одну строку») */
     /* error, as the red Last check beside it says (user, 2026-12-09: «алерт не вірно виглядає» — a warning under an error pill) */
-    if (c.status === 'error') return h(D.Alert, D.bleed({ variant: 'error', size: 'sm', bleed: !!o.bleed,
+    if (c.status === 'error') return h(IK.Alert, D.bleed({ variant: 'error', size: 'sm', bleed: !!o.bleed,
       icon: h(IK.Icon, { name: 'ds-err' }) /* DevartUI Alert draws a glyph only when given one: the error pill's */,
       title: o.bleed ? undefined : 'Last check failed',
       description: o.bleed ? 'Last check failed' + (c.error ? ': ' + c.error : '') + '. Its datasets do not update until it is reauthorized'
