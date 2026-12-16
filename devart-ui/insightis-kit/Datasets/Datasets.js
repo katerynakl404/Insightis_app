@@ -209,9 +209,23 @@
     { id: 'qb_invoices', connection: 'Company books', connector: 'QuickBooks', origin: 'Invoice', rows: 7215, cols: 11, mode: 'auto', status: 'ready', lastAt: NOW - HR * 9, rate: '24h', hist: '24', metrics: ['Invoices paid', 'Accounts receivable'] },
     { id: 'qb_payments', connection: 'Company books', connector: 'QuickBooks', origin: 'Payment', rows: 6480, cols: 7, mode: 'manual', status: 'ready', lastAt: NOW - HR * 9, rate: '24h', hist: '24', metrics: [] }
   ];
-  IK.dsSharedDatasets = function (rows) {
-    var labels = (rows || []).map(function (c) { return c.label || c.name; });
-    return IK.DS_SHARED_DATASETS.filter(function (d) { return labels.indexOf(d.connection) !== -1; }).map(function (d) { return Object.assign({ shared: true }, d); });
+  /* what a member actually has of a shared connection: the tables its workspaces gave him. With no
+     workspaces to read (the approved build), every table of it, as before. Two workspaces sharing the
+     same connection add up — the wider pick wins (user, 2026-12-16). */
+  IK.dsSharedDatasets = function (rows, list) {
+    var out = [];
+    (rows || []).forEach(function (c) {
+      var k = c.label || c.name;
+      var all = IK.DS_SHARED_DATASETS.filter(function (d) { return d.connection === k; });
+      if (!list) { out = out.concat(all.map(function (d) { return Object.assign({ shared: true }, d); })); return; }
+      var ids = {}, every = all.map(function (d) { return d.id; });
+      list.forEach(function (w) {
+        if (w.role !== 'member' || !w.connections.some(function (x) { return (x.label || x.name) === k; })) return;
+        IK.wsPickIds(w, k, every).forEach(function (id) { ids[id] = true; });
+      });
+      out = out.concat(all.filter(function (d) { return ids[d.id]; }).map(function (d) { return Object.assign({ shared: true }, d); }));
+    });
+    return out;
   };
   /* the person's own connections in the concept, as Data Sources shows them with its Datasets switch on (for Metrics) */
   var CNOW = Date.now();

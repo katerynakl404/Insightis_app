@@ -13,7 +13,7 @@
   'use strict';
   var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
   function k(n) { return function () { return IK.detailsKit[n].apply(null, arguments); }; }
-  var act = k('act');
+  var act = k('act'), shareBtn = k('shareBtn');
 
   IK.datasetDetails = function (d, o) {
     o = o || {};
@@ -28,8 +28,16 @@
       /* where it comes from, once: the table here, the connection in its own row (a link) — not both twice */
       meta: 'from ' + d.origin,
       notice: notice,
-      /* no Access: the redesign has no workspaces, so a dataset is shared with no one (user, 2026-12-10) — the row and
-         Share via Workspace are parked for the workspace task (_local/workspaces-on-redesign-2026-12-10/) */
+      /* where it is shared, and the way to share it: its connection goes with it, carrying this table
+         (user, 2026-12-16). A shared one (mode 'shared') only says which workspaces it came through. */
+      access: o.shared ? (o.wsNames && o.wsNames.length ? { names: o.wsNames, links: o.links } : null)
+        : o.onAddToWorkspace || (o.wsNames && o.wsNames.length)
+          ? { names: o.wsNames || [], links: o.links,
+              onRemove: o.onRemoveFromWorkspace ? function (it) { o.onRemoveFromWorkspace(it, d); } : undefined,
+              note: { label: 'Its connection goes with it' + (d.connection ? ', ' + d.connection : ''),
+                text: 'The workspace gets this table only — the rest of ' + (d.connection || 'the connection') + ' stays yours' },
+              action: o.onAddToWorkspace ? shareBtn('Share via Workspace', o.wsLocked, function () { o.onAddToWorkspace(d); }) : null }
+          : null,
       rows: [
         /* Refresh Now is the last load's own action (a row action, as Metrics' Add Metric): the footer keeps one primary
            (user, 2026-12-07: «ти думаєш це ок?» — two filled buttons that wrapped under Delete) */

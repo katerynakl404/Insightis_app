@@ -562,6 +562,8 @@
                розділяти»): change it · keep it · take it away */
             h(D.DropdownMenuItem, { onSelect: function () { p.onEdit(m); } }, h(IK.Icon, { name: 'rename', size: 16 }), 'Edit'),
             h(D.DropdownMenuItem, { onSelect: function () { p.onDuplicate(m); } }, h(IK.Icon, { name: 'duplicate', size: 16 }), 'Duplicate'),
+            /* the metric into a workspace: its connection and the tables it reads go with it (user, 2026-12-16) */
+            p.onShareWs ? h(D.DropdownMenuItem, { onSelect: function () { p.onShareWs(m); } }, h(IK.Icon, { name: 'ws-share', size: 16 }), 'Share via Workspace') : null,
             h(D.DropdownMenuSeparator, null),
             h(D.DropdownMenuItem, { onSelect: function () { p.onFavorite(m, !m.fav); } }, h(IK.Icon, { name: 'fav-star', size: 16 }), m.fav ? 'Remove from Favorites' : 'Add to Favorites'),
             /* verify it, or take the mark off — no switch any more (user, 2026-12-09: «не верифіковані метрики має бути опція верифікувати, і навпаки») */
@@ -1196,6 +1198,8 @@
               onVerify: p.owner === false ? undefined : function (m, on) { if (on) IK.mxVerifyOpenPage(m, datasets, conns); else setUnverifyM(m); },   /* owner only; Verify opens its data first (IK.MxVerifyDialog) */
               onFix: function (kind, x) { if (kind === 'reauth') reauthConn(x); else if (kind === 'retry') retryLoad(x); else newDataset(x.r, x.source, x.table); },
               onRemove: function (m) { askRemove(m, function () { setOpen(null); }); },
+              /* into a workspace: its connection and the tables it reads go with it (user, 2026-12-16) */
+              onShareWs: p.onShareWs && !g.shared ? function (m) { p.onShareWs(m, g.key); } : undefined,
               /* grouped by connection, the metric goes with THAT connection: the picker carries it to add() */
               readOnly: !!p.readOnly || !!g.shared,   /* shared: no Add, no ⋮ */
               onAddFor: function () { setPicker({ source: g.connector, connection: byConn ? g.key : null, menu: p.addAs === 'menu' }); },

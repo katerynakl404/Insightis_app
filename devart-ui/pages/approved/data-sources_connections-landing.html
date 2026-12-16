@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=9ec9bdc298">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=9ec9bdc298">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=bea34edda5">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=bea34edda5">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=9ec9bdc298"></script>
-<script src="../../review-kit/review-kit.js?v=9ec9bdc298"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=bea34edda5"></script>
+<script src="../../review-kit/review-kit.js?v=bea34edda5"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -42,7 +42,7 @@
   var IK = window.InsightisKit, RK = window.ReviewKit, D = window.DevartUI, R = window.React, h = IK.h;
 
   /* the page has the two builds — Redesigned (default, the datasets) and Approved, the one on GitHub (RK.useVersion);
-     the redesign carries no workspaces (user, 2026-12-10) */
+     workspaces run on both builds again — on the redesign they carry the tables a connection was shared with (user, 2026-12-16) */
   RK.versionPage();
 
   IK.defineIcons({
@@ -108,6 +108,7 @@
     var sp = R.useState(null), sharedPanel = sp[0], setSharedPanel = sp[1];
     /* Share via Workspace (a connection's ⋮): the connection being added */
     var aw = R.useState(null), addWs = aw[0], setAddWs = aw[1];
+    var awd = R.useState(null), addWsDs = awd[0], setAddWsDs = awd[1];   /* one table on its way into a workspace */
     function wsConn(c) {
       var k = c && (IK.WS_CONNECTIONS || []).filter(function (x) { return x.label === (c.label || c.name); })[0];
       return k || (c ? { id: 'c-' + String(c.label || c.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'), name: c.name, label: c.label || c.name, metrics: c.metrics || 0 } : null);
@@ -169,7 +170,17 @@
     /* Metrics' own store — a metric deleted from a dataset's Metrics tab leaves it there too */
     var setMetricStore = IK.useShared('metrics', function () { return (IK.MXR_METRICS || []).map(function (m) { return Object.assign({}, m); }); })[1];   /* each with the metrics that read it, from Metrics' store */
     /* the datasets of what others shared (IK.dsSharedDatasets): their owner's, read-only, never stored with the person's */
-    var sharedDs = IK.dsSharedDatasets(sharedRows);
+    /* only the tables his workspaces gave him (the pick) */
+    var sharedDs = IK.dsSharedDatasets(sharedRows, wsOn ? ws.list : null);
+    /* beside a shared connection's name: how many of its tables he has — never how many are kept back */
+    function sharedPick(c) {
+      if (!wsOn || !dsOn || !c.shared) return null;
+      var k = c.label || c.name;
+      var every = IK.DS_SHARED_DATASETS.filter(function (d) { return d.connection === k; }).map(function (d) { return d.id; });
+      if (!every.length) return null;
+      var w = ws.list.filter(function (x) { return x.role === 'member' && x.connections.some(function (y) { return (y.label || y.name) === k; }); })[0];
+      return w ? h(IK.WsPickMark, { ws: w, conn: k, datasets: every, member: true }) : null;
+    }
     /* a shared one's panel reads only: its metrics and Open Data — no Refresh Now, Edit, Delete, Add Metric */
     var SHARED_DS_RO = { onConnection: undefined, onRefresh: undefined, onDelete: undefined, onEdit: undefined, onErrors: undefined, onAddMetric: undefined, onEditMetric: undefined, onDeleteMetric: undefined };
     function dsById(id) { return datasets.concat(sharedDs).filter(function (d) { return d.id === id; })[0] || null; }
@@ -272,7 +283,9 @@
       onReauth: function (c) { setReauthFor({ name: c.name, label: c.label || c.name }); },
       onReconnect: function (c) { setReauthFor({ name: c.name, label: c.label || c.name, back: true }); },
       onAdd: function (name, label) { var c = label ? connOf(label) : list.filter(function (x) { return x.name === name; })[0]; if (c) setDsFor({ name: c.name, label: c.label || c.name }); },
-      onMetric: function (m) { location.href = IK.mxMetricsHref(m); }
+      onMetric: function (m) { location.href = IK.mxMetricsHref(m); },
+      /* one of one's own tables into a workspace — its connection joins carrying this table (user, 2026-12-16) */
+      onAddToWorkspace: function (d) { setAddWsDs(d.id); }, wsLocked: free
     };
     function openRow(k) { if (sharedRows.some(function (c) { return c.id === k; })) { setPanel(null); setSharedPanel(k); } else { setSharedPanel(null); setPanel(k); } }
     /* the person's own connection → the workspaces it is shared into (the Disconnect warning) */
@@ -583,6 +596,8 @@
                   /* no Workspaces column: where a connection is shared lives in its details panel (Access) only (user, 2026-10-20) */
                   wsCol: false,
                   ownerMark: true,
+                  /* a shared connection says how much of it he has, beside its name */
+                  pick: sharedPick,
                   /* Owner only where the list mixes others' connections with one's own: alone, every row is You */
                   /* no Owner column in the one list: who shared it is in the people glyph's tooltip */
                   ownerCol: false,
@@ -620,6 +635,26 @@
         return h(IK.ConnectionDetails, { connection: c || null, onOpenChange: function (o) { if (!o) setSharedPanel(null); },
           mode: 'shared', metricsHref: IK.connMetricsHref, renewal: c ? IK.wsRenewal(ws, c.wsIds) : null });
       })() : null,
+      wsOn && dsOn ? h(IK.WsAddToWorkspacesDialog, (function () {
+        var d = addWsDs ? datasets.filter(function (x) { return x.id === addWsDs; })[0] : null;
+        var mine = d ? (IK.WS_CONNECTIONS || []).filter(function (c) { return (c.label || c.name) === d.connection; })[0] : null;
+        var tables = d ? datasets.filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; }) : [];
+        return {
+          open: !!addWsDs, onOpenChange: function (o) { if (!o) setAddWsDs(null); }, dataset: d, tables: tables,
+          workspaces: ws.owned, createLocked: free,
+          taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, x) { return ws.create(n, x); },
+          onAdd: function (ids, out) {
+            /* the metrics that read this table come with it — the ones a member could run on it */
+            var on = (IK.MXR_METRICS || []).filter(function (x) {
+              return x.added && (x.tables || []).length && (x.tables || []).every(function (tb) { return tb === d.id; });
+            }).map(function (x) { return { name: x.name, alias: x.alias, desc: x.desc, custom: !!x.custom, active: x.active !== false }; });
+            (out || []).forEach(function (id) { ws.dropFromPick(id, d.connection, tables, d.id); });
+            ids.forEach(function (id) { ws.shareDatasets(id, d.connection, [d.id], mine, on); });
+            setAddWsDs(null);
+            IK.wsToast.added(ws, ids, { kind: 'dataset', name: d.id });
+          }
+        };
+      })()) : null,
       wsOn ? h(IK.WsAddToWorkspacesDialog, (function () {
         var c = addWs ? wsConn(find(addWs)) : null;
         return {
@@ -679,6 +714,19 @@
         onConnection: function (label) { var c = connOf(label); setDsPanel(null); if (c) setPanel(keyC(c)); },
         onMetric: dsHandlers.onMetric, onRefresh: dsHandlers.onRefresh, onDelete: setDsDel, onEdit: dsHandlers.onEdit,
         onOpenData: function (d) { setDsPanel(null); setDsView(d.id); }, onErrors: function (d) { setDsErr(d.id); },
+        /* Access: the workspaces this table is in, and the way into one more — a shared one only says
+           where it came from (user, 2026-12-16) */
+        shared: !!(dsPanel && dsById(dsPanel) && dsById(dsPanel).shared),
+        wsNames: wsOn && dsPanel ? (function () {
+          var d = dsById(dsPanel); if (!d) return [];
+          return ws.list.filter(function (w) {
+            if (!w.connections.some(function (c) { return (c.label || c.name) === d.connection; })) return false;
+            var every = (d.shared ? IK.DS_SHARED_DATASETS : datasets).filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
+            return IK.wsPickIds(w, d.connection, every).indexOf(d.id) >= 0;
+          }).map(function (w) { return w.name; });
+        })() : [],
+        onAddToWorkspace: wsOn && dsPanel && !(dsById(dsPanel) || {}).shared ? function (d) { setDsPanel(null); setAddWsDs(d.id); } : undefined,
+        wsLocked: free,
         /* the mockup's Metrics tab → Add metric: the library, narrowed to this dataset */
         onAddMetric: function (d, how) { location.href = IK.dsAddMetricHref(d, how); },
         /* the Metrics tab's ⋮: Edit opens the metric's editor on the Metrics page; Delete (confirmed in the panel) takes it off */

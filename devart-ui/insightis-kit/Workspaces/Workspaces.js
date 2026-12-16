@@ -169,10 +169,16 @@
      a connection's sub-header holds only the custom metrics made on it (Create metric — off until switched on). With
      none, the list does not show the sub-header (IK.mxFilterMetrics); the row stays here for the pickers and filters. */
   function madeOf(c) { return (c.made || []).map(function (m) { return [m.name, m.alias, m.desc]; }); }
+  /* a connection shared whole has every metric its source brings (IK.WS_METRIC_DEFS); one that joined for a
+     table or a metric carries only what was given with it — its metrics are an array (user, 2026-12-16) */
+  function defsOf(c) {
+    if (!Array.isArray(c.metrics)) return IK.WS_METRIC_DEFS[c.id] || [];
+    return c.metrics.map(function (m) { return [m.name, m.alias && m.alias.charAt(0) === '@' ? m.alias : '@' + (m.alias || ''), m.desc || '']; });
+  }
   IK.wsOwnMetricRows = function (w) {
     var rows = [], bySrc = {}, order = [];
     w.connections.forEach(function (c) {
-      if (!(IK.WS_METRIC_DEFS[c.id] || []).length && !madeOf(c).length) return;
+      if (!defsOf(c).length && !madeOf(c).length) return;
       if (!bySrc[c.name]) { bySrc[c.name] = []; order.push(c.name); }
       bySrc[c.name].push(c);
     });
@@ -181,7 +187,7 @@
       rows.push({ kind: 'group', prov: prov, name: src, connector: src, readOnly: true });
       cs.forEach(function (c) {
         var cid = 'own-' + c.id;
-        (IK.WS_METRIC_DEFS[c.id] || []).forEach(function (d, i) {
+        defsOf(c).forEach(function (d, i) {
           var k = norm(d[1]);
           if (at[k]) { at[k].via.push(cid); return; }
           rows.push(at[k] = { kind: 'metric', id: cid + '-' + i, prov: prov, via: [cid], name: d[0], alias: d[1], desc: d[2], summary: d[2],
@@ -189,7 +195,7 @@
         });
       });
       cs.forEach(function (c) {
-        var cid = 'own-' + c.id, n = (IK.WS_METRIC_DEFS[c.id] || []).length;
+        var cid = 'own-' + c.id, n = defsOf(c).length;
         rows.push({ kind: 'conn', id: cid, prov: prov, name: c.label, wsConn: c.id });
         madeOf(c).forEach(function (d, i) {
           rows.push({ kind: 'metric', id: cid + '-' + (n + i), prov: prov, conn: cid, name: d[0], alias: d[1], desc: d[2], summary: d[2],
@@ -289,7 +295,11 @@
     var brand = {
       id: 'brand', name: nm('brand'), role: 'member', owner: olena, status: 'active',
       members: [olena, me], invites: [],
-      connections: [marketing.connections[0]],
+      /* the same connection as Marketing has, shared for one table only — the narrow pick, as a member sees it
+         (user, 2026-12-16). Its metrics are the ones that table carries. */
+      connections: [Object.assign({}, marketing.connections[0], { metrics: [
+        { name: 'New contacts', alias: '@new_contacts', desc: 'Contacts created in the period' }] })],
+      dsPick: { 'Campaigns HubSpot': ['campaign_contacts'] },
       files: [marketing.files[0]]
     };
     var mark = person('mark', 'mark.shevchenko@northwind.io');
@@ -300,6 +310,8 @@
         { id: 'c4d812', name: 'QuickBooks', label: 'Company books', desc: 'Invoices and receivables for the finance team', lastSync: NOW - 9 * 3600e3, metrics: [
           { name: 'Invoices paid', alias: '@invoices_paid', desc: 'Invoices marked paid in the period' },
           { name: 'Accounts receivable', alias: '@ar_balance', desc: 'Open receivables at the end of the period' }] }],
+      /* shared whole with one table held back: tables made later still come (user, 2026-12-16) */
+      dsPick: { 'Company books': { not: ['qb_payments'] } },
       files: []
     };
     /* last activity, as the LinkAI list shows it */
@@ -570,11 +582,15 @@
       leave: function (id) { var s = load(world); write(world, Object.assign({}, s, { list: s.list.filter(function (w) { return w.id !== id; }) })); },
       /* a dataset shared on its own (user, 2026-12-09: «датасети можна шерити напряму»): its connection comes with
          it, carrying this table alone — nothing floats free of a connection (user, 2026-12-16) */
-      shareDatasets: function (id, conn, ids, c) {
+      shareDatasets: function (id, conn, ids, c, metrics) {
         patch(id, function (w) {
           var has = w.connections.some(function (x) { return (x.label || x.name) === conn; });
           var k = IK.wsPick(w, conn), p = Object.assign({}, w.dsPick), out = {};
-          if (!has) { out.connections = w.connections.concat(c ? [c] : []); p[conn] = ids.slice(); }
+          if (!has) {
+            /* joining for these tables only: it brings the metrics that read them, not every metric it has */
+            var join = c ? Object.assign({}, c, { metrics: (metrics || []).slice() }) : null;
+            out.connections = w.connections.concat(join ? [join] : []); p[conn] = ids.slice();
+          }
           /* already shared whole: the table is simply no longer an exception */
           else if (k.all) p[conn] = { not: k.not.filter(function (x) { return ids.indexOf(x) < 0; }) };
           else p[conn] = k.ids.concat(ids.filter(function (x) { return k.ids.indexOf(x) < 0; }));
@@ -605,8 +621,25 @@
       /* the whole connection, now and later: no pick at all */
       shareWhole: function (id, conn) { patch(id, function (w) { var p = Object.assign({}, w.dsPick); delete p[conn]; return { dsPick: p }; }); },
       /* the owner's metrics given with the pick: their ids, read-only for a member */
-      shareMetrics: function (id, ids) { patch(id, function (w) { var m = w.metrics || []; return { metrics: m.concat(ids.filter(function (x) { return m.indexOf(x) < 0; })) }; }); },
-      unshareMetric: function (id, mid) { patch(id, function (w) { return { metrics: (w.metrics || []).filter(function (x) { return x !== mid; }) }; }); },
+      /* metrics ride on the workspace's connection, where its members already read them. A connection shared
+         whole counts them itself (a number), and has them all — nothing to add there. */
+      shareMetrics: function (id, conn, list) {
+        patch(id, function (w) {
+          return { connections: w.connections.map(function (c) {
+            if ((c.label || c.name) !== conn || !Array.isArray(c.metrics)) return c;
+            var have = c.metrics.map(function (m) { return m.alias || m.name; });
+            return Object.assign({}, c, { metrics: c.metrics.concat((list || []).filter(function (m) { return have.indexOf(m.alias || m.name) < 0; })) });
+          }) };
+        });
+      },
+      unshareMetric: function (id, conn, alias) {
+        patch(id, function (w) {
+          return { connections: w.connections.map(function (c) {
+            if ((c.label || c.name) !== conn || !Array.isArray(c.metrics)) return c;
+            return Object.assign({}, c, { metrics: c.metrics.filter(function (m) { return (m.alias || m.name) !== alias; }) });
+          }) };
+        });
+      },
       /* pick: { <connection label>: [dataset ids] | { not: [dataset ids] } } — the named tables, or every table but
          the named ones (user, 2026-12-09: «при додаванні з'єднання можна буде обирати які датасети з ним ідуть»);
          a connection with no pick carries them all, those made later included (user, 2026-12-16) */
@@ -662,12 +695,14 @@
        checked(c, ok) · checkFailed(c)   a connection's test and its failed check's Details — Data Sources' words
      o: { kind: 'connection' | 'file', name, count (several), metrics, wsName } ── */
   function severalOf(o) { return (o.count || 1) > 1; }
-  function itemOf(o) { return severalOf(o) ? o.count + (o.kind === 'connection' ? ' connections' : o.kind === 'dataset' ? ' datasets' : ' files') : h('strong', null, o.name); }
+  function itemOf(o) { return severalOf(o) ? o.count + (o.kind === 'connection' ? ' connections' : o.kind === 'dataset' ? ' datasets' : o.kind === 'metric' ? ' metrics' : ' files') : h('strong', null, o.name); }
   function metricsN(n) { return n + (n === 1 ? ' metric' : ' metrics'); }
   IK.wsToast = {
     added: function (ws, ids, o) {
       var it = severalOf(o) ? 'them' : 'it';
-      var line = o.kind === 'connection' || o.kind === 'dataset'
+      /* a metric goes with its connection and the tables it reads — the toast says what members can do with it */
+      var line = o.kind === 'metric' ? 'Members can use ' + it + ' in their chats — they cannot edit it'
+        : o.kind === 'connection' || o.kind === 'dataset'
         ? 'Members can use ' + it + (o.metrics ? ' and ' + (severalOf(o) ? '' : 'its ') + metricsN(o.metrics) : '') + ' in their chats now'
         : 'Members can view, download and add ' + it + ' to their chats';
       var names = IK.wsJoin(ids.map(function (id) { var w = ws.find(id); return w ? w.name : ''; }));

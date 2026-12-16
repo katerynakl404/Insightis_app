@@ -25,6 +25,46 @@
         where: function (cid) { return IK.wsWhereShared(ws.list, cid).filter(function (x) { return x.id !== w.id; }).map(function (x) { return x.name; }); } });
     } });
   } });
+  /* the redesign: a connection carries its tables, and the Owner may leave some out — unticking one
+     makes it an exception, so tables made later still come */
+  IK.story('WsDialogs', { title: 'Add connections, the redesign — which of its tables go: all of them (later ones too), or all but the unticked', render: function () {
+    return h(Opener, { label: 'Add Connection', render: function (o, set, ws) {
+      var w = ws.owned[0], ds = IK.DS_SEED_DATASETS || [];
+      return h(IK.WsAddConnectionsDialog, { open: o, onOpenChange: set, ws: w, connections: IK.WS_CONNECTIONS, onAdd: close(set),
+        datasetsOf: function (c) { return ds.filter(function (d) { return d.connection === (c.label || c.name); }); },
+        where: function (cid) { return IK.wsWhereShared(ws.list, cid).filter(function (x) { return x.id !== w.id; }).map(function (x) { return x.name; }); } });
+    } });
+  } });
+  IK.story('WsDialogs', { title: 'Add datasets — the tables grouped under their connection; one whose connection the workspace lacks says it comes too', render: function () {
+    return h(Opener, { label: 'Add Datasets', render: function (o, set, ws) {
+      var w = ws.owned[0], ds = IK.DS_SEED_DATASETS || [];
+      return h(IK.WsAddDatasetsDialog, { open: o, onOpenChange: set, ws: w, datasets: ds, inWs: ['accounts', 'opportunities'],
+        hasConnection: function (k) { return w.connections.some(function (c) { return (c.label || c.name) === k; }); },
+        onCreate: function () {}, onAdd: close(set) });
+    } });
+  } });
+  IK.story('WsDialogs', { title: 'Add datasets — nothing left: every table is already there, and the way to make one', render: function () {
+    return h(Opener, { label: 'Add Datasets', render: function (o, set, ws) {
+      var w = ws.owned[0], ds = IK.DS_SEED_DATASETS || [];
+      return h(IK.WsAddDatasetsDialog, { open: o, onOpenChange: set, ws: w, datasets: ds, inWs: ds.map(function (d) { return d.id; }),
+        onCreate: function () {}, onAdd: close(set) });
+    } });
+  } });
+  IK.story('WsDialogs', { title: 'Share a table, and share a metric — the two the Add-to-Workspaces dialog learnt: what goes with each', render: function () {
+    var ds = (IK.DS_SEED_DATASETS || []).filter(function (d) { return d.connection === 'Marketing Hub'; });
+    return h('div', { className: 'flex flex-wrap gap-2' },
+      h(Opener, { label: 'Share a table', render: function (o, set, ws) {
+        return h(IK.WsAddToWorkspacesDialog, { open: o, onOpenChange: set, dataset: ds[0] || null,
+          tables: ds.map(function (d) { return d.id; }), workspaces: ws.owned, onAdd: close(set),
+          taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n) { return ws.create(n); } });
+      } }),
+      h(Opener, { label: 'Share a metric', render: function (o, set, ws) {
+        return h(IK.WsAddToWorkspacesDialog, { open: o, onOpenChange: set,
+          metric: { id: 'contacts_created', name: 'Contacts created', alias: 'contacts_created', connection: 'Marketing Hub' },
+          tables: ['contacts'], workspaces: ws.owned, onAdd: close(set),
+          taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n) { return ws.create(n); } });
+      } }));
+  } });
   IK.story('WsDialogs', { title: 'Share files with a workspace', render: function () {
     return h(Opener, { label: 'Add Files', render: function (o, set, ws) {
       return h(IK.WsShareFilesDialog, { open: o, onOpenChange: set, ws: ws.owned[0], files: IK.WS_FILES, onShare: close(set) });

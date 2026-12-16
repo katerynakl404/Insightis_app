@@ -176,8 +176,10 @@
       p.onEdit ? (noEdit ? h(IK.Tip, { tip: noEdit }, h('div', null, edit)) : edit) : null,
       h(D.DropdownMenuItem, { disabled: d.status === 'loading', onSelect: function () { if (p.onRefresh) p.onRefresh(d); } },
         h(IK.Icon, { name: 'dsd-refresh', size: 16 }), 'Refresh Now'),
-      /* one of one's own datasets into a workspace on its own, without its connection (user, 2026-12-09: «ти не зробив
-         опцію додати в воркспейс датасет зі своїх») — the connection's ⋮ words it the same */
+      /* a table of one's own into a workspace — its connection goes with it, carrying this table (user, 2026-12-16);
+         the connection's ⋮ words the action the same way (rule 22) */
+      p.onAddToWorkspace ? h(IK.Locked, { feature: 'workspaces', locked: !!p.wsLocked, surface: 'modal', tip: 'Available on Pro' },
+        h(D.DropdownMenuItem, { onSelect: function () { p.onAddToWorkspace(d); } }, h(IK.Icon, { name: 'ws-share', size: 16 }), 'Share via Workspace')) : null,
       h(D.DropdownMenuSeparator, null),
       h(D.DropdownMenuItem, { variant: 'danger', onSelect: function () { if (p.onDelete) p.onDelete(d); } },
         h(IK.Icon, { name: 'delete', size: 16 }), 'Delete'));
@@ -260,7 +262,7 @@
         return h(D.TableRow, { key: 'ds-' + d.id, nested: true, 'data-interactive': '', className: o.selected === d.id ? 'is-selected' : undefined,
           onClick: function () { if (o.onOpen) o.onOpen(d); } },
           datasetCells(d, o),
-          h(D.TableActionsCell, { onClick: stop }, h(IK.DsDatasetMenu, { d: d, onEdit: o.onEdit, onRefresh: o.onRefresh, onDelete: o.onDelete })));
+          h(D.TableActionsCell, { onClick: stop }, h(IK.DsDatasetMenu, { d: d, onEdit: o.onEdit, onRefresh: o.onRefresh, onDelete: o.onDelete, onAddToWorkspace: o.onAddToWorkspace, wsLocked: o.wsLocked })));
       }));
     /* no "No datasets yet": a connection gets its datasets when it connects (user, 2026-12-08: «не може такого бути») */
     if (o.onAdd && IK.dsCatalogOf(c.name).length) rows.push(h(D.TableRow, { key: 'ds-add', nested: true },
@@ -280,7 +282,7 @@
         return h('div', { key: d.id, role: 'listitem', tabIndex: 0, className: IK.cx('ik-dsd-line', o.selected === d.id && 'is-selected'),
           onClick: function () { if (o.onOpen) o.onOpen(d); }, onKeyDown: function (e) { if (e.key === 'Enter' && o.onOpen) o.onOpen(d); } },
           h('div', { className: 'flex min-w-0 flex-1 flex-col gap-1' }, h(IK.DsDatasetName, { d: d }), h('span', null, h(IK.DsDatasetStatus, { d: d, small: true }))),
-          h('span', { className: 'shrink-0', onClick: stop }, h(IK.DsDatasetMenu, { d: d, onEdit: o.onEdit, onRefresh: o.onRefresh, onDelete: o.onDelete })));
+          h('span', { className: 'shrink-0', onClick: stop }, h(IK.DsDatasetMenu, { d: d, onEdit: o.onEdit, onRefresh: o.onRefresh, onDelete: o.onDelete, onAddToWorkspace: o.onAddToWorkspace, wsLocked: o.wsLocked })));
       }) : null,
       o.onAdd && IK.dsCatalogOf(c.name).length ? addDatasetBtn(c, o.onAdd, 'self-start') : null);
   };
@@ -336,7 +338,7 @@
     /* shared with the person: its datasets are its owner's — read here, changed there */
     var shared = !!(c.shared || c.by), name = c.label || c.name, canAdd = !shared && !c.removed && p.onAdd && IK.dsCatalogOf(c.name).length;
     /* no row action to offer (shared, or a list that only reads — a workspace's tab): no ⋮ and no Actions column */
-    var acts = !!p.onRemoveHere || (!shared && !!(p.onEdit || p.onRefresh || p.onDelete)), span = 6;   /* in a workspace the Owner's Remove */
+    var acts = !!p.onRemoveHere || (!shared && !!(p.onEdit || p.onRefresh || p.onDelete || p.onAddToWorkspace)), span = 6;   /* in a workspace the Owner's Remove */
     /* the groups are stacked tables: each keeps the Actions column's room even with nothing in it, so a shared group's
        columns line up with the person's own (user, 2026-12-10: «що це за зміщення») — no header word, no cell content */
     var head = h(D.TableRow, null,
@@ -375,7 +377,7 @@
         acts ? h(D.TableActionsCell, { reveal: !phone, onClick: stop }, p.onRemoveHere
           /* in a workspace its one action: a visible button (the ⋮'s size, as a disconnected row's Delete) */
           ? h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove from Workspace', tooltip: true, onClick: function () { p.onRemoveHere(d); } }, h(IK.Icon, { name: 'ws-remove', size: 14 }))
-          : h(IK.DsDatasetMenu, { d: d, onEdit: p.onEdit, onRefresh: p.onRefresh, onDelete: p.onDelete })) : h(D.TableCell, { 'aria-hidden': 'true' }));
+          : h(IK.DsDatasetMenu, { d: d, onEdit: p.onEdit, onRefresh: p.onRefresh, onDelete: p.onDelete, onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked })) : h(D.TableCell, { 'aria-hidden': 'true' }));
     });
     /* the strip fills its row: the cell gives it no inset of its own */
     /* the notice is about the connection: right under its band, above the column heads */

@@ -431,6 +431,32 @@
 
   /* a connection → workspaces; its metrics go with it — said under the list once one is picked */
   IK.WsAddToWorkspacesDialog = function WsAddToWorkspacesDialog(p) {
+    /* p.dataset — one table: it goes with its connection, which joins the workspace if it is not there yet,
+       carrying this table only (user, 2026-12-16). p.tables: every table id of that connection, to read the
+       workspace's pick with. */
+    if (p.dataset !== undefined) {
+      var d = p.dataset || {};
+      return h(AddToWorkspaces, { open: p.open, onOpenChange: p.onOpenChange, workspaces: p.workspaces, taken: p.taken, onCreate: p.onCreate, createLocked: p.createLocked,
+        title: 'Share ' + (d.id || 'the dataset'),
+        has: function (w) { return IK.wsPickIds(w, d.connection, p.tables || [d.id]).indexOf(d.id) >= 0
+          && w.connections.some(function (x) { return (x.label || x.name) === d.connection; }); },
+        sub: function (w) { return plural(w.members.length, 'member', 'members') + ' · ' + plural(w.connections.length, 'connection', 'connections'); },
+        subtitle: 'Its connection, ' + d.connection + ', goes with it — carrying this table only' +
+          (d.metrics && d.metrics.length ? ', and the ' + plural(d.metrics.length, 'metric', 'metrics') + ' on it' : ''),
+        onAdd: function (added) { p.onAdd(added, []); } });
+    }
+    /* p.metric — one metric: its connection and the tables it reads go with it */
+    if (p.metric !== undefined) {
+      var m = p.metric || {}, tb = p.tables || [];
+      return h(AddToWorkspaces, { open: p.open, onOpenChange: p.onOpenChange, workspaces: p.workspaces, taken: p.taken, onCreate: p.onCreate, createLocked: p.createLocked,
+        title: 'Share ' + (m.name || 'the metric'),
+        has: function (w) { return (w.metrics || []).some(function (x) { return (x.id || x) === (m.id || m.name); }); },
+        sub: function (w) { return plural(w.members.length, 'member', 'members') + ' · ' + plural(w.connections.length, 'connection', 'connections'); },
+        subtitle: 'Its connection, ' + (m.connection || m.conn || 'its source') + ', goes with it — carrying ' +
+          (tb.length ? (tb.length === 1 ? 'the table it reads' : 'the ' + tb.length + ' tables it reads') : 'what it reads') +
+          '. Members read it; they cannot edit it',
+        onAdd: function (added) { p.onAdd(added, []); } });
+    }
     var c = p.connection || {};
     return h(AddToWorkspaces, { open: p.open, onOpenChange: p.onOpenChange, workspaces: p.workspaces, taken: p.taken, onCreate: p.onCreate, createLocked: p.createLocked,
       title: 'Share ' + (c.label || 'the connection'),
