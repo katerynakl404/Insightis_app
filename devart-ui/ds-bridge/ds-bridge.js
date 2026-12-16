@@ -2,20 +2,20 @@
    ds-bundle/ does not ship yet, with the SAME API on window.DevartUI, so the kit and the pages call D.<Name>
    as they will once the bundle is re-vendored. Loaded first by the insightis-kit loader
    (tools/build-index.mjs), ahead of the product kit.
-   Re-vendored 2026-12-15, second pass — from claude/segctrl-size-base 271eb84, §232's OWN BRANCH AND NOT MASTER
-   (StatusView kind · surface page · xl §229, GlyphIllustration §230, Typography display §231, SegmentedControl
-   md 32 / lg §232) — none of them was bridged (CVA variants a bridge cannot add), so nothing here retired.
-   §232 has since landed on master in its own right (8c2fd98), so the kit leaning on it (MxRedesign takes md 32,
-   the 38 of the old md having read «far too big») is no longer vendored against a branch — but this bundle is still
-   the branch's build. What it is missing is §233: master gave GlyphIllustration the INK half of the red/green pair,
-   and here the halo on the error pages still paints --fb-red, which does not move with the theme and reads 2.97:1
-   on the dark page. A re-vendor from master also brings §244 (SegmentedControl sm 26 → 28), SortableList, the 16px
-   ConnectorLogo tile and the ChoiceCard / Banner / Pagination / Button fixes — it is no longer a one-component step.
-   First pass the same day (master 8222b05: ProgressBar indeterminate, ActivityTray placement, the row
-   actions' keyboard-focus reveal; upstream 2.0.0) — nothing here shipped with it. Before that, 2026-12-10 (master dda5b45): StatusLine, CountDisclosure, SplitPane, the Tree helpers,
-   Tabs count, the action option, the Autocomplete error and the Counter fixes now ship and their bridges are gone.
-   What is left here is NOT in master yet.
-   src/components/StatusLine, CountDisclosure, SplitPane and Tree/tree-data.ts there.
+
+   Re-vendored 2026-12-16 from master 1e28a55, which landed the parked kit promotion. Eleven bridges
+   retired with it: TableRowName, Sparkline + sparklinePath, DeltaBadge + deltaDirection + percentChange,
+   LineChart, TableGroupTitle (the bundle ships them), and the three prop shims flush, titleBadge and
+   bleed — the bundle's Button, PageHeader and Alert now take those props, so their D.<name>(props)
+   wrappers are gone from the call sites.
+
+   Three are left, and each is left for a reason:
+   - usePinnedHeader — the library takes `pinnedHeader` and pins the header at every width, but NOT the
+     two decisions this product made on top of it in ds-bridge.css: condensed is a 10px band from lg (the
+     library gives 6px) and the header steps instead of gliding. Both were asked for here; neither has been
+     put to the library yet. Until it takes them, this bridge and its CSS stay.
+   - splitPane — `pin="both"`, this product's own.
+   - filterMenu — searchable, not in the library.
 
    Each is guarded — bridge('<Name>', …) only fills a gap: once the bundle ships the part, the bridge is
    skipped and tools/check.mjs warns it is dead weight. To retire one: delete its bridge('<Name>', …); with
@@ -25,61 +25,6 @@
   var D = window.DevartUI, R = window.React, h = R.createElement;
   function bridge(name, make) { if (!D[name]) D[name] = make(); }
   function cx() { return D.cn.apply(null, arguments); }
-
-  /* Button flush (§214, 2026-12-08) — a borderless button's first ink on the text edge around it (a table column):
-     the start padding pulled back, 3px more with a leading glyph, left-aligned. D.Button cannot be wrapped (the
-     bundle's exports are read-only getters), so the prop goes through D.flush(props) at the call:
-       h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', flush: true, leftSlot: … }), 'Add Metric')
-     Once the bundle's Button takes flush, D.flush passes the props through untouched — then drop the D.flush(…)
-     wrappers (grep "D.flush(") and this bridge. */
-  bridge('flush', function () {
-    var native = /FLUSH_START/.test(String(D.Button));
-    var PAD = { xs: '0.5rem', sm: '0.75rem', md: '0.75rem', lg: '1rem', xl: '1.25rem' };
-    return function flush(p) {
-      if (native || !p.flush) { var q = Object.assign({}, p); if (!native) delete q.flush; return q; }
-      var r = Object.assign({}, p); delete r.flush;
-      var pad = PAD[p.size || 'md'], lead = !!(p.leftSlot || p.isLoading);
-      /* flush 'end' (дизайн DevartUI, 2026-12-08): the end padding pulled back, the label's last letter on the end edge */
-      if (p.flush === 'end') { r.style = Object.assign({ marginInlineEnd: 'calc(-1 * ' + pad + ')' }, p.style); return r; }
-      r.align = 'left';
-      r.style = Object.assign({ marginInlineStart: 'calc(-1 * (' + pad + (lead ? ' + 3px' : '') + '))' }, p.style);
-      return r;
-    };
-  });
-
-  /* PageHeader titleBadge (дизайн DevartUI §223, 2026-12-08) — the title's chip drawn by the header at one size, LinkAI's:
-     Badge secondary lg rounded-full, titleBadgeIcon its leftSlot, after titleRight. D.PageHeader cannot be wrapped, so
-     the props go through D.titleBadge(props); once the bundle's PageHeader takes titleBadge it passes them through —
-     then drop the wrapper (grep "D.titleBadge(") and this bridge. */
-  bridge('titleBadge', function () {
-    var native = /page-header-title-badge/.test(String(D.PageHeader));
-    return function titleBadge(p) {
-      var r = Object.assign({}, p);
-      if (native) return r;
-      delete r.titleBadge; delete r.titleBadgeIcon;
-      if (!p.titleBadge) return r;
-      /* a long name ellipsizes at 16rem, the whole of it in the tooltip (§223) */
-      var chip = h(D.Badge, { variant: 'secondary', size: 'lg', rounded: 'full', leftSlot: p.titleBadgeIcon || undefined, className: 'max-w-64',
-        title: typeof p.titleBadge === 'string' ? p.titleBadge : undefined, 'data-slot': 'page-header-title-badge' }, p.titleBadge);
-      r.titleRight = p.titleRight ? h('span', { className: 'flex items-center gap-2' }, p.titleRight, chip) : chip;
-      return r;
-    };
-  });
-
-  /* Alert bleed (дизайн DevartUI §225, 2026-12-08) — a strip across a surface, edge to edge: no radius, no side
-     borders. D.Alert cannot be wrapped, so the prop goes through D.bleed(props) at the call:
-       h(D.Alert, D.bleed({ variant: 'warning', bleed: true, description: …, actions: … }))
-     Once the bundle's Alert takes bleed, D.bleed passes the props through — then drop the wrappers and this bridge. */
-  bridge('bleed', function () {
-    var native = /border-x-0/.test(String(D.Alert)) || /bleed/.test(String(D.alertVariants || ''));
-    return function bleed(p) {
-      var r = Object.assign({}, p);
-      if (native) return r;
-      delete r.bleed;
-      if (p.bleed) r.className = cx('rounded-none border-0', p.className);
-      return r;
-    };
-  });
 
   /* ListPageLayout pinnedHeader (дизайн DevartUI §224, 2026-12-08) — the header sticky and condensing at every width
      (a form page: New dataset), not only below lg. D.ListPageLayout cannot be wrapped, so the props go through a hook
@@ -120,27 +65,6 @@
     };
   });
 
-  /* TableGroupTitle (дизайн DevartUI §221, 2026-12-08) — the head of a group of rows: toggle, icon, the name (an
-     entity link with href / onNameClick, its click kept off the row), count / countLabel (the tab's Counter) and
-     actions at the end of the line. Same API; deleted when the bundle ships it. */
-  bridge('TableGroupTitle', function () {
-    return function TableGroupTitle(p) {
-      var linked = p.href !== undefined || p.onNameClick !== undefined;
-      function follow(e) { e.stopPropagation(); if (!p.onNameClick) return; if (!p.href) e.preventDefault(); p.onNameClick(e); }
-      return h('div', { 'data-slot': 'table-group-title', className: cx('flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1', p.className) },
-        /* toggle + mark as one lead at gap-1 (дизайн DevartUI §221, 2026-12-08: «велика дистанція») */
-        p.toggle && p.icon ? h('span', { 'data-slot': 'table-group-title-lead', className: 'flex shrink-0 items-center gap-1' }, p.toggle,
-          h('span', { 'data-slot': 'table-group-title-icon', className: 'flex shrink-0' }, p.icon)) : p.toggle || null,
-        !p.toggle && p.icon ? h('span', { 'data-slot': 'table-group-title-icon', className: 'flex shrink-0' }, p.icon) : null,
-        h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'flex min-w-0' },
-          linked ? h(D.LinkButton, { variant: 'inherit', href: p.href, onClick: follow, 'data-slot': 'table-group-title-link', className: 'min-w-0 truncate font-semibold' }, p.name)
-            : h('span', { className: 'min-w-0 truncate' }, p.name)),
-        p.count !== undefined ? h(D.Counter, { 'aria-hidden': p.countLabel ? true : undefined }, p.count) : null,
-        p.count !== undefined && p.countLabel ? h('span', { className: 'sr-only' }, p.countLabel) : null,
-        p.actions ? h('div', { 'data-slot': 'table-group-title-actions', className: 'ms-auto flex shrink-0 items-center gap-1' }, p.actions) : null);
-    };
-  });
-
   /* SplitPane pin + ruled — NOT in дизайн DevartUI: its SplitPane (master dda5b45) has neither. D.SplitPane cannot be wrapped,
      so a pane that needs either goes through D.splitPane(props); without them it is h(D.SplitPane, props) untouched.
      a list beside what is picked in it: the list at listWidth (20rem), pinned between stickyTop and
@@ -175,26 +99,6 @@
     };
   });
 
-  /* TableRowName — the name cell of a list row (§213, from LinkAI's RowName): label14 primary, truncated with the whole name
-     on hover; href = a real anchor stretched over the cell; second = the body12 secondary line under it; children beside it,
-     never squeezed, above the anchor. */
-  bridge('TableRowName', function () {
-    function self(t) { return t; }
-    return function TableRowName(p) {
-      var text = p.href
-        ? h(D.Typography, { element: 'a', href: p.href, textStyle: 'label14', textColor: 'primary', className: 'min-w-0 truncate after:absolute after:inset-0' }, p.name)
-        : h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary', className: 'min-w-0 truncate' }, p.name);
-      var line = h('div', { 'data-slot': 'table-row-name', className: cx('flex min-w-0 items-center gap-2', !p.second && p.className) },
-        h('span', { className: 'flex min-w-0' }, h(D.TruncatedTitleTooltip, { title: p.name, getTruncationTarget: self }, text)),
-        p.children ? h('span', { 'data-slot': 'table-row-name-aside', className: 'relative z-10 flex shrink-0 items-center gap-2' }, p.children) : null);
-      if (!p.second) return line;
-      return h('div', { className: cx('flex min-w-0 flex-col', p.className) }, line,
-        h('span', { 'data-slot': 'table-row-name-second', className: 'flex min-w-0' },
-          h(D.TruncatedTitleTooltip, { title: typeof p.second === 'string' ? p.second : '', getTruncationTarget: self },
-            h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, p.second))));
-    };
-  });
-
   /* ── Promoted from the Insightis kit (дизайн DevartUI §215–§217, 2026-12-08) ── ports of src/components/Sparkline,
      DeltaBadge and LineChart. Colours are inline (hsl(var(--token))) where the bundle's CSS has no compiled class for
      them. The NEW PROPS of existing parts from the same round — ChoiceCard `media` (§219), TableRow
@@ -203,133 +107,6 @@
      re-vendored, then switches. Counter's growth (§218) is the CSS bridge in ds-bridge.css. */
   var INK = { brand: 'hsl(var(--brand-primary))', quiet: 'hsl(var(--ink-inactive))', card: 'hsl(var(--surface-card))', stroke: 'hsl(var(--stroke-border))' };
   function fix(n) { return n.toFixed(1); }
-
-  /* sparklinePath(points, width, height, padding) → { line, area, xy }: a cardinal spline (tension ½) whose control
-     points are clamped to the y range of the two points they join — never bulges past the data. */
-  bridge('sparklinePath', function () {
-    return function sparklinePath(points, width, height, padding) {
-      var p = padding == null ? 0 : padding;
-      var pad = typeof p === 'number' ? { x: p, top: p, bottom: p } : { x: p.x || 0, top: p.top || 0, bottom: p.bottom || 0 };
-      if (!points || points.length < 2) return { line: '', area: '', xy: [] };
-      var min = Math.min.apply(null, points), max = Math.max.apply(null, points), span = max - min || 1;
-      var step = (width - pad.x * 2) / (points.length - 1);
-      var xy = points.map(function (v, i) { return [pad.x + i * step, pad.top + (1 - (v - min) / span) * (height - pad.top - pad.bottom)]; });
-      function at(i) { return xy[Math.max(0, Math.min(xy.length - 1, i))]; }
-      var first = at(0), last = at(xy.length - 1);
-      var line = 'M' + fix(first[0]) + ' ' + fix(first[1]);
-      for (var i = 0; i < xy.length - 1; i++) {
-        var p0 = at(i - 1), p1 = at(i), p2 = at(i + 1), p3 = at(i + 2);
-        var lo = Math.min(p1[1], p2[1]), hi = Math.max(p1[1], p2[1]);
-        var c1y = Math.min(hi, Math.max(lo, p1[1] + (p2[1] - p0[1]) / 6));
-        var c2y = Math.min(hi, Math.max(lo, p2[1] - (p3[1] - p1[1]) / 6));
-        line += ' C' + fix(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + fix(c1y) + ' ' + fix(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + fix(c2y) + ' ' + fix(p2[0]) + ' ' + fix(p2[1]);
-      }
-      var base = height - pad.bottom;
-      return { line: line, area: line + ' L' + fix(last[0]) + ' ' + base + ' L' + fix(first[0]) + ' ' + base + ' Z', xy: xy };
-    };
-  });
-
-  /* Sparkline — a trend beside the number it qualifies: variant brand · current (quiet line, brand dot) · muted (no dot). */
-  bridge('Sparkline', function () {
-    return function Sparkline(p) {
-      var pts = p.points || [], w = p.width || 84, hgt = p.height || 26, variant = p.variant || 'brand';
-      if (pts.length < 2) return null;
-      var dot = variant === 'current', ink = variant === 'brand' ? INK.brand : INK.quiet;
-      var g = D.sparklinePath(pts, w, hgt, { x: dot ? 5 : 2, top: 5, bottom: 3 }), last = g.xy[g.xy.length - 1];
-      var rest = Object.assign({}, p); ['points', 'width', 'height', 'variant', 'area', 'label', 'className'].forEach(function (k) { delete rest[k]; });
-      return h('svg', Object.assign({ 'data-slot': 'sparkline', 'data-variant': variant, width: w, height: hgt, viewBox: '0 0 ' + w + ' ' + hgt,
-        role: p.label ? 'img' : undefined, 'aria-label': p.label, 'aria-hidden': p.label ? undefined : true,
-        className: cx('block shrink-0 overflow-visible', p.className), style: { stroke: ink } }, rest),
-        p.area ? h('path', { 'data-slot': 'sparkline-area', d: g.area, stroke: 'none', style: { fill: ink, fillOpacity: 0.1 } }) : null,
-        h('path', { 'data-slot': 'sparkline-line', d: g.line, fill: 'none', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' }),
-        dot ? h('circle', { 'data-slot': 'sparkline-dot', cx: last[0], cy: last[1], r: 3, strokeWidth: 2, style: { fill: INK.brand, stroke: INK.card } }) : null);
-    };
-  });
-
-  bridge('deltaDirection', function () { return function deltaDirection(v) { return v > 0 ? 'up' : v < 0 ? 'down' : 'flat'; }; });
-  bridge('percentChange', function () {
-    return function percentChange(prev, cur) {
-      if (!isFinite(prev) || !isFinite(cur) || prev === 0) return null;
-      return (cur - prev) / Math.abs(prev) * 100;
-    };
-  });
-
-  /* DeltaBadge — "+4.2% vs Nov": a Badge with an arrow, coloured by whether the move is GOOD (goodWhen), never by
-     direction alone; muted = secondary whatever the direction; flat = secondary and a dash. */
-  bridge('DeltaBadge', function () {
-    function glyph(d) {
-      var paths = d === 'up' ? [h('path', { key: 1, d: 'm5 12 7-7 7 7' }), h('path', { key: 2, d: 'M12 19V5' })]
-        : d === 'down' ? [h('path', { key: 1, d: 'M12 5v14' }), h('path', { key: 2, d: 'm19 12-7 7-7-7' })] : [h('path', { key: 1, d: 'M5 12h14' })];
-      return h('svg', { xmlns: 'http://www.w3.org/2000/svg', width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
-        strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true', 'data-slot': 'delta-badge-arrow' }, paths);
-    }
-    return function DeltaBadge(p) {
-      var d = D.deltaDirection(p.value), good = p.goodWhen || 'up';
-      var verdict = d === 'flat' ? 'neutral' : d === good ? 'good' : 'bad';
-      var variant = p.muted || verdict === 'neutral' ? 'secondary' : verdict === 'good' ? 'success' : 'error';
-      var fmt = p.format || function (m) { return m.toFixed(1) + '%'; };
-      var rest = Object.assign({}, p); ['value', 'goodWhen', 'format', 'muted', 'children', 'className'].forEach(function (k) { delete rest[k]; });
-      return h(D.Badge, Object.assign({ size: 'sm', rounded: 'full' }, rest, { 'data-slot': 'delta-badge', 'data-direction': d,
-        'data-verdict': p.muted ? 'neutral' : verdict, variant: variant, leftSlot: glyph(d), className: cx('tabular-nums', p.className) }),
-        ({ up: '+', down: '\u2212', flat: '' })[d] + fmt(Math.abs(p.value)) + (p.children ? ' ' : ''), p.children || null);
-    };
-  });
-
-  /* LineChart — one series over its points: 2px line on a 10% wash, a hairline base, ticks under it, the latest
-     point marked; a crosshair + tooltip under the pointer, ← → Home End Esc from the keyboard, read out politely. */
-  bridge('LineChart', function () {
-    var W = 480, PAD = { x: 6, top: 12, bottom: 6 };
-    function defaultTicks(n) {
-      if (n <= 5) return Array.from({ length: n }, function (_, i) { return i; });
-      var out = []; for (var k = 0; k < 5; k++) { var v = Math.round(k * (n - 1) / 4); if (out.indexOf(v) === -1) out.push(v); } return out;
-    }
-    return function LineChart(p) {
-      var a = R.useState(null), active = a[0], setActive = a[1];
-      var sp = R.useState(false), spoken = sp[0], setSpoken = sp[1];
-      var data = p.data || [], n = data.length, height = p.height || 132, variant = p.variant || 'brand';
-      var format = p.format || function (v) { return v.toLocaleString(); };
-      if (n < 2) return null;
-      var ink = variant === 'muted' ? INK.quiet : INK.brand;
-      var g = D.sparklinePath(data.map(function (d) { return d.value; }), W, height, PAD);
-      function clamp(i) { return Math.max(0, Math.min(n - 1, i)); }
-      var at = active == null ? n - 1 : clamp(active), pt = g.xy[at];
-      var left = pt[0] / W * 100, top = pt[1] / height * 100, cur = data[at];
-      function pick(e) {
-        var b = e.currentTarget.getBoundingClientRect(); if (!b.width) return;
-        var x = (e.clientX - b.left) / b.width * W;
-        setSpoken(false); setActive(clamp(Math.round((x - PAD.x) / (W - PAD.x * 2) * (n - 1))));
-      }
-      function key(e) {
-        var next = e.key === 'ArrowLeft' ? Math.max(0, at - 1) : e.key === 'ArrowRight' ? Math.min(n - 1, active == null ? n - 1 : at + 1)
-          : e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : undefined;
-        if (next !== undefined) { e.preventDefault(); setSpoken(true); setActive(next); } else if (e.key === 'Escape') setActive(null);
-      }
-      var rest = Object.assign({}, p); ['data', 'label', 'format', 'ticks', 'variant', 'height', 'className'].forEach(function (k) { delete rest[k]; });
-      return h('div', Object.assign({ 'data-slot': 'line-chart', 'data-variant': variant, className: cx('flex flex-col gap-1.5', p.className) }, rest),
-        h('div', { 'data-slot': 'line-chart-plot', role: 'img', tabIndex: 0, className: 'relative rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
-          'aria-label': p.label + ', ' + data[0].label + ' to ' + data[n - 1].label + ': from ' + format(data[0].value) + ' to ' + format(data[n - 1].value) + '. Use the arrow keys to read each point.',
-          style: { height: height, cursor: 'crosshair' },
-          onPointerMove: pick, onPointerLeave: function () { setActive(null); }, onKeyDown: key, onBlur: function () { setActive(null); } },
-          h('svg', { viewBox: '0 0 ' + W + ' ' + height, preserveAspectRatio: 'none', 'aria-hidden': 'true', className: 'block size-full overflow-visible' },
-            h('line', { 'data-slot': 'line-chart-baseline', x1: 0, x2: W, y1: height - PAD.bottom, y2: height - PAD.bottom, vectorEffect: 'non-scaling-stroke', strokeWidth: 1, style: { stroke: INK.stroke } }),
-            h('path', { 'data-slot': 'line-chart-area', d: g.area, stroke: 'none', style: { fill: ink, fillOpacity: 0.1 } }),
-            h('path', { 'data-slot': 'line-chart-line', d: g.line, fill: 'none', vectorEffect: 'non-scaling-stroke', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', style: { stroke: ink } }),
-            active != null ? h('line', { 'data-slot': 'line-chart-crosshair', x1: pt[0], x2: pt[0], y1: 0, y2: height - PAD.bottom, vectorEffect: 'non-scaling-stroke', strokeWidth: 1, style: { stroke: INK.quiet } }) : null),
-          h('span', { 'data-slot': 'line-chart-dot', 'aria-hidden': true, className: 'pointer-events-none absolute -mt-1 -ml-1 size-2 rounded-full ring-2 ring-surface-card',
-            style: { left: left + '%', top: top + '%', background: ink } }),
-          active != null ? h('span', { 'data-slot': 'line-chart-tooltip', 'aria-hidden': true,
-            className: 'pointer-events-none absolute top-0 z-10 flex flex-col gap-0.5 whitespace-nowrap rounded-md border border-stroke bg-surface-card px-2 py-1.5 shadow-overlay-soft',
-            style: { left: left + '%', transform: left > 60 ? 'translateX(calc(-100% - 0.5rem))' : 'translateX(0.5rem)' } },
-            h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, cur.label),
-            h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'tabular-nums' }, format(cur.value))) : null),
-        h('span', { 'data-slot': 'line-chart-live', 'aria-live': 'polite', className: 'sr-only' }, active != null && spoken ? cur.label + ': ' + format(cur.value) : ''),
-        h('div', { 'data-slot': 'line-chart-axis', 'aria-hidden': true, className: 'relative h-4' },
-          (p.ticks || defaultTicks(n)).filter(function (i) { return i >= 0 && i < n; }).map(function (i) {
-            return h(D.Typography, { key: i, element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'absolute whitespace-nowrap',
-              style: { left: g.xy[i][0] / W * 100 + '%', transform: i === 0 ? 'none' : i === n - 1 ? 'translateX(-100%)' : 'translateX(-50%)' } }, data[i].tick || data[i].label);
-          })));
-    };
-  });
 
   /* FilterMenu searchable + multiple (дизайн DevartUI branch claude/filtermenu-search-e6e614, 2ce3ecb + 858b5e0, 2026-12-09;
      multiple: user «зроби мультиселектами фільтри») — a search field at

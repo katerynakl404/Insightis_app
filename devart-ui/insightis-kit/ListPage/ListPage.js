@@ -54,7 +54,7 @@
       bodyClassName: 'pb-16',
       stickyHeaderClassName: IK.cx('ik-list-page-head', p.wrap && 'is-wrap', drawer && 'invisible'),
       stickyHeader: function (s) {
-        return h(D.PageHeader, D.titleBadge({
+        return h(D.PageHeader, {
           title: p.title,
           onBack: p.onBack || undefined,
           backLabel: p.backLabel || undefined,
@@ -70,7 +70,7 @@
           actions: p.actions || undefined,
           condensed: s.condensed,
           className: p.wrap ? 'flex-wrap' : undefined
-        }));
+        });
       }
     }), p.children);
   };

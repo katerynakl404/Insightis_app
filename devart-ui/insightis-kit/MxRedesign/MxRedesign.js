@@ -157,7 +157,7 @@
     /* said as one band flush with the panel's bottom (DetailsPanel footNotice): a DevartUI Alert, bleed — what is wrong and
        the way out in words; the fix itself is the Dataset row's action above (user, 2026-12-08: «дай просто впритик
        червоний меседж») */
-    function band(variant, text) { return h(IK.Alert, D.bleed({ variant: variant, size: 'sm', bleed: true, description: text })); }
+    function band(variant, text) { return h(IK.Alert, { variant: variant, size: 'sm', bleed: true, description: text }); }
     /* the Dataset rows' pills say loading, not loaded and failed, the row's action fixes it; only a source that is not
        connected (no dataset row to carry it) keeps a band */
     var note = !r.connected && !o.connectFoot ? band('warning', m.source + ' is not connected. Connect it to load the tables this metric reads.') : null;
@@ -373,7 +373,16 @@
           h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2' },
             h(D.Typography, { element: 'span', textStyle: 'title24', textColor: 'primary', className: 'tabular-nums' }, m.value),
             delta == null ? null : h(D.DeltaBadge, { value: delta, goodWhen: LOWER_IS_BETTER.indexOf(m.id) === -1 ? 'up' : 'down', muted: p.muted, tooltip: deltaTip }, 'since ' + pointName(pts[0].at, unit))),
-          h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Value')),
+          /* grey number and grey line mean the figure is the last good one, and only the caption says so: the practice
+             across dashboard tools is to keep the last render and label it with its age and the failure (Atlas Charts
+             "Last refresh failed" + the time since; Power BI marks the refresh timestamp with an error icon) — user,
+             2026-12-16: «якийсь підпис тоді … подивися, як стандартно в таких випадках роблять». The way out is right
+             under it, on the dataset's own row (Refresh Now · Reauthorize), so the caption carries no action. */
+          p.muted && p.stale
+            ? h('span', { className: 'flex min-w-0 items-center gap-1' },
+                h(IK.Icon, { name: 'warning', size: 14, className: 'flex-none text-ink-secondary' }),
+                h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0' }, p.stale))
+            : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Value')),
         p.view ? h('span', { className: 'flex flex-none items-center gap-2' }, periodSw) /* the view switched outside (the editor's tabs) */ : null),
       /* the trend-led check: how it moved, in four figures and one sentence — so the person can hold it against the
          numbers they know (user, 2026-12-10: «більш очевидно саме для порівняння даних», «нас цікавить плинність»;
@@ -490,7 +499,7 @@
             /* tertiary, as Create Dataset in the same place (user, 2026-12-09: «зроби такі кнопки тертіарі») */
             /* on a phone the + alone in the corner, as the approved Metrics' group head (user, 2026-12-11) */
             small ? h(D.IconButton, { variant: 'secondary', size: 'xs', type: 'button', 'aria-label': 'Add Metric', tooltip: true }, h(IK.Icon, { name: 'plus', size: 12 }))
-              : h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', flush: 'end', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }), 'Add Metric'))) })));
+              : h(D.Button, { variant: 'primaryTertiary', size: 'xs', flush: 'end', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }, 'Add Metric'))) })));
     /* the column heads under each group's band, inside its card (user, 2026-12-08: «де в тебе дівся хедер», as the
        mockup's MyMetrics) — the old no-thead rule was about ONE header floating above separate cards; here each card
        carries its own, as the Connections table's (Actions included) */
@@ -1152,7 +1161,9 @@
       props.rows = (props.rows || []).map(function (x) { return x && x.label === 'Linked to' ? Object.assign({ half: true }, x) : x; }).concat(more.rows);
       /* the value and its months first, as the mockup's details (no chart without a number: only once it has a value) */
       /* while its first load runs, the load's magic moment holds the value's place (concept, IK.MxLoadAnim) */
-      if (opened.added && (r.ready && opened.value && opened.value !== '—' || loadingOf(r) && IK.mxLoadAnim.get() !== 'off')) props.top = h(IK.MxLoadAnim, { key: opened.id, kind: 'details', loading: loadingOf(r) }, r.ready ? h(IK.MxValue, { key: opened.id, metric: opened, muted: r.failing }) : null);
+      if (opened.added && (r.ready && opened.value && opened.value !== '—' || loadingOf(r) && IK.mxLoadAnim.get() !== 'off')) props.top = h(IK.MxLoadAnim, { key: opened.id, kind: 'details', loading: loadingOf(r) }, r.ready ? h(IK.MxValue, { key: opened.id, metric: opened, muted: r.failing,
+        /* why the figure is grey: it is the last good load, and when that was */
+        stale: r.failing ? 'Last refresh failed · from the load ' + IK.mxrWhen((r.tables.filter(function (t) { return t.state === 'failing'; })[0] || {}).dataset).toLowerCase() : undefined }) : null);
       /* verified: its mark beside the name, as in the list (user, 2026-12-08: «іконка верифікації тут біля назви мала просто бути») */
       if (opened.verified) props.after = h(R.Fragment, null, props.after || null, h(IK.MxVerifiedMark, { verified: opened.verified }));
       props.footNotice = more.note;   /* over the actions, pinned with them */

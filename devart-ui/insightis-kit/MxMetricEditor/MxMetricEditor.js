@@ -412,8 +412,8 @@
 
     /* ── About ── */
     var GEN_BTN = h(IK.Tip, { tip: ds ? undefined : 'Choose a dataset first' }, h('span', { className: 'inline-flex', tabIndex: ds ? undefined : 0 },
-          h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', flush: 'end', leftSlot: h(IK.Icon, { name: 'sparkles', size: 14 }),
-            disabled: !ds, onClick: function () { patch({ desc: (dr.measure === ROWS ? 'How many rows' : 'The ' + String(dr.measure || 'value').toLowerCase()) + ' of ' + ds.id + (dr.date ? ', by ' + dr.date : '') + (dims(cols).filter(function (c) { return dr.dimOff.indexOf(c.n) === -1; }).length ? ', split by ' + dims(cols).filter(function (c) { return dr.dimOff.indexOf(c.n) === -1; }).map(function (c) { return c.n; }).join(', ') : '') + '.' }); } }),
+          h(D.Button, { variant: 'primaryTertiary', size: 'xs', flush: 'end', leftSlot: h(IK.Icon, { name: 'sparkles', size: 14 }),
+            disabled: !ds, onClick: function () { patch({ desc: (dr.measure === ROWS ? 'How many rows' : 'The ' + String(dr.measure || 'value').toLowerCase()) + ' of ' + ds.id + (dr.date ? ', by ' + dr.date : '') + (dims(cols).filter(function (c) { return dr.dimOff.indexOf(c.n) === -1; }).length ? ', split by ' + dims(cols).filter(function (c) { return dr.dimOff.indexOf(c.n) === -1; }).map(function (c) { return c.n; }).join(', ') : '') + '.' }); } },
             'Generate with AI')));   /* beside the Definition label: «Definition» is already said */
     var about = h('div', { className: 'flex flex-col gap-5' },
       /* the approved metric dialog's fields (IK.MxMetricDialog): DevartUI's own labels, the @ addon, Definition counted to 1500 */
@@ -466,7 +466,7 @@
         actions: fsCommit },
         h('div', { className: 'flex min-h-0 min-w-0 flex-1 flex-col' },
           /* full screen: the notice is a band flush under the head, edge to edge — DevartUI Alert bleed, no frame or padding around it (user, 2026-12-09: «alert приблизно під хедером, а не оце зайвий якийсь простір навколо нього») */
-          ownNotice ? h(IK.Alert, D.bleed({ variant: 'info', size: 'sm', bleed: true, icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' })) : null,
+          ownNotice ? h(IK.Alert, { variant: 'info', size: 'sm', bleed: true, icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' }) : null,
           vstep.stage(h('div', { className: 'ik-mxe-body' },
             h('main', { className: 'ik-dsb-main' }, preview),
             h('aside', { className: 'ik-mxe-side' }, data, PART, about)), verifyCtx),

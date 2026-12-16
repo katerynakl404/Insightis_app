@@ -234,7 +234,7 @@
          (user, 2026-10-20: "чому ти змінив розмір і кнопку") */
       h('span', { className: 'flex', onClick: stop }, h(IK.MxAddMenu, { menu: true, source: c.name,
         onLibrary: function () { hd.onAddMetric(key != null ? key : c.key || c.name, 'library'); }, onCustom: function () { hd.onAddMetric(key != null ? key : c.key || c.name, 'custom'); } },
-        h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }), 'Add Metric'))));
+        h(D.Button, { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }, 'Add Metric'))));
   }
   /* a connection that unfolds into its datasets says how many, as a group head does (DevartUI TableGroupTitle's Counter;
      user, 2026-12-08: «бракує каунтерів») */

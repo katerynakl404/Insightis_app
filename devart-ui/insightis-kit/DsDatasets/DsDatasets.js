@@ -145,11 +145,11 @@
       : p.d.status === 'loading' ? h(IK.Tip, { tip: 'Available when the load finishes' }, h('span', { className: 'flex', onClick: function (e) { e.stopPropagation(); } },
           /* the same shape as the menu it waits to be — its label and a chevron, no + — so a loading row matches its
              neighbours (user, 2026-12-15: «Create Metric … справа, а Add Metric … зліва. Воно … конфліктує в одній таблиці») */
-          h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, disabled: true, rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }), IK.mxHasLibrary && !IK.mxHasLibrary(p.d.connector) ? 'Create Metric' : 'Add Metric')))
+          h(D.Button, { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, disabled: true, rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }, IK.mxHasLibrary && !IK.mxHasLibrary(p.d.connector) ? 'Create Metric' : 'Add Metric')))
       /* the connections list's Add Metric cell: primaryTertiary xs, a button */
       : h('span', { className: 'flex', onClick: function (e) { e.stopPropagation(); } }, h(IK.MxAddMenu, { menu: true, source: p.d.connector,
           onLibrary: function () { location.href = IK.dsAddMetricHref(p.d); }, onCustom: function () { location.href = IK.dsAddMetricHref(p.d, 'custom'); } },
-          h(D.Button, D.flush({ variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }), 'Add Metric')));
+          h(D.Button, { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }, 'Add Metric')));
     var label = m.length === 1 ? '1 metric' : m.length + ' metrics';
     return h(IK.Tip, { tip: m.join(', ') },
       /* an in-row link: the secondary LinkButton, as Metric details' Linked to (user, 2026-12-08: «чому не секондарі??») */
@@ -195,7 +195,7 @@
     /* o.bleed: a strip across the group card, edge to edge, one line (DevartUI Alert bleed — as a file preview's
        "Preview truncated"; user, 2026-12-08: «чому не впритик від краю до краю … міг бути в одну строку») */
     /* error, as the red Last check beside it says (user, 2026-12-09: «алерт не вірно виглядає» — a warning under an error pill) */
-    if (c.status === 'error') return h(IK.Alert, D.bleed({ variant: 'error', size: 'sm', bleed: !!o.bleed,
+    if (c.status === 'error') return h(IK.Alert, { variant: 'error', size: 'sm', bleed: !!o.bleed,
       icon: h(IK.Icon, { name: 'ds-err' }) /* DevartUI Alert draws a glyph only when given one: the error pill's */,
       title: o.bleed ? undefined : 'Last check failed',
       description: o.bleed ? 'Last check failed' + (c.error ? ': ' + c.error : '') + '. Its datasets do not update until it is reauthorized'
@@ -207,7 +207,7 @@
       iconClassName: o.bleed && o.onReauth ? 'mt-2' : undefined, descriptionClassName: o.bleed && o.onReauth ? 'mt-2' : undefined,
       actionsClassName: o.bleed && o.onReauth ? 'self-start' : undefined,
       /* the strip's glyph under the group head's chevron glyph: 20px in, not Alert's 12 (user, 2026-12-09: «чому не вирівняно») */
-      className: o.bleed ? 'pl-5' : undefined }));
+      className: o.bleed ? 'pl-5' : undefined });
     return null;
   }
   /* Create Dataset (+, as Add Metric): loading a table is part of connecting a source — a Starter feature, locked on Free as
@@ -226,8 +226,8 @@
     var props = inHead ? { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: 'end', className: cls, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }
       : { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, className: cls, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) };   /* + here too: one create glyph (user, 2026-12-15) */
     return h(IK.Locked, { feature: 'connections', surface: 'modal', marker: 'none' }, c.status === 'error'
-      ? h(IK.Tip, { tip: 'Reauthorize the connection first' }, h('span', { className: cls }, h(D.Button, D.flush(Object.assign({}, props, { className: undefined, disabled: true })), 'Create Dataset')))
-      : h(D.Button, D.flush(Object.assign({}, props, { onClick: function (e) { stop(e); onAdd(c.name, c.label || c.name); } })), 'Create Dataset'));
+      ? h(IK.Tip, { tip: 'Reauthorize the connection first' }, h('span', { className: cls }, h(D.Button, Object.assign({}, props, { className: undefined, disabled: true }), 'Create Dataset')))
+      : h(D.Button, Object.assign({}, props, { onClick: function (e) { stop(e); onAdd(c.name, c.label || c.name); } }), 'Create Dataset'));
   }
   /* a dataset's cells under a connection's columns (name · source · metrics · last load), the same in Data Sources' rows
      layout and a workspace's Connections tab; o.noAdd: no Add Metric in an empty Metrics cell (a Member's) */
