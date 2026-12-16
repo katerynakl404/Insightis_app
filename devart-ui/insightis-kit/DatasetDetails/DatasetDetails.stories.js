@@ -9,7 +9,7 @@
   IK.story('DatasetDetails', { title: 'Loading — the percentage in Last load; no metrics use it yet', render: function () { return panel('companies'); } });
   /* a table is shared from where it is read — its details and its preview — never from the form that makes one
      (user, 2026-12-16: «Ми не шерили в connection формі») */
-  IK.story('DatasetDetails', { title: 'One’s own — Workspaces, and the way into one more', description: 'Access says where the table is already read and that its connection travels with it. On Free the button carries a padlock.', render: function () {
+  IK.story('DatasetDetails', { title: 'One’s own — the Workspaces tab, in two and in none', description: 'The workspaces are a tab of their own, with their count on it. In one or more: what the list is on the left (its connection travels with it), Share via Workspace on the right, the workspaces under them. In none: an empty state with that button in the middle. On Free the button carries a padlock', render: function () {
     return h('div', { className: 'flex flex-wrap items-start gap-4' },
       h(IK.DatasetDetails, { dataset: ds('contacts'), inline: true, style: { width: '28rem' }, onConnection: noop, onMetric: noop, onRefresh: noop,
         onOpenData: noop, wsNames: ['Sales'], onAddToWorkspace: noop }),

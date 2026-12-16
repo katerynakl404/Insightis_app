@@ -36,27 +36,32 @@
               onRemove: o.onRemoveFromWorkspace ? function (it) { o.onRemoveFromWorkspace(it, d); } : undefined,
               note: { label: 'Its connection goes with it' + (d.connection ? ', ' + d.connection : ''),
                 text: 'The workspace gets this table only — the rest of ' + (d.connection || 'the connection') + ' stays yours' },
-              action: o.onAddToWorkspace ? shareBtn('Share via Workspace', o.wsLocked, function () { o.onAddToWorkspace(d); }) : null }
+              action: o.onAddToWorkspace ? shareBtn('Share via Workspace', o.wsLocked, function () { o.onAddToWorkspace(d); }, 'primary') : null }
           : null,
       rows: [
         /* Refresh Now is the last load's own action (a row action, as Metrics' Add Metric): the footer keeps one primary
            (user, 2026-12-07: «ти думаєш це ок?» — two filled buttons that wrapped under Delete) */
-        { label: 'Last load', value: h(IK.DsDatasetStatus, { d: d }),
+        { label: 'Last load', value: (d.errors || []).length && o.onErrors
+            ? h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2' }, h(IK.DsDatasetStatus, { d: d }),
+                /* what failed before this one, where the badge says it failed (user, 2026-12-16: «ближче до бейджа») */
+                link('View errors (' + d.errors.length + ')', function () { o.onErrors(d); }))
+            : h(IK.DsDatasetStatus, { d: d }),
           action: o.onRefresh && d.status !== 'loading' && d.status !== 'disconnected' ? { icon: 'dsd-refresh', label: 'Refresh Now', onClick: function () { o.onRefresh(d); } } : null },
         /* the connection: a secondary LinkButton, as Metric details' Linked to */
         { label: 'Connection', value: o.onConnection && d.status !== 'disconnected' ? h(D.LinkButton, { href: '#', variant: 'secondary', onClick: function (e) { e.preventDefault(); o.onConnection(d.connection); } }, d.connection) : d.connection },
         /* two short values share a line (half): Size · Created, Load data for · Refresh rate */
         /* the longest values decide the panel's length (user, 2026-12-08: «оптимізуй … дуже довгим»): rows and columns one
-           line, Created one word with its why in the hint, Refresh errors only when there are some */
+           line, Created one word with its why in the hint, the earlier failures on the Last load line itself */
         { label: 'Size', value: d.rows.toLocaleString('en-US') + ' rows · ' + d.cols + ' columns', half: true },
         { label: 'Created', value: d.mode === 'auto' ? 'Auto' : 'Manual', hint: d.mode === 'auto' ? 'Made by Insightis for built-in metrics' : 'Added by hand', half: true },
         { label: 'Load data for', value: IK.dsHistLabel(d.hist), half: true },
         { label: 'Refresh rate', value: IK.dsRateLabel(d.rate), half: true },
-        (d.errors || []).length ? { label: 'Refresh errors', value: link('View refresh errors (' + d.errors.length + ')', function () { if (o.onErrors) o.onErrors(d); }) } : null,
         { label: 'Queried as', value: 'prep.' + d.id }
       ].filter(Boolean),
       /* the metrics that read it on a tab of their own, not a row among the details (user, 2026-12-14: «треба додати перелік
          метрик - можливо окремою табою - деталі vs метрики») */
+      /* the workspaces are their own tab, after Metrics (user, 2026-12-16: «Workspace додати окрему табою») */
+      accessTab: true,
       tabs: [{ value: 'about', label: 'About' },
         { value: 'metrics', label: 'Metrics', count: (d.metrics || []).length, countLabel: (d.metrics || []).length + ((d.metrics || []).length === 1 ? ' metric' : ' metrics'),
           content: h(DatasetMetricsTab, { d: d, o: o }) }],

@@ -108,6 +108,29 @@
       note ? h('span', { className: 'flex items-center gap-1' },
         h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, note.label), note.text ? IK.InfoHint({ text: note.text }) : null) : null);
   }
+  /* the Workspaces tab's body — the Metrics tab's shape (user, 2026-12-16: «ми ж вже робили подібне на табі метрик з empty
+     state і кнопкою посередині, яка потім переміщується доверху»): in none, an empty state with the share button in the
+     middle; in one or more, that button moves up beside what the list is, and the list follows. */
+  function AccessTab(p) {
+    var a = p.access, items = (a.items && a.items.length ? a.items : a.names) || [];
+    var note = a.note && typeof a.note !== 'string' ? a.note : null;
+    if (!items.length) return h(D.StatusView, { surface: 'embedded', size: 'md',
+      title: a.emptyTitle || 'Not shared yet',
+      description: a.empty || 'Share it with a workspace so your team can read it',
+      actions: a.action || undefined });
+    return h('div', { className: 'flex flex-col gap-3' },
+      a.notice || null,
+      h('div', { className: 'flex flex-col gap-1' },
+        /* the line Metrics has: what the list is on the left, the action on the right — short, so the button keeps its line */
+        h('div', { className: 'flex items-center justify-between gap-3' },
+          h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'min-w-0' }, a.listLabel || 'Where it is read'),
+          a.action ? h('span', { className: 'flex flex-none' }, a.action) : null),
+        /* under it, what travels with it — the sentence wraps across the panel, not into a column beside the button */
+        note ? h('span', { className: 'flex min-w-0 items-center gap-1' },
+          h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0' }, note.label),
+          note.text ? IK.InfoHint({ text: note.text }) : null) : null),
+      h(IK.WsWorkspaceList, { items: a.items, names: a.names, links: a.links, onRemove: a.onRemove }));
+  }
   function section(layout, title, body, rule, note) {
     if (layout === 'cards') return h(D.Card, { variant: 'outline', className: 'flex flex-col gap-3 p-4' },
       title ? heading(title, note) : null, body);
@@ -189,13 +212,22 @@
     return h(R.Fragment, null,
       h(D.Tabs, { value: tab.value, onValueChange: setCur },
         h(D.TabsList, { className: 'mb-0 flex w-full' }, p.tabs.map(function (t) {
-          return h(D.TabsTrigger, { key: t.value, value: t.value, count: t.count || undefined, countLabel: t.count ? t.countLabel : undefined }, t.label); }))),
+          return h(D.TabsTrigger, { key: t.value, value: t.value, count: t.count == null ? undefined : t.count,
+            countLabel: t.count == null ? undefined : t.countLabel }, t.label); }))),
       tab === p.tabs[0] ? p.own : tab.content);
   }
   function Body(p) {
     var q = parts(p), rowsNode = q.rows, accessNode = q.access;
+    /* accessTab: the workspaces are a tab of their own, beside About and Metrics, not a block at the end of About
+       (user, 2026-12-16: «Workspace додати окрему табою»). The tab's label says what it is, so the block inside it
+       drops its own heading; the count is how many workspaces hold the item. */
+    var asTab = !!(p.accessTab && accessNode && p.tabs && p.tabs.length);
     /* why it can't be used — the warning mark by the name, the way back in its popover (Ask to Renew / Upgrade) */
-    var own = h(R.Fragment, null, rowsNode, accessNode, p.extra || null);
+    var own = h(R.Fragment, null, rowsNode, asTab ? null : accessNode, p.extra || null);
+    var wsCount = ((p.access && (p.access.items || p.access.names)) || []).length;
+    var tabs = asTab ? p.tabs.concat([{ value: 'workspaces', label: 'Workspaces', count: wsCount,
+      countLabel: wsCount === 1 ? '1 workspace' : wsCount + ' workspaces',
+      content: h(AccessTab, { access: p.access }) }]) : p.tabs;
     return h('div', { className: 'flex flex-col gap-5 py-5' },
       hero(p),
       /* top: what the item is about at a glance, right under its name (a metric's value and its months) */
@@ -203,7 +235,7 @@
       h(About, { description: p.description }),
       p.preview || null,
       /* keyed by the item: another one opens on its first tab */
-      p.tabs && p.tabs.length ? h(Tabbed, { key: String(p.name), tabs: p.tabs, own: own }) : own);
+      tabs && tabs.length ? h(Tabbed, { key: String(p.name), tabs: tabs, own: own }) : own);
   }
 
   function Head(p) {
@@ -356,8 +388,8 @@
   function act(label, icon, o) { return Object.assign({ label: label, icon: icon }, o || {}); }
   function call(fn, x) { return fn ? function () { fn(x); } : undefined; }
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
-  function shareBtn(label, locked, onClick) {
-    var b = h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share', size: 16 }), onClick: onClick }, label);
+  function shareBtn(label, locked, onClick, variant) {
+    var b = h(D.Button, { variant: variant || 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share', size: 16 }), onClick: onClick }, label);
     return h(IK.Locked, { feature: 'workspaces', surface: 'modal', tip: 'Available on Pro', locked: !!locked }, b);
   }
 
