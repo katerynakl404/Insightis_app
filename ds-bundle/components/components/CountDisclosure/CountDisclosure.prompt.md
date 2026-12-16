@@ -20,6 +20,7 @@ interface CountDisclosureProps {
   rounded?: "none" | "sm" | "md" | "lg" | "xl" | "rounded" | "full";
   fullWidth?: boolean;
   square?: boolean;
+  flush?: boolean | "end";
   /** Shows a spinner and blocks pointer interaction while keeping the variant fill (the label is retained). Sets `aria-busy`; */
   isLoading?: boolean;
   tooltipSide?: "top" | "right" | "bottom" | "left";

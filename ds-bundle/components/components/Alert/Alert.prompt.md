@@ -28,6 +28,7 @@ interface AlertProps {
   variant?: "info" | "error" | "success" | "warning" | "neutral";
   size?: "sm" | "md";
   withIllustration?: boolean;
+  bleed?: boolean;
 }
 ```
 

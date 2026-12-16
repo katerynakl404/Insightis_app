@@ -14,7 +14,7 @@ export interface FilterMenuProps {
   /** A search field at the top of the menu, for a long list. It narrows the options by label as you type; the "no filter" opt */
   searchable?: boolean;
   searchPlaceholder?: string;
-  align?: "start" | "end";
+  align?: "end" | "start";
   className?: string;
   multiple?: boolean;
   value?: string;

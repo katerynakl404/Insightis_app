@@ -26,6 +26,7 @@ export interface AlertProps {
   variant?: "info" | "error" | "success" | "warning" | "neutral";
   size?: "sm" | "md";
   withIllustration?: boolean;
+  bleed?: boolean;
 }
 
 export declare const Alert: React.ComponentType<AlertProps>;

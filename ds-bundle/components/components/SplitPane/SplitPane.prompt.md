@@ -1,6 +1,6 @@
 SplitPane from @devart/ui-react. Use via `window.DevartUI.SplitPane` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `SplitPane.html`): Default, With Foot, Stacked.
+Variants (see `SplitPane.html`): Default, With Foot, Pin Content, Stacked.
 
 ## Props
 
@@ -8,6 +8,8 @@ Variants (see `SplitPane.html`): Default, With Foot, Stacked.
 interface SplitPaneProps {
   /** Pinned above the list's rows: its search. */
   head?: React.ReactNode;
+  /** The rule on top (default) — off when the pane is the first thing in its card. */
+  ruled?: boolean;
   /** The rows. */
   list: React.ReactNode;
   /** Pinned below the list's rows: an Add. */
@@ -21,6 +23,8 @@ interface SplitPaneProps {
   stickyBottom?: string;
   /** The height of the scrolling window. */
   viewHeight?: string;
+  /** Which pane pins and scrolls on its own; the other scrolls with the page. */
+  pin?: "content" | "list";
   /** Below this width the panes stack. */
   stackBelow?: number;
   ref?: React.Ref;
@@ -41,13 +45,12 @@ export const Default: Story = {};
 // With Foot
 export const WithFoot: Story = { render: () => <Demo withFoot /> };
 
-/** A phone's width: the list over the content. */
+/** A form beside a preview: the form scrolls with the page, the content pins. */
 
-// Stacked
-export const Stacked: Story = {
-  render: () => <Demo />,
-  globals: { viewport: { value: 'mobile1' } },
-};
+// Pin Content
+export const PinContent: Story = { render: () => <Demo pin="content" /> };
+
+/** A phone's width: the list over the content. */
 ```
 
 ### Default
@@ -60,6 +63,12 @@ export const Stacked: Story = {
 
 ```jsx
 /* With Foot */ compose(S, "WithFoot")
+```
+
+### PinContent
+
+```jsx
+/* Pin Content */ compose(S, "PinContent")
 ```
 
 ### Stacked

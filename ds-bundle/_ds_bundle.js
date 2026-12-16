@@ -1,4 +1,4 @@
-/* @ds-bundle: {"namespace":"DevartUI","components":[{"name":"Accordion","sourcePath":"components/components/Accordion/Accordion.jsx"},{"name":"ActivityTray","sourcePath":"components/components/ActivityTray/ActivityTray.jsx"},{"name":"Alert","sourcePath":"components/components/Alert/Alert.jsx"},{"name":"AlertStack","sourcePath":"components/compositions/AlertStack/AlertStack.jsx"},{"name":"Annotation","sourcePath":"components/compositions/Annotation/Annotation.jsx"},{"name":"AsyncList","sourcePath":"components/components/AsyncList/AsyncList.jsx"},{"name":"Autocomplete","sourcePath":"components/components/Autocomplete/Autocomplete.jsx"},{"name":"Avatar","sourcePath":"components/components/Avatar/Avatar.jsx"},{"name":"Badge","sourcePath":"components/components/Badge/Badge.jsx"},{"name":"Banner","sourcePath":"components/components/Banner/Banner.jsx"},{"name":"Button","sourcePath":"components/components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/components/Card/Card.jsx"},{"name":"Checkbox","sourcePath":"components/components/Checkbox/Checkbox.jsx"},{"name":"ChoiceCard","sourcePath":"components/components/ChoiceCard/ChoiceCard.jsx"},{"name":"CircularProgress","sourcePath":"components/components/CircularProgress/CircularProgress.jsx"},{"name":"ClampedText","sourcePath":"components/components/ClampedText/ClampedText.jsx"},{"name":"CodeBlock","sourcePath":"components/compositions/CodeBlock/CodeBlock.jsx"},{"name":"Collapsible","sourcePath":"components/components/Collapsible/Collapsible.jsx"},{"name":"Colors","sourcePath":"components/foundations/Colors/Colors.jsx"},{"name":"ConfirmationDialog","sourcePath":"components/components/ConfirmationDialog/ConfirmationDialog.jsx"},{"name":"ConnectorLogo","sourcePath":"components/components/ConnectorLogo/ConnectorLogo.jsx"},{"name":"CopyButton","sourcePath":"components/components/CopyButton/CopyButton.jsx"},{"name":"CountDisclosure","sourcePath":"components/components/CountDisclosure/CountDisclosure.jsx"},{"name":"Counter","sourcePath":"components/components/Counter/Counter.jsx"},{"name":"CtaBanner","sourcePath":"components/compositions/CtaBanner/CtaBanner.jsx"},{"name":"DropdownMenu","sourcePath":"components/components/DropdownMenu/DropdownMenu.jsx"},{"name":"File","sourcePath":"components/compositions/File/File.jsx"},{"name":"FilterChips","sourcePath":"components/compositions/FilterChips/FilterChips.jsx"},{"name":"FilterMenu","sourcePath":"components/compositions/FilterMenu/FilterMenu.jsx"},{"name":"GuideCard","sourcePath":"components/compositions/GuideCard/GuideCard.jsx"},{"name":"HighlightText","sourcePath":"components/components/HighlightText/HighlightText.jsx"},{"name":"IconButton","sourcePath":"components/components/IconButton/IconButton.jsx"},{"name":"IconCard","sourcePath":"components/compositions/IconCard/IconCard.jsx"},{"name":"IconHint","sourcePath":"components/components/IconHint/IconHint.jsx"},{"name":"InlineRename","sourcePath":"components/compositions/InlineRename/InlineRename.jsx"},{"name":"Input","sourcePath":"components/components/Input/Input.jsx"},{"name":"InputGroup","sourcePath":"components/components/InputGroup/InputGroup.jsx"},{"name":"LinkButton","sourcePath":"components/components/LinkButton/LinkButton.jsx"},{"name":"ListPageLayout","sourcePath":"components/components/ListPageLayout/ListPageLayout.jsx"},{"name":"ListSelectionBar","sourcePath":"components/compositions/ListSelectionBar/ListSelectionBar.jsx"},{"name":"ListSkeleton","sourcePath":"components/components/ListSkeleton/ListSkeleton.jsx"},{"name":"MetaRow","sourcePath":"components/compositions/MetaRow/MetaRow.jsx"},{"name":"Modal","sourcePath":"components/components/Modal/Modal.jsx"},{"name":"Motion","sourcePath":"components/foundations/Motion/Motion.jsx"},{"name":"PageHeader","sourcePath":"components/components/PageHeader/PageHeader.jsx"},{"name":"Pagination","sourcePath":"components/components/Pagination/Pagination.jsx"},{"name":"PasswordInput","sourcePath":"components/compositions/PasswordInput/PasswordInput.jsx"},{"name":"PinToggle","sourcePath":"components/compositions/PinToggle/PinToggle.jsx"},{"name":"Popover","sourcePath":"components/components/Popover/Popover.jsx"},{"name":"ProgressBar","sourcePath":"components/components/ProgressBar/ProgressBar.jsx"},{"name":"PromoCard","sourcePath":"components/components/PromoCard/PromoCard.jsx"},{"name":"RadioButton","sourcePath":"components/components/RadioButton/RadioButton.jsx"},{"name":"Radius","sourcePath":"components/foundations/Radius/Radius.jsx"},{"name":"RequiredMark","sourcePath":"components/components/RequiredMark/RequiredMark.jsx"},{"name":"ResizableMainSideLayout","sourcePath":"components/components/ResizableMainSideLayout/ResizableMainSideLayout.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/components/ResizablePanelGroup/ResizablePanelGroup.jsx"},{"name":"RowMenuButton","sourcePath":"components/compositions/RowMenuButton/RowMenuButton.jsx"},{"name":"ScrollShadow","sourcePath":"components/components/ScrollShadow/ScrollShadow.jsx"},{"name":"SearchInput","sourcePath":"components/components/SearchInput/SearchInput.jsx"},{"name":"SearchInputWithResults","sourcePath":"components/compositions/SearchInputWithResults/SearchInputWithResults.jsx"},{"name":"SegmentedControl","sourcePath":"components/components/SegmentedControl/SegmentedControl.jsx"},{"name":"Select","sourcePath":"components/compositions/Select/Select.jsx"},{"name":"SelectableListCard","sourcePath":"components/components/SelectableListCard/SelectableListCard.jsx"},{"name":"Separator","sourcePath":"components/components/Separator/Separator.jsx"},{"name":"Shadows","sourcePath":"components/foundations/Shadows/Shadows.jsx"},{"name":"Sheet","sourcePath":"components/components/Sheet/Sheet.jsx"},{"name":"Sidebar","sourcePath":"components/components/Sidebar/Sidebar.jsx"},{"name":"SidebarMenuRow","sourcePath":"components/sidebar/SidebarMenuRow/SidebarMenuRow.jsx"},{"name":"SidebarMobileTrigger","sourcePath":"components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.jsx"},{"name":"SidebarNavItem","sourcePath":"components/sidebar/SidebarNavItem/SidebarNavItem.jsx"},{"name":"SidebarPanelHeader","sourcePath":"components/sidebar/SidebarPanelHeader/SidebarPanelHeader.jsx"},{"name":"SidebarTrigger","sourcePath":"components/sidebar/SidebarTrigger/SidebarTrigger.jsx"},{"name":"SingleDatePicker","sourcePath":"components/components/SingleDatePicker/SingleDatePicker.jsx"},{"name":"Skeleton","sourcePath":"components/components/Skeleton/Skeleton.jsx"},{"name":"SortableList","sourcePath":"components/components/SortableList/SortableList.jsx"},{"name":"Spacing","sourcePath":"components/foundations/Spacing/Spacing.jsx"},{"name":"Spinner","sourcePath":"components/components/Spinner/Spinner.jsx"},{"name":"SplitPane","sourcePath":"components/components/SplitPane/SplitPane.jsx"},{"name":"Spotlight","sourcePath":"components/compositions/Spotlight/Spotlight.jsx"},{"name":"StatTile","sourcePath":"components/compositions/StatTile/StatTile.jsx"},{"name":"StatusLine","sourcePath":"components/components/StatusLine/StatusLine.jsx"},{"name":"StatusMark","sourcePath":"components/components/StatusMark/StatusMark.jsx"},{"name":"StatusView","sourcePath":"components/components/StatusView/StatusView.jsx"},{"name":"Stepper","sourcePath":"components/components/Stepper/Stepper.jsx"},{"name":"StepperIndicator","sourcePath":"components/components/StepperIndicator/StepperIndicator.jsx"},{"name":"StepProgress","sourcePath":"components/components/StepProgress/StepProgress.jsx"},{"name":"StepSlider","sourcePath":"components/components/StepSlider/StepSlider.jsx"},{"name":"Switch","sourcePath":"components/components/Switch/Switch.jsx"},{"name":"Table","sourcePath":"components/components/Table/Table.jsx"},{"name":"Tabs","sourcePath":"components/components/Tabs/Tabs.jsx"},{"name":"TextArea","sourcePath":"components/components/TextArea/TextArea.jsx"},{"name":"Timeline","sourcePath":"components/components/Timeline/Timeline.jsx"},{"name":"ToastMessage","sourcePath":"components/components/ToastMessage/ToastMessage.jsx"},{"name":"Toggle","sourcePath":"components/components/Toggle/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/components/ToggleGroup/ToggleGroup.jsx"},{"name":"Tooltip","sourcePath":"components/components/Tooltip/Tooltip.jsx"},{"name":"Tour","sourcePath":"components/compositions/Tour/Tour.jsx"},{"name":"Tree","sourcePath":"components/components/Tree/Tree.jsx"},{"name":"TruncatedTitleTooltip","sourcePath":"components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.jsx"},{"name":"Typography","sourcePath":"components/components/Typography/Typography.jsx"}],"sourceHashes":{"components/components/Accordion/Accordion.jsx":"c9109aa7def8","components/components/Accordion/Accordion.d.ts":"1bcd3e63c780","components/components/Accordion/Accordion.prompt.md":"09562d2bd0e2","components/components/ActivityTray/ActivityTray.jsx":"a2d8b2bb618b","components/components/ActivityTray/ActivityTray.d.ts":"d28f8f02a44e","components/components/ActivityTray/ActivityTray.prompt.md":"164c5c0a8529","components/components/Alert/Alert.jsx":"a72f58c3018c","components/components/Alert/Alert.d.ts":"c048d9885ced","components/components/Alert/Alert.prompt.md":"a2d6551cbbbb","components/compositions/AlertStack/AlertStack.jsx":"2190960a25ef","components/compositions/AlertStack/AlertStack.d.ts":"60eb33c57bef","components/compositions/AlertStack/AlertStack.prompt.md":"f4d3d8db8755","components/compositions/Annotation/Annotation.jsx":"88608c939e07","components/compositions/Annotation/Annotation.d.ts":"0be041b5c80f","components/compositions/Annotation/Annotation.prompt.md":"f356f136d6ac","components/components/AsyncList/AsyncList.jsx":"04e1dbf629a7","components/components/AsyncList/AsyncList.d.ts":"33a306da561b","components/components/AsyncList/AsyncList.prompt.md":"b5383cc992d7","components/components/Autocomplete/Autocomplete.jsx":"8d37f9e13e6a","components/components/Autocomplete/Autocomplete.d.ts":"71b615efbcb4","components/components/Autocomplete/Autocomplete.prompt.md":"83a08b03dd07","components/components/Avatar/Avatar.jsx":"d1948df6447c","components/components/Avatar/Avatar.d.ts":"8ee9e7dbeb94","components/components/Avatar/Avatar.prompt.md":"ff227c653cda","components/components/Badge/Badge.jsx":"65463f87598c","components/components/Badge/Badge.d.ts":"0a8fcb0e5669","components/components/Badge/Badge.prompt.md":"2cf6cee8611f","components/components/Banner/Banner.jsx":"0eda78f5ca9a","components/components/Banner/Banner.d.ts":"e36e2a004c36","components/components/Banner/Banner.prompt.md":"3ac513207cc3","components/components/Button/Button.jsx":"e35bef339b68","components/components/Button/Button.d.ts":"2bb786f745d7","components/components/Button/Button.prompt.md":"c7ce0b7a8ecf","components/components/Card/Card.jsx":"87f2edb5c191","components/components/Card/Card.d.ts":"bf6d8abc26b0","components/components/Card/Card.prompt.md":"e3b7e19b5b51","components/components/Checkbox/Checkbox.jsx":"498095f93ec8","components/components/Checkbox/Checkbox.d.ts":"52c4a28c6a9f","components/components/Checkbox/Checkbox.prompt.md":"9d75966d7aac","components/components/ChoiceCard/ChoiceCard.jsx":"6ae1546e450f","components/components/ChoiceCard/ChoiceCard.d.ts":"af364e3028e6","components/components/ChoiceCard/ChoiceCard.prompt.md":"043cd71c1ee2","components/components/CircularProgress/CircularProgress.jsx":"bb187cb512b5","components/components/CircularProgress/CircularProgress.d.ts":"884e707eacea","components/components/CircularProgress/CircularProgress.prompt.md":"d0da6c42a2fa","components/components/ClampedText/ClampedText.jsx":"f99aab9d989e","components/components/ClampedText/ClampedText.d.ts":"0c6885dda044","components/components/ClampedText/ClampedText.prompt.md":"ada35e7186c8","components/compositions/CodeBlock/CodeBlock.jsx":"50d77c6e6712","components/compositions/CodeBlock/CodeBlock.d.ts":"a53175236928","components/compositions/CodeBlock/CodeBlock.prompt.md":"867e8a843b60","components/components/Collapsible/Collapsible.jsx":"7e78fc30108d","components/components/Collapsible/Collapsible.d.ts":"d966b6cec339","components/components/Collapsible/Collapsible.prompt.md":"82af7a826ee0","components/foundations/Colors/Colors.jsx":"4af9067be804","components/foundations/Colors/Colors.d.ts":"83a3601419db","components/foundations/Colors/Colors.prompt.md":"3d19095dc922","components/components/ConfirmationDialog/ConfirmationDialog.jsx":"e7dfede0e49f","components/components/ConfirmationDialog/ConfirmationDialog.d.ts":"29bec12c50d0","components/components/ConfirmationDialog/ConfirmationDialog.prompt.md":"529c90f8ef01","components/components/ConnectorLogo/ConnectorLogo.jsx":"94b621ecfbb8","components/components/ConnectorLogo/ConnectorLogo.d.ts":"d17be309ad13","components/components/ConnectorLogo/ConnectorLogo.prompt.md":"800d5c113804","components/components/CopyButton/CopyButton.jsx":"ea89b4a67984","components/components/CopyButton/CopyButton.d.ts":"b19d09747311","components/components/CopyButton/CopyButton.prompt.md":"4e9209d983e2","components/components/CountDisclosure/CountDisclosure.jsx":"21a6b96e7967","components/components/CountDisclosure/CountDisclosure.d.ts":"96e7343d8dd7","components/components/CountDisclosure/CountDisclosure.prompt.md":"bfc359a9b3cc","components/components/Counter/Counter.jsx":"6f495e72388d","components/components/Counter/Counter.d.ts":"94bbd3a51e9b","components/components/Counter/Counter.prompt.md":"614e802f2790","components/compositions/CtaBanner/CtaBanner.jsx":"a2c9a4aa357f","components/compositions/CtaBanner/CtaBanner.d.ts":"b748d48cd07c","components/compositions/CtaBanner/CtaBanner.prompt.md":"5447951a320f","components/components/DropdownMenu/DropdownMenu.jsx":"7d8295ec70c1","components/components/DropdownMenu/DropdownMenu.d.ts":"aeefb63b17af","components/components/DropdownMenu/DropdownMenu.prompt.md":"1ca88c2831c1","components/compositions/File/File.jsx":"92209e40e2dc","components/compositions/File/File.d.ts":"a61c497fc8d8","components/compositions/File/File.prompt.md":"ad607329d417","components/compositions/FilterChips/FilterChips.jsx":"234491644555","components/compositions/FilterChips/FilterChips.d.ts":"dc385734acf1","components/compositions/FilterChips/FilterChips.prompt.md":"1a51ae68c36b","components/compositions/FilterMenu/FilterMenu.jsx":"35d296cab04d","components/compositions/FilterMenu/FilterMenu.d.ts":"7f6ded02224d","components/compositions/FilterMenu/FilterMenu.prompt.md":"e2d3c9170426","components/compositions/GuideCard/GuideCard.jsx":"527d12d6ba04","components/compositions/GuideCard/GuideCard.d.ts":"2dc7fa47ece4","components/compositions/GuideCard/GuideCard.prompt.md":"ee0e3da11e63","components/components/HighlightText/HighlightText.jsx":"f5062c2b1be5","components/components/HighlightText/HighlightText.d.ts":"373b932a88e1","components/components/HighlightText/HighlightText.prompt.md":"8baae3e3bf2d","components/components/IconButton/IconButton.jsx":"b65c876b793f","components/components/IconButton/IconButton.d.ts":"b31601135b43","components/components/IconButton/IconButton.prompt.md":"19898b1f2826","components/compositions/IconCard/IconCard.jsx":"d5ac901cda3a","components/compositions/IconCard/IconCard.d.ts":"77e58a8a7c12","components/compositions/IconCard/IconCard.prompt.md":"87761d3734e9","components/components/IconHint/IconHint.jsx":"f20751f26898","components/components/IconHint/IconHint.d.ts":"c3f001015da9","components/components/IconHint/IconHint.prompt.md":"fc5fd2dc0f9c","components/compositions/InlineRename/InlineRename.jsx":"a3f1b4e1a57e","components/compositions/InlineRename/InlineRename.d.ts":"042c294f375c","components/compositions/InlineRename/InlineRename.prompt.md":"45a16822eb18","components/components/Input/Input.jsx":"e044594a998e","components/components/Input/Input.d.ts":"1811f64d2822","components/components/Input/Input.prompt.md":"99777a1cec5a","components/components/InputGroup/InputGroup.jsx":"15fb32eadbc9","components/components/InputGroup/InputGroup.d.ts":"5da3fc9e41f4","components/components/InputGroup/InputGroup.prompt.md":"3bc37a9874e7","components/components/LinkButton/LinkButton.jsx":"37ab6f6de220","components/components/LinkButton/LinkButton.d.ts":"fdd2cb1bf1b1","components/components/LinkButton/LinkButton.prompt.md":"ff7fc4062275","components/components/ListPageLayout/ListPageLayout.jsx":"08f94b77c28d","components/components/ListPageLayout/ListPageLayout.d.ts":"531a1ca4d881","components/components/ListPageLayout/ListPageLayout.prompt.md":"be82020b96f0","components/compositions/ListSelectionBar/ListSelectionBar.jsx":"baba5b231fa7","components/compositions/ListSelectionBar/ListSelectionBar.d.ts":"559662a42348","components/compositions/ListSelectionBar/ListSelectionBar.prompt.md":"b07968060345","components/components/ListSkeleton/ListSkeleton.jsx":"576f455ae107","components/components/ListSkeleton/ListSkeleton.d.ts":"96a366eff1e3","components/components/ListSkeleton/ListSkeleton.prompt.md":"c8e51c1f0571","components/compositions/MetaRow/MetaRow.jsx":"61af274c74d1","components/compositions/MetaRow/MetaRow.d.ts":"dd598231cdc4","components/compositions/MetaRow/MetaRow.prompt.md":"d7b587fed1e7","components/components/Modal/Modal.jsx":"2de65e4a3661","components/components/Modal/Modal.d.ts":"5e926984abb8","components/components/Modal/Modal.prompt.md":"193f5d8361e2","components/foundations/Motion/Motion.jsx":"05d6a153ba48","components/foundations/Motion/Motion.d.ts":"6e5d533f91bb","components/foundations/Motion/Motion.prompt.md":"fbb5114a1297","components/components/PageHeader/PageHeader.jsx":"e9b5c1ac724f","components/components/PageHeader/PageHeader.d.ts":"5349364f8d54","components/components/PageHeader/PageHeader.prompt.md":"3399ba128913","components/components/Pagination/Pagination.jsx":"522c693cfb53","components/components/Pagination/Pagination.d.ts":"a97abe2c0000","components/components/Pagination/Pagination.prompt.md":"f153b80e583d","components/compositions/PasswordInput/PasswordInput.jsx":"90a7e850274a","components/compositions/PasswordInput/PasswordInput.d.ts":"c021f97749fe","components/compositions/PasswordInput/PasswordInput.prompt.md":"927d56ff5ded","components/compositions/PinToggle/PinToggle.jsx":"fe1b7cc790dc","components/compositions/PinToggle/PinToggle.d.ts":"e951615a4585","components/compositions/PinToggle/PinToggle.prompt.md":"f57c7411068a","components/components/Popover/Popover.jsx":"7915914f31b4","components/components/Popover/Popover.d.ts":"48a603e0528d","components/components/Popover/Popover.prompt.md":"ebf24f932288","components/components/ProgressBar/ProgressBar.jsx":"c9a1730f6be5","components/components/ProgressBar/ProgressBar.d.ts":"d5032a528ba8","components/components/ProgressBar/ProgressBar.prompt.md":"9b94b383caa9","components/components/PromoCard/PromoCard.jsx":"2723ccb1f769","components/components/PromoCard/PromoCard.d.ts":"b549fea34897","components/components/PromoCard/PromoCard.prompt.md":"3762da430d0b","components/components/RadioButton/RadioButton.jsx":"ff20b5e1fc5f","components/components/RadioButton/RadioButton.d.ts":"7b9ef560c834","components/components/RadioButton/RadioButton.prompt.md":"40e71d3aa79b","components/foundations/Radius/Radius.jsx":"6baa55c2edc4","components/foundations/Radius/Radius.d.ts":"090e9c459e42","components/foundations/Radius/Radius.prompt.md":"e00f87cefe4b","components/components/RequiredMark/RequiredMark.jsx":"6dd3d03e418d","components/components/RequiredMark/RequiredMark.d.ts":"8ff0731da8c3","components/components/RequiredMark/RequiredMark.prompt.md":"55ee16ff8faf","components/components/ResizableMainSideLayout/ResizableMainSideLayout.jsx":"ea0357b6e43a","components/components/ResizableMainSideLayout/ResizableMainSideLayout.d.ts":"b9687bd8b0ed","components/components/ResizableMainSideLayout/ResizableMainSideLayout.prompt.md":"c29042dc99d9","components/components/ResizablePanelGroup/ResizablePanelGroup.jsx":"ca14e2f50909","components/components/ResizablePanelGroup/ResizablePanelGroup.d.ts":"7869b5b95387","components/components/ResizablePanelGroup/ResizablePanelGroup.prompt.md":"5f4143c0224b","components/compositions/RowMenuButton/RowMenuButton.jsx":"0350a8b61447","components/compositions/RowMenuButton/RowMenuButton.d.ts":"69f731e8037c","components/compositions/RowMenuButton/RowMenuButton.prompt.md":"1ff8221472fa","components/components/ScrollShadow/ScrollShadow.jsx":"fae5e1036115","components/components/ScrollShadow/ScrollShadow.d.ts":"06394f67deb7","components/components/ScrollShadow/ScrollShadow.prompt.md":"f07359c2c8aa","components/components/SearchInput/SearchInput.jsx":"ca065340ecb8","components/components/SearchInput/SearchInput.d.ts":"c59ceb01811d","components/components/SearchInput/SearchInput.prompt.md":"c3e50d4b8c3e","components/compositions/SearchInputWithResults/SearchInputWithResults.jsx":"587985ef4f02","components/compositions/SearchInputWithResults/SearchInputWithResults.d.ts":"4b64e8f3880b","components/compositions/SearchInputWithResults/SearchInputWithResults.prompt.md":"2ef135c6d6b6","components/components/SegmentedControl/SegmentedControl.jsx":"9e2072f2143e","components/components/SegmentedControl/SegmentedControl.d.ts":"561f00cd6514","components/components/SegmentedControl/SegmentedControl.prompt.md":"f980bf064913","components/compositions/Select/Select.jsx":"139569bedfd3","components/compositions/Select/Select.d.ts":"1d9c18504b8e","components/compositions/Select/Select.prompt.md":"1d72f13c7459","components/components/SelectableListCard/SelectableListCard.jsx":"82e0b3c76925","components/components/SelectableListCard/SelectableListCard.d.ts":"fba7b2326eb7","components/components/SelectableListCard/SelectableListCard.prompt.md":"5ba19464bcb6","components/components/Separator/Separator.jsx":"3ac499df52fb","components/components/Separator/Separator.d.ts":"84d7e4ba48dc","components/components/Separator/Separator.prompt.md":"5e306c5704ef","components/foundations/Shadows/Shadows.jsx":"dd44c2f4f342","components/foundations/Shadows/Shadows.d.ts":"6627419e442c","components/foundations/Shadows/Shadows.prompt.md":"e98e8ac33ac9","components/components/Sheet/Sheet.jsx":"dcc8488e3b4c","components/components/Sheet/Sheet.d.ts":"fb28e4d55c2c","components/components/Sheet/Sheet.prompt.md":"9f35376cde6d","components/components/Sidebar/Sidebar.jsx":"47bcfdb3a699","components/components/Sidebar/Sidebar.d.ts":"a8376a11780f","components/components/Sidebar/Sidebar.prompt.md":"7cc8379c25f1","components/sidebar/SidebarMenuRow/SidebarMenuRow.jsx":"881b972cf068","components/sidebar/SidebarMenuRow/SidebarMenuRow.d.ts":"4e8f91c47b79","components/sidebar/SidebarMenuRow/SidebarMenuRow.prompt.md":"ae8a095f889d","components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.jsx":"d19882694de5","components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.d.ts":"5c4219719f36","components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.prompt.md":"6e6506b0ced1","components/sidebar/SidebarNavItem/SidebarNavItem.jsx":"e841742e7ae3","components/sidebar/SidebarNavItem/SidebarNavItem.d.ts":"ad556ad3f737","components/sidebar/SidebarNavItem/SidebarNavItem.prompt.md":"c388a04b395f","components/sidebar/SidebarPanelHeader/SidebarPanelHeader.jsx":"c988c3e99ca8","components/sidebar/SidebarPanelHeader/SidebarPanelHeader.d.ts":"dd8be919c4e1","components/sidebar/SidebarPanelHeader/SidebarPanelHeader.prompt.md":"e58aba709c82","components/sidebar/SidebarTrigger/SidebarTrigger.jsx":"55ef79212a37","components/sidebar/SidebarTrigger/SidebarTrigger.d.ts":"1f1439f40f58","components/sidebar/SidebarTrigger/SidebarTrigger.prompt.md":"f74e5bce5331","components/components/SingleDatePicker/SingleDatePicker.jsx":"48ba06984d3f","components/components/SingleDatePicker/SingleDatePicker.d.ts":"4479ed8fe718","components/components/SingleDatePicker/SingleDatePicker.prompt.md":"5d0a163b033f","components/components/Skeleton/Skeleton.jsx":"b1406a947586","components/components/Skeleton/Skeleton.d.ts":"5c1203b51a27","components/components/Skeleton/Skeleton.prompt.md":"211027c6c087","components/components/SortableList/SortableList.jsx":"73807127db41","components/components/SortableList/SortableList.d.ts":"b7232d2137e6","components/components/SortableList/SortableList.prompt.md":"68c65a8a1fbb","components/foundations/Spacing/Spacing.jsx":"bf1d5fd66be1","components/foundations/Spacing/Spacing.d.ts":"1a53d4499309","components/foundations/Spacing/Spacing.prompt.md":"e05b59cb1e36","components/components/Spinner/Spinner.jsx":"af0fdac6e245","components/components/Spinner/Spinner.d.ts":"16d3ddb7fbdb","components/components/Spinner/Spinner.prompt.md":"f6cdbe285eae","components/components/SplitPane/SplitPane.jsx":"f3aec97f57d4","components/components/SplitPane/SplitPane.d.ts":"75ed731c9064","components/components/SplitPane/SplitPane.prompt.md":"bfd5ca5f226f","components/compositions/Spotlight/Spotlight.jsx":"8df73523ce19","components/compositions/Spotlight/Spotlight.d.ts":"c31f1eea2663","components/compositions/Spotlight/Spotlight.prompt.md":"75e4602d7c71","components/compositions/StatTile/StatTile.jsx":"d143f019a8f9","components/compositions/StatTile/StatTile.d.ts":"d4ade99f1fb1","components/compositions/StatTile/StatTile.prompt.md":"af679c2b0e24","components/components/StatusLine/StatusLine.jsx":"68a5b159a632","components/components/StatusLine/StatusLine.d.ts":"074d134ba6c4","components/components/StatusLine/StatusLine.prompt.md":"acd35a85d0ae","components/components/StatusMark/StatusMark.jsx":"4371af3c70ff","components/components/StatusMark/StatusMark.d.ts":"c69a9bf603ee","components/components/StatusMark/StatusMark.prompt.md":"af2db4ae3d27","components/components/StatusView/StatusView.jsx":"8a44ae4cdaf7","components/components/StatusView/StatusView.d.ts":"1fa9f7ae8bae","components/components/StatusView/StatusView.prompt.md":"3390f139cf73","components/components/Stepper/Stepper.jsx":"2d27743584f9","components/components/Stepper/Stepper.d.ts":"66dac2d07734","components/components/Stepper/Stepper.prompt.md":"02ee3b9bbc8f","components/components/StepperIndicator/StepperIndicator.jsx":"0df7deb08e81","components/components/StepperIndicator/StepperIndicator.d.ts":"1ea69395429d","components/components/StepperIndicator/StepperIndicator.prompt.md":"028177ab5bee","components/components/StepProgress/StepProgress.jsx":"90397d1d7dbe","components/components/StepProgress/StepProgress.d.ts":"decd41c2f5f6","components/components/StepProgress/StepProgress.prompt.md":"02c5789ac371","components/components/StepSlider/StepSlider.jsx":"a3139bcbc434","components/components/StepSlider/StepSlider.d.ts":"4ed71ed92ef9","components/components/StepSlider/StepSlider.prompt.md":"d2a552854630","components/components/Switch/Switch.jsx":"ecf4b284ff82","components/components/Switch/Switch.d.ts":"192117ce8907","components/components/Switch/Switch.prompt.md":"cd725a8e4fb8","components/components/Table/Table.jsx":"d6f520022091","components/components/Table/Table.d.ts":"83cf0fc7f311","components/components/Table/Table.prompt.md":"0343b37f8a8f","components/components/Tabs/Tabs.jsx":"fd0814586e41","components/components/Tabs/Tabs.d.ts":"5dad11815c5b","components/components/Tabs/Tabs.prompt.md":"c56d4d7f6b3c","components/components/TextArea/TextArea.jsx":"f04443d00503","components/components/TextArea/TextArea.d.ts":"1f4edb97321b","components/components/TextArea/TextArea.prompt.md":"319cf83029b1","components/components/Timeline/Timeline.jsx":"3edc724e94a5","components/components/Timeline/Timeline.d.ts":"bd4715087884","components/components/Timeline/Timeline.prompt.md":"eee2bd517f99","components/components/ToastMessage/ToastMessage.jsx":"fcd0cff73a0b","components/components/ToastMessage/ToastMessage.d.ts":"34c8c504bb10","components/components/ToastMessage/ToastMessage.prompt.md":"62c3d3cec3b6","components/components/Toggle/Toggle.jsx":"356282788f0a","components/components/Toggle/Toggle.d.ts":"56835184ee54","components/components/Toggle/Toggle.prompt.md":"e84dcda3064e","components/components/ToggleGroup/ToggleGroup.jsx":"8557f0da2a5f","components/components/ToggleGroup/ToggleGroup.d.ts":"9661813699b4","components/components/ToggleGroup/ToggleGroup.prompt.md":"73eae306c974","components/components/Tooltip/Tooltip.jsx":"7831d988b558","components/components/Tooltip/Tooltip.d.ts":"add3e1965ae2","components/components/Tooltip/Tooltip.prompt.md":"bee44770df11","components/compositions/Tour/Tour.jsx":"15b709ab1f8e","components/compositions/Tour/Tour.d.ts":"f1301b65d40e","components/compositions/Tour/Tour.prompt.md":"e13ffd16f09c","components/components/Tree/Tree.jsx":"3d85cf961c90","components/components/Tree/Tree.d.ts":"edec3f9826ab","components/components/Tree/Tree.prompt.md":"ab08bb7d6fd4","components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.jsx":"f3ff79d6b89d","components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.d.ts":"77100c639c53","components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.prompt.md":"1e144ae52963","components/components/Typography/Typography.jsx":"08d9210ac679","components/components/Typography/Typography.d.ts":"e08514035efc","components/components/Typography/Typography.prompt.md":"8beadde403f1"},"inlinedExternals":[".pnpm"],"builtBy":"cc-design-sync"} */
+/* @ds-bundle: {"namespace":"DevartUI","components":[{"name":"Accordion","sourcePath":"components/components/Accordion/Accordion.jsx"},{"name":"ActivityTray","sourcePath":"components/components/ActivityTray/ActivityTray.jsx"},{"name":"Alert","sourcePath":"components/components/Alert/Alert.jsx"},{"name":"AlertStack","sourcePath":"components/compositions/AlertStack/AlertStack.jsx"},{"name":"Annotation","sourcePath":"components/compositions/Annotation/Annotation.jsx"},{"name":"AsyncList","sourcePath":"components/components/AsyncList/AsyncList.jsx"},{"name":"Autocomplete","sourcePath":"components/components/Autocomplete/Autocomplete.jsx"},{"name":"Avatar","sourcePath":"components/components/Avatar/Avatar.jsx"},{"name":"Badge","sourcePath":"components/components/Badge/Badge.jsx"},{"name":"Banner","sourcePath":"components/components/Banner/Banner.jsx"},{"name":"Button","sourcePath":"components/components/Button/Button.jsx"},{"name":"Card","sourcePath":"components/components/Card/Card.jsx"},{"name":"Checkbox","sourcePath":"components/components/Checkbox/Checkbox.jsx"},{"name":"ChoiceCard","sourcePath":"components/components/ChoiceCard/ChoiceCard.jsx"},{"name":"CircularProgress","sourcePath":"components/components/CircularProgress/CircularProgress.jsx"},{"name":"ClampedText","sourcePath":"components/components/ClampedText/ClampedText.jsx"},{"name":"CodeBlock","sourcePath":"components/compositions/CodeBlock/CodeBlock.jsx"},{"name":"Collapsible","sourcePath":"components/components/Collapsible/Collapsible.jsx"},{"name":"Colors","sourcePath":"components/foundations/Colors/Colors.jsx"},{"name":"ConfirmationDialog","sourcePath":"components/components/ConfirmationDialog/ConfirmationDialog.jsx"},{"name":"ConnectorLogo","sourcePath":"components/components/ConnectorLogo/ConnectorLogo.jsx"},{"name":"CopyButton","sourcePath":"components/components/CopyButton/CopyButton.jsx"},{"name":"CountDisclosure","sourcePath":"components/components/CountDisclosure/CountDisclosure.jsx"},{"name":"Counter","sourcePath":"components/components/Counter/Counter.jsx"},{"name":"CtaBanner","sourcePath":"components/compositions/CtaBanner/CtaBanner.jsx"},{"name":"DeltaBadge","sourcePath":"components/components/DeltaBadge/DeltaBadge.jsx"},{"name":"DropdownMenu","sourcePath":"components/components/DropdownMenu/DropdownMenu.jsx"},{"name":"File","sourcePath":"components/compositions/File/File.jsx"},{"name":"FilterChips","sourcePath":"components/compositions/FilterChips/FilterChips.jsx"},{"name":"FilterMenu","sourcePath":"components/compositions/FilterMenu/FilterMenu.jsx"},{"name":"GuideCard","sourcePath":"components/compositions/GuideCard/GuideCard.jsx"},{"name":"HighlightText","sourcePath":"components/components/HighlightText/HighlightText.jsx"},{"name":"IconButton","sourcePath":"components/components/IconButton/IconButton.jsx"},{"name":"IconCard","sourcePath":"components/compositions/IconCard/IconCard.jsx"},{"name":"IconHint","sourcePath":"components/components/IconHint/IconHint.jsx"},{"name":"InlineRename","sourcePath":"components/compositions/InlineRename/InlineRename.jsx"},{"name":"Input","sourcePath":"components/components/Input/Input.jsx"},{"name":"InputGroup","sourcePath":"components/components/InputGroup/InputGroup.jsx"},{"name":"LineChart","sourcePath":"components/components/LineChart/LineChart.jsx"},{"name":"LinkButton","sourcePath":"components/components/LinkButton/LinkButton.jsx"},{"name":"ListPageLayout","sourcePath":"components/components/ListPageLayout/ListPageLayout.jsx"},{"name":"ListSelectionBar","sourcePath":"components/compositions/ListSelectionBar/ListSelectionBar.jsx"},{"name":"ListSkeleton","sourcePath":"components/components/ListSkeleton/ListSkeleton.jsx"},{"name":"MetaRow","sourcePath":"components/compositions/MetaRow/MetaRow.jsx"},{"name":"Modal","sourcePath":"components/components/Modal/Modal.jsx"},{"name":"Motion","sourcePath":"components/foundations/Motion/Motion.jsx"},{"name":"PageHeader","sourcePath":"components/components/PageHeader/PageHeader.jsx"},{"name":"Pagination","sourcePath":"components/components/Pagination/Pagination.jsx"},{"name":"PasswordInput","sourcePath":"components/compositions/PasswordInput/PasswordInput.jsx"},{"name":"PinToggle","sourcePath":"components/compositions/PinToggle/PinToggle.jsx"},{"name":"Popover","sourcePath":"components/components/Popover/Popover.jsx"},{"name":"ProgressBar","sourcePath":"components/components/ProgressBar/ProgressBar.jsx"},{"name":"PromoCard","sourcePath":"components/components/PromoCard/PromoCard.jsx"},{"name":"RadioButton","sourcePath":"components/components/RadioButton/RadioButton.jsx"},{"name":"Radius","sourcePath":"components/foundations/Radius/Radius.jsx"},{"name":"RequiredMark","sourcePath":"components/components/RequiredMark/RequiredMark.jsx"},{"name":"ResizableMainSideLayout","sourcePath":"components/components/ResizableMainSideLayout/ResizableMainSideLayout.jsx"},{"name":"ResizablePanelGroup","sourcePath":"components/components/ResizablePanelGroup/ResizablePanelGroup.jsx"},{"name":"RowMenuButton","sourcePath":"components/compositions/RowMenuButton/RowMenuButton.jsx"},{"name":"ScrollShadow","sourcePath":"components/components/ScrollShadow/ScrollShadow.jsx"},{"name":"SearchInput","sourcePath":"components/components/SearchInput/SearchInput.jsx"},{"name":"SearchInputWithResults","sourcePath":"components/compositions/SearchInputWithResults/SearchInputWithResults.jsx"},{"name":"SegmentedControl","sourcePath":"components/components/SegmentedControl/SegmentedControl.jsx"},{"name":"Select","sourcePath":"components/compositions/Select/Select.jsx"},{"name":"SelectableListCard","sourcePath":"components/components/SelectableListCard/SelectableListCard.jsx"},{"name":"Separator","sourcePath":"components/components/Separator/Separator.jsx"},{"name":"Shadows","sourcePath":"components/foundations/Shadows/Shadows.jsx"},{"name":"Sheet","sourcePath":"components/components/Sheet/Sheet.jsx"},{"name":"Sidebar","sourcePath":"components/components/Sidebar/Sidebar.jsx"},{"name":"SidebarMenuRow","sourcePath":"components/sidebar/SidebarMenuRow/SidebarMenuRow.jsx"},{"name":"SidebarMobileTrigger","sourcePath":"components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.jsx"},{"name":"SidebarNavItem","sourcePath":"components/sidebar/SidebarNavItem/SidebarNavItem.jsx"},{"name":"SidebarPanelHeader","sourcePath":"components/sidebar/SidebarPanelHeader/SidebarPanelHeader.jsx"},{"name":"SidebarTrigger","sourcePath":"components/sidebar/SidebarTrigger/SidebarTrigger.jsx"},{"name":"SingleDatePicker","sourcePath":"components/components/SingleDatePicker/SingleDatePicker.jsx"},{"name":"Skeleton","sourcePath":"components/components/Skeleton/Skeleton.jsx"},{"name":"SortableList","sourcePath":"components/components/SortableList/SortableList.jsx"},{"name":"Spacing","sourcePath":"components/foundations/Spacing/Spacing.jsx"},{"name":"Sparkline","sourcePath":"components/components/Sparkline/Sparkline.jsx"},{"name":"Spinner","sourcePath":"components/components/Spinner/Spinner.jsx"},{"name":"SplitPane","sourcePath":"components/components/SplitPane/SplitPane.jsx"},{"name":"Spotlight","sourcePath":"components/compositions/Spotlight/Spotlight.jsx"},{"name":"StatTile","sourcePath":"components/compositions/StatTile/StatTile.jsx"},{"name":"StatusLine","sourcePath":"components/components/StatusLine/StatusLine.jsx"},{"name":"StatusMark","sourcePath":"components/components/StatusMark/StatusMark.jsx"},{"name":"StatusView","sourcePath":"components/components/StatusView/StatusView.jsx"},{"name":"Stepper","sourcePath":"components/components/Stepper/Stepper.jsx"},{"name":"StepperIndicator","sourcePath":"components/components/StepperIndicator/StepperIndicator.jsx"},{"name":"StepProgress","sourcePath":"components/components/StepProgress/StepProgress.jsx"},{"name":"StepSlider","sourcePath":"components/components/StepSlider/StepSlider.jsx"},{"name":"Switch","sourcePath":"components/components/Switch/Switch.jsx"},{"name":"Table","sourcePath":"components/components/Table/Table.jsx"},{"name":"TableRowName","sourcePath":"components/components/TableRowName/TableRowName.jsx"},{"name":"Tabs","sourcePath":"components/components/Tabs/Tabs.jsx"},{"name":"TextArea","sourcePath":"components/components/TextArea/TextArea.jsx"},{"name":"Timeline","sourcePath":"components/components/Timeline/Timeline.jsx"},{"name":"ToastMessage","sourcePath":"components/components/ToastMessage/ToastMessage.jsx"},{"name":"Toggle","sourcePath":"components/components/Toggle/Toggle.jsx"},{"name":"ToggleGroup","sourcePath":"components/components/ToggleGroup/ToggleGroup.jsx"},{"name":"Tooltip","sourcePath":"components/components/Tooltip/Tooltip.jsx"},{"name":"Tour","sourcePath":"components/compositions/Tour/Tour.jsx"},{"name":"Tree","sourcePath":"components/components/Tree/Tree.jsx"},{"name":"TruncatedTitleTooltip","sourcePath":"components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.jsx"},{"name":"Typography","sourcePath":"components/components/Typography/Typography.jsx"}],"sourceHashes":{"components/components/Accordion/Accordion.jsx":"c9109aa7def8","components/components/Accordion/Accordion.d.ts":"1bcd3e63c780","components/components/Accordion/Accordion.prompt.md":"09562d2bd0e2","components/components/ActivityTray/ActivityTray.jsx":"a2d8b2bb618b","components/components/ActivityTray/ActivityTray.d.ts":"d28f8f02a44e","components/components/ActivityTray/ActivityTray.prompt.md":"164c5c0a8529","components/components/Alert/Alert.jsx":"a72f58c3018c","components/components/Alert/Alert.d.ts":"a57764470f0b","components/components/Alert/Alert.prompt.md":"c102a1e20531","components/compositions/AlertStack/AlertStack.jsx":"2190960a25ef","components/compositions/AlertStack/AlertStack.d.ts":"60eb33c57bef","components/compositions/AlertStack/AlertStack.prompt.md":"f4d3d8db8755","components/compositions/Annotation/Annotation.jsx":"88608c939e07","components/compositions/Annotation/Annotation.d.ts":"0be041b5c80f","components/compositions/Annotation/Annotation.prompt.md":"f356f136d6ac","components/components/AsyncList/AsyncList.jsx":"04e1dbf629a7","components/components/AsyncList/AsyncList.d.ts":"33a306da561b","components/components/AsyncList/AsyncList.prompt.md":"b5383cc992d7","components/components/Autocomplete/Autocomplete.jsx":"8d37f9e13e6a","components/components/Autocomplete/Autocomplete.d.ts":"71b615efbcb4","components/components/Autocomplete/Autocomplete.prompt.md":"83a08b03dd07","components/components/Avatar/Avatar.jsx":"d1948df6447c","components/components/Avatar/Avatar.d.ts":"8ee9e7dbeb94","components/components/Avatar/Avatar.prompt.md":"ff227c653cda","components/components/Badge/Badge.jsx":"65463f87598c","components/components/Badge/Badge.d.ts":"0a8fcb0e5669","components/components/Badge/Badge.prompt.md":"2cf6cee8611f","components/components/Banner/Banner.jsx":"0eda78f5ca9a","components/components/Banner/Banner.d.ts":"e36e2a004c36","components/components/Banner/Banner.prompt.md":"3ac513207cc3","components/components/Button/Button.jsx":"e35bef339b68","components/components/Button/Button.d.ts":"7c98d715c797","components/components/Button/Button.prompt.md":"86b3800ded73","components/components/Card/Card.jsx":"87f2edb5c191","components/components/Card/Card.d.ts":"bf6d8abc26b0","components/components/Card/Card.prompt.md":"e3b7e19b5b51","components/components/Checkbox/Checkbox.jsx":"498095f93ec8","components/components/Checkbox/Checkbox.d.ts":"52c4a28c6a9f","components/components/Checkbox/Checkbox.prompt.md":"9d75966d7aac","components/components/ChoiceCard/ChoiceCard.jsx":"6ae1546e450f","components/components/ChoiceCard/ChoiceCard.d.ts":"af364e3028e6","components/components/ChoiceCard/ChoiceCard.prompt.md":"043cd71c1ee2","components/components/CircularProgress/CircularProgress.jsx":"bb187cb512b5","components/components/CircularProgress/CircularProgress.d.ts":"884e707eacea","components/components/CircularProgress/CircularProgress.prompt.md":"d0da6c42a2fa","components/components/ClampedText/ClampedText.jsx":"f99aab9d989e","components/components/ClampedText/ClampedText.d.ts":"0c6885dda044","components/components/ClampedText/ClampedText.prompt.md":"ada35e7186c8","components/compositions/CodeBlock/CodeBlock.jsx":"50d77c6e6712","components/compositions/CodeBlock/CodeBlock.d.ts":"a53175236928","components/compositions/CodeBlock/CodeBlock.prompt.md":"867e8a843b60","components/components/Collapsible/Collapsible.jsx":"7e78fc30108d","components/components/Collapsible/Collapsible.d.ts":"d966b6cec339","components/components/Collapsible/Collapsible.prompt.md":"82af7a826ee0","components/foundations/Colors/Colors.jsx":"4af9067be804","components/foundations/Colors/Colors.d.ts":"83a3601419db","components/foundations/Colors/Colors.prompt.md":"3d19095dc922","components/components/ConfirmationDialog/ConfirmationDialog.jsx":"e7dfede0e49f","components/components/ConfirmationDialog/ConfirmationDialog.d.ts":"29bec12c50d0","components/components/ConfirmationDialog/ConfirmationDialog.prompt.md":"529c90f8ef01","components/components/ConnectorLogo/ConnectorLogo.jsx":"94b621ecfbb8","components/components/ConnectorLogo/ConnectorLogo.d.ts":"d17be309ad13","components/components/ConnectorLogo/ConnectorLogo.prompt.md":"800d5c113804","components/components/CopyButton/CopyButton.jsx":"ea89b4a67984","components/components/CopyButton/CopyButton.d.ts":"b19d09747311","components/components/CopyButton/CopyButton.prompt.md":"4e9209d983e2","components/components/CountDisclosure/CountDisclosure.jsx":"21a6b96e7967","components/components/CountDisclosure/CountDisclosure.d.ts":"31e9edf7c6c4","components/components/CountDisclosure/CountDisclosure.prompt.md":"fcad20f1403b","components/components/Counter/Counter.jsx":"6f495e72388d","components/components/Counter/Counter.d.ts":"94bbd3a51e9b","components/components/Counter/Counter.prompt.md":"614e802f2790","components/compositions/CtaBanner/CtaBanner.jsx":"a2c9a4aa357f","components/compositions/CtaBanner/CtaBanner.d.ts":"b748d48cd07c","components/compositions/CtaBanner/CtaBanner.prompt.md":"5447951a320f","components/components/DeltaBadge/DeltaBadge.jsx":"8cf2894119da","components/components/DeltaBadge/DeltaBadge.d.ts":"75546f910344","components/components/DeltaBadge/DeltaBadge.prompt.md":"ec3164de0585","components/components/DropdownMenu/DropdownMenu.jsx":"7d8295ec70c1","components/components/DropdownMenu/DropdownMenu.d.ts":"aeefb63b17af","components/components/DropdownMenu/DropdownMenu.prompt.md":"1ca88c2831c1","components/compositions/File/File.jsx":"92209e40e2dc","components/compositions/File/File.d.ts":"a61c497fc8d8","components/compositions/File/File.prompt.md":"ad607329d417","components/compositions/FilterChips/FilterChips.jsx":"234491644555","components/compositions/FilterChips/FilterChips.d.ts":"dc385734acf1","components/compositions/FilterChips/FilterChips.prompt.md":"1a51ae68c36b","components/compositions/FilterMenu/FilterMenu.jsx":"35d296cab04d","components/compositions/FilterMenu/FilterMenu.d.ts":"ab9997ffbdb6","components/compositions/FilterMenu/FilterMenu.prompt.md":"6ee69cc97883","components/compositions/GuideCard/GuideCard.jsx":"527d12d6ba04","components/compositions/GuideCard/GuideCard.d.ts":"2dc7fa47ece4","components/compositions/GuideCard/GuideCard.prompt.md":"ee0e3da11e63","components/components/HighlightText/HighlightText.jsx":"f5062c2b1be5","components/components/HighlightText/HighlightText.d.ts":"373b932a88e1","components/components/HighlightText/HighlightText.prompt.md":"8baae3e3bf2d","components/components/IconButton/IconButton.jsx":"b65c876b793f","components/components/IconButton/IconButton.d.ts":"b31601135b43","components/components/IconButton/IconButton.prompt.md":"19898b1f2826","components/compositions/IconCard/IconCard.jsx":"d5ac901cda3a","components/compositions/IconCard/IconCard.d.ts":"77e58a8a7c12","components/compositions/IconCard/IconCard.prompt.md":"87761d3734e9","components/components/IconHint/IconHint.jsx":"f20751f26898","components/components/IconHint/IconHint.d.ts":"c3f001015da9","components/components/IconHint/IconHint.prompt.md":"fc5fd2dc0f9c","components/compositions/InlineRename/InlineRename.jsx":"a3f1b4e1a57e","components/compositions/InlineRename/InlineRename.d.ts":"042c294f375c","components/compositions/InlineRename/InlineRename.prompt.md":"45a16822eb18","components/components/Input/Input.jsx":"e044594a998e","components/components/Input/Input.d.ts":"1811f64d2822","components/components/Input/Input.prompt.md":"99777a1cec5a","components/components/InputGroup/InputGroup.jsx":"15fb32eadbc9","components/components/InputGroup/InputGroup.d.ts":"5da3fc9e41f4","components/components/InputGroup/InputGroup.prompt.md":"3bc37a9874e7","components/components/LineChart/LineChart.jsx":"bf6abe4cf879","components/components/LineChart/LineChart.d.ts":"1b546536fa9a","components/components/LineChart/LineChart.prompt.md":"b63dcc5a65ed","components/components/LinkButton/LinkButton.jsx":"37ab6f6de220","components/components/LinkButton/LinkButton.d.ts":"fdd2cb1bf1b1","components/components/LinkButton/LinkButton.prompt.md":"ff7fc4062275","components/components/ListPageLayout/ListPageLayout.jsx":"08f94b77c28d","components/components/ListPageLayout/ListPageLayout.d.ts":"ad1560a8f26f","components/components/ListPageLayout/ListPageLayout.prompt.md":"0024bebdd054","components/compositions/ListSelectionBar/ListSelectionBar.jsx":"baba5b231fa7","components/compositions/ListSelectionBar/ListSelectionBar.d.ts":"559662a42348","components/compositions/ListSelectionBar/ListSelectionBar.prompt.md":"b07968060345","components/components/ListSkeleton/ListSkeleton.jsx":"576f455ae107","components/components/ListSkeleton/ListSkeleton.d.ts":"96a366eff1e3","components/components/ListSkeleton/ListSkeleton.prompt.md":"c8e51c1f0571","components/compositions/MetaRow/MetaRow.jsx":"61af274c74d1","components/compositions/MetaRow/MetaRow.d.ts":"dd598231cdc4","components/compositions/MetaRow/MetaRow.prompt.md":"d7b587fed1e7","components/components/Modal/Modal.jsx":"2de65e4a3661","components/components/Modal/Modal.d.ts":"5e926984abb8","components/components/Modal/Modal.prompt.md":"193f5d8361e2","components/foundations/Motion/Motion.jsx":"05d6a153ba48","components/foundations/Motion/Motion.d.ts":"6e5d533f91bb","components/foundations/Motion/Motion.prompt.md":"fbb5114a1297","components/components/PageHeader/PageHeader.jsx":"e9b5c1ac724f","components/components/PageHeader/PageHeader.d.ts":"dd343da3875e","components/components/PageHeader/PageHeader.prompt.md":"e4a81f2e92ee","components/components/Pagination/Pagination.jsx":"522c693cfb53","components/components/Pagination/Pagination.d.ts":"a97abe2c0000","components/components/Pagination/Pagination.prompt.md":"f153b80e583d","components/compositions/PasswordInput/PasswordInput.jsx":"90a7e850274a","components/compositions/PasswordInput/PasswordInput.d.ts":"c021f97749fe","components/compositions/PasswordInput/PasswordInput.prompt.md":"927d56ff5ded","components/compositions/PinToggle/PinToggle.jsx":"fe1b7cc790dc","components/compositions/PinToggle/PinToggle.d.ts":"e951615a4585","components/compositions/PinToggle/PinToggle.prompt.md":"f57c7411068a","components/components/Popover/Popover.jsx":"7915914f31b4","components/components/Popover/Popover.d.ts":"48a603e0528d","components/components/Popover/Popover.prompt.md":"ebf24f932288","components/components/ProgressBar/ProgressBar.jsx":"c9a1730f6be5","components/components/ProgressBar/ProgressBar.d.ts":"d5032a528ba8","components/components/ProgressBar/ProgressBar.prompt.md":"9b94b383caa9","components/components/PromoCard/PromoCard.jsx":"2723ccb1f769","components/components/PromoCard/PromoCard.d.ts":"b549fea34897","components/components/PromoCard/PromoCard.prompt.md":"3762da430d0b","components/components/RadioButton/RadioButton.jsx":"ff20b5e1fc5f","components/components/RadioButton/RadioButton.d.ts":"7b9ef560c834","components/components/RadioButton/RadioButton.prompt.md":"40e71d3aa79b","components/foundations/Radius/Radius.jsx":"6baa55c2edc4","components/foundations/Radius/Radius.d.ts":"090e9c459e42","components/foundations/Radius/Radius.prompt.md":"e00f87cefe4b","components/components/RequiredMark/RequiredMark.jsx":"6dd3d03e418d","components/components/RequiredMark/RequiredMark.d.ts":"8ff0731da8c3","components/components/RequiredMark/RequiredMark.prompt.md":"55ee16ff8faf","components/components/ResizableMainSideLayout/ResizableMainSideLayout.jsx":"ea0357b6e43a","components/components/ResizableMainSideLayout/ResizableMainSideLayout.d.ts":"b9687bd8b0ed","components/components/ResizableMainSideLayout/ResizableMainSideLayout.prompt.md":"c29042dc99d9","components/components/ResizablePanelGroup/ResizablePanelGroup.jsx":"ca14e2f50909","components/components/ResizablePanelGroup/ResizablePanelGroup.d.ts":"7869b5b95387","components/components/ResizablePanelGroup/ResizablePanelGroup.prompt.md":"5f4143c0224b","components/compositions/RowMenuButton/RowMenuButton.jsx":"0350a8b61447","components/compositions/RowMenuButton/RowMenuButton.d.ts":"69f731e8037c","components/compositions/RowMenuButton/RowMenuButton.prompt.md":"1ff8221472fa","components/components/ScrollShadow/ScrollShadow.jsx":"fae5e1036115","components/components/ScrollShadow/ScrollShadow.d.ts":"06394f67deb7","components/components/ScrollShadow/ScrollShadow.prompt.md":"f07359c2c8aa","components/components/SearchInput/SearchInput.jsx":"ca065340ecb8","components/components/SearchInput/SearchInput.d.ts":"c59ceb01811d","components/components/SearchInput/SearchInput.prompt.md":"c3e50d4b8c3e","components/compositions/SearchInputWithResults/SearchInputWithResults.jsx":"587985ef4f02","components/compositions/SearchInputWithResults/SearchInputWithResults.d.ts":"4b64e8f3880b","components/compositions/SearchInputWithResults/SearchInputWithResults.prompt.md":"2ef135c6d6b6","components/components/SegmentedControl/SegmentedControl.jsx":"9e2072f2143e","components/components/SegmentedControl/SegmentedControl.d.ts":"561f00cd6514","components/components/SegmentedControl/SegmentedControl.prompt.md":"f980bf064913","components/compositions/Select/Select.jsx":"139569bedfd3","components/compositions/Select/Select.d.ts":"1d9c18504b8e","components/compositions/Select/Select.prompt.md":"1d72f13c7459","components/components/SelectableListCard/SelectableListCard.jsx":"82e0b3c76925","components/components/SelectableListCard/SelectableListCard.d.ts":"fba7b2326eb7","components/components/SelectableListCard/SelectableListCard.prompt.md":"5ba19464bcb6","components/components/Separator/Separator.jsx":"3ac499df52fb","components/components/Separator/Separator.d.ts":"84d7e4ba48dc","components/components/Separator/Separator.prompt.md":"5e306c5704ef","components/foundations/Shadows/Shadows.jsx":"dd44c2f4f342","components/foundations/Shadows/Shadows.d.ts":"6627419e442c","components/foundations/Shadows/Shadows.prompt.md":"e98e8ac33ac9","components/components/Sheet/Sheet.jsx":"dcc8488e3b4c","components/components/Sheet/Sheet.d.ts":"fb28e4d55c2c","components/components/Sheet/Sheet.prompt.md":"9f35376cde6d","components/components/Sidebar/Sidebar.jsx":"47bcfdb3a699","components/components/Sidebar/Sidebar.d.ts":"a8376a11780f","components/components/Sidebar/Sidebar.prompt.md":"7cc8379c25f1","components/sidebar/SidebarMenuRow/SidebarMenuRow.jsx":"881b972cf068","components/sidebar/SidebarMenuRow/SidebarMenuRow.d.ts":"4e8f91c47b79","components/sidebar/SidebarMenuRow/SidebarMenuRow.prompt.md":"ae8a095f889d","components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.jsx":"d19882694de5","components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.d.ts":"5c4219719f36","components/sidebar/SidebarMobileTrigger/SidebarMobileTrigger.prompt.md":"6e6506b0ced1","components/sidebar/SidebarNavItem/SidebarNavItem.jsx":"e841742e7ae3","components/sidebar/SidebarNavItem/SidebarNavItem.d.ts":"ad556ad3f737","components/sidebar/SidebarNavItem/SidebarNavItem.prompt.md":"c388a04b395f","components/sidebar/SidebarPanelHeader/SidebarPanelHeader.jsx":"c988c3e99ca8","components/sidebar/SidebarPanelHeader/SidebarPanelHeader.d.ts":"dd8be919c4e1","components/sidebar/SidebarPanelHeader/SidebarPanelHeader.prompt.md":"e58aba709c82","components/sidebar/SidebarTrigger/SidebarTrigger.jsx":"55ef79212a37","components/sidebar/SidebarTrigger/SidebarTrigger.d.ts":"01b106c9c9fb","components/sidebar/SidebarTrigger/SidebarTrigger.prompt.md":"da2d83f7cee8","components/components/SingleDatePicker/SingleDatePicker.jsx":"48ba06984d3f","components/components/SingleDatePicker/SingleDatePicker.d.ts":"4479ed8fe718","components/components/SingleDatePicker/SingleDatePicker.prompt.md":"5d0a163b033f","components/components/Skeleton/Skeleton.jsx":"b1406a947586","components/components/Skeleton/Skeleton.d.ts":"5c1203b51a27","components/components/Skeleton/Skeleton.prompt.md":"211027c6c087","components/components/SortableList/SortableList.jsx":"73807127db41","components/components/SortableList/SortableList.d.ts":"b7232d2137e6","components/components/SortableList/SortableList.prompt.md":"68c65a8a1fbb","components/foundations/Spacing/Spacing.jsx":"bf1d5fd66be1","components/foundations/Spacing/Spacing.d.ts":"1a53d4499309","components/foundations/Spacing/Spacing.prompt.md":"e05b59cb1e36","components/components/Sparkline/Sparkline.jsx":"30b91da3210c","components/components/Sparkline/Sparkline.d.ts":"dc824fe998ce","components/components/Sparkline/Sparkline.prompt.md":"dc180d806460","components/components/Spinner/Spinner.jsx":"af0fdac6e245","components/components/Spinner/Spinner.d.ts":"16d3ddb7fbdb","components/components/Spinner/Spinner.prompt.md":"f6cdbe285eae","components/components/SplitPane/SplitPane.jsx":"f3aec97f57d4","components/components/SplitPane/SplitPane.d.ts":"7d640e77770c","components/components/SplitPane/SplitPane.prompt.md":"898e90032f37","components/compositions/Spotlight/Spotlight.jsx":"8df73523ce19","components/compositions/Spotlight/Spotlight.d.ts":"c31f1eea2663","components/compositions/Spotlight/Spotlight.prompt.md":"75e4602d7c71","components/compositions/StatTile/StatTile.jsx":"d143f019a8f9","components/compositions/StatTile/StatTile.d.ts":"d4ade99f1fb1","components/compositions/StatTile/StatTile.prompt.md":"af679c2b0e24","components/components/StatusLine/StatusLine.jsx":"68a5b159a632","components/components/StatusLine/StatusLine.d.ts":"074d134ba6c4","components/components/StatusLine/StatusLine.prompt.md":"acd35a85d0ae","components/components/StatusMark/StatusMark.jsx":"4371af3c70ff","components/components/StatusMark/StatusMark.d.ts":"c69a9bf603ee","components/components/StatusMark/StatusMark.prompt.md":"af2db4ae3d27","components/components/StatusView/StatusView.jsx":"8a44ae4cdaf7","components/components/StatusView/StatusView.d.ts":"1fa9f7ae8bae","components/components/StatusView/StatusView.prompt.md":"3390f139cf73","components/components/Stepper/Stepper.jsx":"2d27743584f9","components/components/Stepper/Stepper.d.ts":"66dac2d07734","components/components/Stepper/Stepper.prompt.md":"02ee3b9bbc8f","components/components/StepperIndicator/StepperIndicator.jsx":"0df7deb08e81","components/components/StepperIndicator/StepperIndicator.d.ts":"1ea69395429d","components/components/StepperIndicator/StepperIndicator.prompt.md":"028177ab5bee","components/components/StepProgress/StepProgress.jsx":"90397d1d7dbe","components/components/StepProgress/StepProgress.d.ts":"decd41c2f5f6","components/components/StepProgress/StepProgress.prompt.md":"02c5789ac371","components/components/StepSlider/StepSlider.jsx":"a3139bcbc434","components/components/StepSlider/StepSlider.d.ts":"4ed71ed92ef9","components/components/StepSlider/StepSlider.prompt.md":"d2a552854630","components/components/Switch/Switch.jsx":"ecf4b284ff82","components/components/Switch/Switch.d.ts":"192117ce8907","components/components/Switch/Switch.prompt.md":"cd725a8e4fb8","components/components/Table/Table.jsx":"d6f520022091","components/components/Table/Table.d.ts":"83cf0fc7f311","components/components/Table/Table.prompt.md":"8fcc15b332ce","components/components/TableRowName/TableRowName.jsx":"adac5c68ebd7","components/components/TableRowName/TableRowName.d.ts":"1640b42e775b","components/components/TableRowName/TableRowName.prompt.md":"7eb3fc724e80","components/components/Tabs/Tabs.jsx":"fd0814586e41","components/components/Tabs/Tabs.d.ts":"5dad11815c5b","components/components/Tabs/Tabs.prompt.md":"c56d4d7f6b3c","components/components/TextArea/TextArea.jsx":"f04443d00503","components/components/TextArea/TextArea.d.ts":"1f4edb97321b","components/components/TextArea/TextArea.prompt.md":"319cf83029b1","components/components/Timeline/Timeline.jsx":"3edc724e94a5","components/components/Timeline/Timeline.d.ts":"bd4715087884","components/components/Timeline/Timeline.prompt.md":"eee2bd517f99","components/components/ToastMessage/ToastMessage.jsx":"fcd0cff73a0b","components/components/ToastMessage/ToastMessage.d.ts":"34c8c504bb10","components/components/ToastMessage/ToastMessage.prompt.md":"62c3d3cec3b6","components/components/Toggle/Toggle.jsx":"356282788f0a","components/components/Toggle/Toggle.d.ts":"56835184ee54","components/components/Toggle/Toggle.prompt.md":"e84dcda3064e","components/components/ToggleGroup/ToggleGroup.jsx":"8557f0da2a5f","components/components/ToggleGroup/ToggleGroup.d.ts":"9661813699b4","components/components/ToggleGroup/ToggleGroup.prompt.md":"73eae306c974","components/components/Tooltip/Tooltip.jsx":"7831d988b558","components/components/Tooltip/Tooltip.d.ts":"add3e1965ae2","components/components/Tooltip/Tooltip.prompt.md":"bee44770df11","components/compositions/Tour/Tour.jsx":"15b709ab1f8e","components/compositions/Tour/Tour.d.ts":"f1301b65d40e","components/compositions/Tour/Tour.prompt.md":"e13ffd16f09c","components/components/Tree/Tree.jsx":"3d85cf961c90","components/components/Tree/Tree.d.ts":"edec3f9826ab","components/components/Tree/Tree.prompt.md":"ab08bb7d6fd4","components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.jsx":"f3ff79d6b89d","components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.d.ts":"77100c639c53","components/components/TruncatedTitleTooltip/TruncatedTitleTooltip.prompt.md":"1e144ae52963","components/components/Typography/Typography.jsx":"08d9210ac679","components/components/Typography/Typography.d.ts":"e08514035efc","components/components/Typography/Typography.prompt.md":"8beadde403f1"},"inlinedExternals":[".pnpm"],"builtBy":"cc-design-sync"} */
 "use strict";
 var DevartUI = (() => {
   var __create = Object.create;
@@ -148,6 +148,7 @@ var DevartUI = (() => {
     Counter: () => Counter,
     CtaBanner: () => CtaBanner,
     DateRangePicker: () => DateRangePicker,
+    DeltaBadge: () => DeltaBadge,
     DialogTitleFallback: () => DialogTitleFallback,
     DropdownMenu: () => DropdownMenu2,
     DropdownMenuCheckboxItem: () => DropdownMenuCheckboxItem3,
@@ -187,6 +188,7 @@ var DevartUI = (() => {
     InputGroupAddon: () => InputGroupAddon,
     InputGroupInput: () => InputGroupInput,
     LIST_HEADER_HEIGHT_CSS_VAR: () => LIST_HEADER_HEIGHT_CSS_VAR,
+    LineChart: () => LineChart,
     LinkButton: () => LinkButton,
     ListPageLayout: () => ListPageLayout,
     ListSelectionBar: () => ListSelectionBar,
@@ -282,6 +284,7 @@ var DevartUI = (() => {
     SortHandle: () => SortHandle,
     SortableList: () => SortableList,
     Spacing: () => Spacing,
+    Sparkline: () => Sparkline,
     Spinner: () => Spinner,
     SplitPane: () => SplitPane,
     Spotlight: () => Spotlight,
@@ -301,9 +304,11 @@ var DevartUI = (() => {
     TableCaption: () => TableCaption,
     TableCell: () => TableCell,
     TableFooter: () => TableFooter,
+    TableGroupTitle: () => TableGroupTitle,
     TableHead: () => TableHead,
     TableHeader: () => TableHeader,
     TableRow: () => TableRow,
+    TableRowName: () => TableRowName,
     TableSortCell: () => TableSortCell,
     Tabs: () => Tabs3,
     TabsContent: () => TabsContent3,
@@ -369,6 +374,7 @@ var DevartUI = (() => {
     containerVariants: () => containerVariants,
     contentVariants: () => contentVariants,
     counterVariants: () => counterVariants,
+    deltaDirection: () => deltaDirection,
     fileVariants: () => fileVariants,
     filterTree: () => filterTree,
     focusRing: () => focusRing,
@@ -392,7 +398,15 @@ var DevartUI = (() => {
     isNavigationItem: () => isNavigationItem,
     liftOnHover: () => liftOnHover,
     liftOnHoverVariants: () => liftOnHoverVariants,
+    lineChartAxisVariants: () => lineChartAxisVariants,
+    lineChartMarkVariants: () => lineChartMarkVariants,
+    lineChartPlotVariants: () => lineChartPlotVariants,
+    lineChartSvgVariants: () => lineChartSvgVariants,
+    lineChartTickVariants: () => lineChartTickVariants,
+    lineChartTooltipVariants: () => lineChartTooltipVariants,
+    lineChartVariants: () => lineChartVariants,
     linkButtonVariants: () => linkButtonVariants,
+    listPageHeaderVariants: () => listPageHeaderVariants,
     listSkeletonBarVariants: () => listSkeletonBarVariants,
     metaRowActionVariants: () => metaRowActionVariants,
     metaRowPartVariants: () => metaRowPartVariants,
@@ -404,6 +418,7 @@ var DevartUI = (() => {
     pageHeaderTitleVariants: () => pageHeaderTitleVariants,
     paginationRowVariants: () => paginationRowVariants,
     passwordToggleVariants: () => passwordToggleVariants,
+    percentChange: () => percentChange,
     placeGuideCard: () => placeGuideCard,
     progressIndicatorVariants: () => progressIndicatorVariants,
     progressVariants: () => progressVariants,
@@ -430,6 +445,11 @@ var DevartUI = (() => {
     sidebarPanelHeaderSlotClassName: () => sidebarPanelHeaderSlotClassName,
     sidebarPanelHeaderTriggerSlotClassName: () => sidebarPanelHeaderTriggerSlotClassName,
     skeletonVariants: () => skeletonVariants,
+    sparklineAreaVariants: () => sparklineAreaVariants,
+    sparklineDotVariants: () => sparklineDotVariants,
+    sparklineLineVariants: () => sparklineLineVariants,
+    sparklinePath: () => sparklinePath,
+    sparklineVariants: () => sparklineVariants,
     spinnerVariants: () => spinnerVariants,
     splitPaneListVariants: () => splitPaneListVariants,
     splitPaneVariants: () => splitPaneVariants,
@@ -456,6 +476,8 @@ var DevartUI = (() => {
     switchContainerVariants: () => switchContainerVariants,
     switchThumbVariants: () => switchThumbVariants,
     switchVariants: () => switchVariants,
+    tableHideBelowVariants: () => tableHideBelowVariants,
+    tableRowVariants: () => tableRowVariants,
     tableVariants: () => tableVariants,
     tabsListVariants: () => tabsListVariants,
     tabsMeasureVariants: () => tabsMeasureVariants,
@@ -5777,131 +5799,147 @@ var DevartUI = (() => {
     return Component;
   };
 
-  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/arrow-left.js
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/arrow-down.js
   init_define_import_meta_env();
   var __iconNode = [
+    ["path", { d: "M12 5v14", key: "s699le" }],
+    ["path", { d: "m19 12-7 7-7-7", key: "1idqje" }]
+  ];
+  var ArrowDown = createLucideIcon("arrow-down", __iconNode);
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/arrow-left.js
+  init_define_import_meta_env();
+  var __iconNode2 = [
     ["path", { d: "m12 19-7-7 7-7", key: "1l729n" }],
     ["path", { d: "M19 12H5", key: "x3x0zl" }]
   ];
-  var ArrowLeft = createLucideIcon("arrow-left", __iconNode);
+  var ArrowLeft = createLucideIcon("arrow-left", __iconNode2);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/arrow-up-right.js
   init_define_import_meta_env();
-  var __iconNode2 = [
+  var __iconNode3 = [
     ["path", { d: "M7 7h10v10", key: "1tivn9" }],
     ["path", { d: "M7 17 17 7", key: "1vkiza" }]
   ];
-  var ArrowUpRight = createLucideIcon("arrow-up-right", __iconNode2);
+  var ArrowUpRight = createLucideIcon("arrow-up-right", __iconNode3);
+
+  // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/arrow-up.js
+  init_define_import_meta_env();
+  var __iconNode4 = [
+    ["path", { d: "m5 12 7-7 7 7", key: "hav0vg" }],
+    ["path", { d: "M12 19V5", key: "x0mq9r" }]
+  ];
+  var ArrowUp = createLucideIcon("arrow-up", __iconNode4);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/check.js
   init_define_import_meta_env();
-  var __iconNode3 = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
-  var Check = createLucideIcon("check", __iconNode3);
+  var __iconNode5 = [["path", { d: "M20 6 9 17l-5-5", key: "1gmf2c" }]];
+  var Check = createLucideIcon("check", __iconNode5);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chevron-down.js
   init_define_import_meta_env();
-  var __iconNode4 = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
-  var ChevronDown = createLucideIcon("chevron-down", __iconNode4);
+  var __iconNode6 = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
+  var ChevronDown = createLucideIcon("chevron-down", __iconNode6);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chevron-left.js
   init_define_import_meta_env();
-  var __iconNode5 = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
-  var ChevronLeft = createLucideIcon("chevron-left", __iconNode5);
+  var __iconNode7 = [["path", { d: "m15 18-6-6 6-6", key: "1wnfg3" }]];
+  var ChevronLeft = createLucideIcon("chevron-left", __iconNode7);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chevron-right.js
   init_define_import_meta_env();
-  var __iconNode6 = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
-  var ChevronRight = createLucideIcon("chevron-right", __iconNode6);
+  var __iconNode8 = [["path", { d: "m9 18 6-6-6-6", key: "mthhwq" }]];
+  var ChevronRight = createLucideIcon("chevron-right", __iconNode8);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chevron-up.js
   init_define_import_meta_env();
-  var __iconNode7 = [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]];
-  var ChevronUp = createLucideIcon("chevron-up", __iconNode7);
+  var __iconNode9 = [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]];
+  var ChevronUp = createLucideIcon("chevron-up", __iconNode9);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chevrons-left.js
   init_define_import_meta_env();
-  var __iconNode8 = [
+  var __iconNode10 = [
     ["path", { d: "m11 17-5-5 5-5", key: "13zhaf" }],
     ["path", { d: "m18 17-5-5 5-5", key: "h8a8et" }]
   ];
-  var ChevronsLeft = createLucideIcon("chevrons-left", __iconNode8);
+  var ChevronsLeft = createLucideIcon("chevrons-left", __iconNode10);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chevrons-right.js
   init_define_import_meta_env();
-  var __iconNode9 = [
+  var __iconNode11 = [
     ["path", { d: "m6 17 5-5-5-5", key: "xnjwq" }],
     ["path", { d: "m13 17 5-5-5-5", key: "17xmmf" }]
   ];
-  var ChevronsRight = createLucideIcon("chevrons-right", __iconNode9);
+  var ChevronsRight = createLucideIcon("chevrons-right", __iconNode11);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/chevrons-up-down.js
   init_define_import_meta_env();
-  var __iconNode10 = [
+  var __iconNode12 = [
     ["path", { d: "m7 15 5 5 5-5", key: "1hf1tw" }],
     ["path", { d: "m7 9 5-5 5 5", key: "sgt6xg" }]
   ];
-  var ChevronsUpDown = createLucideIcon("chevrons-up-down", __iconNode10);
+  var ChevronsUpDown = createLucideIcon("chevrons-up-down", __iconNode12);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/circle-alert.js
   init_define_import_meta_env();
-  var __iconNode11 = [
+  var __iconNode13 = [
     ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
     ["line", { x1: "12", x2: "12", y1: "8", y2: "12", key: "1pkeuh" }],
     ["line", { x1: "12", x2: "12.01", y1: "16", y2: "16", key: "4dfq90" }]
   ];
-  var CircleAlert = createLucideIcon("circle-alert", __iconNode11);
+  var CircleAlert = createLucideIcon("circle-alert", __iconNode13);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/circle-check.js
   init_define_import_meta_env();
-  var __iconNode12 = [
+  var __iconNode14 = [
     ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
     ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
   ];
-  var CircleCheck = createLucideIcon("circle-check", __iconNode12);
+  var CircleCheck = createLucideIcon("circle-check", __iconNode14);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/circle-x.js
   init_define_import_meta_env();
-  var __iconNode13 = [
+  var __iconNode15 = [
     ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
     ["path", { d: "m15 9-6 6", key: "1uzhvr" }],
     ["path", { d: "m9 9 6 6", key: "z0biqf" }]
   ];
-  var CircleX = createLucideIcon("circle-x", __iconNode13);
+  var CircleX = createLucideIcon("circle-x", __iconNode15);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/circle.js
   init_define_import_meta_env();
-  var __iconNode14 = [["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]];
-  var Circle = createLucideIcon("circle", __iconNode14);
+  var __iconNode16 = [["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }]];
+  var Circle = createLucideIcon("circle", __iconNode16);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/copy.js
   init_define_import_meta_env();
-  var __iconNode15 = [
+  var __iconNode17 = [
     ["rect", { width: "14", height: "14", x: "8", y: "8", rx: "2", ry: "2", key: "17jyea" }],
     ["path", { d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2", key: "zix9uf" }]
   ];
-  var Copy = createLucideIcon("copy", __iconNode15);
+  var Copy = createLucideIcon("copy", __iconNode17);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/ellipsis-vertical.js
   init_define_import_meta_env();
-  var __iconNode16 = [
+  var __iconNode18 = [
     ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
     ["circle", { cx: "12", cy: "5", r: "1", key: "gxeob9" }],
     ["circle", { cx: "12", cy: "19", r: "1", key: "lyex9k" }]
   ];
-  var EllipsisVertical = createLucideIcon("ellipsis-vertical", __iconNode16);
+  var EllipsisVertical = createLucideIcon("ellipsis-vertical", __iconNode18);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/ellipsis.js
   init_define_import_meta_env();
-  var __iconNode17 = [
+  var __iconNode19 = [
     ["circle", { cx: "12", cy: "12", r: "1", key: "41hilf" }],
     ["circle", { cx: "19", cy: "12", r: "1", key: "1wjl8i" }],
     ["circle", { cx: "5", cy: "12", r: "1", key: "1pcz8c" }]
   ];
-  var Ellipsis = createLucideIcon("ellipsis", __iconNode17);
+  var Ellipsis = createLucideIcon("ellipsis", __iconNode19);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/eye-off.js
   init_define_import_meta_env();
-  var __iconNode18 = [
+  var __iconNode20 = [
     [
       "path",
       {
@@ -5919,11 +5957,11 @@ var DevartUI = (() => {
     ],
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ];
-  var EyeOff = createLucideIcon("eye-off", __iconNode18);
+  var EyeOff = createLucideIcon("eye-off", __iconNode20);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/eye.js
   init_define_import_meta_env();
-  var __iconNode19 = [
+  var __iconNode21 = [
     [
       "path",
       {
@@ -5933,11 +5971,11 @@ var DevartUI = (() => {
     ],
     ["circle", { cx: "12", cy: "12", r: "3", key: "1v7zrd" }]
   ];
-  var Eye = createLucideIcon("eye", __iconNode19);
+  var Eye = createLucideIcon("eye", __iconNode21);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/file.js
   init_define_import_meta_env();
-  var __iconNode20 = [
+  var __iconNode22 = [
     [
       "path",
       {
@@ -5947,11 +5985,11 @@ var DevartUI = (() => {
     ],
     ["path", { d: "M14 2v5a1 1 0 0 0 1 1h5", key: "wfsgrz" }]
   ];
-  var File = createLucideIcon("file", __iconNode20);
+  var File = createLucideIcon("file", __iconNode22);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/grip-vertical.js
   init_define_import_meta_env();
-  var __iconNode21 = [
+  var __iconNode23 = [
     ["circle", { cx: "9", cy: "12", r: "1", key: "1vctgf" }],
     ["circle", { cx: "9", cy: "5", r: "1", key: "hp0tcf" }],
     ["circle", { cx: "9", cy: "19", r: "1", key: "fkjjf6" }],
@@ -5959,11 +5997,11 @@ var DevartUI = (() => {
     ["circle", { cx: "15", cy: "5", r: "1", key: "19l28e" }],
     ["circle", { cx: "15", cy: "19", r: "1", key: "f4zoj3" }]
   ];
-  var GripVertical = createLucideIcon("grip-vertical", __iconNode21);
+  var GripVertical = createLucideIcon("grip-vertical", __iconNode23);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/inbox.js
   init_define_import_meta_env();
-  var __iconNode22 = [
+  var __iconNode24 = [
     ["polyline", { points: "22 12 16 12 14 15 10 15 8 12 2 12", key: "o97t9d" }],
     [
       "path",
@@ -5973,55 +6011,55 @@ var DevartUI = (() => {
       }
     ]
   ];
-  var Inbox = createLucideIcon("inbox", __iconNode22);
+  var Inbox = createLucideIcon("inbox", __iconNode24);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/info.js
   init_define_import_meta_env();
-  var __iconNode23 = [
+  var __iconNode25 = [
     ["circle", { cx: "12", cy: "12", r: "10", key: "1mglay" }],
     ["path", { d: "M12 16v-4", key: "1dtifu" }],
     ["path", { d: "M12 8h.01", key: "e9boi3" }]
   ];
-  var Info = createLucideIcon("info", __iconNode23);
+  var Info = createLucideIcon("info", __iconNode25);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/loader-circle.js
   init_define_import_meta_env();
-  var __iconNode24 = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
-  var LoaderCircle = createLucideIcon("loader-circle", __iconNode24);
+  var __iconNode26 = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
+  var LoaderCircle = createLucideIcon("loader-circle", __iconNode26);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/lock.js
   init_define_import_meta_env();
-  var __iconNode25 = [
+  var __iconNode27 = [
     ["rect", { width: "18", height: "11", x: "3", y: "11", rx: "2", ry: "2", key: "1w4ew1" }],
     ["path", { d: "M7 11V7a5 5 0 0 1 10 0v4", key: "fwvmzm" }]
   ];
-  var Lock = createLucideIcon("lock", __iconNode25);
+  var Lock = createLucideIcon("lock", __iconNode27);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/menu.js
   init_define_import_meta_env();
-  var __iconNode26 = [
+  var __iconNode28 = [
     ["path", { d: "M4 5h16", key: "1tepv9" }],
     ["path", { d: "M4 12h16", key: "1lakjw" }],
     ["path", { d: "M4 19h16", key: "1djgab" }]
   ];
-  var Menu = createLucideIcon("menu", __iconNode26);
+  var Menu = createLucideIcon("menu", __iconNode28);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/minus.js
   init_define_import_meta_env();
-  var __iconNode27 = [["path", { d: "M5 12h14", key: "1ays0h" }]];
-  var Minus = createLucideIcon("minus", __iconNode27);
+  var __iconNode29 = [["path", { d: "M5 12h14", key: "1ays0h" }]];
+  var Minus = createLucideIcon("minus", __iconNode29);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/panel-left.js
   init_define_import_meta_env();
-  var __iconNode28 = [
+  var __iconNode30 = [
     ["rect", { width: "18", height: "18", x: "3", y: "3", rx: "2", key: "afitv7" }],
     ["path", { d: "M9 3v18", key: "fh3hqa" }]
   ];
-  var PanelLeft = createLucideIcon("panel-left", __iconNode28);
+  var PanelLeft = createLucideIcon("panel-left", __iconNode30);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/pin.js
   init_define_import_meta_env();
-  var __iconNode29 = [
+  var __iconNode31 = [
     ["path", { d: "M12 17v5", key: "bb1du9" }],
     [
       "path",
@@ -6031,57 +6069,57 @@ var DevartUI = (() => {
       }
     ]
   ];
-  var Pin = createLucideIcon("pin", __iconNode29);
+  var Pin = createLucideIcon("pin", __iconNode31);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/plus.js
   init_define_import_meta_env();
-  var __iconNode30 = [
+  var __iconNode32 = [
     ["path", { d: "M5 12h14", key: "1ays0h" }],
     ["path", { d: "M12 5v14", key: "s699le" }]
   ];
-  var Plus = createLucideIcon("plus", __iconNode30);
+  var Plus = createLucideIcon("plus", __iconNode32);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/refresh-ccw.js
   init_define_import_meta_env();
-  var __iconNode31 = [
+  var __iconNode33 = [
     ["path", { d: "M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8", key: "14sxne" }],
     ["path", { d: "M3 3v5h5", key: "1xhq8a" }],
     ["path", { d: "M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16", key: "1hlbsb" }],
     ["path", { d: "M16 16h5v5", key: "ccwih5" }]
   ];
-  var RefreshCcw = createLucideIcon("refresh-ccw", __iconNode31);
+  var RefreshCcw = createLucideIcon("refresh-ccw", __iconNode33);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/refresh-cw.js
   init_define_import_meta_env();
-  var __iconNode32 = [
+  var __iconNode34 = [
     ["path", { d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8", key: "v9h5vc" }],
     ["path", { d: "M21 3v5h-5", key: "1q7to0" }],
     ["path", { d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16", key: "3uifl3" }],
     ["path", { d: "M8 16H3v5", key: "1cv678" }]
   ];
-  var RefreshCw = createLucideIcon("refresh-cw", __iconNode32);
+  var RefreshCw = createLucideIcon("refresh-cw", __iconNode34);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/search-x.js
   init_define_import_meta_env();
-  var __iconNode33 = [
+  var __iconNode35 = [
     ["path", { d: "m13.5 8.5-5 5", key: "1cs55j" }],
     ["path", { d: "m8.5 8.5 5 5", key: "a8mexj" }],
     ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }],
     ["path", { d: "m21 21-4.3-4.3", key: "1qie3q" }]
   ];
-  var SearchX = createLucideIcon("search-x", __iconNode33);
+  var SearchX = createLucideIcon("search-x", __iconNode35);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/search.js
   init_define_import_meta_env();
-  var __iconNode34 = [
+  var __iconNode36 = [
     ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
     ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
   ];
-  var Search = createLucideIcon("search", __iconNode34);
+  var Search = createLucideIcon("search", __iconNode36);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/server-crash.js
   init_define_import_meta_env();
-  var __iconNode35 = [
+  var __iconNode37 = [
     [
       "path",
       {
@@ -6100,11 +6138,11 @@ var DevartUI = (() => {
     ["path", { d: "M6 18h.01", key: "uhywen" }],
     ["path", { d: "m13 6-4 6h6l-4 6", key: "14hqih" }]
   ];
-  var ServerCrash = createLucideIcon("server-crash", __iconNode35);
+  var ServerCrash = createLucideIcon("server-crash", __iconNode37);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/shield-alert.js
   init_define_import_meta_env();
-  var __iconNode36 = [
+  var __iconNode38 = [
     [
       "path",
       {
@@ -6115,11 +6153,11 @@ var DevartUI = (() => {
     ["path", { d: "M12 8v4", key: "1got3b" }],
     ["path", { d: "M12 16h.01", key: "1drbdi" }]
   ];
-  var ShieldAlert = createLucideIcon("shield-alert", __iconNode36);
+  var ShieldAlert = createLucideIcon("shield-alert", __iconNode38);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/triangle-alert.js
   init_define_import_meta_env();
-  var __iconNode37 = [
+  var __iconNode39 = [
     [
       "path",
       {
@@ -6130,11 +6168,11 @@ var DevartUI = (() => {
     ["path", { d: "M12 9v4", key: "juzpu7" }],
     ["path", { d: "M12 17h.01", key: "p32p05" }]
   ];
-  var TriangleAlert = createLucideIcon("triangle-alert", __iconNode37);
+  var TriangleAlert = createLucideIcon("triangle-alert", __iconNode39);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/wifi-off.js
   init_define_import_meta_env();
-  var __iconNode38 = [
+  var __iconNode40 = [
     ["path", { d: "M12 20h.01", key: "zekei9" }],
     ["path", { d: "M8.5 16.429a5 5 0 0 1 7 0", key: "1bycff" }],
     ["path", { d: "M5 12.859a10 10 0 0 1 5.17-2.69", key: "1dl1wf" }],
@@ -6143,15 +6181,15 @@ var DevartUI = (() => {
     ["path", { d: "M22 8.82a15 15 0 0 0-11.288-3.764", key: "z3jwby" }],
     ["path", { d: "m2 2 20 20", key: "1ooewy" }]
   ];
-  var WifiOff = createLucideIcon("wifi-off", __iconNode38);
+  var WifiOff = createLucideIcon("wifi-off", __iconNode40);
 
   // node_modules/.pnpm/lucide-react@0.562.0_react@19.3.0/node_modules/lucide-react/dist/esm/icons/x.js
   init_define_import_meta_env();
-  var __iconNode39 = [
+  var __iconNode41 = [
     ["path", { d: "M18 6 6 18", key: "1bl5f8" }],
     ["path", { d: "m6 6 12 12", key: "d8bk6v" }]
   ];
-  var X = createLucideIcon("x", __iconNode39);
+  var X = createLucideIcon("x", __iconNode41);
 
   // dist/components/Accordion/AccordionTrigger.js
   var accordionTriggerVariants = cva2(cn(
@@ -10623,14 +10661,21 @@ Defaulting to \`null\`.`;
         /* A glyph aligns with the title by sharing its line box. The plate is
            taller than one line, so with it the copy centres on the plate
            instead of hanging off its top edge. */
-        withIllustration: { true: "items-center", false: "" }
+        withIllustration: { true: "items-center", false: "" },
+        /* A strip across a surface — the top of a card, a table, a preview — edge to
+           edge: no radius and no border of its own; the surface's dividers above and
+           below it are its lines, and a border of its own doubled them. */
+        /* one line across: the glyph, the words and the actions on one centre line (the 32px button would leave a
+           top-aligned line of copy hanging over its middle) */
+        bleed: { true: "rounded-none border-0", false: "" }
       },
       /* sm is the default: every inline use of Alert predates md, and the component was drawn for
          the footnote case first. */
       defaultVariants: {
         variant: "neutral",
         size: "sm",
-        withIllustration: false
+        withIllustration: false,
+        bleed: false
       }
     }
   );
@@ -10677,7 +10722,7 @@ Defaulting to \`null\`.`;
     },
     defaultVariants: { part: "title", size: "sm" }
   });
-  var Alert = ({ title, description, titleClassName, descriptionClassName, icon, iconClassName, illustration, illustrationClassName, actions, actionsClassName, variant, size: size4, className, ref, ...props }) => {
+  var Alert = ({ title, description, titleClassName, descriptionClassName, icon, iconClassName, illustration, illustrationClassName, actions, actionsClassName, variant, size: size4, bleed, className, ref, ...props }) => {
     const descriptionPart = title ? "description" : "message";
     return (
       /* `status`, not `alert`: these announce a state change politely and must not
@@ -10687,7 +10732,8 @@ Defaulting to \`null\`.`;
       (0, import_jsx_runtime33.jsxs)("div", { ref, role: "status", className: cn(alertVariants({
         variant,
         size: size4,
-        withIllustration: Boolean(illustration)
+        withIllustration: Boolean(illustration),
+        bleed
       }), className), ...props, children: [illustration ? (0, import_jsx_runtime33.jsx)("span", { "aria-hidden": "true", className: cn(alertIconVariants({ variant, size: size4 }), alertIllustrationVariants({ size: size4 }), illustrationClassName), children: illustration }) : icon ? (
         /* No nudge: the glyph box is 16px and so is the title's line box, so they
            align by being the same box. */
@@ -10820,9 +10866,32 @@ Defaulting to \`null\`.`;
       square: {
         true: "!w-auto aspect-square px-0",
         false: ""
-      }
+      },
+      /** The start padding pulled back; the amount is per size below. */
+      flush: { true: "justify-start", end: "justify-end", false: "" },
+      /** Set by the component from `leftSlot` / `isLoading`: a leading glyph's ink sits ~3px inside its box. */
+      flushLead: { true: "", false: "" }
     },
     compoundVariants: [
+      ...[
+        ["xs", "-ms-2", "-ms-[calc(0.5rem+3px)]"],
+        ["sm", "-ms-3", "-ms-[calc(0.75rem+3px)]"],
+        ["md", "-ms-3", "-ms-[calc(0.75rem+3px)]"],
+        ["lg", "-ms-4", "-ms-[calc(1rem+3px)]"],
+        ["xl", "-ms-5", "-ms-[calc(1.25rem+3px)]"]
+      ].flatMap(([size4, bare, lead]) => [
+        { flush: true, flushLead: false, size: size4, class: bare },
+        { flush: true, flushLead: true, size: size4, class: lead }
+      ]),
+      /* flush="end": the last ink on the END edge — the label's, no glyph
+         after it — at the end of a row, over a right-aligned column head. */
+      ...[
+        ["xs", "-me-2"],
+        ["sm", "-me-3"],
+        ["md", "-me-3"],
+        ["lg", "-me-4"],
+        ["xl", "-me-5"]
+      ].map(([size4, end]) => ({ flush: "end", size: size4, class: end })),
       { variant: "transparent", class: "p-0" },
       { size: "2xs", rounded: "md", class: "rounded" },
       { size: "xs", rounded: "md", class: "rounded" }
@@ -10835,7 +10904,7 @@ Defaulting to \`null\`.`;
       square: false
     }
   });
-  var Button = ({ className, variant, size: size4, rounded, fullWidth, square, align, asChild = false, isLoading = false, tooltip, tooltipSide = "top", disabled, ref, leftSlot = null, rightSlot = null, children, ...props }) => {
+  var Button = ({ className, variant, size: size4, rounded, fullWidth, square, align, flush = false, asChild = false, isLoading = false, tooltip, tooltipSide = "top", disabled, ref, leftSlot = null, rightSlot = null, children, ...props }) => {
     const Comp = asChild ? Slot : "button";
     const hasLabel = children != null && typeof children !== "boolean" && children !== "";
     const hasLeading = isLoading || Boolean(leftSlot);
@@ -10848,6 +10917,8 @@ Defaulting to \`null\`.`;
       fullWidth,
       align,
       square,
+      flush,
+      flushLead: flush === true && hasLeading,
       className
     }), isLoading && "pointer-events-none opacity-disabled"), ref, "aria-busy": isLoading || void 0, ...props, ...disabledProps(disabled, tooltipContent !== void 0), children: [isLoading ? (0, import_jsx_runtime35.jsx)(Spinner, { "aria-hidden": true, color: "inherit", size: size4 === "xs" || size4 === "2xs" ? "xs" : "sm" }) : leftSlot, asChild ? (0, import_jsx_runtime35.jsx)(Slottable, { children }) : hasLabel && (fullWidth ? (0, import_jsx_runtime35.jsx)(ButtonLabel, { fullWidth: true, className: cn(stretchLabel && "flex-1", align === "left" && "text-left", align === "right" && "text-right"), children }) : groupTextRuns(children).map((part, index2) => typeof part === "string" ? (
       // biome-ignore lint/suspicious/noArrayIndexKey: runs keep their order
@@ -24029,9 +24100,44 @@ Defaulting to \`null\`.`;
     } }), (0, import_jsx_runtime129.jsx)("div", { className: "flex items-center gap-2 px-3 pb-3", children: (0, import_jsx_runtime129.jsx)(Button, { variant: "primary", size: "lg", onClick: handleConfirm, rounded: "full", className: "flex-1", children: confirmLabel }) })] });
   }
 
+  // dist/components/DeltaBadge/index.js
+  init_define_import_meta_env();
+
+  // dist/components/DeltaBadge/DeltaBadge.js
+  init_define_import_meta_env();
+  var import_jsx_runtime130 = __toESM(require_react_shim(), 1);
+
+  // dist/components/DeltaBadge/delta.js
+  init_define_import_meta_env();
+  function deltaDirection(value) {
+    if (value > 0)
+      return "up";
+    if (value < 0)
+      return "down";
+    return "flat";
+  }
+  function percentChange(previous, current) {
+    if (!Number.isFinite(previous) || !Number.isFinite(current) || previous === 0) {
+      return null;
+    }
+    return (current - previous) / Math.abs(previous) * 100;
+  }
+
+  // dist/components/DeltaBadge/DeltaBadge.js
+  var defaultFormat = (magnitude) => `${magnitude.toFixed(1)}%`;
+  var GLYPH2 = { up: ArrowUp, down: ArrowDown, flat: Minus };
+  var SIGN = { up: "+", down: "\u2212", flat: "" };
+  function DeltaBadge({ value, goodWhen = "up", format: format2 = defaultFormat, muted = false, size: size4 = "sm", rounded = "full", className, children, ...props }) {
+    const direction = deltaDirection(value);
+    const verdict = direction === "flat" ? "neutral" : direction === goodWhen ? "good" : "bad";
+    const variant = muted || verdict === "neutral" ? "secondary" : verdict === "good" ? "success" : "error";
+    const Glyph = GLYPH2[direction];
+    return (0, import_jsx_runtime130.jsxs)(Badge, { "data-slot": "delta-badge", "data-direction": direction, "data-verdict": muted ? "neutral" : verdict, variant, size: size4, rounded, leftSlot: (0, import_jsx_runtime130.jsx)(Glyph, { "aria-hidden": true, "data-slot": "delta-badge-arrow" }), className: cn("tabular-nums", className), ...props, children: [SIGN[direction], format2(Math.abs(value)), children ? (0, import_jsx_runtime130.jsxs)(import_jsx_runtime130.Fragment, { children: [" ", children] }) : null] });
+  }
+
   // dist/components/File/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime135 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime136 = __toESM(require_react_shim(), 1);
 
   // dist/lib/button-keyboard.js
   init_define_import_meta_env();
@@ -24046,21 +24152,21 @@ Defaulting to \`null\`.`;
 
   // dist/components/File/FileRightSlot.js
   init_define_import_meta_env();
-  var import_jsx_runtime132 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime133 = __toESM(require_react_shim(), 1);
 
   // dist/components/File/FileDismiss.js
   init_define_import_meta_env();
-  var import_jsx_runtime130 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime131 = __toESM(require_react_shim(), 1);
   var DEFAULT_DISMISS_LABEL2 = "Dismiss";
   var FileDismiss = ({ onDismiss, label = DEFAULT_DISMISS_LABEL2 }) => {
-    return (0, import_jsx_runtime130.jsx)(IconButton, { variant: "transparent", size: "sm", onClick: onDismiss, "aria-label": label, children: (0, import_jsx_runtime130.jsx)(X, { className: "size-4 text-ink-secondary" }) });
+    return (0, import_jsx_runtime131.jsx)(IconButton, { variant: "transparent", size: "sm", onClick: onDismiss, "aria-label": label, children: (0, import_jsx_runtime131.jsx)(X, { className: "size-4 text-ink-secondary" }) });
   };
 
   // dist/components/File/FileRetry.js
   init_define_import_meta_env();
-  var import_jsx_runtime131 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime132 = __toESM(require_react_shim(), 1);
   var FileRetry = ({ onRetry, label = "Retry upload" }) => {
-    return (0, import_jsx_runtime131.jsx)(IconButton, { "aria-label": label, variant: "transparent", size: "sm", onClick: onRetry, children: (0, import_jsx_runtime131.jsx)(RefreshCcw, { className: "size-4 text-ink-secondary" }) });
+    return (0, import_jsx_runtime132.jsx)(IconButton, { "aria-label": label, variant: "transparent", size: "sm", onClick: onRetry, children: (0, import_jsx_runtime132.jsx)(RefreshCcw, { className: "size-4 text-ink-secondary" }) });
   };
 
   // dist/components/File/FileRightSlot.js
@@ -24069,24 +24175,24 @@ Defaulting to \`null\`.`;
       return slot;
     }
     if (isLoading) {
-      return (0, import_jsx_runtime132.jsx)(Spinner, { size: "sm", color: "accent" });
+      return (0, import_jsx_runtime133.jsx)(Spinner, { size: "sm", color: "accent" });
     }
     if (isError && onRetry && onDismiss) {
-      return (0, import_jsx_runtime132.jsxs)("div", { className: "flex items-center gap-1", children: [(0, import_jsx_runtime132.jsx)(FileRetry, { onRetry }), (0, import_jsx_runtime132.jsx)(FileDismiss, { onDismiss, label: dismissLabel })] });
+      return (0, import_jsx_runtime133.jsxs)("div", { className: "flex items-center gap-1", children: [(0, import_jsx_runtime133.jsx)(FileRetry, { onRetry }), (0, import_jsx_runtime133.jsx)(FileDismiss, { onDismiss, label: dismissLabel })] });
     }
     if (onDismiss) {
-      return (0, import_jsx_runtime132.jsx)(FileDismiss, { onDismiss, label: dismissLabel });
+      return (0, import_jsx_runtime133.jsx)(FileDismiss, { onDismiss, label: dismissLabel });
     }
     return null;
   };
 
   // dist/components/File/FileSkeleton.js
   init_define_import_meta_env();
-  var import_jsx_runtime134 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime135 = __toESM(require_react_shim(), 1);
 
   // dist/components/Skeleton/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime133 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime134 = __toESM(require_react_shim(), 1);
   var skeletonVariants = cva2(cn("skeleton", "pointer-events-none", "relative", "overflow-hidden", "bg-surface-chips"), {
     variants: {
       animation: {
@@ -24116,12 +24222,12 @@ Defaulting to \`null\`.`;
     if (isLoaded) {
       return children;
     }
-    return (0, import_jsx_runtime133.jsxs)("div", { className: containerClasses, "data-loaded": isLoaded, ...props, children: [(0, import_jsx_runtime133.jsx)("div", { "aria-hidden": "true", className: "absolute inset-0" }), children && (0, import_jsx_runtime133.jsx)("div", { className: "pointer-events-none invisible max-h-fit max-w-fit", children })] });
+    return (0, import_jsx_runtime134.jsxs)("div", { className: containerClasses, "data-loaded": isLoaded, ...props, children: [(0, import_jsx_runtime134.jsx)("div", { "aria-hidden": "true", className: "absolute inset-0" }), children && (0, import_jsx_runtime134.jsx)("div", { className: "pointer-events-none invisible max-h-fit max-w-fit", children })] });
   }
 
   // dist/components/File/FileSkeleton.js
   function FileSkeleton({ className, showLeading, showMetadataLine, showTrailing, ...props }) {
-    return (0, import_jsx_runtime134.jsxs)("div", { className: cn("flex min-w-0 items-center justify-between gap-2", "rounded-sm", "border border-stroke", "px-2 py-1", className), ...props, children: [(0, import_jsx_runtime134.jsxs)("div", { className: "flex min-w-0 flex-1 items-center gap-2", children: [showLeading ? (0, import_jsx_runtime134.jsx)(Skeleton, { className: "size-6 shrink-0", rounded: "md" }) : null, (0, import_jsx_runtime134.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col gap-1 overflow-hidden", children: [(0, import_jsx_runtime134.jsx)(Skeleton, { className: "h-4 w-full", rounded: "sm" }), showMetadataLine ? (0, import_jsx_runtime134.jsx)(Skeleton, { className: "h-3 w-full", rounded: "sm" }) : null] })] }), showTrailing ? (0, import_jsx_runtime134.jsx)(Skeleton, { className: "size-4 shrink-0", rounded: "full" }) : null] });
+    return (0, import_jsx_runtime135.jsxs)("div", { className: cn("flex min-w-0 items-center justify-between gap-2", "rounded-sm", "border border-stroke", "px-2 py-1", className), ...props, children: [(0, import_jsx_runtime135.jsxs)("div", { className: "flex min-w-0 flex-1 items-center gap-2", children: [showLeading ? (0, import_jsx_runtime135.jsx)(Skeleton, { className: "size-6 shrink-0", rounded: "md" }) : null, (0, import_jsx_runtime135.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col gap-1 overflow-hidden", children: [(0, import_jsx_runtime135.jsx)(Skeleton, { className: "h-4 w-full", rounded: "sm" }), showMetadataLine ? (0, import_jsx_runtime135.jsx)(Skeleton, { className: "h-3 w-full", rounded: "sm" }) : null] })] }), showTrailing ? (0, import_jsx_runtime135.jsx)(Skeleton, { className: "size-4 shrink-0", rounded: "full" }) : null] });
   }
   FileSkeleton.displayName = "FileSkeleton";
 
@@ -24195,24 +24301,24 @@ Defaulting to \`null\`.`;
     defaultVariants: { interactive: false }
   });
   function File2({ className, name, fileSize, progress, variant, size: size4, rounded, isLoading, isError = false, icon: iconProp, rightSlot: rightSlotProp, onClick, onDismiss, dismissLabel, onRetry }) {
-    const Icon2 = iconProp ?? (0, import_jsx_runtime135.jsx)(File, { className: "size-6 text-brand-tertiary" });
-    return (0, import_jsx_runtime135.jsxs)("div", { className: cn(fileVariants({
+    const Icon2 = iconProp ?? (0, import_jsx_runtime136.jsx)(File, { className: "size-6 text-brand-tertiary" });
+    return (0, import_jsx_runtime136.jsxs)("div", { className: cn(fileVariants({
       variant,
       size: size4,
       rounded,
       isLoading,
       isError,
       interactive: Boolean(onClick)
-    }), className), children: [(0, import_jsx_runtime135.jsxs)("div", { "data-slot": onClick ? "file-action" : void 0, tabIndex: onClick ? 0 : void 0, role: onClick ? "button" : void 0, className: fileActionVariants({ interactive: Boolean(onClick) }), onClick, onKeyDown: onClick ? onButtonKeyDown(onClick) : void 0, children: [Icon2, (0, import_jsx_runtime135.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col overflow-hidden", children: [(0, import_jsx_runtime135.jsx)(Typography, { variant: "span", textColor: "body", weight: "medium", className: "min-w-0 truncate", children: name }), progress !== void 0 ? (0, import_jsx_runtime135.jsxs)("span", { className: "flex h-4 min-w-0 items-center gap-2", children: [(0, import_jsx_runtime135.jsx)(ProgressBar, { value: progress, size: "md", className: "min-w-0 flex-1", "aria-label": name }), (0, import_jsx_runtime135.jsxs)(Typography, { variant: "span", textColor: "secondary", className: "shrink-0 text-xs tabular-nums leading-4", children: [progress, "%"] })] }) : fileSize && (0, import_jsx_runtime135.jsx)(Typography, { variant: "span", textColor: "secondary", className: "min-w-0 truncate text-xs leading-4", children: fileSize })] })] }), (0, import_jsx_runtime135.jsx)(FileRightSlot, { slot: rightSlotProp, isLoading, isError, onRetry, onDismiss, dismissLabel })] });
+    }), className), children: [(0, import_jsx_runtime136.jsxs)("div", { "data-slot": onClick ? "file-action" : void 0, tabIndex: onClick ? 0 : void 0, role: onClick ? "button" : void 0, className: fileActionVariants({ interactive: Boolean(onClick) }), onClick, onKeyDown: onClick ? onButtonKeyDown(onClick) : void 0, children: [Icon2, (0, import_jsx_runtime136.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col overflow-hidden", children: [(0, import_jsx_runtime136.jsx)(Typography, { variant: "span", textColor: "body", weight: "medium", className: "min-w-0 truncate", children: name }), progress !== void 0 ? (0, import_jsx_runtime136.jsxs)("span", { className: "flex h-4 min-w-0 items-center gap-2", children: [(0, import_jsx_runtime136.jsx)(ProgressBar, { value: progress, size: "md", className: "min-w-0 flex-1", "aria-label": name }), (0, import_jsx_runtime136.jsxs)(Typography, { variant: "span", textColor: "secondary", className: "shrink-0 text-xs tabular-nums leading-4", children: [progress, "%"] })] }) : fileSize && (0, import_jsx_runtime136.jsx)(Typography, { variant: "span", textColor: "secondary", className: "min-w-0 truncate text-xs leading-4", children: fileSize })] })] }), (0, import_jsx_runtime136.jsx)(FileRightSlot, { slot: rightSlotProp, isLoading, isError, onRetry, onDismiss, dismissLabel })] });
   }
 
   // dist/components/FilterChips/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime141 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime142 = __toESM(require_react_shim(), 1);
 
   // dist/components/ToggleGroup/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime140 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime141 = __toESM(require_react_shim(), 1);
 
   // node_modules/.pnpm/@radix-ui+react-toggle-grou_c75615c28d2de6bf606eddb668a7fbe3/node_modules/@radix-ui/react-toggle-group/dist/index.mjs
   init_define_import_meta_env();
@@ -24221,7 +24327,7 @@ Defaulting to \`null\`.`;
   // node_modules/.pnpm/@radix-ui+react-toggle@1.1._079c4c215a61b46de879661b2bf941ff/node_modules/@radix-ui/react-toggle/dist/index.mjs
   init_define_import_meta_env();
   var React74 = __toESM(require_react_shim(), 1);
-  var import_jsx_runtime136 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime137 = __toESM(require_react_shim(), 1);
   var __defProp36 = Object.defineProperty;
   var __name35 = (target, value) => __defProp36(target, "name", { value, configurable: true });
   var NAME = "Toggle";
@@ -24234,7 +24340,7 @@ Defaulting to \`null\`.`;
         defaultProp: defaultPressed ?? false,
         caller: NAME
       });
-      return /* @__PURE__ */ (0, import_jsx_runtime136.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
         Primitive.button,
         {
           type: "button",
@@ -24255,7 +24361,7 @@ Defaulting to \`null\`.`;
   var Root9 = Toggle;
 
   // node_modules/.pnpm/@radix-ui+react-toggle-grou_c75615c28d2de6bf606eddb668a7fbe3/node_modules/@radix-ui/react-toggle-group/dist/index.mjs
-  var import_jsx_runtime137 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime138 = __toESM(require_react_shim(), 1);
   var __defProp37 = Object.defineProperty;
   var __name36 = (target, value) => __defProp37(target, "name", { value, configurable: true });
   var TOGGLE_GROUP_NAME = "ToggleGroup";
@@ -24267,11 +24373,11 @@ Defaulting to \`null\`.`;
     const { type, ...toggleGroupProps } = props;
     if (type === "single") {
       const singleProps = toggleGroupProps;
-      return /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(ToggleGroupImplSingle, { role: "radiogroup", ...singleProps, ref: forwardedRef });
+      return /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(ToggleGroupImplSingle, { role: "radiogroup", ...singleProps, ref: forwardedRef });
     }
     if (type === "multiple") {
       const multipleProps = toggleGroupProps;
-      return /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(ToggleGroupImplMultiple, { role: "toolbar", ...multipleProps, ref: forwardedRef });
+      return /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(ToggleGroupImplMultiple, { role: "toolbar", ...multipleProps, ref: forwardedRef });
     }
     throw new Error(`Missing prop \`type\` expected on \`${TOGGLE_GROUP_NAME}\``);
   }, "ToggleGroup"));
@@ -24290,7 +24396,7 @@ Defaulting to \`null\`.`;
       onChange: onValueChange,
       caller: TOGGLE_GROUP_NAME
     });
-    return /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(
       ToggleGroupValueProvider,
       {
         scope: props.__scopeToggleGroup,
@@ -24298,7 +24404,7 @@ Defaulting to \`null\`.`;
         value: React75.useMemo(() => value ? [value] : [], [value]),
         onItemActivate: setValue,
         onItemDeactivate: React75.useCallback(() => setValue(""), [setValue]),
-        children: /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(ToggleGroupImpl, { ...toggleGroupSingleProps, ref: forwardedRef })
+        children: /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(ToggleGroupImpl, { ...toggleGroupSingleProps, ref: forwardedRef })
       }
     );
   }, "ToggleGroupImplSingle"));
@@ -24324,7 +24430,7 @@ Defaulting to \`null\`.`;
       (itemValue) => setValue((prevValue = []) => prevValue.filter((value2) => value2 !== itemValue)),
       [setValue]
     );
-    return /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(
       ToggleGroupValueProvider,
       {
         scope: props.__scopeToggleGroup,
@@ -24332,7 +24438,7 @@ Defaulting to \`null\`.`;
         value,
         onItemActivate: handleButtonActivate,
         onItemDeactivate: handleButtonDeactivate,
-        children: /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(ToggleGroupImpl, { ...toggleGroupMultipleProps, ref: forwardedRef })
+        children: /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(ToggleGroupImpl, { ...toggleGroupMultipleProps, ref: forwardedRef })
       }
     );
   }, "ToggleGroupImplMultiple"));
@@ -24352,7 +24458,7 @@ Defaulting to \`null\`.`;
       const rovingFocusGroupScope = useRovingFocusGroupScope4(__scopeToggleGroup);
       const direction = useDirection(dir);
       const commonProps = { dir: direction, ...toggleGroupProps };
-      return /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(ToggleGroupContext, { scope: __scopeToggleGroup, rovingFocus, disabled, children: rovingFocus ? /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(ToggleGroupContext, { scope: __scopeToggleGroup, rovingFocus, disabled, children: rovingFocus ? /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(
         Root6,
         {
           asChild: true,
@@ -24360,9 +24466,9 @@ Defaulting to \`null\`.`;
           orientation,
           dir: direction,
           loop,
-          children: /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(Primitive.div, { ...commonProps, ref: forwardedRef })
+          children: /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(Primitive.div, { ...commonProps, ref: forwardedRef })
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(Primitive.div, { ...commonProps, ref: forwardedRef }) });
+      ) : /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(Primitive.div, { ...commonProps, ref: forwardedRef }) });
     }, "ToggleGroupImpl")
   );
   var ITEM_NAME4 = "ToggleGroupItem";
@@ -24376,7 +24482,7 @@ Defaulting to \`null\`.`;
       const disabled = context.disabled || props.disabled;
       const commonProps = { ...props, pressed, disabled };
       const ref = React75.useRef(null);
-      return context.rovingFocus ? /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
+      return context.rovingFocus ? /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(
         Item2,
         {
           asChild: true,
@@ -24384,9 +24490,9 @@ Defaulting to \`null\`.`;
           focusable: !disabled,
           active: pressed,
           ref,
-          children: /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(ToggleGroupItemImpl, { ...commonProps, ref: forwardedRef })
+          children: /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(ToggleGroupItemImpl, { ...commonProps, ref: forwardedRef })
         }
-      ) : /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(ToggleGroupItemImpl, { ...commonProps, ref: forwardedRef });
+      ) : /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(ToggleGroupItemImpl, { ...commonProps, ref: forwardedRef });
     }, "ToggleGroupItem")
   );
   var ToggleGroupItemImpl = /* @__PURE__ */ React75.forwardRef(
@@ -24396,7 +24502,7 @@ Defaulting to \`null\`.`;
       const valueContext = useToggleGroupValueContext(ITEM_NAME4, __scopeToggleGroup);
       const singleProps = { role: "radio", "aria-checked": props.pressed, "aria-pressed": void 0 };
       const typeProps = valueContext.type === "single" ? singleProps : void 0;
-      return /* @__PURE__ */ (0, import_jsx_runtime137.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime138.jsx)(
         Toggle,
         {
           ...typeProps,
@@ -24419,7 +24525,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Toggle/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime138 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime139 = __toESM(require_react_shim(), 1);
   var TOGGLE_ON_CHIP = cn("data-[state=on]:cursor-default", "data-[state=on]:border-ink-highlight data-[state=on]:bg-state-pressed", "data-[state=on]:text-ink-highlight", "enabled:data-[state=on]:hover:border-ink-highlight", "enabled:data-[state=on]:hover:bg-state-pressed enabled:data-[state=on]:hover:text-ink-highlight", "data-[state=on]:active:border-ink-highlight", "data-[state=on]:active:bg-state-pressed data-[state=on]:active:text-ink-highlight");
   var TOGGLE_ON_BADGE = cn("data-[state=on]:border-transparent data-[state=on]:bg-badge-primary-bg", "data-[state=on]:text-badge-primary-text", "enabled:data-[state=on]:hover:border-transparent enabled:data-[state=on]:hover:bg-badge-primary-bg", "enabled:data-[state=on]:hover:text-badge-primary-text", "data-[state=on]:active:border-transparent data-[state=on]:active:bg-badge-primary-bg", "data-[state=on]:active:text-badge-primary-text");
   var toggleVariants = cva2(cn(
@@ -24469,7 +24575,7 @@ Defaulting to \`null\`.`;
     }
   });
   var Toggle3 = ({ className, variant, size: size4, rounded, ref, ...props }) => {
-    return (0, import_jsx_runtime138.jsx)(Root9, { ref, className: cn(toggleVariants({ variant, size: size4, rounded, className })), ...props });
+    return (0, import_jsx_runtime139.jsx)(Root9, { ref, className: cn(toggleVariants({ variant, size: size4, rounded, className })), ...props });
   };
   Toggle3.displayName = Root9.displayName;
 
@@ -24487,7 +24593,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/ToggleGroup/ToggleGroupItem.js
   init_define_import_meta_env();
-  var import_jsx_runtime139 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime140 = __toESM(require_react_shim(), 1);
   var ToggleGroupItem3 = ({ className, variant, size: size4, rounded, ref, onClick, ...props }) => {
     const group = useToggleGroup();
     const handleClick = (event) => {
@@ -24500,7 +24606,7 @@ Defaulting to \`null\`.`;
       }
       onClick?.(event);
     };
-    return (0, import_jsx_runtime139.jsx)(ToggleGroupItem, { ref, className: cn(focusRing, toggleVariants({
+    return (0, import_jsx_runtime140.jsx)(ToggleGroupItem, { ref, className: cn(focusRing, toggleVariants({
       variant: variant ?? group.variant,
       size: size4 ?? group.size,
       rounded: rounded ?? group.rounded,
@@ -24517,20 +24623,20 @@ Defaulting to \`null\`.`;
       rounded: rounded ?? "md",
       scrollIntoGroup
     }), [variant, size4, rounded, scrollIntoGroup]);
-    return (0, import_jsx_runtime140.jsx)(ToggleGroupContext2.Provider, { value: contextValue, children: (0, import_jsx_runtime140.jsx)(ToggleGroup, { className: cn("flex flex-wrap items-center gap-2", className), ...props, children }) });
+    return (0, import_jsx_runtime141.jsx)(ToggleGroupContext2.Provider, { value: contextValue, children: (0, import_jsx_runtime141.jsx)(ToggleGroup, { className: cn("flex flex-wrap items-center gap-2", className), ...props, children }) });
   };
   ToggleGroup3.displayName = ToggleGroup.displayName;
 
   // dist/components/FilterChips/index.js
-  var FilterChips = ({ items, value, className, onValueChange }) => (0, import_jsx_runtime141.jsx)(ScrollShadow, { orientation: "horizontal", className: "w-full [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", size: 32, children: (0, import_jsx_runtime141.jsx)(ToggleGroup3, { type: "single", value, variant: "stroke", size: "xs", rounded: "full", onValueChange, className: cn(
+  var FilterChips = ({ items, value, className, onValueChange }) => (0, import_jsx_runtime142.jsx)(ScrollShadow, { orientation: "horizontal", className: "w-full [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden", size: 32, children: (0, import_jsx_runtime142.jsx)(ToggleGroup3, { type: "single", value, variant: "stroke", size: "xs", rounded: "full", onValueChange, className: cn(
     // Kit `.chip-row`: 6px between chips.
     "flex w-max flex-nowrap gap-1.5 md:w-full md:flex-wrap",
     className
-  ), children: items.map((item) => (0, import_jsx_runtime141.jsxs)(ToggleGroupItem3, {
+  ), children: items.map((item) => (0, import_jsx_runtime142.jsxs)(ToggleGroupItem3, {
     value: item.value,
     // Kit `.chip`: 8px between the label and the count.
     className: "group gap-2 px-3",
-    children: [item.label, item.count != null && (0, import_jsx_runtime141.jsx)(Typography, {
+    children: [item.label, item.count != null && (0, import_jsx_runtime142.jsx)(Typography, {
       variant: "p",
       textColor: "light",
       // Medium weight and tabular figures are the kit's `.chip-n`
@@ -24549,12 +24655,12 @@ Defaulting to \`null\`.`;
 
   // dist/components/FilterMenu/FilterMenu.js
   init_define_import_meta_env();
-  var import_jsx_runtime148 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime149 = __toESM(require_react_shim(), 1);
   var import_react96 = __toESM(require_react_shim(), 1);
 
   // dist/components/FilterMenu/FilterMenuOptions.js
   init_define_import_meta_env();
-  var import_jsx_runtime147 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime148 = __toESM(require_react_shim(), 1);
   var import_react95 = __toESM(require_react_shim(), 1);
 
   // dist/components/SearchInput/index.js
@@ -24562,7 +24668,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/SearchInput/SearchInput.js
   init_define_import_meta_env();
-  var import_jsx_runtime143 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime144 = __toESM(require_react_shim(), 1);
 
   // dist/components/SearchInput/isSubmitEnter.js
   init_define_import_meta_env();
@@ -24570,16 +24676,16 @@ Defaulting to \`null\`.`;
 
   // dist/components/SearchInput/SearchInputClearButton.js
   init_define_import_meta_env();
-  var import_jsx_runtime142 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime143 = __toESM(require_react_shim(), 1);
   function SearchInputClearButton({ label, onClear }) {
     const { inputRef } = useInputGroup();
-    return (0, import_jsx_runtime142.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime142.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime142.jsx)(InputGroupAction, { "aria-label": label, onClick: () => {
+    return (0, import_jsx_runtime143.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime143.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime143.jsx)(InputGroupAction, { "aria-label": label, onClick: () => {
       onClear();
       inputRef?.current?.focus();
     }, onKeyDown: (event) => {
       if (isButtonKey(event.key))
         event.stopPropagation();
-    }, children: (0, import_jsx_runtime142.jsx)(X, { "aria-hidden": true }) }) }), (0, import_jsx_runtime142.jsx)(TooltipContent3, { side: "top", children: label })] });
+    }, children: (0, import_jsx_runtime143.jsx)(X, { "aria-hidden": true }) }) }), (0, import_jsx_runtime143.jsx)(TooltipContent3, { side: "top", children: label })] });
   }
 
   // dist/components/SearchInput/SearchInput.js
@@ -24593,28 +24699,28 @@ Defaulting to \`null\`.`;
   function SearchInput({ noun, placeholder, value, clearLabel = DEFAULT_CLEAR_LABEL, size: size4 = "lg", variant, className, ref, "aria-label": ariaLabel, autoFocus, onValueChange, onClear, onBlur, onSubmit }) {
     const named = searchNaming(noun);
     const showClear = typeof value === "string" && value !== "" && !!onClear;
-    return (0, import_jsx_runtime143.jsxs)(InputGroup, { size: size4, variant, className, children: [(0, import_jsx_runtime143.jsx)(InputGroupAddon, { align: "inline-start", children: (0, import_jsx_runtime143.jsx)(Search, { "aria-hidden": true }) }), (0, import_jsx_runtime143.jsx)(InputGroupInput, { ref, type: "search", placeholder: placeholder ?? named.placeholder, value, onChange: onValueChange && ((event) => onValueChange(event.target.value)), "aria-label": ariaLabel ?? named.label, autoFocus, className: searchInputVariants(), onBlur, onKeyDown: (event) => {
+    return (0, import_jsx_runtime144.jsxs)(InputGroup, { size: size4, variant, className, children: [(0, import_jsx_runtime144.jsx)(InputGroupAddon, { align: "inline-start", children: (0, import_jsx_runtime144.jsx)(Search, { "aria-hidden": true }) }), (0, import_jsx_runtime144.jsx)(InputGroupInput, { ref, type: "search", placeholder: placeholder ?? named.placeholder, value, onChange: onValueChange && ((event) => onValueChange(event.target.value)), "aria-label": ariaLabel ?? named.label, autoFocus, className: searchInputVariants(), onBlur, onKeyDown: (event) => {
       if (!isSubmitEnter(event))
         return;
       onSubmit?.(event.currentTarget.value);
-    } }), showClear && (0, import_jsx_runtime143.jsx)(SearchInputClearButton, { label: clearLabel, onClear })] });
+    } }), showClear && (0, import_jsx_runtime144.jsx)(SearchInputClearButton, { label: clearLabel, onClear })] });
   }
 
   // dist/components/SearchInput/SearchInputWithResults.js
   init_define_import_meta_env();
-  var import_jsx_runtime145 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime146 = __toESM(require_react_shim(), 1);
 
   // dist/components/SearchInput/SearchResultsList.js
   init_define_import_meta_env();
-  var import_jsx_runtime144 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime145 = __toESM(require_react_shim(), 1);
   function SearchResultsList({ results, label, emptyText, listboxProps, getOptionProps, getResultLabel, renderResult }) {
-    return (0, import_jsx_runtime144.jsx)(DropdownMenuContent3, { ...listboxProps, "aria-labelledby": void 0, "aria-label": label, className: cn(
+    return (0, import_jsx_runtime145.jsx)(DropdownMenuContent3, { ...listboxProps, "aria-labelledby": void 0, "aria-label": label, className: cn(
       "w-[--radix-dropdown-menu-trigger-width] max-w-none",
       // 7.5 rows, as in Autocomplete
       "max-h-[min(21.5rem,var(--radix-dropdown-menu-content-available-height))]",
       // Above Modal (z-100)
       "z-[110] overflow-y-auto p-2"
-    ), onCloseAutoFocus: (event) => event.preventDefault(), onFocusOutside: (event) => event.preventDefault(), children: results.length === 0 ? (0, import_jsx_runtime144.jsx)("div", { role: "option", "aria-disabled": "true", "aria-selected": "false", tabIndex: -1, className: "flex min-h-11 items-center px-3 py-2.5 text-ink-secondary text-sm", children: emptyText }) : results.map((result, index2) => (0, import_jsx_runtime144.jsx)(OptionItem, { option: result, index: index2, getOptionProps, getOptionLabel: getResultLabel, renderOption: renderResult }, result.id)) });
+    ), onCloseAutoFocus: (event) => event.preventDefault(), onFocusOutside: (event) => event.preventDefault(), children: results.length === 0 ? (0, import_jsx_runtime145.jsx)("div", { role: "option", "aria-disabled": "true", "aria-selected": "false", tabIndex: -1, className: "flex min-h-11 items-center px-3 py-2.5 text-ink-secondary text-sm", children: emptyText }) : results.map((result, index2) => (0, import_jsx_runtime145.jsx)(OptionItem, { option: result, index: index2, getOptionProps, getOptionLabel: getResultLabel, renderOption: renderResult }, result.id)) });
   }
 
   // dist/components/SearchInput/use-search-results.js
@@ -24718,18 +24824,18 @@ Defaulting to \`null\`.`;
       }
     };
     const showClear = typeof value === "string" && value !== "" && !!onClear;
-    return (0, import_jsx_runtime145.jsxs)(DropdownMenu2, { open: search.open, modal: false, onOpenChange: (next) => {
+    return (0, import_jsx_runtime146.jsxs)(DropdownMenu2, { open: search.open, modal: false, onOpenChange: (next) => {
       if (!next)
         search.close();
-    }, children: [(0, import_jsx_runtime145.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime145.jsxs)(InputGroup, { ...STRIPPED_TRIGGER_ARIA2, ...search.rootProps, size: size4, variant, className, children: [(0, import_jsx_runtime145.jsx)(InputGroupAddon, { align: "inline-start", children: (0, import_jsx_runtime145.jsx)(Search, { "aria-hidden": true }) }), (0, import_jsx_runtime145.jsx)(InputGroupInput, { ...search.inputProps, type: "search", placeholder, "aria-label": ariaLabel, autoFocus, className: searchInputVariants(), onBlur: handleBlur, onKeyDown: handleKeyDown }), showClear && (0, import_jsx_runtime145.jsx)(SearchInputClearButton, { label: clearLabel, onClear: () => {
+    }, children: [(0, import_jsx_runtime146.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime146.jsxs)(InputGroup, { ...STRIPPED_TRIGGER_ARIA2, ...search.rootProps, size: size4, variant, className, children: [(0, import_jsx_runtime146.jsx)(InputGroupAddon, { align: "inline-start", children: (0, import_jsx_runtime146.jsx)(Search, { "aria-hidden": true }) }), (0, import_jsx_runtime146.jsx)(InputGroupInput, { ...search.inputProps, type: "search", placeholder, "aria-label": ariaLabel, autoFocus, className: searchInputVariants(), onBlur: handleBlur, onKeyDown: handleKeyDown }), showClear && (0, import_jsx_runtime146.jsx)(SearchInputClearButton, { label: clearLabel, onClear: () => {
       search.close();
       onClear();
-    } })] }) }), search.open && (0, import_jsx_runtime145.jsx)(SearchResultsList, { results: search.results, label: ariaLabel ?? placeholder, emptyText, listboxProps: search.listboxProps, getOptionProps: search.getOptionProps, getResultLabel, renderResult })] });
+    } })] }) }), search.open && (0, import_jsx_runtime146.jsx)(SearchResultsList, { results: search.results, label: ariaLabel ?? placeholder, emptyText, listboxProps: search.listboxProps, getOptionProps: search.getOptionProps, getResultLabel, renderResult })] });
   }
 
   // dist/components/FilterMenu/FilterMenuClearRow.js
   init_define_import_meta_env();
-  var import_jsx_runtime146 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime147 = __toESM(require_react_shim(), 1);
   var CLEAR = "Clear";
   var selectedLabel = (count3) => `${count3.toLocaleString("en-US")} selected`;
   var filterMenuClearRowVariants = cva2("flex items-center gap-2 py-0.5 pr-0.5 pl-3");
@@ -24746,7 +24852,7 @@ Defaulting to \`null\`.`;
       const items = menu?.querySelectorAll('[role^="menuitem"]:not([data-disabled])');
       items?.[items.length - 1]?.focus();
     };
-    return (0, import_jsx_runtime146.jsxs)(import_jsx_runtime146.Fragment, { children: [(0, import_jsx_runtime146.jsx)(DropdownMenuSeparator, {}), (0, import_jsx_runtime146.jsxs)("div", { "data-slot": "filter-menu-clear-row", className: filterMenuClearRowVariants(), onKeyDown, children: [(0, import_jsx_runtime146.jsx)(Typography, { element: "span", role: "status", textStyle: "body14", textColor: "secondary", className: filterMenuSelectedCountVariants(), children: selectedLabel(count3) }), (0, import_jsx_runtime146.jsx)(Button, { type: "button", variant: "primaryTertiary", size: "xs", leftSlot: (0, import_jsx_runtime146.jsx)(X, { "aria-hidden": "true" }), onClick: (e) => {
+    return (0, import_jsx_runtime147.jsxs)(import_jsx_runtime147.Fragment, { children: [(0, import_jsx_runtime147.jsx)(DropdownMenuSeparator, {}), (0, import_jsx_runtime147.jsxs)("div", { "data-slot": "filter-menu-clear-row", className: filterMenuClearRowVariants(), onKeyDown, children: [(0, import_jsx_runtime147.jsx)(Typography, { element: "span", role: "status", textStyle: "body14", textColor: "secondary", className: filterMenuSelectedCountVariants(), children: selectedLabel(count3) }), (0, import_jsx_runtime147.jsx)(Button, { type: "button", variant: "primaryTertiary", size: "xs", leftSlot: (0, import_jsx_runtime147.jsx)(X, { "aria-hidden": "true" }), onClick: (e) => {
       e.currentTarget.closest('[role="menu"]')?.focus();
       onClear();
     }, children: CLEAR })] })] });
@@ -24840,17 +24946,17 @@ Defaulting to \`null\`.`;
     };
     const item = (o, nested) => {
       const on = isOn(o.value);
-      return (0, import_jsx_runtime147.jsxs)(DropdownMenuItem3, { role: multiple ? "menuitemcheckbox" : "menuitemradio", "aria-checked": on, onSelect: (e) => {
+      return (0, import_jsx_runtime148.jsxs)(DropdownMenuItem3, { role: multiple ? "menuitemcheckbox" : "menuitemradio", "aria-checked": on, onSelect: (e) => {
         if (multiple)
           e.preventDefault();
         onPick(o.value);
-      }, children: [multiple ? (0, import_jsx_runtime147.jsx)("span", { "data-state": on ? "checked" : "unchecked", className: filterMenuBoxVariants(), "aria-hidden": "true", children: (0, import_jsx_runtime147.jsx)(Check, { className: filterMenuBoxCheckVariants({ on }) }) }) : null, tree && (o.icon || nested) ? (0, import_jsx_runtime147.jsx)("span", { className: "flex size-5 shrink-0 items-center justify-center overflow-hidden", "aria-hidden": "true", children: o.icon ?? null }) : null, (0, import_jsx_runtime147.jsxs)("span", { className: filterMenuOptionLabelVariants({ nested }), children: [o.label, o.count !== void 0 ? (0, import_jsx_runtime147.jsxs)("span", { className: "font-normal text-ink-secondary text-xs tabular-nums", children: [" ", "(", o.count, ")"] }) : null] }), multiple ? null : (0, import_jsx_runtime147.jsx)(Check, { className: filterMenuCheckVariants({ on }), "aria-hidden": "true" })] }, o.value);
+      }, children: [multiple ? (0, import_jsx_runtime148.jsx)("span", { "data-state": on ? "checked" : "unchecked", className: filterMenuBoxVariants(), "aria-hidden": "true", children: (0, import_jsx_runtime148.jsx)(Check, { className: filterMenuBoxCheckVariants({ on }) }) }) : null, tree && (o.icon || nested) ? (0, import_jsx_runtime148.jsx)("span", { className: "flex size-5 shrink-0 items-center justify-center overflow-hidden", "aria-hidden": "true", children: o.icon ?? null }) : null, (0, import_jsx_runtime148.jsxs)("span", { className: filterMenuOptionLabelVariants({ nested }), children: [o.label, o.count !== void 0 ? (0, import_jsx_runtime148.jsxs)("span", { className: "font-normal text-ink-secondary text-xs tabular-nums", children: [" ", "(", o.count, ")"] }) : null] }), multiple ? null : (0, import_jsx_runtime148.jsx)(Check, { className: filterMenuCheckVariants({ on }), "aria-hidden": "true" })] }, o.value);
     };
-    const rows = tree ? shown.map((o, i) => (0, import_jsx_runtime147.jsxs)(import_react95.Fragment, { children: [item(o, false), (o.children ?? []).map((c) => item(c, true)), i === 0 && !o.icon && !o.children?.length ? (0, import_jsx_runtime147.jsx)(DropdownMenuSeparator, {}) : null] }, o.value)) : shown.map((o) => item(o, false));
-    const clear = multiple && selectedCount > 0 ? (0, import_jsx_runtime147.jsx)(FilterMenuClearRow, { count: selectedCount, onClear: onClearSelection }) : null;
+    const rows = tree ? shown.map((o, i) => (0, import_jsx_runtime148.jsxs)(import_react95.Fragment, { children: [item(o, false), (o.children ?? []).map((c) => item(c, true)), i === 0 && !o.icon && !o.children?.length ? (0, import_jsx_runtime148.jsx)(DropdownMenuSeparator, {}) : null] }, o.value)) : shown.map((o) => item(o, false));
+    const clear = multiple && selectedCount > 0 ? (0, import_jsx_runtime148.jsx)(FilterMenuClearRow, { count: selectedCount, onClear: onClearSelection }) : null;
     if (!searchable && !multiple)
       return rows;
-    return (0, import_jsx_runtime147.jsxs)("div", { onKeyDown: onListKeyDown, children: [searchable ? (0, import_jsx_runtime147.jsx)("div", { className: filterMenuSearchVariants(), onKeyDown: onSearchKeyDown, children: (0, import_jsx_runtime147.jsx)(SearchInput, { autoFocus: true, size: "sm", value: query, placeholder: searchPlaceholder, "aria-label": searchPlaceholder.replace(/…$/, ""), onValueChange: setQuery }) }) : null, rows, empty ? (0, import_jsx_runtime147.jsx)(Typography, { element: "div", role: "status", textStyle: "body14", textColor: "secondary", className: filterMenuEmptyVariants(), children: "No matches" }) : null, clear] });
+    return (0, import_jsx_runtime148.jsxs)("div", { onKeyDown: onListKeyDown, children: [searchable ? (0, import_jsx_runtime148.jsx)("div", { className: filterMenuSearchVariants(), onKeyDown: onSearchKeyDown, children: (0, import_jsx_runtime148.jsx)(SearchInput, { autoFocus: true, size: "sm", value: query, placeholder: searchPlaceholder, "aria-label": searchPlaceholder.replace(/…$/, ""), onValueChange: setQuery }) }) : null, rows, empty ? (0, import_jsx_runtime148.jsx)(Typography, { element: "div", role: "status", textStyle: "body14", textColor: "secondary", className: filterMenuEmptyVariants(), children: "No matches" }) : null, clear] });
   };
 
   // dist/components/FilterMenu/selection.js
@@ -24918,13 +25024,13 @@ Defaulting to \`null\`.`;
         clear();
       }
     };
-    return (0, import_jsx_runtime148.jsxs)(DropdownMenu2, { open, modal: defaultOpen ? false : void 0, onOpenChange: (v) => {
+    return (0, import_jsx_runtime149.jsxs)(DropdownMenu2, { open, modal: defaultOpen ? false : void 0, onOpenChange: (v) => {
       if (v && skip.current) {
         skip.current = false;
         return;
       }
       setOpen(v);
-    }, children: [(0, import_jsx_runtime148.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime148.jsx)(Button, { variant: "secondary", size: "xs", rounded: "full", type: "button", className: cn("min-w-0 max-w-64 shrink px-3", className), rightSlot: isSet ? (0, import_jsx_runtime148.jsxs)("span", { className: "inline-flex items-center gap-1", children: [(0, import_jsx_runtime148.jsx)("span", { role: "button", tabIndex: 0, "aria-label": clearLabel ?? `Clear ${label}`, className: cn("inline-flex rounded-full", focusRing), onPointerDown: (e) => {
+    }, children: [(0, import_jsx_runtime149.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime149.jsx)(Button, { variant: "secondary", size: "xs", rounded: "full", type: "button", className: cn("min-w-0 max-w-64 shrink px-3", className), rightSlot: isSet ? (0, import_jsx_runtime149.jsxs)("span", { className: "inline-flex items-center gap-1", children: [(0, import_jsx_runtime149.jsx)("span", { role: "button", tabIndex: 0, "aria-label": clearLabel ?? `Clear ${label}`, className: cn("inline-flex rounded-full", focusRing), onPointerDown: (e) => {
       skip.current = true;
       e.stopPropagation();
       e.preventDefault();
@@ -24932,7 +25038,7 @@ Defaulting to \`null\`.`;
       e.stopPropagation();
       e.preventDefault();
       clear();
-    }, onKeyDown: onClearKey, children: (0, import_jsx_runtime148.jsx)(X, { className: "size-3.5", "aria-hidden": "true" }) }), (0, import_jsx_runtime148.jsx)(ChevronDown, { className: "size-3.5", "aria-hidden": "true" })] }) : (0, import_jsx_runtime148.jsx)(ChevronDown, { className: "size-3.5", "aria-hidden": "true" }), children: (0, import_jsx_runtime148.jsxs)("span", { className: "min-w-0 truncate", children: [label, ": ", text] }) }) }), (0, import_jsx_runtime148.jsx)(DropdownMenuContent3, { align, className: filterMenuContentVariants({ tree, searchable }), children: (0, import_jsx_runtime148.jsx)(FilterMenuOptions, { multiple: props.multiple ?? false, isOn, selectedCount: props.multiple ? props.values.length : 0, options: options2, base, tree, searchable, searchPlaceholder, onPick: pick, onClearSelection: clear }) })] });
+    }, onKeyDown: onClearKey, children: (0, import_jsx_runtime149.jsx)(X, { className: "size-3.5", "aria-hidden": "true" }) }), (0, import_jsx_runtime149.jsx)(ChevronDown, { className: "size-3.5", "aria-hidden": "true" })] }) : (0, import_jsx_runtime149.jsx)(ChevronDown, { className: "size-3.5", "aria-hidden": "true" }), children: (0, import_jsx_runtime149.jsxs)("span", { className: "min-w-0 truncate", children: [label, ": ", text] }) }) }), (0, import_jsx_runtime149.jsx)(DropdownMenuContent3, { align, className: filterMenuContentVariants({ tree, searchable }), children: (0, import_jsx_runtime149.jsx)(FilterMenuOptions, { multiple: props.multiple ?? false, isOn, selectedCount: props.multiple ? props.values.length : 0, options: options2, base, tree, searchable, searchPlaceholder, onPick: pick, onClearSelection: clear }) })] });
   };
 
   // dist/components/Foundations/index.js
@@ -24940,7 +25046,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Foundations/Colors.js
   init_define_import_meta_env();
-  var import_jsx_runtime152 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime153 = __toESM(require_react_shim(), 1);
 
   // dist/components/Foundations/color-groups.js
   init_define_import_meta_env();
@@ -25180,7 +25286,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Foundations/Grid.js
   init_define_import_meta_env();
-  var import_jsx_runtime149 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime150 = __toESM(require_react_shim(), 1);
   var gridVariants = cva2("grid gap-x-3 gap-y-2", {
     variants: {
       wide: {
@@ -25191,19 +25297,19 @@ Defaulting to \`null\`.`;
     defaultVariants: { wide: false }
   });
   function Grid({ children, wide }) {
-    return (0, import_jsx_runtime149.jsx)("div", { className: gridVariants({ wide }), children });
+    return (0, import_jsx_runtime150.jsx)("div", { className: gridVariants({ wide }), children });
   }
 
   // dist/components/Foundations/Group.js
   init_define_import_meta_env();
-  var import_jsx_runtime150 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime151 = __toESM(require_react_shim(), 1);
   function Group3({ title, children }) {
-    return (0, import_jsx_runtime150.jsxs)("section", { className: "flex flex-col gap-1.5", children: [(0, import_jsx_runtime150.jsx)(Typography, { element: "h3", textColor: "secondary", textStyle: "overline", children: title }), children] });
+    return (0, import_jsx_runtime151.jsxs)("section", { className: "flex flex-col gap-1.5", children: [(0, import_jsx_runtime151.jsx)(Typography, { element: "h3", textColor: "secondary", textStyle: "overline", children: title }), children] });
   }
 
   // dist/components/Foundations/Swatch.js
   init_define_import_meta_env();
-  var import_jsx_runtime151 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime152 = __toESM(require_react_shim(), 1);
 
   // dist/components/Foundations/tokens.js
   init_define_import_meta_env();
@@ -25301,7 +25407,7 @@ Defaulting to \`null\`.`;
     const cssName = /--[\w-]+/.exec(value)?.[0] ?? "";
     const from = lineage(cssName, light, dark);
     const source = from.light ? `${from.light}${from.dark ? ` \xB7 dark ${from.dark}` : ""}` : `dark only: ${from.dark}`;
-    return (0, import_jsx_runtime151.jsxs)("div", { className: "flex min-w-0 items-center gap-2", children: [(0, import_jsx_runtime151.jsx)("span", { "aria-hidden": true, className: "size-6 shrink-0 rounded border border-stroke", style: { background: css } }), (0, import_jsx_runtime151.jsxs)("span", { className: "flex min-w-0 flex-col", children: [(0, import_jsx_runtime151.jsx)(Typography, { className: "truncate", element: "span", textStyle: "body12", children: name }), (0, import_jsx_runtime151.jsx)(Typography, { className: "truncate", element: "span", textColor: "secondary", textStyle: "body12", title: `${cssName}: ${source}`, children: source })] })] });
+    return (0, import_jsx_runtime152.jsxs)("div", { className: "flex min-w-0 items-center gap-2", children: [(0, import_jsx_runtime152.jsx)("span", { "aria-hidden": true, className: "size-6 shrink-0 rounded border border-stroke", style: { background: css } }), (0, import_jsx_runtime152.jsxs)("span", { className: "flex min-w-0 flex-col", children: [(0, import_jsx_runtime152.jsx)(Typography, { className: "truncate", element: "span", textStyle: "body12", children: name }), (0, import_jsx_runtime152.jsx)(Typography, { className: "truncate", element: "span", textColor: "secondary", textStyle: "body12", title: `${cssName}: ${source}`, children: source })] })] });
   }
 
   // dist/components/Foundations/use-token-graph.js
@@ -25332,26 +25438,26 @@ Defaulting to \`null\`.`;
   // dist/components/Foundations/Colors.js
   function Colors() {
     const { light, dark } = useTokenGraph();
-    return (0, import_jsx_runtime152.jsx)("div", { className: "flex flex-col gap-4", children: colorGroups().map(([group, entries]) => (0, import_jsx_runtime152.jsx)(Group3, { title: group, children: (0, import_jsx_runtime152.jsx)(Grid, { wide: true, children: entries.map(([name, value]) => (0, import_jsx_runtime152.jsx)(Swatch, { dark, light, name, value }, name)) }) }, group)) });
+    return (0, import_jsx_runtime153.jsx)("div", { className: "flex flex-col gap-4", children: colorGroups().map(([group, entries]) => (0, import_jsx_runtime153.jsx)(Group3, { title: group, children: (0, import_jsx_runtime153.jsx)(Grid, { wide: true, children: entries.map(([name, value]) => (0, import_jsx_runtime153.jsx)(Swatch, { dark, light, name, value }, name)) }) }, group)) });
   }
 
   // dist/components/Foundations/Motion.js
   init_define_import_meta_env();
-  var import_jsx_runtime154 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime155 = __toESM(require_react_shim(), 1);
 
   // dist/components/Foundations/MoveRow.js
   init_define_import_meta_env();
-  var import_jsx_runtime153 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime154 = __toESM(require_react_shim(), 1);
   var import_react98 = __toESM(require_react_shim(), 1);
   function MoveRow({ cls, what, why }) {
     const [playing, setPlaying] = (0, import_react98.useState)(false);
-    return (0, import_jsx_runtime153.jsxs)("div", { className: "flex flex-col gap-2 rounded-lg border border-stroke p-3", children: [(0, import_jsx_runtime153.jsxs)("div", { className: "flex items-center justify-between gap-3", children: [(0, import_jsx_runtime153.jsxs)(Typography, { element: "span", textStyle: "body14", children: [(0, import_jsx_runtime153.jsx)("code", { children: cls }), " \u2014 ", what] }), (0, import_jsx_runtime153.jsx)("button", { className: "rounded-md border border-stroke px-2 py-1 text-ink-body text-xs hover:bg-state-hover", onClick: () => {
+    return (0, import_jsx_runtime154.jsxs)("div", { className: "flex flex-col gap-2 rounded-lg border border-stroke p-3", children: [(0, import_jsx_runtime154.jsxs)("div", { className: "flex items-center justify-between gap-3", children: [(0, import_jsx_runtime154.jsxs)(Typography, { element: "span", textStyle: "body14", children: [(0, import_jsx_runtime154.jsx)("code", { children: cls }), " \u2014 ", what] }), (0, import_jsx_runtime154.jsx)("button", { className: "rounded-md border border-stroke px-2 py-1 text-ink-body text-xs hover:bg-state-hover", onClick: () => {
       setPlaying(false);
       requestAnimationFrame(() => setPlaying(true));
-    }, type: "button", children: "Play" })] }), (0, import_jsx_runtime153.jsx)("div", { className: "overflow-hidden rounded-md bg-surface-chips p-2", children: (0, import_jsx_runtime153.jsxs)("div", { className: cn("flex items-center gap-2 rounded-md bg-surface-card px-2 py-1.5", playing && cls), onAnimationEnd: () => setPlaying(false), style: {
+    }, type: "button", children: "Play" })] }), (0, import_jsx_runtime154.jsx)("div", { className: "overflow-hidden rounded-md bg-surface-chips p-2", children: (0, import_jsx_runtime154.jsxs)("div", { className: cn("flex items-center gap-2 rounded-md bg-surface-card px-2 py-1.5", playing && cls), onAnimationEnd: () => setPlaying(false), style: {
       ["--row-height"]: "34px",
       ["--row-from"]: "34px"
-    }, children: [(0, import_jsx_runtime153.jsx)("span", { className: "inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-surface-card2 text-ink-body text-xs", children: "1" }), (0, import_jsx_runtime153.jsx)(Typography, { element: "span", textStyle: "body14", children: "now split that by channel" })] }) }), (0, import_jsx_runtime153.jsx)(Typography, { element: "span", textColor: "secondary", textStyle: "body12", children: why })] });
+    }, children: [(0, import_jsx_runtime154.jsx)("span", { className: "inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-surface-card2 text-ink-body text-xs", children: "1" }), (0, import_jsx_runtime154.jsx)(Typography, { element: "span", textStyle: "body14", children: "now split that by channel" })] }) }), (0, import_jsx_runtime154.jsx)(Typography, { element: "span", textColor: "secondary", textStyle: "body12", children: why })] });
   }
 
   // dist/components/Foundations/motion-scale.js
@@ -25408,31 +25514,31 @@ Defaulting to \`null\`.`;
 
   // dist/components/Foundations/Motion.js
   function Motion() {
-    return (0, import_jsx_runtime154.jsxs)("div", { className: "flex flex-col gap-6", children: [(0, import_jsx_runtime154.jsx)(Grid, { wide: true, children: DURATIONS.map(([cls, token, ms, use2]) => (0, import_jsx_runtime154.jsxs)("div", { className: "flex flex-col gap-2", children: [(0, import_jsx_runtime154.jsx)("span", { "aria-hidden": true, className: "h-14 w-full rounded-md border border-stroke bg-surface-chips", style: {
+    return (0, import_jsx_runtime155.jsxs)("div", { className: "flex flex-col gap-6", children: [(0, import_jsx_runtime155.jsx)(Grid, { wide: true, children: DURATIONS.map(([cls, token, ms, use2]) => (0, import_jsx_runtime155.jsxs)("div", { className: "flex flex-col gap-2", children: [(0, import_jsx_runtime155.jsx)("span", { "aria-hidden": true, className: "h-14 w-full rounded-md border border-stroke bg-surface-chips", style: {
       transition: `background-color var(${token}) ease-in-out`
-    } }), (0, import_jsx_runtime154.jsx)(Typography, { element: "span", textStyle: "body12", children: cls }), (0, import_jsx_runtime154.jsxs)(Typography, { element: "span", textColor: "secondary", textStyle: "body12", children: [ms, " \xB7 ", use2] })] }, cls)) }), (0, import_jsx_runtime154.jsx)("div", { className: "flex flex-col gap-2", children: WINDOWS.map(([token, ms, use2]) => (0, import_jsx_runtime154.jsxs)("div", { className: "flex flex-col gap-1 rounded-lg border border-stroke p-3", children: [(0, import_jsx_runtime154.jsxs)(Typography, { element: "span", textStyle: "body12", children: [(0, import_jsx_runtime154.jsx)("code", { children: token }), " \u2014 ", ms] }), (0, import_jsx_runtime154.jsx)(Typography, { element: "span", textColor: "secondary", textStyle: "body12", children: use2 })] }, token)) }), (0, import_jsx_runtime154.jsx)("div", { className: "flex flex-col gap-3", children: MOVES.map(([cls, what, why]) => (0, import_jsx_runtime154.jsx)(MoveRow, { cls, what, why }, cls)) })] });
+    } }), (0, import_jsx_runtime155.jsx)(Typography, { element: "span", textStyle: "body12", children: cls }), (0, import_jsx_runtime155.jsxs)(Typography, { element: "span", textColor: "secondary", textStyle: "body12", children: [ms, " \xB7 ", use2] })] }, cls)) }), (0, import_jsx_runtime155.jsx)("div", { className: "flex flex-col gap-2", children: WINDOWS.map(([token, ms, use2]) => (0, import_jsx_runtime155.jsxs)("div", { className: "flex flex-col gap-1 rounded-lg border border-stroke p-3", children: [(0, import_jsx_runtime155.jsxs)(Typography, { element: "span", textStyle: "body12", children: [(0, import_jsx_runtime155.jsx)("code", { children: token }), " \u2014 ", ms] }), (0, import_jsx_runtime155.jsx)(Typography, { element: "span", textColor: "secondary", textStyle: "body12", children: use2 })] }, token)) }), (0, import_jsx_runtime155.jsx)("div", { className: "flex flex-col gap-3", children: MOVES.map(([cls, what, why]) => (0, import_jsx_runtime155.jsx)(MoveRow, { cls, what, why }, cls)) })] });
   }
 
   // dist/components/Foundations/Primitives.js
   init_define_import_meta_env();
-  var import_jsx_runtime156 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime157 = __toESM(require_react_shim(), 1);
 
   // dist/components/Foundations/PrimitiveSwatch.js
   init_define_import_meta_env();
-  var import_jsx_runtime155 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime156 = __toESM(require_react_shim(), 1);
   function PrimitiveSwatch({ name, hex }) {
-    return (0, import_jsx_runtime155.jsxs)("div", { className: "flex min-w-0 items-center gap-2", children: [(0, import_jsx_runtime155.jsx)("span", { "aria-hidden": true, className: "size-6 shrink-0 rounded border border-stroke", style: { background: `hsl(var(${name}))` } }), (0, import_jsx_runtime155.jsxs)("span", { className: "flex min-w-0 flex-col", children: [(0, import_jsx_runtime155.jsx)(Typography, { className: "truncate", element: "span", textStyle: "body12", children: name.replace(/^--/, "") }), (0, import_jsx_runtime155.jsx)(Typography, { className: "truncate tabular-nums", element: "span", textColor: "secondary", textStyle: "body12", children: hex })] })] });
+    return (0, import_jsx_runtime156.jsxs)("div", { className: "flex min-w-0 items-center gap-2", children: [(0, import_jsx_runtime156.jsx)("span", { "aria-hidden": true, className: "size-6 shrink-0 rounded border border-stroke", style: { background: `hsl(var(${name}))` } }), (0, import_jsx_runtime156.jsxs)("span", { className: "flex min-w-0 flex-col", children: [(0, import_jsx_runtime156.jsx)(Typography, { className: "truncate", element: "span", textStyle: "body12", children: name.replace(/^--/, "") }), (0, import_jsx_runtime156.jsx)(Typography, { className: "truncate tabular-nums", element: "span", textColor: "secondary", textStyle: "body12", children: hex })] })] });
   }
 
   // dist/components/Foundations/Primitives.js
   function Primitives() {
     const { light, hex } = useTokenGraph();
-    return (0, import_jsx_runtime156.jsx)("div", { className: "flex flex-col gap-4", children: ramps(light).map(([ramp, names]) => (0, import_jsx_runtime156.jsx)(Group3, { title: ramp, children: (0, import_jsx_runtime156.jsx)(Grid, { children: names.map((name) => (0, import_jsx_runtime156.jsx)(PrimitiveSwatch, { hex: hex[name] ?? "", name }, name)) }) }, ramp)) });
+    return (0, import_jsx_runtime157.jsx)("div", { className: "flex flex-col gap-4", children: ramps(light).map(([ramp, names]) => (0, import_jsx_runtime157.jsx)(Group3, { title: ramp, children: (0, import_jsx_runtime157.jsx)(Grid, { children: names.map((name) => (0, import_jsx_runtime157.jsx)(PrimitiveSwatch, { hex: hex[name] ?? "", name }, name)) }) }, ramp)) });
   }
 
   // dist/components/Foundations/Radius.js
   init_define_import_meta_env();
-  var import_jsx_runtime157 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime158 = __toESM(require_react_shim(), 1);
   var RADII = [
     ["rounded-sm", "--radius-sm", "2px"],
     ["rounded", "--radius", "4px"],
@@ -25442,14 +25548,14 @@ Defaulting to \`null\`.`;
     ["rounded-full", "9999px", "pill"]
   ];
   function Radius() {
-    return (0, import_jsx_runtime157.jsx)(Grid, { children: RADII.map(([cls, token, px]) => (0, import_jsx_runtime157.jsxs)("div", { className: "flex flex-col gap-2", children: [(0, import_jsx_runtime157.jsx)("span", { "aria-hidden": true, className: "h-14 w-full border border-stroke bg-surface-chips", style: {
+    return (0, import_jsx_runtime158.jsx)(Grid, { children: RADII.map(([cls, token, px]) => (0, import_jsx_runtime158.jsxs)("div", { className: "flex flex-col gap-2", children: [(0, import_jsx_runtime158.jsx)("span", { "aria-hidden": true, className: "h-14 w-full border border-stroke bg-surface-chips", style: {
       borderRadius: token.startsWith("--") ? `var(${token})` : token
-    } }), (0, import_jsx_runtime157.jsx)(Typography, { element: "span", textStyle: "body12", children: cls }), (0, import_jsx_runtime157.jsx)(Typography, { element: "span", textColor: "secondary", textStyle: "body12", children: px })] }, cls)) });
+    } }), (0, import_jsx_runtime158.jsx)(Typography, { element: "span", textStyle: "body12", children: cls }), (0, import_jsx_runtime158.jsx)(Typography, { element: "span", textColor: "secondary", textStyle: "body12", children: px })] }, cls)) });
   }
 
   // dist/components/Foundations/Shadows.js
   init_define_import_meta_env();
-  var import_jsx_runtime158 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime159 = __toESM(require_react_shim(), 1);
   var SHADOWS = [
     ["shadow-rest", "--shadow-rest", "a flat card at rest"],
     ["shadow-card-hover", "--shadow-card-hover", "that card under the pointer"],
@@ -25461,37 +25567,37 @@ Defaulting to \`null\`.`;
     ["shadow-thumb-hover", "--shadow-thumb-hover", "thumb under the pointer"]
   ];
   function Shadows() {
-    return (0, import_jsx_runtime158.jsx)(Grid, { children: SHADOWS.map(([cls, token, role]) => (0, import_jsx_runtime158.jsxs)("div", { className: "flex flex-col gap-2", children: [(0, import_jsx_runtime158.jsx)("span", { "aria-hidden": true, className: "h-14 w-full rounded-lg bg-surface-card", style: { boxShadow: `var(${token})` } }), (0, import_jsx_runtime158.jsx)(Typography, { element: "span", textStyle: "body12", children: cls }), (0, import_jsx_runtime158.jsx)(Typography, { element: "span", textColor: "secondary", textStyle: "body12", children: role })] }, cls)) });
+    return (0, import_jsx_runtime159.jsx)(Grid, { children: SHADOWS.map(([cls, token, role]) => (0, import_jsx_runtime159.jsxs)("div", { className: "flex flex-col gap-2", children: [(0, import_jsx_runtime159.jsx)("span", { "aria-hidden": true, className: "h-14 w-full rounded-lg bg-surface-card", style: { boxShadow: `var(${token})` } }), (0, import_jsx_runtime159.jsx)(Typography, { element: "span", textStyle: "body12", children: cls }), (0, import_jsx_runtime159.jsx)(Typography, { element: "span", textColor: "secondary", textStyle: "body12", children: role })] }, cls)) });
   }
 
   // dist/components/Foundations/Spacing.js
   init_define_import_meta_env();
-  var import_jsx_runtime162 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime163 = __toESM(require_react_shim(), 1);
 
   // dist/components/Foundations/Fill.js
   init_define_import_meta_env();
-  var import_jsx_runtime159 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime160 = __toESM(require_react_shim(), 1);
   function Fill({ h = "h-6" }) {
     return (
       // A tint rather than `--surface-chips`: the block sits on a card and has
       // to read as content at a glance, or the gap it is there to show reads as
       // the whole box being empty.
-      (0, import_jsx_runtime159.jsx)("span", { "aria-hidden": true, className: `block rounded-sm bg-brand-primary/15 ${h}` })
+      (0, import_jsx_runtime160.jsx)("span", { "aria-hidden": true, className: `block rounded-sm bg-brand-primary/15 ${h}` })
     );
   }
 
   // dist/components/Foundations/Rhythm.js
   init_define_import_meta_env();
-  var import_jsx_runtime160 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime161 = __toESM(require_react_shim(), 1);
   function Rhythm({ label, cls, children }) {
-    return (0, import_jsx_runtime160.jsxs)("div", { className: "flex flex-col gap-1.5", children: [(0, import_jsx_runtime160.jsxs)(Typography, { element: "span", textStyle: "body12", children: [(0, import_jsx_runtime160.jsx)("code", { className: "rounded bg-surface-chips px-1 py-0.5 font-mono text-xxs", children: cls }), " ", label] }), (0, import_jsx_runtime160.jsx)("div", { className: "rounded-md border border-stroke bg-surface-card", children })] });
+    return (0, import_jsx_runtime161.jsxs)("div", { className: "flex flex-col gap-1.5", children: [(0, import_jsx_runtime161.jsxs)(Typography, { element: "span", textStyle: "body12", children: [(0, import_jsx_runtime161.jsx)("code", { className: "rounded bg-surface-chips px-1 py-0.5 font-mono text-xxs", children: cls }), " ", label] }), (0, import_jsx_runtime161.jsx)("div", { className: "rounded-md border border-stroke bg-surface-card", children })] });
   }
 
   // dist/components/Foundations/Step.js
   init_define_import_meta_env();
-  var import_jsx_runtime161 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime162 = __toESM(require_react_shim(), 1);
   function Step({ step, px, use: use2, max: max3 }) {
-    return (0, import_jsx_runtime161.jsxs)("div", { className: "flex items-center gap-3", children: [(0, import_jsx_runtime161.jsx)(Typography, { className: "w-10 shrink-0 text-end tabular-nums", element: "span", textStyle: "body12", children: step }), (0, import_jsx_runtime161.jsxs)(Typography, { className: "w-10 shrink-0 tabular-nums", element: "span", textColor: "secondary", textStyle: "body12", children: [px, "px"] }), (0, import_jsx_runtime161.jsx)("span", { className: "hidden shrink-0 sm:block", style: { width: `${max3}px` }, "aria-hidden": true, children: (0, import_jsx_runtime161.jsx)("span", { className: "block h-3 rounded-sm bg-brand-primary", style: { width: `${px}px` } }) }), (0, import_jsx_runtime161.jsx)(Typography, { className: "min-w-0 truncate", element: "span", textColor: use2 ? "secondary" : "light", textStyle: "body12", children: use2 || "\u2014" })] });
+    return (0, import_jsx_runtime162.jsxs)("div", { className: "flex items-center gap-3", children: [(0, import_jsx_runtime162.jsx)(Typography, { className: "w-10 shrink-0 text-end tabular-nums", element: "span", textStyle: "body12", children: step }), (0, import_jsx_runtime162.jsxs)(Typography, { className: "w-10 shrink-0 tabular-nums", element: "span", textColor: "secondary", textStyle: "body12", children: [px, "px"] }), (0, import_jsx_runtime162.jsx)("span", { className: "hidden shrink-0 sm:block", style: { width: `${max3}px` }, "aria-hidden": true, children: (0, import_jsx_runtime162.jsx)("span", { className: "block h-3 rounded-sm bg-brand-primary", style: { width: `${px}px` } }) }), (0, import_jsx_runtime162.jsx)(Typography, { className: "min-w-0 truncate", element: "span", textColor: use2 ? "secondary" : "light", textStyle: "body12", children: use2 || "\u2014" })] });
   }
 
   // dist/components/Foundations/spacing-scale.js
@@ -25521,7 +25627,7 @@ Defaulting to \`null\`.`;
   // dist/components/Foundations/Spacing.js
   function Spacing() {
     const max3 = SPACING.at(-1)?.[1] ?? 96;
-    return (0, import_jsx_runtime162.jsxs)("div", { className: "flex flex-col gap-5", children: [(0, import_jsx_runtime162.jsx)(Group3, { title: "The scale \u2014 the number in p-*, m-*, gap-*, size-*", children: (0, import_jsx_runtime162.jsx)("div", { className: "flex flex-col gap-1.5", children: SPACING.map(([step, px, use2]) => (0, import_jsx_runtime162.jsx)(Step, { max: max3, px, step, use: use2 }, step)) }) }), (0, import_jsx_runtime162.jsx)(Group3, { title: "Half-steps \u2014 control internals only \xB7 one call site each", children: (0, import_jsx_runtime162.jsx)("div", { className: "flex flex-col gap-1.5", children: HALF_STEPS.map(([step, px, use2]) => (0, import_jsx_runtime162.jsx)(Step, { max: max3, px, step, use: use2 }, step)) }) }), (0, import_jsx_runtime162.jsx)(Group3, { title: "Page rhythm \u2014 the four states Spacing.md names", children: (0, import_jsx_runtime162.jsxs)("div", { className: "grid gap-3 sm:grid-cols-2", children: [(0, import_jsx_runtime162.jsx)(Rhythm, { cls: "gap-2", label: "a tight cluster", children: (0, import_jsx_runtime162.jsxs)("div", { className: "flex flex-col gap-2 p-3", children: [(0, import_jsx_runtime162.jsx)(Fill, { h: "h-4" }), (0, import_jsx_runtime162.jsx)(Fill, { h: "h-4" })] }) }), (0, import_jsx_runtime162.jsx)(Rhythm, { cls: "gap-4", label: "related elements", children: (0, import_jsx_runtime162.jsxs)("div", { className: "flex flex-col gap-4 p-3", children: [(0, import_jsx_runtime162.jsx)(Fill, { h: "h-4" }), (0, import_jsx_runtime162.jsx)(Fill, { h: "h-4" })] }) }), (0, import_jsx_runtime162.jsx)(Rhythm, { cls: "gap-6", label: "between sections", children: (0, import_jsx_runtime162.jsxs)("div", { className: "flex flex-col gap-6 p-3", children: [(0, import_jsx_runtime162.jsx)(Fill, { h: "h-4" }), (0, import_jsx_runtime162.jsx)(Fill, { h: "h-4" })] }) }), (0, import_jsx_runtime162.jsx)(Rhythm, { cls: "p-6", label: "the page\u2019s own padding", children: (0, import_jsx_runtime162.jsx)("div", { className: "p-6", children: (0, import_jsx_runtime162.jsx)(Fill, {}) }) })] }) })] });
+    return (0, import_jsx_runtime163.jsxs)("div", { className: "flex flex-col gap-5", children: [(0, import_jsx_runtime163.jsx)(Group3, { title: "The scale \u2014 the number in p-*, m-*, gap-*, size-*", children: (0, import_jsx_runtime163.jsx)("div", { className: "flex flex-col gap-1.5", children: SPACING.map(([step, px, use2]) => (0, import_jsx_runtime163.jsx)(Step, { max: max3, px, step, use: use2 }, step)) }) }), (0, import_jsx_runtime163.jsx)(Group3, { title: "Half-steps \u2014 control internals only \xB7 one call site each", children: (0, import_jsx_runtime163.jsx)("div", { className: "flex flex-col gap-1.5", children: HALF_STEPS.map(([step, px, use2]) => (0, import_jsx_runtime163.jsx)(Step, { max: max3, px, step, use: use2 }, step)) }) }), (0, import_jsx_runtime163.jsx)(Group3, { title: "Page rhythm \u2014 the four states Spacing.md names", children: (0, import_jsx_runtime163.jsxs)("div", { className: "grid gap-3 sm:grid-cols-2", children: [(0, import_jsx_runtime163.jsx)(Rhythm, { cls: "gap-2", label: "a tight cluster", children: (0, import_jsx_runtime163.jsxs)("div", { className: "flex flex-col gap-2 p-3", children: [(0, import_jsx_runtime163.jsx)(Fill, { h: "h-4" }), (0, import_jsx_runtime163.jsx)(Fill, { h: "h-4" })] }) }), (0, import_jsx_runtime163.jsx)(Rhythm, { cls: "gap-4", label: "related elements", children: (0, import_jsx_runtime163.jsxs)("div", { className: "flex flex-col gap-4 p-3", children: [(0, import_jsx_runtime163.jsx)(Fill, { h: "h-4" }), (0, import_jsx_runtime163.jsx)(Fill, { h: "h-4" })] }) }), (0, import_jsx_runtime163.jsx)(Rhythm, { cls: "gap-6", label: "between sections", children: (0, import_jsx_runtime163.jsxs)("div", { className: "flex flex-col gap-6 p-3", children: [(0, import_jsx_runtime163.jsx)(Fill, { h: "h-4" }), (0, import_jsx_runtime163.jsx)(Fill, { h: "h-4" })] }) }), (0, import_jsx_runtime163.jsx)(Rhythm, { cls: "p-6", label: "the page\u2019s own padding", children: (0, import_jsx_runtime163.jsx)("div", { className: "p-6", children: (0, import_jsx_runtime163.jsx)(Fill, {}) }) })] }) })] });
   }
 
   // dist/components/GuideCard/index.js
@@ -25529,11 +25635,11 @@ Defaulting to \`null\`.`;
 
   // dist/components/GuideCard/GuideCard.js
   init_define_import_meta_env();
-  var import_jsx_runtime169 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime170 = __toESM(require_react_shim(), 1);
 
   // dist/components/GuideCard/GuideCardArrow.js
   init_define_import_meta_env();
-  var import_jsx_runtime163 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime164 = __toESM(require_react_shim(), 1);
 
   // dist/components/GuideCard/arrow-position.js
   init_define_import_meta_env();
@@ -25573,41 +25679,41 @@ Defaulting to \`null\`.`;
   var GuideCardArrow = ({ side, offset: offset4 }) => {
     const isCentered = offset4 == null;
     const position = isCentered ? void 0 : toArrowPosition(side, offset4);
-    return (0, import_jsx_runtime163.jsx)("span", { "data-slot": "guide-card-arrow", "aria-hidden": "true", className: cn(guideCardArrowVariants({ side, centered: isCentered })), style: position });
+    return (0, import_jsx_runtime164.jsx)("span", { "data-slot": "guide-card-arrow", "aria-hidden": "true", className: cn(guideCardArrowVariants({ side, centered: isCentered })), style: position });
   };
 
   // dist/components/GuideCard/GuideCardBody.js
   init_define_import_meta_env();
-  var import_jsx_runtime164 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime165 = __toESM(require_react_shim(), 1);
   var guideCardBodyVariants = cva2(cn("mt-2 font-normal text-ink-secondary text-sm leading-relaxed", "[&_p+p]:mt-3 [&_p]:m-0", "[&_b]:font-semibold [&_b]:text-ink-body", "[&_strong]:font-semibold [&_strong]:text-ink-body"));
-  var GuideCardBody = ({ id, children }) => (0, import_jsx_runtime164.jsx)("div", { id, "data-slot": "guide-card-body", className: cn(guideCardBodyVariants()), children });
+  var GuideCardBody = ({ id, children }) => (0, import_jsx_runtime165.jsx)("div", { id, "data-slot": "guide-card-body", className: cn(guideCardBodyVariants()), children });
 
   // dist/components/GuideCard/GuideCardFooter.js
   init_define_import_meta_env();
-  var import_jsx_runtime165 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime166 = __toESM(require_react_shim(), 1);
   var guideCardFooterVariants = cva2("mt-4 flex items-center gap-2");
-  var GuideCardFooter = ({ children }) => (0, import_jsx_runtime165.jsx)("div", { "data-slot": "guide-card-footer", className: cn(guideCardFooterVariants()), children });
+  var GuideCardFooter = ({ children }) => (0, import_jsx_runtime166.jsx)("div", { "data-slot": "guide-card-footer", className: cn(guideCardFooterVariants()), children });
 
   // dist/components/GuideCard/GuideCardHeader.js
   init_define_import_meta_env();
-  var import_jsx_runtime166 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime167 = __toESM(require_react_shim(), 1);
   var guideCardHeaderVariants = cva2("mb-3");
-  var GuideCardHeader = ({ children }) => (0, import_jsx_runtime166.jsx)("div", { "data-slot": "guide-card-header", className: cn(guideCardHeaderVariants()), children });
+  var GuideCardHeader = ({ children }) => (0, import_jsx_runtime167.jsx)("div", { "data-slot": "guide-card-header", className: cn(guideCardHeaderVariants()), children });
 
   // dist/components/GuideCard/GuideCardTitle.js
   init_define_import_meta_env();
-  var import_jsx_runtime168 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime169 = __toESM(require_react_shim(), 1);
 
   // dist/components/GuideCard/GuideCardIcon.js
   init_define_import_meta_env();
-  var import_jsx_runtime167 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime168 = __toESM(require_react_shim(), 1);
   var guideCardIconVariants = cva2(cn("flex size-8 flex-none items-center justify-center rounded-full", "bg-brand-primary/10 text-ink-highlight [&_svg]:size-4"));
-  var GuideCardIcon = ({ children }) => (0, import_jsx_runtime167.jsx)("span", { "data-slot": "guide-card-icon", "aria-hidden": "true", className: cn(guideCardIconVariants()), children });
+  var GuideCardIcon = ({ children }) => (0, import_jsx_runtime168.jsx)("span", { "data-slot": "guide-card-icon", "aria-hidden": "true", className: cn(guideCardIconVariants()), children });
 
   // dist/components/GuideCard/GuideCardTitle.js
   var guideCardTitleRowVariants = cva2("flex items-center gap-2.5");
   var guideCardTitleVariants = cva2("m-0 text-base");
-  var GuideCardTitle = ({ id, icon, children }) => (0, import_jsx_runtime168.jsxs)("div", { "data-slot": "guide-card-title-row", className: cn(guideCardTitleRowVariants()), children: [icon && (0, import_jsx_runtime168.jsx)(GuideCardIcon, { children: icon }), (0, import_jsx_runtime168.jsx)(Typography, { element: "h3", variant: "p", weight: "semibold", id, "data-slot": "guide-card-title", className: cn(guideCardTitleVariants()), children })] });
+  var GuideCardTitle = ({ id, icon, children }) => (0, import_jsx_runtime169.jsxs)("div", { "data-slot": "guide-card-title-row", className: cn(guideCardTitleRowVariants()), children: [icon && (0, import_jsx_runtime169.jsx)(GuideCardIcon, { children: icon }), (0, import_jsx_runtime169.jsx)(Typography, { element: "h3", variant: "p", weight: "semibold", id, "data-slot": "guide-card-title", className: cn(guideCardTitleVariants()), children })] });
 
   // dist/components/GuideCard/use-guide-card-motion.js
   init_define_import_meta_env();
@@ -25651,13 +25757,13 @@ Defaulting to \`null\`.`;
   });
   function GuideCard({ header, icon, title, titleId, descriptionId, footer, width = "md", side, arrowOffset, nudgeCount, isLeaving = false, className, children, ref, ...props }) {
     const motion = useGuideCardMotion({ nudgeCount, isLeaving });
-    return (0, import_jsx_runtime169.jsxs)("div", { ref, "data-slot": "guide-card", "data-side": side, "data-state": isLeaving ? "leaving" : "open", className: cn(guideCardVariants({ width, motion }), className), ...props, children: [side ? (0, import_jsx_runtime169.jsx)(GuideCardArrow, { side, offset: arrowOffset }) : null, header ? (0, import_jsx_runtime169.jsx)(GuideCardHeader, { children: header }) : null, title ? (0, import_jsx_runtime169.jsx)(GuideCardTitle, { id: titleId, icon, children: title }) : null, children ? (0, import_jsx_runtime169.jsx)(GuideCardBody, { id: descriptionId, children }) : null, footer ? (0, import_jsx_runtime169.jsx)(GuideCardFooter, { children: footer }) : null] });
+    return (0, import_jsx_runtime170.jsxs)("div", { ref, "data-slot": "guide-card", "data-side": side, "data-state": isLeaving ? "leaving" : "open", className: cn(guideCardVariants({ width, motion }), className), ...props, children: [side ? (0, import_jsx_runtime170.jsx)(GuideCardArrow, { side, offset: arrowOffset }) : null, header ? (0, import_jsx_runtime170.jsx)(GuideCardHeader, { children: header }) : null, title ? (0, import_jsx_runtime170.jsx)(GuideCardTitle, { id: titleId, icon, children: title }) : null, children ? (0, import_jsx_runtime170.jsx)(GuideCardBody, { id: descriptionId, children }) : null, footer ? (0, import_jsx_runtime170.jsx)(GuideCardFooter, { children: footer }) : null] });
   }
   GuideCard.displayName = "GuideCard";
 
   // dist/components/HighlightText/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime170 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime171 = __toESM(require_react_shim(), 1);
   var withBreaks = (text, key, last) => {
     const out = [];
     let from = 0;
@@ -25665,7 +25771,7 @@ Defaulting to \`null\`.`;
     for (let i = 0; i < end; i++) {
       if (text[i] !== "_" && text[i] !== ".")
         continue;
-      out.push(text.slice(from, i + 1), (0, import_jsx_runtime170.jsx)("wbr", {}, `${key}-${i}`));
+      out.push(text.slice(from, i + 1), (0, import_jsx_runtime171.jsx)("wbr", {}, `${key}-${i}`));
       from = i + 1;
     }
     out.push(text.slice(from));
@@ -25675,7 +25781,7 @@ Defaulting to \`null\`.`;
     const plain = (part, key, last) => breakAfterSeparators ? withBreaks(part, key, last) : [part];
     const q2 = query.trim().toLowerCase();
     if (!q2)
-      return (0, import_jsx_runtime170.jsx)(import_jsx_runtime170.Fragment, { children: plain(text, "all", true) });
+      return (0, import_jsx_runtime171.jsx)(import_jsx_runtime171.Fragment, { children: plain(text, "all", true) });
     const lower = text.toLowerCase();
     const parts = [];
     let from = 0;
@@ -25683,23 +25789,23 @@ Defaulting to \`null\`.`;
     while (at3 !== -1) {
       if (at3 > from)
         parts.push(...plain(text.slice(from, at3), `p${from}`, false));
-      parts.push((0, import_jsx_runtime170.jsx)("mark", { "data-slot": "highlight-text-match", className: cn("rounded-sm bg-badge-brand-bg font-medium text-ink-primary", className), children: plain(text.slice(at3, at3 + q2.length), `m${at3}`, at3 + q2.length === text.length) }, at3));
+      parts.push((0, import_jsx_runtime171.jsx)("mark", { "data-slot": "highlight-text-match", className: cn("rounded-sm bg-badge-brand-bg font-medium text-ink-primary", className), children: plain(text.slice(at3, at3 + q2.length), `m${at3}`, at3 + q2.length === text.length) }, at3));
       from = at3 + q2.length;
       at3 = lower.indexOf(q2, from);
     }
     if (from < text.length)
       parts.push(...plain(text.slice(from), `p${from}`, true));
-    return (0, import_jsx_runtime170.jsx)(import_jsx_runtime170.Fragment, { children: parts });
+    return (0, import_jsx_runtime171.jsx)(import_jsx_runtime171.Fragment, { children: parts });
   };
 
   // dist/components/IconCard/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime172 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime173 = __toESM(require_react_shim(), 1);
 
   // dist/components/IconCard/IconCardSkeleton.js
   init_define_import_meta_env();
-  var import_jsx_runtime171 = __toESM(require_react_shim(), 1);
-  var IconCardSkeleton = ({ className, ...props }) => (0, import_jsx_runtime171.jsx)(Card, { variant: "elevated", fullWidth: true, className: cn("flex h-32 flex-col items-center justify-center gap-2 p-4", className), ...props, children: (0, import_jsx_runtime171.jsxs)("div", { className: "flex flex-col items-center justify-center gap-2", children: [(0, import_jsx_runtime171.jsx)(Skeleton, { className: "size-10", rounded: "md" }), (0, import_jsx_runtime171.jsx)(Skeleton, { className: "h-4 w-20" })] }) });
+  var import_jsx_runtime172 = __toESM(require_react_shim(), 1);
+  var IconCardSkeleton = ({ className, ...props }) => (0, import_jsx_runtime172.jsx)(Card, { variant: "elevated", fullWidth: true, className: cn("flex h-32 flex-col items-center justify-center gap-2 p-4", className), ...props, children: (0, import_jsx_runtime172.jsxs)("div", { className: "flex flex-col items-center justify-center gap-2", children: [(0, import_jsx_runtime172.jsx)(Skeleton, { className: "size-10", rounded: "md" }), (0, import_jsx_runtime172.jsx)(Skeleton, { className: "h-4 w-20" })] }) });
   IconCardSkeleton.displayName = "IconCardSkeleton";
 
   // dist/components/IconCard/index.js
@@ -25746,7 +25852,7 @@ Defaulting to \`null\`.`;
         return;
       onButtonKeyDown(handleActivate)(event);
     };
-    return (0, import_jsx_runtime172.jsxs)(Card, { ...props, "aria-disabled": disabled, className: cn(iconCardVariants({ disabled }), className), fullWidth: true, onClick: handleClick, onKeyDown: handleKeyDown, role: "button", tabIndex: 0, variant: "elevated", children: [(0, import_jsx_runtime172.jsxs)("div", { className: "relative shrink-0", children: [icon, badge && (0, import_jsx_runtime172.jsx)("span", { className: "absolute -top-2 -right-3 flex size-[1.125rem]", children: badge })] }), (0, import_jsx_runtime172.jsx)(Typography, { variant: "p", textColor: "primary", className: "line-clamp-2 w-full min-w-0 break-words text-center text-sm", children: label }), !disabled && (0, import_jsx_runtime172.jsx)("div", { "aria-hidden": true, className: cn(
+    return (0, import_jsx_runtime173.jsxs)(Card, { ...props, "aria-disabled": disabled, className: cn(iconCardVariants({ disabled }), className), fullWidth: true, onClick: handleClick, onKeyDown: handleKeyDown, role: "button", tabIndex: 0, variant: "elevated", children: [(0, import_jsx_runtime173.jsxs)("div", { className: "relative shrink-0", children: [icon, badge && (0, import_jsx_runtime173.jsx)("span", { className: "absolute -top-2 -right-3 flex size-[1.125rem]", children: badge })] }), (0, import_jsx_runtime173.jsx)(Typography, { variant: "p", textColor: "primary", className: "line-clamp-2 w-full min-w-0 break-words text-center text-sm", children: label }), !disabled && (0, import_jsx_runtime173.jsx)("div", { "aria-hidden": true, className: cn(
       // 8px either side of the action — the kit's gutter. A control
       // touching the edge of the surface it sits on reads as clipped.
       // Drawn only where the device can hover.
@@ -25757,18 +25863,18 @@ Defaulting to \`null\`.`;
       "pointer-events-none opacity-0 transition-opacity duration-slow",
       "group-hover/icon-card:pointer-events-auto group-hover/icon-card:opacity-100",
       "group-focus-visible/icon-card:pointer-events-auto group-focus-visible/icon-card:opacity-100"
-    ), children: (0, import_jsx_runtime172.jsxs)("span", { className: cn(
+    ), children: (0, import_jsx_runtime173.jsxs)("span", { className: cn(
       buttonVariants({ variant: "secondary", size: "sm" }),
       // Rises 6px into place as the scrim fades in.
       "max-w-full translate-y-1.5 transition-transform duration-slow",
       "group-hover/icon-card:translate-y-0 group-focus-visible/icon-card:translate-y-0"
-    ), children: [actionIcon, (0, import_jsx_runtime172.jsx)("span", { className: "min-w-0 truncate", children: actionLabel })] }) })] });
+    ), children: [actionIcon, (0, import_jsx_runtime173.jsx)("span", { className: "min-w-0 truncate", children: actionLabel })] }) })] });
   };
   IconCard.displayName = "IconCard";
 
   // dist/components/InlineRename/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime173 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime174 = __toESM(require_react_shim(), 1);
   var import_react100 = __toESM(require_react_shim(), 1);
   function InlineRename({ defaultValue, onCommit, onCancel, className, onBlur, onClick, onKeyDown, ref: refProp, ...props }) {
     const [draft, setDraft] = (0, import_react100.useState)(defaultValue);
@@ -25800,7 +25906,7 @@ Defaulting to \`null\`.`;
         onCancel();
       }
     };
-    return (0, import_jsx_runtime173.jsx)(Input, { ...props, ref: mergedRef, type: "text", "data-slot": "inline-rename", value: draft, className: cn(
+    return (0, import_jsx_runtime174.jsx)(Input, { ...props, ref: mergedRef, type: "text", "data-slot": "inline-rename", value: draft, className: cn(
       // The line it replaces is a 14px title on a 20px line. The box is
       // 24px — the row-action step, level with the IconButtons beside it —
       // and gives the 4px back as a negative block margin, so swapping the
@@ -25836,18 +25942,211 @@ Defaulting to \`null\`.`;
   }
   InlineRename.displayName = "InlineRename";
 
+  // dist/components/LineChart/index.js
+  init_define_import_meta_env();
+
+  // dist/components/LineChart/LineChart.js
+  init_define_import_meta_env();
+  var import_jsx_runtime176 = __toESM(require_react_shim(), 1);
+  var import_react101 = __toESM(require_react_shim(), 1);
+
+  // dist/components/Sparkline/index.js
+  init_define_import_meta_env();
+
+  // dist/components/Sparkline/Sparkline.js
+  init_define_import_meta_env();
+  var import_jsx_runtime175 = __toESM(require_react_shim(), 1);
+
+  // dist/components/Sparkline/sparkline-path.js
+  init_define_import_meta_env();
+  var fix = (n) => n.toFixed(1);
+  function sparklinePath(points, width, height, padding = 0) {
+    const pad = typeof padding === "number" ? { x: padding, top: padding, bottom: padding } : {
+      x: padding.x ?? 0,
+      top: padding.top ?? 0,
+      bottom: padding.bottom ?? 0
+    };
+    if (points.length < 2) {
+      return { line: "", area: "", xy: [] };
+    }
+    const min3 = Math.min(...points);
+    const max3 = Math.max(...points);
+    const span = max3 - min3 || 1;
+    const step = (width - pad.x * 2) / (points.length - 1);
+    const xy = points.map((value, i) => [
+      pad.x + i * step,
+      pad.top + (1 - (value - min3) / span) * (height - pad.top - pad.bottom)
+    ]);
+    const at3 = (i) => xy[Math.max(0, Math.min(xy.length - 1, i))];
+    const first = at3(0);
+    const last = at3(xy.length - 1);
+    let line = `M${fix(first[0])} ${fix(first[1])}`;
+    for (let i = 0; i < xy.length - 1; i++) {
+      const p0 = at3(i - 1);
+      const p1 = at3(i);
+      const p2 = at3(i + 1);
+      const p3 = at3(i + 2);
+      const lo = Math.min(p1[1], p2[1]);
+      const hi = Math.max(p1[1], p2[1]);
+      const c1y = Math.min(hi, Math.max(lo, p1[1] + (p2[1] - p0[1]) / 6));
+      const c2y = Math.min(hi, Math.max(lo, p2[1] - (p3[1] - p1[1]) / 6));
+      line += ` C${fix(p1[0] + (p2[0] - p0[0]) / 6)} ${fix(c1y)} ${fix(p2[0] - (p3[0] - p1[0]) / 6)} ${fix(c2y)} ${fix(p2[0])} ${fix(p2[1])}`;
+    }
+    const base = height - pad.bottom;
+    const area = `${line} L${fix(last[0])} ${base} L${fix(first[0])} ${base} Z`;
+    return { line, area, xy };
+  }
+
+  // dist/components/Sparkline/Sparkline.js
+  var sparklineVariants = cva2("block shrink-0 overflow-visible", {
+    variants: {
+      variant: {
+        brand: "stroke-brand-primary",
+        current: "stroke-ink-inactive",
+        muted: "stroke-ink-inactive"
+      }
+    },
+    defaultVariants: { variant: "brand" }
+  });
+  var sparklineAreaVariants = cva2("stroke-none", {
+    variants: {
+      variant: {
+        brand: "fill-brand-primary/10",
+        current: "fill-ink-inactive/10",
+        muted: "fill-ink-inactive/10"
+      }
+    },
+    defaultVariants: { variant: "brand" }
+  });
+  var sparklineLineVariants = cva2("fill-none");
+  var sparklineDotVariants = cva2("fill-brand-primary stroke-surface-card");
+  function Sparkline({ points, width = 84, height = 26, variant = "brand", area = false, label, className, ref, ...props }) {
+    if (points.length < 2)
+      return null;
+    const dot = variant === "current";
+    const geometry = sparklinePath(points, width, height, {
+      x: dot ? 5 : 2,
+      top: 5,
+      bottom: 3
+    });
+    const [lastX, lastY] = geometry.xy[geometry.xy.length - 1] ?? [0, 0];
+    return (0, import_jsx_runtime175.jsxs)("svg", { ref, "data-slot": "sparkline", "data-variant": variant, width, height, viewBox: `0 0 ${width} ${height}`, role: label ? "img" : void 0, "aria-label": label, "aria-hidden": label ? void 0 : true, className: cn(sparklineVariants({ variant }), className), ...props, children: [area ? (0, import_jsx_runtime175.jsx)("path", { "data-slot": "sparkline-area", d: geometry.area, className: sparklineAreaVariants({ variant }) }) : null, (0, import_jsx_runtime175.jsx)("path", { "data-slot": "sparkline-line", d: geometry.line, className: sparklineLineVariants(), strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round" }), dot ? (0, import_jsx_runtime175.jsx)("circle", { "data-slot": "sparkline-dot", cx: lastX, cy: lastY, r: 3, strokeWidth: 2, className: sparklineDotVariants() }) : null] });
+  }
+
+  // dist/components/LineChart/default-ticks.js
+  init_define_import_meta_env();
+  function defaultTicks(n) {
+    if (n <= 5)
+      return Array.from({ length: n }, (_, i) => i);
+    const out = /* @__PURE__ */ new Set();
+    for (let k = 0; k < 5; k++)
+      out.add(Math.round(k * (n - 1) / 4));
+    return [...out];
+  }
+
+  // dist/components/LineChart/LineChart.js
+  var W = 480;
+  var PAD = { x: 6, top: 12, bottom: 6 };
+  var lineChartVariants = cva2("group/chart flex flex-col gap-1.5");
+  var lineChartSvgVariants = cva2("block size-full overflow-visible");
+  var lineChartMarkVariants = cva2("", {
+    variants: {
+      part: {
+        baseline: "stroke-stroke",
+        area: "fill-brand-primary/10 stroke-none group-data-[variant=muted]/chart:fill-ink-inactive/10",
+        line: "fill-none stroke-brand-primary group-data-[variant=muted]/chart:stroke-ink-inactive",
+        crosshair: "stroke-ink-inactive",
+        dot: cn("pointer-events-none absolute -mt-1 -ml-1 size-2 rounded-full", "bg-brand-primary ring-2 ring-surface-card", "group-data-[variant=muted]/chart:bg-ink-inactive")
+      }
+    }
+  });
+  var lineChartAxisVariants = cva2("relative h-4");
+  var lineChartTickVariants = cva2("absolute whitespace-nowrap", {
+    variants: {
+      // The end labels stand inside the chart's box: the first starts at its
+      // point, the last ends at it; the ones between are centred.
+      edge: { start: "", middle: "-translate-x-1/2", end: "-translate-x-full" }
+    },
+    defaultVariants: { edge: "middle" }
+  });
+  var lineChartPlotVariants = cva2(cn("relative cursor-crosshair rounded-sm", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"));
+  var lineChartTooltipVariants = cva2(cn("pointer-events-none absolute top-0 z-10 flex flex-col gap-0.5 whitespace-nowrap", "rounded-md border border-stroke bg-surface-card px-2 py-1.5 shadow-overlay-soft"), {
+    variants: {
+      side: {
+        right: "translate-x-2",
+        left: "-translate-x-[calc(100%+0.5rem)]"
+      }
+    },
+    defaultVariants: { side: "right" }
+  });
+  function LineChart({ data, label, format: format2 = (n) => n.toLocaleString(), ticks, variant = "brand", height = 132, className, ref, ...props }) {
+    const [active, setActive] = (0, import_react101.useState)(null);
+    const [spoken, setSpoken] = (0, import_react101.useState)(false);
+    const n = data.length;
+    if (n < 2)
+      return null;
+    const values = data.map((d) => d.value);
+    const g = sparklinePath(values, W, height, PAD);
+    const clamp4 = (i) => Math.max(0, Math.min(n - 1, i));
+    const pointAt = (i) => data[clamp4(i)];
+    const xyAt = (i) => g.xy[clamp4(i)];
+    const at3 = active == null ? n - 1 : clamp4(active);
+    const [px, py] = xyAt(at3);
+    const left = px / W * 100;
+    const top = py / height * 100;
+    const first = pointAt(0);
+    const last = pointAt(n - 1);
+    const current = pointAt(at3);
+    const tooltipSide = left > 60 ? "left" : "right";
+    const edgeOf = (i) => i === 0 ? "start" : i === n - 1 ? "end" : "middle";
+    const pick = (event) => {
+      const box = event.currentTarget.getBoundingClientRect();
+      if (!box.width)
+        return;
+      const x = (event.clientX - box.left) / box.width * W;
+      const i = Math.round((x - PAD.x) / (W - PAD.x * 2) * (n - 1));
+      setSpoken(false);
+      setActive(Math.max(0, Math.min(n - 1, i)));
+    };
+    const onKeyDown = (event) => {
+      const next = event.key === "ArrowLeft" ? Math.max(0, at3 - 1) : event.key === "ArrowRight" ? Math.min(n - 1, active == null ? n - 1 : at3 + 1) : event.key === "Home" ? 0 : event.key === "End" ? n - 1 : void 0;
+      if (next !== void 0) {
+        event.preventDefault();
+        setSpoken(true);
+        setActive(next);
+      } else if (event.key === "Escape") {
+        setActive(null);
+      }
+    };
+    const reading = `${current.label}: ${format2(current.value)}`;
+    return (0, import_jsx_runtime176.jsxs)("div", { ref, "data-slot": "line-chart", "data-variant": variant, className: cn(lineChartVariants(), className), ...props, children: [(0, import_jsx_runtime176.jsxs)("div", {
+      "data-slot": "line-chart-plot",
+      role: "img",
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: the plot is read point by point with the arrow keys, so it must be a Tab stop
+      tabIndex: 0,
+      "aria-label": `${label}, ${first.label} to ${last.label}: from ${format2(first.value)} to ${format2(last.value)}. Use the arrow keys to read each point.`,
+      className: lineChartPlotVariants(),
+      style: { height },
+      onPointerMove: pick,
+      onPointerLeave: () => setActive(null),
+      onKeyDown,
+      onBlur: () => setActive(null),
+      children: [(0, import_jsx_runtime176.jsxs)("svg", { viewBox: `0 0 ${W} ${height}`, preserveAspectRatio: "none", "aria-hidden": "true", className: lineChartSvgVariants(), children: [(0, import_jsx_runtime176.jsx)("line", { "data-slot": "line-chart-baseline", x1: 0, x2: W, y1: height - PAD.bottom, y2: height - PAD.bottom, vectorEffect: "non-scaling-stroke", className: lineChartMarkVariants({ part: "baseline" }), strokeWidth: 1 }), (0, import_jsx_runtime176.jsx)("path", { "data-slot": "line-chart-area", d: g.area, className: lineChartMarkVariants({ part: "area" }) }), (0, import_jsx_runtime176.jsx)("path", { "data-slot": "line-chart-line", d: g.line, vectorEffect: "non-scaling-stroke", strokeWidth: 2, strokeLinecap: "round", strokeLinejoin: "round", className: lineChartMarkVariants({ part: "line" }) }), active != null ? (0, import_jsx_runtime176.jsx)("line", { "data-slot": "line-chart-crosshair", x1: px, x2: px, y1: 0, y2: height - PAD.bottom, vectorEffect: "non-scaling-stroke", strokeWidth: 1, className: lineChartMarkVariants({ part: "crosshair" }) }) : null] }), (0, import_jsx_runtime176.jsx)("span", { "data-slot": "line-chart-dot", "aria-hidden": true, className: lineChartMarkVariants({ part: "dot" }), style: { left: `${left}%`, top: `${top}%` } }), active != null ? (0, import_jsx_runtime176.jsxs)("span", { "data-slot": "line-chart-tooltip", "aria-hidden": true, className: lineChartTooltipVariants({ side: tooltipSide }), style: { left: `${left}%` }, children: [(0, import_jsx_runtime176.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", children: current.label }), (0, import_jsx_runtime176.jsx)(Typography, { element: "span", textStyle: "title14", textColor: "primary", className: "tabular-nums", children: format2(current.value) })] }) : null]
+    }), (0, import_jsx_runtime176.jsx)("span", { "data-slot": "line-chart-live", "aria-live": "polite", className: "sr-only", children: active != null && spoken ? reading : "" }), (0, import_jsx_runtime176.jsx)("div", { "data-slot": "line-chart-axis", "aria-hidden": true, className: lineChartAxisVariants(), children: (ticks ?? defaultTicks(n)).filter((i) => i >= 0 && i < n).map((i) => (0, import_jsx_runtime176.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", className: lineChartTickVariants({ edge: edgeOf(i) }), style: { left: `${xyAt(i)[0] / W * 100}%` }, children: pointAt(i).tick ?? pointAt(i).label }, i)) })] });
+  }
+
   // dist/components/ListPageLayout/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime174 = __toESM(require_react_shim(), 1);
-  var import_react102 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime177 = __toESM(require_react_shim(), 1);
+  var import_react103 = __toESM(require_react_shim(), 1);
 
   // dist/components/ListPageLayout/use-list-header-height.js
   init_define_import_meta_env();
-  var import_react101 = __toESM(require_react_shim(), 1);
+  var import_react102 = __toESM(require_react_shim(), 1);
   var LIST_HEADER_HEIGHT_CSS_VAR = "--list-header-height";
-  var useListHeaderHeight = (headerRef, targetRef, hasHeader) => {
-    const isBelowLg = useMaxWidth(BREAKPOINTS.lg);
-    (0, import_react101.useLayoutEffect)(() => {
+  var useListHeaderHeight = (headerRef, targetRef, hasHeader, always = false) => {
+    const isBelowLg = useMaxWidth(BREAKPOINTS.lg) || always;
+    (0, import_react102.useLayoutEffect)(() => {
       const target = targetRef.current;
       if (!target)
         return;
@@ -25871,15 +26170,23 @@ Defaulting to \`null\`.`;
   };
 
   // dist/components/ListPageLayout/index.js
-  var ListPageLayout = ({ children, stickyHeader, stickyHeaderClassName, contentClassName, bodyClassName, condenseAfter, scrollRestorationId, onScrollElementChange }) => {
-    const innerRef = (0, import_react102.useRef)(null);
-    const headerRef = (0, import_react102.useRef)(null);
-    const shadowRef = (0, import_react102.useRef)(null);
-    const condensedFromRef = (0, import_react102.useRef)(null);
-    const [scrolledPast, setScrolledPast] = (0, import_react102.useState)(false);
-    const isSticky = useListHeaderHeight(headerRef, innerRef, Boolean(stickyHeader));
+  var listPageHeaderVariants = cva2("sticky top-0 z-10 flex flex-col gap-3 bg-surface-page px-3 pt-2.5 pb-3 md:px-8 lg:pt-9", {
+    variants: {
+      /* Pinned, the header stays sticky at every width; off, it lets go from
+         `lg`, where a list page has room to scroll it away. */
+      pinnedHeader: { true: "", false: "lg:static" }
+    },
+    defaultVariants: { pinnedHeader: false }
+  });
+  var ListPageLayout = ({ children, stickyHeader, stickyHeaderClassName, contentClassName, bodyClassName, condenseAfter, pinnedHeader = false, scrollRestorationId, onScrollElementChange }) => {
+    const innerRef = (0, import_react103.useRef)(null);
+    const headerRef = (0, import_react103.useRef)(null);
+    const shadowRef = (0, import_react103.useRef)(null);
+    const condensedFromRef = (0, import_react103.useRef)(null);
+    const [scrolledPast, setScrolledPast] = (0, import_react103.useState)(false);
+    const isSticky = useListHeaderHeight(headerRef, innerRef, Boolean(stickyHeader), pinnedHeader);
     const condensed = condenseAfter !== void 0 && isSticky && scrolledPast;
-    const handleScroll2 = (0, import_react102.useCallback)((event) => {
+    const handleScroll2 = (0, import_react103.useCallback)((event) => {
       const { scrollTop } = event.currentTarget;
       const shadowElement = shadowRef.current;
       if (shadowElement) {
@@ -25894,65 +26201,78 @@ Defaulting to \`null\`.`;
       condensedFromRef.current = next ? condensedFrom ?? header.offsetHeight : null;
       setScrolledPast(next);
     }, [condenseAfter, isSticky]);
-    return (0, import_jsx_runtime174.jsx)("div", {
+    return (0, import_jsx_runtime177.jsx)("div", {
       ref: onScrollElementChange,
       "data-scroll-restoration-id": scrollRestorationId,
       // biome-ignore lint/a11y/noNoninteractiveTabindex: see the note above
       tabIndex: 0,
       className: "h-full min-h-0 w-full overflow-y-auto",
       onScroll: handleScroll2,
-      children: (0, import_jsx_runtime174.jsxs)("div", { ref: innerRef, className: cn("mx-auto flex min-h-full w-full flex-col", contentClassName), children: [stickyHeader ? (0, import_jsx_runtime174.jsxs)("div", { ref: headerRef, "data-slot": "list-page-layout-header", "data-condensed": condensed ? "" : void 0, className: cn(
-        "sticky top-0 z-10 flex flex-col gap-3 bg-surface-page px-3 pt-2.5 pb-3 md:px-8 lg:static lg:pt-9",
+      children: (0, import_jsx_runtime177.jsxs)("div", { ref: innerRef, className: cn("mx-auto flex min-h-full w-full flex-col", contentClassName), children: [stickyHeader ? (0, import_jsx_runtime177.jsxs)("div", { ref: headerRef, "data-slot": "list-page-layout-header", "data-condensed": condensed ? "" : void 0, className: cn(
+        listPageHeaderVariants({ pinnedHeader }),
         // Condensed, the inset tightens to 6px over PageHeader's own
         // collapse time, so the header shrinks as one thing.
         "transition-[padding] duration-slow data-[condensed]:py-1.5 motion-reduce:transition-none",
         stickyHeaderClassName
-      ), children: [typeof stickyHeader === "function" ? stickyHeader({ condensed }) : stickyHeader, (0, import_jsx_runtime174.jsx)("div", { ref: shadowRef, className: "pointer-events-none absolute inset-x-0 top-full h-3 bg-gradient-to-b from-surface-page to-transparent opacity-0" })] }) : null, (0, import_jsx_runtime174.jsx)("div", { "data-slot": "list-page-layout-body", className: cn("flex flex-1 flex-col gap-3 px-3 pb-3 md:px-8", bodyClassName), children })] })
+      ), children: [typeof stickyHeader === "function" ? stickyHeader({ condensed }) : stickyHeader, (0, import_jsx_runtime177.jsx)("div", { ref: shadowRef, className: "pointer-events-none absolute inset-x-0 top-full h-3 bg-gradient-to-b from-surface-page to-transparent opacity-0" })] }) : null, (0, import_jsx_runtime177.jsx)("div", { "data-slot": "list-page-layout-body", className: cn("flex flex-1 flex-col gap-3 px-3 pb-3 md:px-8", bodyClassName), children })] })
     });
   };
   ListPageLayout.displayName = "ListPageLayout";
 
   // dist/components/ListSelectionBar/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime175 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime178 = __toESM(require_react_shim(), 1);
   var DEFAULT_SELECT_ALL_LABEL = "Select all";
   var DEFAULT_DESELECT_ALL_LABEL = "Deselect all";
   var DEFAULT_EXIT_SELECTION_LABEL = "Exit Selection";
   var ListSelectionBar = ({ className, style, title, selectedText, isPending, selectedCount, allSelected, isEmpty = false, sticky = false, stickyOffset, selectAllLabel = DEFAULT_SELECT_ALL_LABEL, deselectAllLabel = DEFAULT_DESELECT_ALL_LABEL, exitSelectionLabel = DEFAULT_EXIT_SELECTION_LABEL, rightSlot, onClearSelection, onSelectAll }) => {
     const isSelecting = selectedCount > 0;
     const toggleSelectAll = isSelecting && allSelected;
-    return (0, import_jsx_runtime175.jsxs)("div", { className: cn("flex min-h-[37px] items-center gap-3", sticky && "sticky z-10 bg-surface-page", className), style: sticky ? { top: stickyOffset ?? 0, ...style } : style, children: [(0, import_jsx_runtime175.jsxs)("div", { className: "flex min-w-0 items-center gap-3 text-sm", children: [(0, import_jsx_runtime175.jsx)(Skeleton, { isLoaded: !isPending, children: (0, import_jsx_runtime175.jsx)(Typography, { variant: "span", textColor: "secondary", weight: "normal", noWrap: true, children: isSelecting ? selectedText : title }) }), !isPending && (0, import_jsx_runtime175.jsx)(LinkButton, { variant: "primary", disabled: !isSelecting && isEmpty, onClick: toggleSelectAll ? onClearSelection : onSelectAll, children: toggleSelectAll ? deselectAllLabel : selectAllLabel })] }), !isPending && (rightSlot || isSelecting) && (0, import_jsx_runtime175.jsxs)("div", { className: "ml-auto flex items-center gap-3", children: [rightSlot, isSelecting && (0, import_jsx_runtime175.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime175.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime175.jsx)(IconButton, { variant: "tertiary", size: "2xs", rounded: "rounded", className: "text-ink-secondary hover:bg-brand-primary/[0.06] hover:text-ink-body [&_svg]:size-3.5", "aria-label": exitSelectionLabel, onClick: onClearSelection, children: (0, import_jsx_runtime175.jsx)(X, {}) }) }), (0, import_jsx_runtime175.jsx)(TooltipContent3, { side: "top", children: exitSelectionLabel })] })] })] });
+    return (0, import_jsx_runtime178.jsxs)("div", { className: cn("flex min-h-[37px] items-center gap-3", sticky && "sticky z-10 bg-surface-page", className), style: sticky ? { top: stickyOffset ?? 0, ...style } : style, children: [(0, import_jsx_runtime178.jsxs)("div", { className: "flex min-w-0 items-center gap-3 text-sm", children: [(0, import_jsx_runtime178.jsx)(Skeleton, { isLoaded: !isPending, children: (0, import_jsx_runtime178.jsx)(Typography, { variant: "span", textColor: "secondary", weight: "normal", noWrap: true, children: isSelecting ? selectedText : title }) }), !isPending && (0, import_jsx_runtime178.jsx)(LinkButton, { variant: "primary", disabled: !isSelecting && isEmpty, onClick: toggleSelectAll ? onClearSelection : onSelectAll, children: toggleSelectAll ? deselectAllLabel : selectAllLabel })] }), !isPending && (rightSlot || isSelecting) && (0, import_jsx_runtime178.jsxs)("div", { className: "ml-auto flex items-center gap-3", children: [rightSlot, isSelecting && (0, import_jsx_runtime178.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime178.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime178.jsx)(IconButton, { variant: "tertiary", size: "2xs", rounded: "rounded", className: "text-ink-secondary hover:bg-brand-primary/[0.06] hover:text-ink-body [&_svg]:size-3.5", "aria-label": exitSelectionLabel, onClick: onClearSelection, children: (0, import_jsx_runtime178.jsx)(X, {}) }) }), (0, import_jsx_runtime178.jsx)(TooltipContent3, { side: "top", children: exitSelectionLabel })] })] })] });
   };
   ListSelectionBar.displayName = "ListSelectionBar";
 
   // dist/components/ListSkeleton/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime186 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime190 = __toESM(require_react_shim(), 1);
 
   // dist/components/Table/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime185 = __toESM(require_react_shim(), 1);
-  var import_react104 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime189 = __toESM(require_react_shim(), 1);
+  var import_react105 = __toESM(require_react_shim(), 1);
+
+  // dist/components/Table/hide-below.js
+  init_define_import_meta_env();
+  var tableHideBelowVariants = cva2("", {
+    variants: {
+      hideBelow: {
+        sm: "max-sm:hidden",
+        md: "max-md:hidden",
+        lg: "max-lg:hidden",
+        xl: "max-xl:hidden"
+      }
+    }
+  });
 
   // dist/components/Table/TableActionsCell.js
   init_define_import_meta_env();
-  var import_jsx_runtime177 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime180 = __toESM(require_react_shim(), 1);
 
   // dist/components/Table/TableCell.js
   init_define_import_meta_env();
-  var import_jsx_runtime176 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime179 = __toESM(require_react_shim(), 1);
 
   // dist/components/Table/TableContext.js
   init_define_import_meta_env();
-  var import_react103 = __toESM(require_react_shim(), 1);
-  var TableContext = (0, import_react103.createContext)(null);
-  var useTableColumnCount = () => (0, import_react103.useContext)(TableContext)?.columnCount;
+  var import_react104 = __toESM(require_react_shim(), 1);
+  var TableContext = (0, import_react104.createContext)(null);
+  var useTableColumnCount = () => (0, import_react104.useContext)(TableContext)?.columnCount;
 
   // dist/components/Table/TableCell.js
-  function TableCell({ className, spanAll, colSpan, ...props }) {
+  function TableCell({ className, spanAll, colSpan, hideBelow, ...props }) {
     const columnCount = useTableColumnCount();
     const span = colSpan ?? (spanAll && columnCount ? columnCount : void 0);
-    return (0, import_jsx_runtime176.jsx)("td", { "data-slot": "table-cell", className: cn(
+    return (0, import_jsx_runtime179.jsx)("td", { "data-slot": "table-cell", className: cn(
       // One padding recipe, shared verbatim with TableHead: 10px/16px. The two
       // must stay identical or every column's header sits off its own body
       // text. Height comes from the padding, never from an `h-*` lock — a
@@ -26031,13 +26351,14 @@ Defaulting to \`null\`.`;
       "group-[.is-selected]/row:group-active/row:!bg-tbl-row-pressed",
       "group-data-[state=selected]/row:group-hover/row:!bg-tbl-row-pressed",
       "group-data-[state=selected]/row:group-active/row:!bg-tbl-row-pressed",
+      tableHideBelowVariants({ hideBelow }),
       className
     ), colSpan: span, ...props });
   }
 
   // dist/components/Table/TableActionsCell.js
   function TableActionsCell({ className, reveal = true, ...props }) {
-    return (0, import_jsx_runtime177.jsx)(TableCell, { "data-slot": "table-actions-cell", className: cn(
+    return (0, import_jsx_runtime180.jsx)(TableCell, { "data-slot": "table-actions-cell", className: cn(
       // TableCell clips its overflow to truncate text; an actions cell holds
       // controls, and a menu anchored here must not be cut off.
       "relative w-12 overflow-visible pe-2 text-right",
@@ -26074,9 +26395,9 @@ Defaulting to \`null\`.`;
 
   // dist/components/Table/TableBody.js
   init_define_import_meta_env();
-  var import_jsx_runtime178 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime181 = __toESM(require_react_shim(), 1);
   function TableBody({ className, ...props }) {
-    return (0, import_jsx_runtime178.jsx)("tbody", { "data-slot": "table-body", className: cn(
+    return (0, import_jsx_runtime181.jsx)("tbody", { "data-slot": "table-body", className: cn(
       // The divider lives here, on the child selector, rather than only on
       // TableRow: a consumer that writes a plain <tr> — which is valid, and
       // what a generator tends to do — would otherwise get a table with no
@@ -26091,21 +26412,37 @@ Defaulting to \`null\`.`;
 
   // dist/components/Table/TableCaption.js
   init_define_import_meta_env();
-  var import_jsx_runtime179 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime182 = __toESM(require_react_shim(), 1);
   function TableCaption({ className, ...props }) {
-    return (0, import_jsx_runtime179.jsx)("caption", { "data-slot": "table-caption", className: cn("mt-3 text-ink-secondary text-sm", className), ...props });
+    return (0, import_jsx_runtime182.jsx)("caption", { "data-slot": "table-caption", className: cn("mt-3 text-ink-secondary text-sm", className), ...props });
   }
 
   // dist/components/Table/TableFooter.js
   init_define_import_meta_env();
-  var import_jsx_runtime180 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime183 = __toESM(require_react_shim(), 1);
   function TableFooter({ className, ...props }) {
-    return (0, import_jsx_runtime180.jsx)("tfoot", { "data-slot": "table-footer", className: cn("border-stroke border-t font-medium", "[&>tr]:last:border-b-0", className), ...props });
+    return (0, import_jsx_runtime183.jsx)("tfoot", { "data-slot": "table-footer", className: cn("border-stroke border-t font-medium", "[&>tr]:last:border-b-0", className), ...props });
+  }
+
+  // dist/components/Table/TableGroupTitle.js
+  init_define_import_meta_env();
+  var import_jsx_runtime184 = __toESM(require_react_shim(), 1);
+  function TableGroupTitle({ name, href, onNameClick, toggle: toggle2, icon, count: count3, countLabel, actions, className }) {
+    const linked = href !== void 0 || onNameClick !== void 0;
+    const follow = (event) => {
+      event.stopPropagation();
+      if (!onNameClick)
+        return;
+      if (!href)
+        event.preventDefault();
+      onNameClick(event);
+    };
+    return (0, import_jsx_runtime184.jsxs)("div", { "data-slot": "table-group-title", className: cn("flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1", className), children: [toggle2 && icon ? (0, import_jsx_runtime184.jsxs)("span", { "data-slot": "table-group-title-lead", className: "flex shrink-0 items-center gap-1", children: [toggle2, (0, import_jsx_runtime184.jsx)("span", { "data-slot": "table-group-title-icon", className: "flex shrink-0", children: icon })] }) : (0, import_jsx_runtime184.jsxs)(import_jsx_runtime184.Fragment, { children: [toggle2, icon ? (0, import_jsx_runtime184.jsx)("span", { "data-slot": "table-group-title-icon", className: "flex shrink-0", children: icon }) : null] }), (0, import_jsx_runtime184.jsx)(Typography, { element: "span", textStyle: "title14", textColor: "primary", className: "flex min-w-0", children: linked ? (0, import_jsx_runtime184.jsx)(LinkButton, { variant: "secondary", href, onClick: follow, "data-slot": "table-group-title-link", className: "min-w-0 truncate font-semibold", children: name }) : (0, import_jsx_runtime184.jsx)("span", { className: "min-w-0 truncate", children: name }) }), count3 !== void 0 ? (0, import_jsx_runtime184.jsxs)(import_jsx_runtime184.Fragment, { children: [(0, import_jsx_runtime184.jsx)(Counter, { "aria-hidden": countLabel ? true : void 0, children: count3 }), countLabel ? (0, import_jsx_runtime184.jsx)("span", { className: "sr-only", children: countLabel }) : null] }) : null, actions ? (0, import_jsx_runtime184.jsx)("div", { "data-slot": "table-group-title-actions", className: "ms-auto flex shrink-0 items-center gap-1", children: actions }) : null] });
   }
 
   // dist/components/Table/TableHead.js
   init_define_import_meta_env();
-  var import_jsx_runtime181 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime185 = __toESM(require_react_shim(), 1);
   var tableHeadVariants = cva2(cn(
     // 36px fixed, the inset coming from the height rather than from padding:
     // at `py-0` an 18px checkbox no longer makes this header 2px taller than
@@ -26155,26 +26492,48 @@ Defaulting to \`null\`.`;
   });
   function SortIcon({ direction }) {
     if (!direction) {
-      return (0, import_jsx_runtime181.jsx)(ChevronsUpDown, { className: "size-3.5 text-ink-inactive transition-colors group-hover:text-ink-icon-hover" });
+      return (0, import_jsx_runtime185.jsx)(ChevronsUpDown, { className: "size-3.5 text-ink-inactive transition-colors group-hover:text-ink-icon-hover" });
     }
-    return (0, import_jsx_runtime181.jsx)(ChevronDown, { className: tableHeadSortIconVariants({ direction }) });
+    return (0, import_jsx_runtime185.jsx)(ChevronDown, { className: tableHeadSortIconVariants({ direction }) });
   }
-  function TableHead({ className, children, width, sortable, sortDirection = void 0, onSort, ...props }) {
-    return (0, import_jsx_runtime181.jsx)("th", { "data-slot": "table-head", "aria-sort": sortable ? sortDirection === "asc" ? "ascending" : sortDirection === "desc" ? "descending" : "none" : void 0, className: cn(tableHeadVariants({ width }), className), ...props, children: sortable ? (0, import_jsx_runtime181.jsxs)("button", { type: "button", onClick: onSort, className: tableHeadSortVariants({ sorted: Boolean(sortDirection) }), children: [(0, import_jsx_runtime181.jsx)("span", { className: "min-w-0 truncate", children }), (0, import_jsx_runtime181.jsx)(SortIcon, { direction: sortDirection })] }) : children });
+  function TableHead({ className, children, width, sortable, sortDirection = void 0, onSort, hideBelow, ...props }) {
+    return (0, import_jsx_runtime185.jsx)("th", { "data-slot": "table-head", "aria-sort": sortable ? sortDirection === "asc" ? "ascending" : sortDirection === "desc" ? "descending" : "none" : void 0, className: cn(tableHeadVariants({ width }), tableHideBelowVariants({ hideBelow }), className), ...props, children: sortable ? (0, import_jsx_runtime185.jsxs)("button", { type: "button", onClick: onSort, className: tableHeadSortVariants({ sorted: Boolean(sortDirection) }), children: [(0, import_jsx_runtime185.jsx)("span", { className: "min-w-0 truncate", children }), (0, import_jsx_runtime185.jsx)(SortIcon, { direction: sortDirection })] }) : children });
   }
 
   // dist/components/Table/TableHeader.js
   init_define_import_meta_env();
-  var import_jsx_runtime182 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime186 = __toESM(require_react_shim(), 1);
   function TableHeader({ className, ...props }) {
-    return (0, import_jsx_runtime182.jsx)("thead", { "data-slot": "table-header", className: cn("[&_tr]:border-stroke [&_tr]:border-b", className), ...props });
+    return (0, import_jsx_runtime186.jsx)("thead", { "data-slot": "table-header", className: cn("[&_tr]:border-stroke [&_tr]:border-b", className), ...props });
   }
 
   // dist/components/Table/TableRow.js
   init_define_import_meta_env();
-  var import_jsx_runtime183 = __toESM(require_react_shim(), 1);
-  function TableRow({ className, nested, ...props }) {
-    return (0, import_jsx_runtime183.jsx)("tr", { "data-slot": "table-row", "data-nested": nested ? "" : void 0, className: cn(
+  var import_jsx_runtime187 = __toESM(require_react_shim(), 1);
+  var tableRowVariants = cva2("", {
+    variants: {
+      variant: {
+        default: "",
+        /* The head of a group of rows — a connection over its datasets, a source
+                 over its metrics. The card's second surface, as `Tree`'s group heads
+                 (`TreeItem variant="head"`): a step off the card, not the page's grey,
+                 which on dark is darker than the card and reads as a hole.
+        
+                 Painted on the <tr>, not on the cells, on purpose. A row background
+                 renders BELOW every <td>, and the cells' own states — hover, pressed,
+                 selected — are translucent washes (`--tbl-row-*`), so they composite
+                 on top of it: a hovered group head is a step deeper than a resting
+                 one, as everywhere else. Painted on the cells, the opaque surface and
+                 the wash would be two values of one `background-color`, and the
+                 hover would REPLACE the head's surface with a wash over the white
+                 card — lighter under the pointer than at rest. */
+        group: "bg-surface-card2"
+      }
+    },
+    defaultVariants: { variant: "default" }
+  });
+  function TableRow({ className, nested, variant = "default", ...props }) {
+    return (0, import_jsx_runtime187.jsx)("tr", { "data-slot": "table-row", "data-nested": nested ? "" : void 0, "data-variant": variant === "group" ? "group" : void 0, className: cn(
       "group/row border-stroke border-b",
       // `data-interactive` already gets the hover fill (on the cells, see
       // TableCell) and the pressed fill and the focus fill. It did not get a
@@ -26192,15 +26551,16 @@ Defaulting to \`null\`.`;
       "data-[dragging]:[&>td]:opacity-50",
       "data-[drop=before]:[&>td]:shadow-[inset_0_2px_0_hsl(var(--brand-primary))]",
       "data-[drop=after]:[&>td]:shadow-[inset_0_-2px_0_hsl(var(--brand-primary))]",
+      tableRowVariants({ variant }),
       className
     ), ...props });
   }
 
   // dist/components/Table/TableSortCell.js
   init_define_import_meta_env();
-  var import_jsx_runtime184 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime188 = __toESM(require_react_shim(), 1);
   function TableSortCell({ className, onClick, ...props }) {
-    return (0, import_jsx_runtime184.jsx)(TableCell, { "data-slot": "table-sort-cell", className: cn("w-10 overflow-visible pe-0", className), onClick: (event) => {
+    return (0, import_jsx_runtime188.jsx)(TableCell, { "data-slot": "table-sort-cell", className: cn("w-10 overflow-visible pe-0", className), onClick: (event) => {
       event.stopPropagation();
       onClick?.(event);
     }, ...props });
@@ -26219,9 +26579,9 @@ Defaulting to \`null\`.`;
     defaultVariants: { layout: "auto" }
   });
   function Table({ className, wrapperClassName, layout = "auto", density = "comfortable", columnCount, ...props }) {
-    const tableRef = (0, import_react104.useRef)(null);
-    const [counted, setCounted] = (0, import_react104.useState)(0);
-    (0, import_react104.useEffect)(() => {
+    const tableRef = (0, import_react105.useRef)(null);
+    const [counted, setCounted] = (0, import_react105.useState)(0);
+    (0, import_react105.useEffect)(() => {
       if (columnCount !== void 0)
         return;
       const table = tableRef.current;
@@ -26236,8 +26596,8 @@ Defaulting to \`null\`.`;
       observer.observe(table, { childList: true, subtree: true });
       return () => observer.disconnect();
     }, [columnCount]);
-    const value = (0, import_react104.useMemo)(() => ({ columnCount: columnCount ?? counted }), [columnCount, counted]);
-    return (0, import_jsx_runtime185.jsx)("div", {
+    const value = (0, import_react105.useMemo)(() => ({ columnCount: columnCount ?? counted }), [columnCount, counted]);
+    return (0, import_jsx_runtime189.jsx)("div", {
       "data-slot": "table-container",
       // `overflow-x-auto` doubles as the clip that keeps the header band inside
       // the rounded corners. `scrollbar-thin`: this frame is a scroller — wide
@@ -26245,7 +26605,7 @@ Defaulting to \`null\`.`;
       // dialog — and the system's own lists draw the thin bar, not the
       // platform's 16px one with arrows.
       className: cn("scrollbar-thin relative w-full overflow-x-auto rounded-lg border border-stroke bg-surface-card", wrapperClassName),
-      children: (0, import_jsx_runtime185.jsx)(TableContext.Provider, { value, children: (0, import_jsx_runtime185.jsx)("table", { ref: tableRef, "data-slot": "table", "data-layout": layout, "data-density": density === "compact" ? "compact" : void 0, className: cn(tableVariants({ layout }), className), ...props }) })
+      children: (0, import_jsx_runtime189.jsx)(TableContext.Provider, { value, children: (0, import_jsx_runtime189.jsx)("table", { ref: tableRef, "data-slot": "table", "data-layout": layout, "data-density": density === "compact" ? "compact" : void 0, className: cn(tableVariants({ layout }), className), ...props }) })
     });
   }
 
@@ -26268,7 +26628,7 @@ Defaulting to \`null\`.`;
   var ListSkeleton = ({ rows = 5, columns, className }) => {
     const counted = useTableColumnCount();
     const columnCount = columns ?? counted ?? 1;
-    return (0, import_jsx_runtime186.jsx)(TableBody, { className: cn(className), "data-slot": "list-skeleton", children: Array.from({ length: rows }, (_, row) => (0, import_jsx_runtime186.jsx)(TableRow, { children: Array.from({ length: columnCount }, (_2, column) => (0, import_jsx_runtime186.jsx)(TableCell, { children: (0, import_jsx_runtime186.jsx)(Skeleton, { className: listSkeletonBarVariants({
+    return (0, import_jsx_runtime190.jsx)(TableBody, { className: cn(className), "data-slot": "list-skeleton", children: Array.from({ length: rows }, (_, row) => (0, import_jsx_runtime190.jsx)(TableRow, { children: Array.from({ length: columnCount }, (_2, column) => (0, import_jsx_runtime190.jsx)(TableCell, { children: (0, import_jsx_runtime190.jsx)(Skeleton, { className: listSkeletonBarVariants({
       width: WIDTHS[column % WIDTHS.length]
     }), rounded: "sm" }) }, `cell-${column + 1}`)) }, `row-${row + 1}`)) });
   };
@@ -26279,7 +26639,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/MetaRow/MetaRow.js
   init_define_import_meta_env();
-  var import_jsx_runtime187 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime191 = __toESM(require_react_shim(), 1);
   var metaRowVariants = cva2(cn(
     "flex flex-wrap items-center",
     "gap-3 gap-y-2",
@@ -26313,13 +26673,13 @@ Defaulting to \`null\`.`;
     },
     defaultVariants: { part: "count" }
   });
-  var MetaRow = ({ align, sticky, stickyOffset, clearLabel = "Clear selection", className, style, children, ref, onClear, ...props }) => (0, import_jsx_runtime187.jsxs)("div", { ref, "data-slot": "meta-row", className: cn(metaRowVariants({ align, sticky }), className), style: sticky ? { top: stickyOffset ?? 0, ...style } : style, ...props, children: [children, onClear ? (0, import_jsx_runtime187.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime187.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime187.jsx)(IconButton, { "aria-label": clearLabel, size: "sm", variant: "tertiary", "data-slot": "meta-row-clear", className: metaRowPartVariants({ part: "clear" }), onClick: onClear, children: (0, import_jsx_runtime187.jsx)(X, {}) }) }), (0, import_jsx_runtime187.jsx)(TooltipContent3, { children: clearLabel })] }) : null] });
+  var MetaRow = ({ align, sticky, stickyOffset, clearLabel = "Clear selection", className, style, children, ref, onClear, ...props }) => (0, import_jsx_runtime191.jsxs)("div", { ref, "data-slot": "meta-row", className: cn(metaRowVariants({ align, sticky }), className), style: sticky ? { top: stickyOffset ?? 0, ...style } : style, ...props, children: [children, onClear ? (0, import_jsx_runtime191.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime191.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime191.jsx)(IconButton, { "aria-label": clearLabel, size: "sm", variant: "tertiary", "data-slot": "meta-row-clear", className: metaRowPartVariants({ part: "clear" }), onClick: onClear, children: (0, import_jsx_runtime191.jsx)(X, {}) }) }), (0, import_jsx_runtime191.jsx)(TooltipContent3, { children: clearLabel })] }) : null] });
   MetaRow.displayName = "MetaRow";
 
   // dist/components/MetaRow/MetaRowAction.js
   init_define_import_meta_env();
-  var import_jsx_runtime188 = __toESM(require_react_shim(), 1);
-  var import_react105 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime192 = __toESM(require_react_shim(), 1);
+  var import_react106 = __toESM(require_react_shim(), 1);
   var metaRowActionVariants = cva2("", {
     variants: {
       part: {
@@ -26332,26 +26692,26 @@ Defaulting to \`null\`.`;
   });
   var MetaRowAction = ({ icon, children, variant = "tertiary", disabled, ref, className, ...props }) => {
     const narrow = useMaxWidth(BREAKPOINTS.md);
-    const [open, setOpen] = (0, import_react105.useState)(false);
-    return (0, import_jsx_runtime188.jsxs)(Tooltip2, { open: narrow && open, onOpenChange: setOpen, children: [(0, import_jsx_runtime188.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime188.jsx)(Button, { ref, "data-slot": "meta-row-action", size: "sm", variant, leftSlot: icon, className: cn(metaRowActionVariants({ part: "button" }), className), ...props, ...disabledProps(disabled, true), children: (0, import_jsx_runtime188.jsx)("span", { className: metaRowActionVariants({ part: "label" }), children }) }) }), (0, import_jsx_runtime188.jsx)(TooltipContent3, { children })] });
+    const [open, setOpen] = (0, import_react106.useState)(false);
+    return (0, import_jsx_runtime192.jsxs)(Tooltip2, { open: narrow && open, onOpenChange: setOpen, children: [(0, import_jsx_runtime192.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime192.jsx)(Button, { ref, "data-slot": "meta-row-action", size: "sm", variant, leftSlot: icon, className: cn(metaRowActionVariants({ part: "button" }), className), ...props, ...disabledProps(disabled, true), children: (0, import_jsx_runtime192.jsx)("span", { className: metaRowActionVariants({ part: "label" }), children }) }) }), (0, import_jsx_runtime192.jsx)(TooltipContent3, { children })] });
   };
   MetaRowAction.displayName = "MetaRowAction";
 
   // dist/components/MetaRow/MetaRowActions.js
   init_define_import_meta_env();
-  var import_jsx_runtime189 = __toESM(require_react_shim(), 1);
-  var MetaRowActions = ({ className, ...props }) => (0, import_jsx_runtime189.jsx)("span", { "data-slot": "meta-row-actions", className: cn(metaRowPartVariants({ part: "actions" }), className), ...props });
+  var import_jsx_runtime193 = __toESM(require_react_shim(), 1);
+  var MetaRowActions = ({ className, ...props }) => (0, import_jsx_runtime193.jsx)("span", { "data-slot": "meta-row-actions", className: cn(metaRowPartVariants({ part: "actions" }), className), ...props });
   MetaRowActions.displayName = "MetaRowActions";
 
   // dist/components/MetaRow/MetaRowCount.js
   init_define_import_meta_env();
-  var import_jsx_runtime190 = __toESM(require_react_shim(), 1);
-  var MetaRowCount = ({ className, children, ...props }) => (0, import_jsx_runtime190.jsx)(Typography, { variant: "span", weight: "normal", textColor: "secondary", "data-slot": "meta-row-count", className: cn(metaRowPartVariants({ part: "count" }), className), ...props, children });
+  var import_jsx_runtime194 = __toESM(require_react_shim(), 1);
+  var MetaRowCount = ({ className, children, ...props }) => (0, import_jsx_runtime194.jsx)(Typography, { variant: "span", weight: "normal", textColor: "secondary", "data-slot": "meta-row-count", className: cn(metaRowPartVariants({ part: "count" }), className), ...props, children });
   MetaRowCount.displayName = "MetaRowCount";
 
   // dist/components/PageHeader/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime191 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime195 = __toESM(require_react_shim(), 1);
   var pageHeaderBackIconVariants = cva2("transition-all duration-slow motion-reduce:transition-none", {
     variants: { condensed: { true: "", false: "!size-6" } },
     defaultVariants: { condensed: false }
@@ -26370,8 +26730,8 @@ Defaulting to \`null\`.`;
     },
     defaultVariants: { condensed: false, wrap: false }
   });
-  function PageHeader({ title, onBack, backLabel = "Back", actions, titleLeft, titleRight, condensed, wrapTitle, isLoading = false, loadingContent, className, ...props }) {
-    return (0, import_jsx_runtime191.jsxs)("header", { "data-slot": "page-header", "data-condensed": condensed ? "" : void 0, className: cn("flex shrink-0 items-center gap-3", className), ...props, children: [titleLeft ? titleLeft : null, (0, import_jsx_runtime191.jsxs)("div", { className: "flex min-w-0 items-center gap-1", children: [onBack ? (0, import_jsx_runtime191.jsx)(IconButton, {
+  function PageHeader({ title, onBack, backLabel = "Back", actions, titleLeft, titleRight, titleBadge, titleBadgeIcon, condensed, wrapTitle, isLoading = false, loadingContent, className, ...props }) {
+    return (0, import_jsx_runtime195.jsxs)("header", { "data-slot": "page-header", "data-condensed": condensed ? "" : void 0, className: cn("flex shrink-0 items-center gap-3", className), ...props, children: [titleLeft ? titleLeft : null, (0, import_jsx_runtime195.jsxs)("div", { className: "flex min-w-0 items-center gap-1", children: [onBack ? (0, import_jsx_runtime195.jsx)(IconButton, {
       "aria-label": backLabel,
       className: "me-0.5 shrink-0 duration-slow motion-reduce:transition-none",
       onClick: onBack,
@@ -26382,25 +26742,35 @@ Defaulting to \`null\`.`;
          a control that outgrew it. */
       size: condensed ? "sm" : "md",
       variant: "tertiary",
-      children: (0, import_jsx_runtime191.jsx)(ArrowLeft, { className: pageHeaderBackIconVariants({
+      children: (0, import_jsx_runtime195.jsx)(ArrowLeft, { className: pageHeaderBackIconVariants({
         condensed: Boolean(condensed)
       }) })
-    }) : null, isLoading ? (0, import_jsx_runtime191.jsx)("div", { className: pageHeaderLoadingVariants({
+    }) : null, isLoading ? (0, import_jsx_runtime195.jsx)("div", { className: pageHeaderLoadingVariants({
       condensed: Boolean(condensed)
-    }), children: loadingContent ?? (0, import_jsx_runtime191.jsx)(Skeleton, { className: "h-6 w-48" }) }) : title ? (0, import_jsx_runtime191.jsx)(Typography, { element: "h2", textStyle: condensed ? "heading20" : "heading24", textColor: "primary", className: pageHeaderTitleVariants({
+    }), children: loadingContent ?? (0, import_jsx_runtime195.jsx)(Skeleton, { className: "h-6 w-48" }) }) : title ? (0, import_jsx_runtime195.jsx)(Typography, { element: "h2", textStyle: condensed ? "heading20" : "heading24", textColor: "primary", className: pageHeaderTitleVariants({
       condensed: Boolean(condensed),
       wrap: Boolean(wrapTitle)
-    }), children: title }) : null, titleRight && !isLoading ? (0, import_jsx_runtime191.jsx)("span", { className: "ms-2 flex shrink-0 items-center", children: titleRight }) : null] }), actions && !isLoading ? (0, import_jsx_runtime191.jsx)("div", { className: "ms-auto flex items-center gap-3", children: actions }) : null] });
+    }), children: title }) : null, (titleRight || titleBadge) && !isLoading ? (0, import_jsx_runtime195.jsxs)("span", { className: "ms-2 flex shrink-0 items-center gap-2", children: [titleRight, titleBadge ? (0, import_jsx_runtime195.jsx)(Badge, {
+      variant: "secondary",
+      size: "lg",
+      rounded: "full",
+      leftSlot: titleBadgeIcon,
+      /* a long name (a connection the person named) ellipsizes at 16rem, the whole of it in the tooltip */
+      className: "max-w-64",
+      title: typeof titleBadge === "string" ? titleBadge : void 0,
+      "data-slot": "page-header-title-badge",
+      children: titleBadge
+    }) : null] }) : null] }), actions && !isLoading ? (0, import_jsx_runtime195.jsx)("div", { className: "ms-auto flex items-center gap-3", children: actions }) : null] });
   }
 
   // dist/components/Pagination/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime199 = __toESM(require_react_shim(), 1);
-  var import_react106 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime203 = __toESM(require_react_shim(), 1);
+  var import_react107 = __toESM(require_react_shim(), 1);
 
   // dist/components/Pagination/EllipsisIndicator.js
   init_define_import_meta_env();
-  var import_jsx_runtime192 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime196 = __toESM(require_react_shim(), 1);
 
   // dist/components/Pagination/size.js
   init_define_import_meta_env();
@@ -26412,45 +26782,45 @@ Defaulting to \`null\`.`;
   });
 
   // dist/components/Pagination/EllipsisIndicator.js
-  var EllipsisIndicator = ({ size: size4 = "sm" }) => (0, import_jsx_runtime192.jsx)("span", { "aria-hidden": true, className: paginationEllipsisVariants({ size: size4 }), children: (0, import_jsx_runtime192.jsx)(Ellipsis, {}) });
+  var EllipsisIndicator = ({ size: size4 = "sm" }) => (0, import_jsx_runtime196.jsx)("span", { "aria-hidden": true, className: paginationEllipsisVariants({ size: size4 }), children: (0, import_jsx_runtime196.jsx)(Ellipsis, {}) });
   EllipsisIndicator.displayName = "EllipsisIndicator";
 
   // dist/components/Pagination/FirstButton.js
   init_define_import_meta_env();
-  var import_jsx_runtime194 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime198 = __toESM(require_react_shim(), 1);
 
   // dist/components/Pagination/NavButton.js
   init_define_import_meta_env();
-  var import_jsx_runtime193 = __toESM(require_react_shim(), 1);
-  var NavButton = ({ isDisabled, label, children, onClick, size: size4 = "sm" }) => (0, import_jsx_runtime193.jsx)(IconButton, { type: "button", variant: "secondary", size: size4, rounded: "md", onClick, disabled: isDisabled, "aria-label": label, children });
+  var import_jsx_runtime197 = __toESM(require_react_shim(), 1);
+  var NavButton = ({ isDisabled, label, children, onClick, size: size4 = "sm" }) => (0, import_jsx_runtime197.jsx)(IconButton, { type: "button", variant: "secondary", size: size4, rounded: "md", onClick, disabled: isDisabled, "aria-label": label, children });
   NavButton.displayName = "NavButton";
 
   // dist/components/Pagination/FirstButton.js
-  var FirstButton = ({ onClick, isDisabled, label = "First page", size: size4 }) => (0, import_jsx_runtime194.jsx)(NavButton, { onClick, isDisabled, label, size: size4, children: (0, import_jsx_runtime194.jsx)(ChevronsLeft, {}) });
+  var FirstButton = ({ onClick, isDisabled, label = "First page", size: size4 }) => (0, import_jsx_runtime198.jsx)(NavButton, { onClick, isDisabled, label, size: size4, children: (0, import_jsx_runtime198.jsx)(ChevronsLeft, {}) });
   FirstButton.displayName = "FirstButton";
 
   // dist/components/Pagination/LastButton.js
   init_define_import_meta_env();
-  var import_jsx_runtime195 = __toESM(require_react_shim(), 1);
-  var LastButton = ({ onClick, isDisabled, label = "Last page", size: size4 }) => (0, import_jsx_runtime195.jsx)(NavButton, { onClick, isDisabled, label, size: size4, children: (0, import_jsx_runtime195.jsx)(ChevronsRight, {}) });
+  var import_jsx_runtime199 = __toESM(require_react_shim(), 1);
+  var LastButton = ({ onClick, isDisabled, label = "Last page", size: size4 }) => (0, import_jsx_runtime199.jsx)(NavButton, { onClick, isDisabled, label, size: size4, children: (0, import_jsx_runtime199.jsx)(ChevronsRight, {}) });
   LastButton.displayName = "LastButton";
 
   // dist/components/Pagination/NextButton.js
   init_define_import_meta_env();
-  var import_jsx_runtime196 = __toESM(require_react_shim(), 1);
-  var NextButton = ({ onClick, isDisabled, label = "Next page", size: size4 }) => (0, import_jsx_runtime196.jsx)(NavButton, { onClick, isDisabled, label, size: size4, children: (0, import_jsx_runtime196.jsx)(ChevronRight, {}) });
+  var import_jsx_runtime200 = __toESM(require_react_shim(), 1);
+  var NextButton = ({ onClick, isDisabled, label = "Next page", size: size4 }) => (0, import_jsx_runtime200.jsx)(NavButton, { onClick, isDisabled, label, size: size4, children: (0, import_jsx_runtime200.jsx)(ChevronRight, {}) });
   NextButton.displayName = "NextButton";
 
   // dist/components/Pagination/PageButton.js
   init_define_import_meta_env();
-  var import_jsx_runtime197 = __toESM(require_react_shim(), 1);
-  var PageButton = ({ page, isActive, onClick, size: size4 = "sm" }) => (0, import_jsx_runtime197.jsx)(Button, { type: "button", variant: isActive ? "primary" : "secondary", size: size4, rounded: "md", square: true, onClick, "aria-current": isActive ? "page" : void 0, children: page });
+  var import_jsx_runtime201 = __toESM(require_react_shim(), 1);
+  var PageButton = ({ page, isActive, onClick, size: size4 = "sm" }) => (0, import_jsx_runtime201.jsx)(Button, { type: "button", variant: isActive ? "primary" : "secondary", size: size4, rounded: "md", square: true, onClick, "aria-current": isActive ? "page" : void 0, children: page });
   PageButton.displayName = "PageButton";
 
   // dist/components/Pagination/PrevButton.js
   init_define_import_meta_env();
-  var import_jsx_runtime198 = __toESM(require_react_shim(), 1);
-  var PrevButton = ({ isDisabled, onClick, label = "Previous page", size: size4 }) => (0, import_jsx_runtime198.jsx)(NavButton, { onClick, isDisabled, label, size: size4, children: (0, import_jsx_runtime198.jsx)(ChevronLeft, {}) });
+  var import_jsx_runtime202 = __toESM(require_react_shim(), 1);
+  var PrevButton = ({ isDisabled, onClick, label = "Previous page", size: size4 }) => (0, import_jsx_runtime202.jsx)(NavButton, { onClick, isDisabled, label, size: size4, children: (0, import_jsx_runtime202.jsx)(ChevronLeft, {}) });
   PrevButton.displayName = "PrevButton";
 
   // dist/components/Pagination/utils.js
@@ -26514,7 +26884,7 @@ Defaulting to \`null\`.`;
     defaultVariants: { size: "sm" }
   });
   var Pagination = ({ currentPage, totalPages, onPageChange, siblingCount = 1, boundaryCount = 1, showFirstLast = true, showPrevNext = true, showPageNumbers = true, size: size4 = "sm", totalItems, pageSize, hideOnSinglePage = false, labels }) => {
-    const paginationRange = (0, import_react106.useMemo)(() => getPaginationRange({
+    const paginationRange = (0, import_react107.useMemo)(() => getPaginationRange({
       currentPage,
       totalPages,
       siblingCount,
@@ -26524,19 +26894,19 @@ Defaulting to \`null\`.`;
       return null;
     const isFirstPage = currentPage === 1;
     const isLastPage = currentPage === totalPages;
-    const pager = (0, import_jsx_runtime199.jsxs)("div", { className: paginationRowVariants({ size: size4 }), children: [showFirstLast && (0, import_jsx_runtime199.jsx)(FirstButton, { onClick: () => onPageChange(1), isDisabled: isFirstPage, label: labels?.first, size: size4 }), showPrevNext && (0, import_jsx_runtime199.jsx)(PrevButton, { onClick: () => onPageChange(currentPage - 1), isDisabled: isFirstPage, label: labels?.previous, size: size4 }), showPageNumbers && paginationRange.map((item) => isEllipsisItem(item) ? (0, import_jsx_runtime199.jsx)(EllipsisIndicator, { size: size4 }, item) : (0, import_jsx_runtime199.jsx)(PageButton, { page: item, isActive: currentPage === item, onClick: () => onPageChange(item), size: size4 }, item)), showPrevNext && (0, import_jsx_runtime199.jsx)(NextButton, { onClick: () => onPageChange(currentPage + 1), isDisabled: isLastPage, label: labels?.next, size: size4 }), showFirstLast && (0, import_jsx_runtime199.jsx)(LastButton, { onClick: () => onPageChange(totalPages), isDisabled: isLastPage, label: labels?.last, size: size4 })] });
+    const pager = (0, import_jsx_runtime203.jsxs)("div", { className: paginationRowVariants({ size: size4 }), children: [showFirstLast && (0, import_jsx_runtime203.jsx)(FirstButton, { onClick: () => onPageChange(1), isDisabled: isFirstPage, label: labels?.first, size: size4 }), showPrevNext && (0, import_jsx_runtime203.jsx)(PrevButton, { onClick: () => onPageChange(currentPage - 1), isDisabled: isFirstPage, label: labels?.previous, size: size4 }), showPageNumbers && paginationRange.map((item) => isEllipsisItem(item) ? (0, import_jsx_runtime203.jsx)(EllipsisIndicator, { size: size4 }, item) : (0, import_jsx_runtime203.jsx)(PageButton, { page: item, isActive: currentPage === item, onClick: () => onPageChange(item), size: size4 }, item)), showPrevNext && (0, import_jsx_runtime203.jsx)(NextButton, { onClick: () => onPageChange(currentPage + 1), isDisabled: isLastPage, label: labels?.next, size: size4 }), showFirstLast && (0, import_jsx_runtime203.jsx)(LastButton, { onClick: () => onPageChange(totalPages), isDisabled: isLastPage, label: labels?.last, size: size4 })] });
     if (totalItems === void 0 || pageSize === void 0)
       return pager;
     const from = totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1;
     const to = Math.min(currentPage * pageSize, totalItems);
-    return (0, import_jsx_runtime199.jsxs)("div", { "data-slot": "pagination-band", className: "flex flex-wrap items-center justify-between gap-3", children: [(0, import_jsx_runtime199.jsx)(Typography, { "data-slot": "pagination-range", element: "span", textStyle: "body12", textColor: "secondary", children: `Showing ${from}\u2013${to} of ${totalItems}` }), pager] });
+    return (0, import_jsx_runtime203.jsxs)("div", { "data-slot": "pagination-band", className: "flex flex-wrap items-center justify-between gap-3", children: [(0, import_jsx_runtime203.jsx)(Typography, { "data-slot": "pagination-range", element: "span", textStyle: "body12", textColor: "secondary", children: `Showing ${from}\u2013${to} of ${totalItems}` }), pager] });
   };
   Pagination.displayName = "Pagination";
 
   // dist/components/PasswordInput/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime200 = __toESM(require_react_shim(), 1);
-  var import_react107 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime204 = __toESM(require_react_shim(), 1);
+  var import_react108 = __toESM(require_react_shim(), 1);
   var passwordToggleVariants = cva2("", {
     variants: {
       size: {
@@ -26554,19 +26924,19 @@ Defaulting to \`null\`.`;
   function PasswordInput({ className, ref, toggleHideLabel = "Hide password", toggleShowLabel = "Show password", inputGroupProps, toggleButtonProps, classNames, ...inputProps }) {
     const { size: size4, variant, isInvalid, errorText, label, inputId } = inputGroupProps || {};
     const { startAddonClassName, endAddonClassName, inputClassName } = classNames || {};
-    const [visible, setVisible] = (0, import_react107.useState)(false);
-    const onToggleVisible = (0, import_react107.useCallback)(() => setVisible((visible2) => !visible2), []);
-    return (0, import_jsx_runtime200.jsxs)(InputGroup, { className: cn("min-w-0", className), size: size4, variant, isInvalid, errorText, label, inputId, children: [(0, import_jsx_runtime200.jsx)(InputGroupAddon, { align: "inline-start", className: startAddonClassName, children: (0, import_jsx_runtime200.jsx)(Lock, { "aria-hidden": true, className: "shrink-0" }) }), (0, import_jsx_runtime200.jsx)(InputGroupInput, { ref, ...inputProps, type: visible ? "text" : "password", className: inputClassName }), (0, import_jsx_runtime200.jsx)(InputGroupAddon, { align: "inline-end", className: endAddonClassName, children: (0, import_jsx_runtime200.jsx)(IconButton, { "aria-label": visible ? toggleHideLabel : toggleShowLabel, rounded: "sm", size: "sm", type: "button", variant: "transparent", ...toggleButtonProps, className: cn(passwordToggleVariants({ size: size4 }), toggleButtonProps?.className), onClick: onToggleVisible, children: visible ? (0, import_jsx_runtime200.jsx)(EyeOff, { "aria-hidden": true }) : (0, import_jsx_runtime200.jsx)(Eye, { "aria-hidden": true }) }) })] });
+    const [visible, setVisible] = (0, import_react108.useState)(false);
+    const onToggleVisible = (0, import_react108.useCallback)(() => setVisible((visible2) => !visible2), []);
+    return (0, import_jsx_runtime204.jsxs)(InputGroup, { className: cn("min-w-0", className), size: size4, variant, isInvalid, errorText, label, inputId, children: [(0, import_jsx_runtime204.jsx)(InputGroupAddon, { align: "inline-start", className: startAddonClassName, children: (0, import_jsx_runtime204.jsx)(Lock, { "aria-hidden": true, className: "shrink-0" }) }), (0, import_jsx_runtime204.jsx)(InputGroupInput, { ref, ...inputProps, type: visible ? "text" : "password", className: inputClassName }), (0, import_jsx_runtime204.jsx)(InputGroupAddon, { align: "inline-end", className: endAddonClassName, children: (0, import_jsx_runtime204.jsx)(IconButton, { "aria-label": visible ? toggleHideLabel : toggleShowLabel, rounded: "sm", size: "sm", type: "button", variant: "transparent", ...toggleButtonProps, className: cn(passwordToggleVariants({ size: size4 }), toggleButtonProps?.className), onClick: onToggleVisible, children: visible ? (0, import_jsx_runtime204.jsx)(EyeOff, { "aria-hidden": true }) : (0, import_jsx_runtime204.jsx)(Eye, { "aria-hidden": true }) }) })] });
   }
 
   // dist/components/PinToggle/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime201 = __toESM(require_react_shim(), 1);
-  var import_react108 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime205 = __toESM(require_react_shim(), 1);
+  var import_react109 = __toESM(require_react_shim(), 1);
   function PinToggle({ pressed, defaultPressed = false, onPressedChange, pinLabel = "Pin", unpinLabel = "Unpin", size: size4 = "2xs", className, onClick, onKeyDown, ref, ...props }) {
-    const [ownPressed, setOwnPressed] = (0, import_react108.useState)(defaultPressed);
+    const [ownPressed, setOwnPressed] = (0, import_react109.useState)(defaultPressed);
     const isPressed = pressed ?? ownPressed;
-    return (0, import_jsx_runtime201.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime201.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime201.jsx)(IconButton, { ...props, ref, "aria-label": pinLabel, "aria-pressed": isPressed, "data-slot": "pin-toggle", variant: isPressed ? "primaryTertiary" : "tertiary", size: size4, className: cn(
+    return (0, import_jsx_runtime205.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime205.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime205.jsx)(IconButton, { ...props, ref, "aria-label": pinLabel, "aria-pressed": isPressed, "data-slot": "pin-toggle", variant: isPressed ? "primaryTertiary" : "tertiary", size: size4, className: cn(
       "[&_svg]:transition-transform [&_svg]:duration-base",
       "motion-reduce:[&_svg]:transition-none",
       // Read off the attribute rather than the prop, so the state the
@@ -26586,18 +26956,18 @@ Defaulting to \`null\`.`;
       if (isButtonKey(event.key))
         event.stopPropagation();
       onKeyDown?.(event);
-    }, children: (0, import_jsx_runtime201.jsx)(Pin, {}) }) }), (0, import_jsx_runtime201.jsx)(TooltipContent3, { children: isPressed ? unpinLabel : pinLabel })] });
+    }, children: (0, import_jsx_runtime205.jsx)(Pin, {}) }) }), (0, import_jsx_runtime205.jsx)(TooltipContent3, { children: isPressed ? unpinLabel : pinLabel })] });
   }
   PinToggle.displayName = "PinToggle";
 
   // dist/components/Popover/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime205 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime209 = __toESM(require_react_shim(), 1);
 
   // node_modules/.pnpm/@radix-ui+react-popover@1.1_ae9e7568a82c25f7d92fb22287e8659e/node_modules/@radix-ui/react-popover/dist/index.mjs
   init_define_import_meta_env();
   var React76 = __toESM(require_react_shim(), 1);
-  var import_jsx_runtime202 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime206 = __toESM(require_react_shim(), 1);
   var __defProp38 = Object.defineProperty;
   var __name37 = (target, value) => __defProp38(target, "name", { value, configurable: true });
   var POPOVER_NAME = "Popover";
@@ -26624,7 +26994,7 @@ Defaulting to \`null\`.`;
       onChange: onOpenChange,
       caller: POPOVER_NAME
     });
-    return /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(Root22, { ...popperScope, children: /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(Root22, { ...popperScope, children: /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(
       PopoverProvider,
       {
         scope: __scopePopover,
@@ -26652,7 +27022,7 @@ Defaulting to \`null\`.`;
         onCustomAnchorAdd();
         return () => onCustomAnchorRemove();
       }, [onCustomAnchorAdd, onCustomAnchorRemove]);
-      return /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(Anchor, { ...popperScope, ...anchorProps, ref: forwardedRef });
+      return /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(Anchor, { ...popperScope, ...anchorProps, ref: forwardedRef });
     }, "PopoverAnchor")
   );
   var TRIGGER_NAME9 = "PopoverTrigger";
@@ -26662,7 +27032,7 @@ Defaulting to \`null\`.`;
       const context = usePopoverContext(TRIGGER_NAME9, __scopePopover);
       const popperScope = usePopperScope3(__scopePopover);
       const composedTriggerRef = useComposedRefs(forwardedRef, context.triggerRef);
-      const trigger = /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(
+      const trigger = /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(
         Primitive.button,
         {
           type: "button",
@@ -26675,7 +27045,7 @@ Defaulting to \`null\`.`;
           onClick: composeEventHandlers(props.onClick, context.onOpenToggle)
         }
       );
-      return context.hasCustomAnchor ? trigger : /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(Anchor, { asChild: true, ...popperScope, children: trigger });
+      return context.hasCustomAnchor ? trigger : /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(Anchor, { asChild: true, ...popperScope, children: trigger });
     }, "PopoverTrigger")
   );
   var PORTAL_NAME4 = "PopoverPortal";
@@ -26685,7 +27055,7 @@ Defaulting to \`null\`.`;
   var PopoverPortal = /* @__PURE__ */ __name37((props) => {
     const { __scopePopover, forceMount, children, container } = props;
     const context = usePopoverContext(PORTAL_NAME4, __scopePopover);
-    return /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(PortalProvider4, { scope: __scopePopover, forceMount, children: /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(Presence, { present: forceMount || context.open, children: /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(Portal, { asChild: true, container, children }) }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(PortalProvider4, { scope: __scopePopover, forceMount, children: /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(Presence, { present: forceMount || context.open, children: /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(Portal, { asChild: true, container, children }) }) });
   }, "PopoverPortal");
   var CONTENT_NAME9 = "PopoverContent";
   var PopoverContent = /* @__PURE__ */ React76.forwardRef(
@@ -26694,7 +27064,7 @@ Defaulting to \`null\`.`;
       const portalContext = usePortalContext4(CONTENT_NAME9, props.__scopePopover);
       const { forceMount = portalContext.forceMount, ...contentProps } = props;
       const context = usePopoverContext(CONTENT_NAME9, props.__scopePopover);
-      return /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(Presence, { present: forceMount || context.open, children: context.modal ? /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(PopoverContentModal, { ...contentProps, ref: forwardedRef }) : /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(PopoverContentNonModal, { ...contentProps, ref: forwardedRef }) });
+      return /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(Presence, { present: forceMount || context.open, children: context.modal ? /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(PopoverContentModal, { ...contentProps, ref: forwardedRef }) : /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(PopoverContentNonModal, { ...contentProps, ref: forwardedRef }) });
     }, "PopoverContent")
   );
   var Slot4 = createSlot("PopoverContent.RemoveScroll");
@@ -26709,7 +27079,7 @@ Defaulting to \`null\`.`;
         const content = contentRef.current;
         if (content) return hideOthers(content);
       }, []);
-      return /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(Combination_default, { as: Slot4, allowPinchZoom: true, children: /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(Combination_default, { as: Slot4, allowPinchZoom: true, children: /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(
         PopoverContentImpl,
         {
           ...props,
@@ -26745,7 +27115,7 @@ Defaulting to \`null\`.`;
       const context = usePopoverContext(CONTENT_NAME9, props.__scopePopover);
       const hasInteractedOutsideRef = React76.useRef(false);
       const hasPointerDownOutsideRef = React76.useRef(false);
-      return /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(
         PopoverContentImpl,
         {
           ...props,
@@ -26798,7 +27168,7 @@ Defaulting to \`null\`.`;
       const context = usePopoverContext(CONTENT_NAME9, __scopePopover);
       const popperScope = usePopperScope3(__scopePopover);
       useFocusGuards();
-      return /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(
         FocusScope,
         {
           asChild: true,
@@ -26806,7 +27176,7 @@ Defaulting to \`null\`.`;
           trapped: trapFocus,
           onMountAutoFocus: onOpenAutoFocus,
           onUnmountAutoFocus: onCloseAutoFocus,
-          children: /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(
             DismissableLayer,
             {
               asChild: true,
@@ -26817,7 +27187,7 @@ Defaulting to \`null\`.`;
               onFocusOutside,
               onDismiss: () => context.onOpenChange(false),
               deferPointerDownOutside: true,
-              children: /* @__PURE__ */ (0, import_jsx_runtime202.jsx)(
+              children: /* @__PURE__ */ (0, import_jsx_runtime206.jsx)(
                 Content3,
                 {
                   "data-state": getState6(context.open),
@@ -26857,10 +27227,10 @@ Defaulting to \`null\`.`;
 
   // dist/components/Popover/context.js
   init_define_import_meta_env();
-  var import_react109 = __toESM(require_react_shim(), 1);
-  var PopoverContext = (0, import_react109.createContext)(null);
+  var import_react110 = __toESM(require_react_shim(), 1);
+  var PopoverContext = (0, import_react110.createContext)(null);
   var usePopoverContext2 = (consumer) => {
-    const context = (0, import_react109.useContext)(PopoverContext);
+    const context = (0, import_react110.useContext)(PopoverContext);
     if (!context) {
       throw new Error(`${consumer} must be rendered inside <Popover>`);
     }
@@ -26869,12 +27239,12 @@ Defaulting to \`null\`.`;
 
   // dist/components/Popover/PopoverContent.js
   init_define_import_meta_env();
-  var import_jsx_runtime203 = __toESM(require_react_shim(), 1);
-  var import_react111 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime207 = __toESM(require_react_shim(), 1);
+  var import_react112 = __toESM(require_react_shim(), 1);
 
   // dist/components/Popover/use-placement-side.js
   init_define_import_meta_env();
-  var import_react110 = __toESM(require_react_shim(), 1);
+  var import_react111 = __toESM(require_react_shim(), 1);
 
   // dist/components/Popover/resolve-side.js
   init_define_import_meta_env();
@@ -26912,8 +27282,8 @@ Defaulting to \`null\`.`;
   // dist/components/Popover/use-placement-side.js
   var usePlacementSide = ({ side, fallbackSides, sideOffset, collisionPadding, contentRef, triggerRef }) => {
     const hasFallbackSides = Boolean(fallbackSides?.length);
-    const [placementSide, setPlacementSide] = (0, import_react110.useState)(side);
-    const placementOptionsRef = (0, import_react110.useRef)({
+    const [placementSide, setPlacementSide] = (0, import_react111.useState)(side);
+    const placementOptionsRef = (0, import_react111.useRef)({
       side,
       fallbackSides,
       sideOffset,
@@ -26925,7 +27295,7 @@ Defaulting to \`null\`.`;
       sideOffset,
       collisionPadding
     };
-    const onContentNode = (0, import_react110.useCallback)((content) => {
+    const onContentNode = (0, import_react111.useCallback)((content) => {
       contentRef.current = content;
       const trigger = triggerRef.current;
       const options2 = placementOptionsRef.current;
@@ -26966,8 +27336,8 @@ Defaulting to \`null\`.`;
       contentRef: context.contentRef,
       triggerRef: context.triggerRef
     });
-    const contentRef = (0, import_react111.useMemo)(() => composeRefs2(ref, placement.onContentNode), [ref, placement.onContentNode]);
-    return (0, import_jsx_runtime203.jsx)(Portal5, { container, children: (0, import_jsx_runtime203.jsx)(Content25, { ref: contentRef, align, side: placement.side, sideOffset, collisionPadding, onPointerEnter: composeEventHandlers2(onPointerEnter, context.onContentPointerEnter), onPointerLeave: composeEventHandlers2(onPointerLeave, context.onContentPointerLeave), onOpenAutoFocus: composeEventHandlers2(onOpenAutoFocus, context.onOpenAutoFocus), onCloseAutoFocus: composeEventHandlers2(onCloseAutoFocus, context.onCloseAutoFocus), onFocusOutside: composeEventHandlers2(onFocusOutside, context.onFocusOutside), className: cn(
+    const contentRef = (0, import_react112.useMemo)(() => composeRefs2(ref, placement.onContentNode), [ref, placement.onContentNode]);
+    return (0, import_jsx_runtime207.jsx)(Portal5, { container, children: (0, import_jsx_runtime207.jsx)(Content25, { ref: contentRef, align, side: placement.side, sideOffset, collisionPadding, onPointerEnter: composeEventHandlers2(onPointerEnter, context.onContentPointerEnter), onPointerLeave: composeEventHandlers2(onPointerLeave, context.onContentPointerLeave), onOpenAutoFocus: composeEventHandlers2(onOpenAutoFocus, context.onOpenAutoFocus), onCloseAutoFocus: composeEventHandlers2(onCloseAutoFocus, context.onCloseAutoFocus), onFocusOutside: composeEventHandlers2(onFocusOutside, context.onFocusOutside), className: cn(
       "z-50 w-72 rounded-md border p-4 outline-none",
       // Surface/Card, like every other floating panel in the system.
       // It was Surface/Page: the colour the page itself is painted, so a
@@ -27011,12 +27381,12 @@ Defaulting to \`null\`.`;
 
   // dist/components/Popover/PopoverTrigger.js
   init_define_import_meta_env();
-  var import_jsx_runtime204 = __toESM(require_react_shim(), 1);
-  var import_react112 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime208 = __toESM(require_react_shim(), 1);
+  var import_react113 = __toESM(require_react_shim(), 1);
   var PopoverTrigger3 = ({ ref, className, asChild, onClick, onPointerEnter, onPointerLeave, ...props }) => {
     const context = usePopoverContext2("PopoverTrigger");
-    const triggerRef = (0, import_react112.useMemo)(() => composeRefs2(ref, context.triggerRef), [ref, context.triggerRef]);
-    return (0, import_jsx_runtime204.jsx)(Trigger6, {
+    const triggerRef = (0, import_react113.useMemo)(() => composeRefs2(ref, context.triggerRef), [ref, context.triggerRef]);
+    return (0, import_jsx_runtime208.jsx)(Trigger6, {
       ref: triggerRef,
       asChild,
       className: asChild ? className : cn(focusRing, className),
@@ -27037,17 +27407,17 @@ Defaulting to \`null\`.`;
 
   // dist/components/Popover/use-popover-root.js
   init_define_import_meta_env();
-  var import_react115 = __toESM(require_react_shim(), 1);
+  var import_react116 = __toESM(require_react_shim(), 1);
 
   // dist/components/Popover/use-close-on-viewport-change.js
   init_define_import_meta_env();
-  var import_react113 = __toESM(require_react_shim(), 1);
+  var import_react114 = __toESM(require_react_shim(), 1);
   var useCloseOnViewportChange = ({ enabled, contentRef, onClose }) => {
-    const onCloseRef = (0, import_react113.useRef)(onClose);
-    (0, import_react113.useLayoutEffect)(() => {
+    const onCloseRef = (0, import_react114.useRef)(onClose);
+    (0, import_react114.useLayoutEffect)(() => {
       onCloseRef.current = onClose;
     });
-    (0, import_react113.useEffect)(() => {
+    (0, import_react114.useEffect)(() => {
       if (!enabled)
         return;
       const handleViewportChange = (event) => {
@@ -27067,21 +27437,21 @@ Defaulting to \`null\`.`;
 
   // dist/components/Popover/use-hover-intent.js
   init_define_import_meta_env();
-  var import_react114 = __toESM(require_react_shim(), 1);
+  var import_react115 = __toESM(require_react_shim(), 1);
   var useHoverIntent = ({ enabled, delay, closeDelay, isOpenRef, onOpen, onClose }) => {
-    const openTimerRef = (0, import_react114.useRef)(void 0);
-    const closeTimerRef = (0, import_react114.useRef)(void 0);
-    const latestRef = (0, import_react114.useRef)({ onOpen, onClose });
-    (0, import_react114.useLayoutEffect)(() => {
+    const openTimerRef = (0, import_react115.useRef)(void 0);
+    const closeTimerRef = (0, import_react115.useRef)(void 0);
+    const latestRef = (0, import_react115.useRef)({ onOpen, onClose });
+    (0, import_react115.useLayoutEffect)(() => {
       latestRef.current = { onOpen, onClose };
     });
-    (0, import_react114.useEffect)(() => {
+    (0, import_react115.useEffect)(() => {
       if (enabled)
         return;
       window.clearTimeout(openTimerRef.current);
       window.clearTimeout(closeTimerRef.current);
     }, [enabled]);
-    (0, import_react114.useEffect)(() => {
+    (0, import_react115.useEffect)(() => {
       return () => {
         window.clearTimeout(openTimerRef.current);
         window.clearTimeout(closeTimerRef.current);
@@ -27128,23 +27498,23 @@ Defaulting to \`null\`.`;
   var DEFAULT_CLOSE_DELAY = 160;
   var warnedModalHover = false;
   var usePopoverRoot = ({ open: openProp, defaultOpen, modal = false, openOnHover = false, delay = DEFAULT_DELAY, closeDelay = DEFAULT_CLOSE_DELAY, pinOnClick = true, closeOnViewportChange = false, onOpenChange }) => {
-    const [uncontrolledOpen, setUncontrolledOpen] = (0, import_react115.useState)(defaultOpen ?? false);
+    const [uncontrolledOpen, setUncontrolledOpen] = (0, import_react116.useState)(defaultOpen ?? false);
     const isControlled = openProp !== void 0;
     const open = isControlled ? openProp : uncontrolledOpen;
-    const openRef = (0, import_react115.useRef)(open);
-    const openSourceRef = (0, import_react115.useRef)("keyboard");
-    const pressSourceRef = (0, import_react115.useRef)("keyboard");
-    const restoreFocusRef = (0, import_react115.useRef)(false);
-    const triggerRef = (0, import_react115.useRef)(null);
-    const contentRef = (0, import_react115.useRef)(null);
-    (0, import_react115.useLayoutEffect)(() => {
+    const openRef = (0, import_react116.useRef)(open);
+    const openSourceRef = (0, import_react116.useRef)("keyboard");
+    const pressSourceRef = (0, import_react116.useRef)("keyboard");
+    const restoreFocusRef = (0, import_react116.useRef)(false);
+    const triggerRef = (0, import_react116.useRef)(null);
+    const contentRef = (0, import_react116.useRef)(null);
+    (0, import_react116.useLayoutEffect)(() => {
       openRef.current = open;
       if (open)
         return;
       restoreFocusRef.current = contentRef.current?.contains(document.activeElement) ?? false;
       openSourceRef.current = "keyboard";
     }, [open]);
-    (0, import_react115.useEffect)(() => {
+    (0, import_react116.useEffect)(() => {
       if (openOnHover && modal && !warnedModalHover) {
         warnedModalHover = true;
         console.warn("[Popover] `openOnHover` cannot be combined with `modal`: a modal popover disables pointer events outside its content, so the trigger could never be hovered again. Rendering as non-modal.");
@@ -27264,22 +27634,22 @@ Defaulting to \`null\`.`;
       closeOnViewportChange,
       onOpenChange
     });
-    return (0, import_jsx_runtime205.jsx)(PopoverContext.Provider, { value: root.context, children: (0, import_jsx_runtime205.jsx)(Root25, { open: root.open, onOpenChange: root.onOpenChange, modal: root.modal, ...rest }) });
+    return (0, import_jsx_runtime209.jsx)(PopoverContext.Provider, { value: root.context, children: (0, import_jsx_runtime209.jsx)(Root25, { open: root.open, onOpenChange: root.onOpenChange, modal: root.modal, ...rest }) });
   };
   var PopoverAnchor3 = Anchor22;
 
   // dist/components/PortalContainer/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime206 = __toESM(require_react_shim(), 1);
-  var import_react116 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime210 = __toESM(require_react_shim(), 1);
+  var import_react117 = __toESM(require_react_shim(), 1);
   function PortalContainerProvider({ children, className }) {
-    const [container, setContainer] = (0, import_react116.useState)(null);
-    return (0, import_jsx_runtime206.jsx)("div", { className: cn("relative transform-gpu", className), ref: setContainer, children: (0, import_jsx_runtime206.jsx)(PortalContainerContext.Provider, { value: container, children }) });
+    const [container, setContainer] = (0, import_react117.useState)(null);
+    return (0, import_jsx_runtime210.jsx)("div", { className: cn("relative transform-gpu", className), ref: setContainer, children: (0, import_jsx_runtime210.jsx)(PortalContainerContext.Provider, { value: container, children }) });
   }
 
   // dist/components/PromoCard/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime207 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime211 = __toESM(require_react_shim(), 1);
   var promoCardVariants = cva2("", {
     variants: {
       part: {
@@ -27310,23 +27680,23 @@ Defaulting to \`null\`.`;
   });
   var PromoCard = ({ icon, title, description, href, dismissLabel = "Dismiss", className, ref, onSelect, onDismiss, ...props }) => {
     const surfaceClassName = promoCardVariants({ part: "surface" });
-    const content = (0, import_jsx_runtime207.jsxs)(import_jsx_runtime207.Fragment, { children: [icon ? (0, import_jsx_runtime207.jsx)("span", { "aria-hidden": "true", "data-slot": "promo-card-icon", className: promoCardVariants({ part: "icon" }), children: icon }) : null, (0, import_jsx_runtime207.jsxs)("span", { "data-slot": "promo-card-copy", className: promoCardVariants({ part: "copy" }), children: [(0, import_jsx_runtime207.jsx)(Typography, { variant: "span", weight: "semibold", align: null, "data-slot": "promo-card-title", className: promoCardVariants({ part: "text" }), children: title }), description ? (0, import_jsx_runtime207.jsx)(Typography, { variant: "span", weight: "normal", textColor: "secondary", align: null, "data-slot": "promo-card-description", className: promoCardVariants({ part: "text" }), children: description }) : null] })] });
-    return (0, import_jsx_runtime207.jsxs)("div", { "data-slot": "promo-card", className: cn(promoCardVariants({ part: "root" }), className), ...props, children: [href ? (0, import_jsx_runtime207.jsx)("a", { ref, href, "data-slot": "promo-card-surface", className: surfaceClassName, onClick: onSelect, children: content }) : (0, import_jsx_runtime207.jsx)("button", { ref, type: "button", "data-slot": "promo-card-surface", className: surfaceClassName, onClick: onSelect, children: content }), onDismiss ? (
+    const content = (0, import_jsx_runtime211.jsxs)(import_jsx_runtime211.Fragment, { children: [icon ? (0, import_jsx_runtime211.jsx)("span", { "aria-hidden": "true", "data-slot": "promo-card-icon", className: promoCardVariants({ part: "icon" }), children: icon }) : null, (0, import_jsx_runtime211.jsxs)("span", { "data-slot": "promo-card-copy", className: promoCardVariants({ part: "copy" }), children: [(0, import_jsx_runtime211.jsx)(Typography, { variant: "span", weight: "semibold", align: null, "data-slot": "promo-card-title", className: promoCardVariants({ part: "text" }), children: title }), description ? (0, import_jsx_runtime211.jsx)(Typography, { variant: "span", weight: "normal", textColor: "secondary", align: null, "data-slot": "promo-card-description", className: promoCardVariants({ part: "text" }), children: description }) : null] })] });
+    return (0, import_jsx_runtime211.jsxs)("div", { "data-slot": "promo-card", className: cn(promoCardVariants({ part: "root" }), className), ...props, children: [href ? (0, import_jsx_runtime211.jsx)("a", { ref, href, "data-slot": "promo-card-surface", className: surfaceClassName, onClick: onSelect, children: content }) : (0, import_jsx_runtime211.jsx)("button", { ref, type: "button", "data-slot": "promo-card-surface", className: surfaceClassName, onClick: onSelect, children: content }), onDismiss ? (
       // The shared row kebab's button — IconButton tertiary 2xs — so its
       // hover, pressed and focus are the package's, not a local copy.
-      (0, import_jsx_runtime207.jsx)(IconButton, { "aria-label": dismissLabel, "data-slot": "promo-card-dismiss", className: promoCardVariants({ part: "dismiss" }), onClick: onDismiss, size: "2xs", variant: "tertiary", children: (0, import_jsx_runtime207.jsx)(X, {}) })
+      (0, import_jsx_runtime211.jsx)(IconButton, { "aria-label": dismissLabel, "data-slot": "promo-card-dismiss", className: promoCardVariants({ part: "dismiss" }), onClick: onDismiss, size: "2xs", variant: "tertiary", children: (0, import_jsx_runtime211.jsx)(X, {}) })
     ) : null] });
   };
   PromoCard.displayName = "PromoCard";
 
   // dist/components/Resizable/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime209 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime213 = __toESM(require_react_shim(), 1);
 
   // node_modules/.pnpm/react-resizable-panels@4.12_b08b154533ad610ac48f3061ea37aed7/node_modules/react-resizable-panels/dist/react-resizable-panels.js
   init_define_import_meta_env();
-  var import_jsx_runtime208 = __toESM(require_react_shim(), 1);
-  var import_react117 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime212 = __toESM(require_react_shim(), 1);
+  var import_react118 = __toESM(require_react_shim(), 1);
   function St(e, t) {
     const n = getComputedStyle(e), o = parseFloat(n.fontSize);
     return t * o;
@@ -27674,7 +28044,7 @@ Defaulting to \`null\`.`;
     state: "inactive"
   };
   var xe = new Qe();
-  function W() {
+  function W2() {
     return ee;
   }
   function Rt(e) {
@@ -27759,7 +28129,7 @@ Defaulting to \`null\`.`;
       ...e.adoptedStyleSheets,
       n
     ]));
-    const o = W();
+    const o = W2();
     switch (o.state) {
       case "active":
       case "hover": {
@@ -27818,7 +28188,7 @@ Defaulting to \`null\`.`;
     });
   }
   function rt(e) {
-    const t = W(), n = V();
+    const t = W2(), n = V();
     let o = false;
     switch (t.state) {
       case "active":
@@ -28595,7 +28965,7 @@ Defaulting to \`null\`.`;
     t.movementX === 0 ? r2 |= u & Ie : r2 |= a & Ie, t.movementY === 0 ? r2 |= u & ke : r2 |= a & ke, Et(r2), Pe(e);
   }
   function He(e) {
-    const t = V(), n = W();
+    const t = V(), n = W2();
     switch (n.state) {
       case "active":
         ut({
@@ -28611,7 +28981,7 @@ Defaulting to \`null\`.`;
   function Ve(e) {
     if (e.defaultPrevented)
       return;
-    const t = W(), n = V();
+    const t = W2(), n = V();
     switch (t.state) {
       case "active": {
         if (
@@ -28663,7 +29033,7 @@ Defaulting to \`null\`.`;
   }
   function Ue(e) {
     if (e.relatedTarget instanceof HTMLIFrameElement)
-      switch (W().state) {
+      switch (W2().state) {
         case "hover":
           te({
             cursorFlags: 0,
@@ -28874,19 +29244,19 @@ Defaulting to \`null\`.`;
     };
   }
   function Kt() {
-    const [e, t] = (0, import_react117.useState)({}), n = (0, import_react117.useCallback)(() => t({}), []);
+    const [e, t] = (0, import_react118.useState)({}), n = (0, import_react118.useCallback)(() => t({}), []);
     return [e, n];
   }
   function Ce(e) {
-    const t = (0, import_react117.useId)();
+    const t = (0, import_react118.useId)();
     return `${e ?? t}`;
   }
-  var q = typeof window < "u" ? import_react117.useLayoutEffect : import_react117.useEffect;
+  var q = typeof window < "u" ? import_react118.useLayoutEffect : import_react118.useEffect;
   function re2(e) {
-    const t = (0, import_react117.useRef)(e);
+    const t = (0, import_react118.useRef)(e);
     return q(() => {
       t.current = e;
-    }, [e]), (0, import_react117.useCallback)(
+    }, [e]), (0, import_react118.useCallback)(
       (...n) => t.current?.(...n),
       [t]
     );
@@ -28909,19 +29279,19 @@ Defaulting to \`null\`.`;
     });
   }
   function Ee(e) {
-    const t = (0, import_react117.useRef)({ ...e });
+    const t = (0, import_react118.useRef)({ ...e });
     return q(() => {
       for (const n in e)
         t.current[n] = e[n];
     }, [e]), t.current;
   }
-  var ct = (0, import_react117.createContext)(null);
+  var ct = (0, import_react118.createContext)(null);
   function Xt(e, t) {
-    const n = (0, import_react117.useRef)({
+    const n = (0, import_react118.useRef)({
       getLayout: () => ({}),
       setLayout: Mt
     });
-    (0, import_react117.useImperativeHandle)(t, () => n.current, []), q(() => {
+    (0, import_react118.useImperativeHandle)(t, () => n.current, []), q(() => {
       Object.assign(
         n.current,
         lt({ groupId: e })
@@ -28947,7 +29317,7 @@ Defaulting to \`null\`.`;
     style: p,
     ...S
   }) {
-    const z = (0, import_react117.useRef)({
+    const z = (0, import_react118.useRef)({
       onLayoutChange: {},
       onLayoutChanged: {}
     }), f = re2((x) => {
@@ -28956,7 +29326,7 @@ Defaulting to \`null\`.`;
       (x, P) => {
         K(z.current.onLayoutChanged, x) || (z.current.onLayoutChanged = x, l?.(x, { isUserInteraction: P }));
       }
-    ), h = Ce(a), y = (0, import_react117.useRef)(null), [b, v] = Kt(), g = (0, import_react117.useRef)({
+    ), h = Ce(a), y = (0, import_react118.useRef)(null), [b, v] = Kt(), g = (0, import_react118.useRef)({
       lastExpandedPanelSizes: {},
       layouts: {},
       panels: [],
@@ -28966,7 +29336,7 @@ Defaulting to \`null\`.`;
     Xt(h, u);
     const E = re2(
       (x, P) => {
-        const I = W(), R = Oe(x), M = H(x);
+        const I = W2(), R = Oe(x), M = H(x);
         if (M) {
           let k = false;
           switch (I.state) {
@@ -28990,7 +29360,7 @@ Defaulting to \`null\`.`;
     ), L = Ee({
       defaultLayout: n,
       disableCursor: o
-    }), G = (0, import_react117.useMemo)(
+    }), G = (0, import_react118.useMemo)(
       () => ({
         get disableCursor() {
           return !!L.disableCursor;
@@ -29042,7 +29412,7 @@ Defaulting to \`null\`.`;
         }
       }),
       [E, h, v, c, L]
-    ), N = (0, import_react117.useRef)(null);
+    ), N = (0, import_react118.useRef)(null);
     return q(() => {
       const x = y.current;
       if (x === null)
@@ -29094,7 +29464,7 @@ Defaulting to \`null\`.`;
             }
           }
         });
-        const dt = W().state !== "active";
+        const dt = W2().state !== "active";
         f(fe), dt && d(fe, _.isUserInteraction);
       });
       return () => {
@@ -29108,10 +29478,10 @@ Defaulting to \`null\`.`;
       c,
       b,
       L
-    ]), (0, import_react117.useEffect)(() => {
+    ]), (0, import_react118.useEffect)(() => {
       const x = N.current;
       x && (x.mutableState.defaultLayout = n, x.mutableState.disableCursor = !!o);
-    }), /* @__PURE__ */ (0, import_jsx_runtime208.jsx)(ct.Provider, { value: G, children: /* @__PURE__ */ (0, import_jsx_runtime208.jsx)(
+    }), /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(ct.Provider, { value: G, children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
       "div",
       {
         ...S,
@@ -29140,14 +29510,14 @@ Defaulting to \`null\`.`;
   }
   qt.displayName = "Group";
   function Me() {
-    const e = (0, import_react117.useContext)(ct);
+    const e = (0, import_react118.useContext)(ct);
     return C(
       e,
       "Group Context not found; did you render a Panel or Separator outside of a Group?"
     ), e;
   }
   function Zt(e, t) {
-    const { id: n } = Me(), o = (0, import_react117.useRef)({
+    const { id: n } = Me(), o = (0, import_react118.useRef)({
       collapse: Se,
       expand: Se,
       getSize: () => ({
@@ -29157,7 +29527,7 @@ Defaulting to \`null\`.`;
       isCollapsed: () => false,
       resize: Se
     });
-    (0, import_react117.useImperativeHandle)(t, () => o.current, []), q(() => {
+    (0, import_react118.useImperativeHandle)(t, () => o.current, []), q(() => {
       Object.assign(
         o.current,
         at2({ groupId: n, panelId: e })
@@ -29183,7 +29553,7 @@ Defaulting to \`null\`.`;
   }) {
     const f = !!r2, d = Ce(r2), h = Ee({
       disabled: s
-    }), y = (0, import_react117.useRef)(null), b = Re(y, u), {
+    }), y = (0, import_react118.useRef)(null), b = Re(y, u), {
       getPanelStyles: v,
       id: g,
       orientation: w,
@@ -29231,14 +29601,14 @@ Defaulting to \`null\`.`;
       N,
       E,
       h
-    ]), (0, import_react117.useEffect)(() => {
+    ]), (0, import_react118.useEffect)(() => {
       L(d, { disabled: s });
     }, [s, d, L]), Zt(d, p);
     const x = () => {
       const R = v(g, d);
       if (R)
         return JSON.stringify(R);
-    }, P = (0, import_react117.useSyncExternalStore)(
+    }, P = (0, import_react118.useSyncExternalStore)(
       (R) => we(g, R),
       x,
       x
@@ -29248,7 +29618,7 @@ Defaulting to \`null\`.`;
       flexGrow: void 0,
       flexShrink: void 0,
       flexBasis: i
-    } : I = { flexGrow: 1 }, /* @__PURE__ */ (0, import_jsx_runtime208.jsx)(
+    } : I = { flexGrow: 1 }, /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
       "div",
       {
         ...z,
@@ -29265,7 +29635,7 @@ Defaulting to \`null\`.`;
           overflow: "visible",
           ...I
         },
-        children: /* @__PURE__ */ (0, import_jsx_runtime208.jsx)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
           "div",
           {
             className: t,
@@ -29352,7 +29722,7 @@ Defaulting to \`null\`.`;
     const r2 = Ce(s), l = Ee({
       disabled: n,
       disableDoubleClick: o
-    }), [c, m] = (0, import_react117.useState)({}), [p, S] = (0, import_react117.useState)("inactive"), [z, f] = (0, import_react117.useState)(false), d = (0, import_react117.useRef)(null), h = Re(d, i), {
+    }), [c, m] = (0, import_react118.useState)({}), [p, S] = (0, import_react118.useState)("inactive"), [z, f] = (0, import_react118.useState)(false), d = (0, import_react118.useRef)(null), h = Re(d, i), {
       disableCursor: y,
       id: b,
       orientation: v,
@@ -29398,7 +29768,7 @@ Defaulting to \`null\`.`;
           I(), R(), P();
         };
       }
-    }, [b, r2, g, l]), (0, import_react117.useEffect)(() => {
+    }, [b, r2, g, l]), (0, import_react118.useEffect)(() => {
       w(r2, { disabled: n, disableDoubleClick: o });
     }, [n, o, r2, w]);
     let L;
@@ -29415,7 +29785,7 @@ Defaulting to \`null\`.`;
         default:
           z ? G = "focus" : G = p;
       }
-    return /* @__PURE__ */ (0, import_jsx_runtime208.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
       "div",
       {
         ...a,
@@ -29451,18 +29821,18 @@ Defaulting to \`null\`.`;
   nn.displayName = "Separator";
 
   // dist/components/Resizable/index.js
-  var ResizablePanelGroup = ({ className, ...props }) => (0, import_jsx_runtime209.jsx)(qt, { className: cn("flex h-full w-full", className), ...props });
+  var ResizablePanelGroup = ({ className, ...props }) => (0, import_jsx_runtime213.jsx)(qt, { className: cn("flex h-full w-full", className), ...props });
   var ResizablePanel = Qt;
-  var ResizableHandle = ({ withHandle, className, ...props }) => (0, import_jsx_runtime209.jsx)(nn, { className: cn("relative flex w-px items-center justify-center bg-stroke", "after:absolute after:inset-y-0 after:-right-1 after:-left-1", "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-1", "[&[data-resize-handle-state=drag]]:bg-brand-secondary/50", "[&[data-resize-handle-state=hover]]:bg-brand-secondary/30", className), ...props, children: withHandle && (0, import_jsx_runtime209.jsx)("div", { className: "z-10 flex h-4 w-3 items-center justify-center rounded-sm border border-stroke bg-stroke", children: (0, import_jsx_runtime209.jsx)(GripVertical, { className: "size-2.5" }) }) });
+  var ResizableHandle = ({ withHandle, className, ...props }) => (0, import_jsx_runtime213.jsx)(nn, { className: cn("relative flex w-px items-center justify-center bg-stroke", "after:absolute after:inset-y-0 after:-right-1 after:-left-1", "focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-1", "[&[data-resize-handle-state=drag]]:bg-brand-secondary/50", "[&[data-resize-handle-state=hover]]:bg-brand-secondary/30", className), ...props, children: withHandle && (0, import_jsx_runtime213.jsx)("div", { className: "z-10 flex h-4 w-3 items-center justify-center rounded-sm border border-stroke bg-stroke", children: (0, import_jsx_runtime213.jsx)(GripVertical, { className: "size-2.5" }) }) });
 
   // dist/components/ResizableMainSideLayout/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime210 = __toESM(require_react_shim(), 1);
-  var import_react118 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime214 = __toESM(require_react_shim(), 1);
+  var import_react119 = __toESM(require_react_shim(), 1);
   var SIDE_PANEL_WIDTH_CSS_VAR = "--right-dock-width";
   var ResizableMainSideLayout = ({ sideOpen, mainContent, sidePanelContent, groupId = "resizable-main-side-layout", mainPanelId = "resizable-main", sidePanelId = "resizable-side", mainDefaultSize = "65%", mainMinSize = "40%", sideDefaultSize = "35%", sideMinSize = "25%", sideMaxSize = "60%", sideCollapsedSize = "0%", className }) => {
-    const sidePanelRef = (0, import_react118.useRef)(null);
-    (0, import_react118.useEffect)(() => {
+    const sidePanelRef = (0, import_react119.useRef)(null);
+    (0, import_react119.useEffect)(() => {
       const panel = sidePanelRef.current;
       if (!panel)
         return;
@@ -29472,21 +29842,21 @@ Defaulting to \`null\`.`;
         panel.collapse();
       }
     }, [sideOpen]);
-    (0, import_react118.useEffect)(() => () => {
+    (0, import_react119.useEffect)(() => () => {
       document.documentElement.style.removeProperty(SIDE_PANEL_WIDTH_CSS_VAR);
     }, []);
     const publishSideWidth = (panelSize) => {
       document.documentElement.style.setProperty(SIDE_PANEL_WIDTH_CSS_VAR, `${Math.round(panelSize.inPixels)}px`);
     };
-    return (0, import_jsx_runtime210.jsxs)(ResizablePanelGroup, { id: groupId, className, orientation: "horizontal", children: [(0, import_jsx_runtime210.jsx)(ResizablePanel, { defaultSize: mainDefaultSize, id: mainPanelId, minSize: mainMinSize, children: mainContent }), (0, import_jsx_runtime210.jsx)(ResizableHandle, { className: sideOpen ? void 0 : "hidden", withHandle: true }), (0, import_jsx_runtime210.jsx)(ResizablePanel, { "aria-hidden": sideOpen ? void 0 : true, inert: !sideOpen, collapsedSize: sideCollapsedSize, collapsible: true, defaultSize: sideDefaultSize, id: sidePanelId, maxSize: sideMaxSize, minSize: sideMinSize, panelRef: sidePanelRef, onResize: publishSideWidth, children: sidePanelContent })] });
+    return (0, import_jsx_runtime214.jsxs)(ResizablePanelGroup, { id: groupId, className, orientation: "horizontal", children: [(0, import_jsx_runtime214.jsx)(ResizablePanel, { defaultSize: mainDefaultSize, id: mainPanelId, minSize: mainMinSize, children: mainContent }), (0, import_jsx_runtime214.jsx)(ResizableHandle, { className: sideOpen ? void 0 : "hidden", withHandle: true }), (0, import_jsx_runtime214.jsx)(ResizablePanel, { "aria-hidden": sideOpen ? void 0 : true, inert: !sideOpen, collapsedSize: sideCollapsedSize, collapsible: true, defaultSize: sideDefaultSize, id: sidePanelId, maxSize: sideMaxSize, minSize: sideMinSize, panelRef: sidePanelRef, onResize: publishSideWidth, children: sidePanelContent })] });
   };
   ResizableMainSideLayout.displayName = "ResizableMainSideLayout";
 
   // dist/components/RowMenuButton/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime211 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime215 = __toESM(require_react_shim(), 1);
   function RowMenuButton({ children, "aria-label": ariaLabel = "More actions", reveal = true, open, defaultOpen, onOpenChange, modal, className, onClick, onKeyDown, ref, ...props }) {
-    return (0, import_jsx_runtime211.jsxs)(DropdownMenu2, { open, defaultOpen, onOpenChange, modal, children: [(0, import_jsx_runtime211.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime211.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime211.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime211.jsx)(IconButton, { ...props, ref, "aria-label": ariaLabel, "data-slot": "row-menu-button", variant: "tertiary", size: "2xs", className: cn(
+    return (0, import_jsx_runtime215.jsxs)(DropdownMenu2, { open, defaultOpen, onOpenChange, modal, children: [(0, import_jsx_runtime215.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime215.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime215.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime215.jsx)(IconButton, { ...props, ref, "aria-label": ariaLabel, "data-slot": "row-menu-button", variant: "tertiary", size: "2xs", className: cn(
       "shrink-0",
       // No transition here: the IconButton recipe's `transition-all`
       // already carries opacity, and naming one would replace it.
@@ -29516,7 +29886,7 @@ Defaulting to \`null\`.`;
       if (isButtonKey(event.key))
         event.stopPropagation();
       onKeyDown?.(event);
-    }, children: (0, import_jsx_runtime211.jsx)(EllipsisVertical, {}) }) }) }), (0, import_jsx_runtime211.jsx)(TooltipContent3, { children: ariaLabel })] }), (0, import_jsx_runtime211.jsx)(DropdownMenuContent3, { align: "end", onClick: (event) => event.stopPropagation(), onKeyDown: (event) => event.stopPropagation(), children })] });
+    }, children: (0, import_jsx_runtime215.jsx)(EllipsisVertical, {}) }) }) }), (0, import_jsx_runtime215.jsx)(TooltipContent3, { children: ariaLabel })] }), (0, import_jsx_runtime215.jsx)(DropdownMenuContent3, { align: "end", onClick: (event) => event.stopPropagation(), onKeyDown: (event) => event.stopPropagation(), children })] });
   }
   RowMenuButton.displayName = "RowMenuButton";
 
@@ -29525,7 +29895,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Select/Select.js
   init_define_import_meta_env();
-  var import_jsx_runtime217 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime221 = __toESM(require_react_shim(), 1);
 
   // node_modules/.pnpm/@radix-ui+react-select@2.3._17c496ec146eb4c2739cfe8a8bed1cea/node_modules/@radix-ui/react-select/dist/index.mjs
   init_define_import_meta_env();
@@ -29559,7 +29929,7 @@ Defaulting to \`null\`.`;
   __name39(usePrevious, "usePrevious");
 
   // node_modules/.pnpm/@radix-ui+react-select@2.3._17c496ec146eb4c2739cfe8a8bed1cea/node_modules/@radix-ui/react-select/dist/index.mjs
-  var import_jsx_runtime212 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime216 = __toESM(require_react_shim(), 1);
   var __defProp41 = Object.defineProperty;
   var __name40 = (target, value) => __defProp41(target, "name", { value, configurable: true });
   var OPEN_KEYS = [" ", "Enter", "ArrowUp", "ArrowDown"];
@@ -29656,7 +30026,7 @@ Defaulting to \`null\`.`;
       nativeSelectKey,
       isFormControl
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Root22, { ...popperScope, children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(SelectProviderImpl, { scope: __scopeSelect, ...context, children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Collection4.Provider, { scope: __scopeSelect, children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Root22, { ...popperScope, children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(SelectProviderImpl, { scope: __scopeSelect, ...context, children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Collection4.Provider, { scope: __scopeSelect, children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
       SelectNativeOptionsProvider,
       {
         scope: __scopeSelect,
@@ -29669,14 +30039,14 @@ Defaulting to \`null\`.`;
   __name40(SelectProvider, "SelectProvider");
   var Select2 = /* @__PURE__ */ __name40((props) => {
     const { __scopeSelect, children, ...providerProps } = props;
-    return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
       SelectProvider,
       {
         __scopeSelect,
         ...providerProps,
-        internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime212.jsxs)(import_jsx_runtime212.Fragment, { children: [
+        internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime216.jsxs)(import_jsx_runtime216.Fragment, { children: [
           children,
-          isFormControl ? /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+          isFormControl ? /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
             SelectBubbleInput,
             {
               __scopeSelect
@@ -29716,7 +30086,7 @@ Defaulting to \`null\`.`;
           };
         }
       }, "handleOpen");
-      return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Anchor, { asChild: true, ...popperScope, children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Anchor, { asChild: true, ...popperScope, children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
         Primitive.button,
         {
           type: "button",
@@ -29775,14 +30145,14 @@ Defaulting to \`null\`.`;
         onValueNodeHasChildrenChange(hasChildren);
       }, [onValueNodeHasChildrenChange, hasChildren]);
       const showPlaceholder = shouldShowPlaceholder(context.value);
-      return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
         Primitive.span,
         {
           ...valueProps,
           asChild: showPlaceholder ? false : valueProps.asChild,
           ref: composedRefs,
           style: { pointerEvents: "none" },
-          children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(React78.Fragment, { children: showPlaceholder ? placeholder : children }, showPlaceholder ? "placeholder" : "value")
+          children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(React78.Fragment, { children: showPlaceholder ? placeholder : children }, showPlaceholder ? "placeholder" : "value")
         }
       );
     }, "SelectValue")
@@ -29790,7 +30160,7 @@ Defaulting to \`null\`.`;
   var SelectIcon = /* @__PURE__ */ React78.forwardRef(
     /* @__PURE__ */ __name40(function SelectIcon2(props, forwardedRef) {
       const { __scopeSelect, children, ...iconProps } = props;
-      return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Primitive.span, { "aria-hidden": true, ...iconProps, ref: forwardedRef, children: children || "\u25BC" });
+      return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Primitive.span, { "aria-hidden": true, ...iconProps, ref: forwardedRef, children: children || "\u25BC" });
     }, "SelectIcon")
   );
   var PORTAL_NAME5 = "SelectPortal";
@@ -29799,7 +30169,7 @@ Defaulting to \`null\`.`;
   });
   var SelectPortal = /* @__PURE__ */ __name40((props) => {
     const { __scopeSelect, forceMount, ...portalProps } = props;
-    return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(PortalProvider5, { scope: props.__scopeSelect, forceMount, children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Portal, { asChild: true, ...portalProps }) });
+    return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(PortalProvider5, { scope: props.__scopeSelect, forceMount, children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Portal, { asChild: true, ...portalProps }) });
   }, "SelectPortal");
   var CONTENT_NAME10 = "SelectContent";
   var SelectContent = /* @__PURE__ */ React78.forwardRef(
@@ -29811,14 +30181,14 @@ Defaulting to \`null\`.`;
       useLayoutEffect2(() => {
         setFragment(new DocumentFragment());
       }, []);
-      return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Presence, { present: forceMount || context.open, children: ({ present }) => present ? /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(SelectContentImpl, { ...contentProps, ref: forwardedRef }) : /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(SelectContentFragment, { ...contentProps, fragment }) });
+      return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Presence, { present: forceMount || context.open, children: ({ present }) => present ? /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(SelectContentImpl, { ...contentProps, ref: forwardedRef }) : /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(SelectContentFragment, { ...contentProps, fragment }) });
     }, "SelectContent")
   );
   var SelectContentFragment = /* @__PURE__ */ React78.forwardRef(/* @__PURE__ */ __name40(function SelectContentFragment2(props, forwardedRef) {
     const { __scopeSelect, children, fragment } = props;
     if (!fragment) return null;
     return ReactDOM4.createPortal(
-      /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(SelectContentProvider, { scope: __scopeSelect, children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Collection4.Slot, { scope: __scopeSelect, children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)("div", { ref: forwardedRef, children }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(SelectContentProvider, { scope: __scopeSelect, children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Collection4.Slot, { scope: __scopeSelect, children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)("div", { ref: forwardedRef, children }) }) }),
       fragment
     );
   }, "SelectContentFragment"));
@@ -29972,7 +30342,7 @@ Defaulting to \`null\`.`;
         hideWhenDetached,
         avoidCollisions
       } : {};
-      return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
         SelectContentProvider,
         {
           scope: __scopeSelect,
@@ -29988,7 +30358,7 @@ Defaulting to \`null\`.`;
           position,
           isPositioned,
           searchRef,
-          children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Combination_default, { as: Slot5, allowPinchZoom: true, children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Combination_default, { as: Slot5, allowPinchZoom: true, children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
             FocusScope,
             {
               asChild: true,
@@ -30000,7 +30370,7 @@ Defaulting to \`null\`.`;
                 context.trigger?.focus({ preventScroll: true });
                 event.preventDefault();
               }),
-              children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+              children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
                 DismissableLayer,
                 {
                   asChild: true,
@@ -30009,7 +30379,7 @@ Defaulting to \`null\`.`;
                   onPointerDownOutside,
                   onFocusOutside: (event) => event.preventDefault(),
                   onDismiss: () => context.onOpenChange(false),
-                  children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+                  children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
                     SelectPosition,
                     {
                       role: "listbox",
@@ -30183,14 +30553,14 @@ Defaulting to \`null\`.`;
       },
       [position, focusSelectedItem]
     );
-    return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
       SelectViewportProvider,
       {
         scope: __scopeSelect,
         contentWrapper,
         shouldExpandOnScrollRef,
         onScrollButtonChange: handleScrollButtonChange,
-        children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+        children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
           "div",
           {
             ref: setContentWrapper,
@@ -30200,7 +30570,7 @@ Defaulting to \`null\`.`;
               position: "fixed",
               zIndex: contentZIndex
             },
-            children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+            children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
               Primitive.div,
               {
                 ...popperProps,
@@ -30228,7 +30598,7 @@ Defaulting to \`null\`.`;
       ...popperProps
     } = props;
     const popperScope = usePopperScope4(__scopeSelect);
-    return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
       Content3,
       {
         ...popperScope,
@@ -30261,8 +30631,8 @@ Defaulting to \`null\`.`;
       const viewportContext = useSelectViewportContext(VIEWPORT_NAME, __scopeSelect);
       const composedRefs = useComposedRefs(forwardedRef, contentContext.onViewportChange);
       const prevScrollTopRef = React78.useRef(0);
-      return /* @__PURE__ */ (0, import_jsx_runtime212.jsxs)(import_jsx_runtime212.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime216.jsxs)(import_jsx_runtime216.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
           "style",
           {
             dangerouslySetInnerHTML: {
@@ -30271,7 +30641,7 @@ Defaulting to \`null\`.`;
             nonce
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Collection4.Slot, { scope: __scopeSelect, children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Collection4.Slot, { scope: __scopeSelect, children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
           Primitive.div,
           {
             "data-radix-select-viewport": "",
@@ -30350,7 +30720,7 @@ Defaulting to \`null\`.`;
           context.onOpenChange(false);
         }
       }, "handleSelect");
-      return /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
         SelectItemContextProvider,
         {
           scope: __scopeSelect,
@@ -30361,14 +30731,14 @@ Defaulting to \`null\`.`;
           onItemTextChange: React78.useCallback((node) => {
             setTextValue((prevTextValue) => prevTextValue || (node?.textContent ?? "").trim());
           }, []),
-          children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
             Collection4.ItemSlot,
             {
               scope: __scopeSelect,
               value,
               disabled,
               textValue,
-              children: /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(
+              children: /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(
                 Primitive.div,
                 {
                   role: "option",
@@ -30448,7 +30818,7 @@ Defaulting to \`null\`.`;
       );
       const textContent = itemTextNode?.textContent;
       const nativeOption = React78.useMemo(
-        () => /* @__PURE__ */ (0, import_jsx_runtime212.jsx)("option", { value: itemContext.value, disabled: itemContext.disabled, children: textContent }, itemContext.value),
+        () => /* @__PURE__ */ (0, import_jsx_runtime216.jsx)("option", { value: itemContext.value, disabled: itemContext.disabled, children: textContent }, itemContext.value),
         [itemContext.disabled, itemContext.value, textContent]
       );
       const { onNativeOptionAdd, onNativeOptionRemove } = nativeOptionsContext;
@@ -30456,8 +30826,8 @@ Defaulting to \`null\`.`;
         onNativeOptionAdd(nativeOption);
         return () => onNativeOptionRemove(nativeOption);
       }, [onNativeOptionAdd, onNativeOptionRemove, nativeOption]);
-      return /* @__PURE__ */ (0, import_jsx_runtime212.jsxs)(import_jsx_runtime212.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Primitive.span, { id: itemContext.textId, ...itemTextProps, ref: composedRefs }),
+      return /* @__PURE__ */ (0, import_jsx_runtime216.jsxs)(import_jsx_runtime216.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Primitive.span, { id: itemContext.textId, ...itemTextProps, ref: composedRefs }),
         itemContext.isSelected && context.valueNode && !context.valueNodeHasChildren && !shouldShowPlaceholder(context.value) ? ReactDOM4.createPortal(itemTextProps.children, context.valueNode) : null
       ] });
     }, "SelectItemText")
@@ -30468,7 +30838,7 @@ Defaulting to \`null\`.`;
     /* @__PURE__ */ __name40(function SelectItemIndicator2(props, forwardedRef) {
       const { __scopeSelect, ...itemIndicatorProps } = props;
       const itemContext = useSelectItemContext(ITEM_INDICATOR_NAME2, __scopeSelect);
-      return itemContext.isSelected ? /* @__PURE__ */ (0, import_jsx_runtime212.jsx)(Primitive.span, { "aria-hidden": true, ...itemIndicatorProps, ref: forwardedRef }) : null;
+      return itemContext.isSelected ? /* @__PURE__ */ (0, import_jsx_runtime216.jsx)(Primitive.span, { "aria-hidden": true, ...itemIndicatorProps, ref: forwardedRef }) : null;
     }, "SelectItemIndicator")
   );
   var BUBBLE_INPUT_NAME3 = "SelectBubbleInput";
@@ -30500,7 +30870,7 @@ Defaulting to \`null\`.`;
           select.dispatchEvent(event);
         }
       }, [prevValue, selectValue]);
-      return /* @__PURE__ */ (0, import_jsx_runtime212.jsxs)(
+      return /* @__PURE__ */ (0, import_jsx_runtime216.jsxs)(
         Primitive.select,
         {
           "aria-hidden": true,
@@ -30516,7 +30886,7 @@ Defaulting to \`null\`.`;
           ref: composedRefs,
           defaultValue: selectValue,
           children: [
-            shouldShowPlaceholder(value) && !hasEmptyValueOption ? /* @__PURE__ */ (0, import_jsx_runtime212.jsx)("option", { value: "" }) : null,
+            shouldShowPlaceholder(value) && !hasEmptyValueOption ? /* @__PURE__ */ (0, import_jsx_runtime216.jsx)("option", { value: "" }) : null,
             Array.from(nativeOptions)
           ]
         },
@@ -30577,7 +30947,7 @@ Defaulting to \`null\`.`;
   __name40(wrapArray3, "wrapArray");
 
   // dist/components/Select/Select.js
-  var import_react119 = __toESM(require_react_shim(), 1);
+  var import_react120 = __toESM(require_react_shim(), 1);
 
   // dist/components/Select/radix-value.js
   init_define_import_meta_env();
@@ -30587,7 +30957,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/Select/SelectClearButton.js
   init_define_import_meta_env();
-  var import_jsx_runtime213 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime217 = __toESM(require_react_shim(), 1);
   var selectClearVariants = cva2("absolute top-1/2 -translate-y-1/2", {
     variants: {
       // Chevron width + its gap per field size
@@ -30607,12 +30977,12 @@ Defaulting to \`null\`.`;
     const handlePointerDown = (event) => {
       event.preventDefault();
     };
-    return (0, import_jsx_runtime213.jsx)(InputGroupAction, { tabIndex: -1, "aria-label": label, className: selectClearVariants({ size: size4 }), onPointerDown: handlePointerDown, onClick: onClear, children: (0, import_jsx_runtime213.jsx)(X, { "aria-hidden": true }) });
+    return (0, import_jsx_runtime217.jsx)(InputGroupAction, { tabIndex: -1, "aria-label": label, className: selectClearVariants({ size: size4 }), onPointerDown: handlePointerDown, onClick: onClear, children: (0, import_jsx_runtime217.jsx)(X, { "aria-hidden": true }) });
   }
 
   // dist/components/Select/SelectItem.js
   init_define_import_meta_env();
-  var import_jsx_runtime214 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime218 = __toESM(require_react_shim(), 1);
   var selectItemVariants = cva2(cn(
     // Layout: 44px touch target
     "min-h-11 gap-2.5 rounded px-3 py-2.5",
@@ -30628,12 +30998,12 @@ Defaulting to \`null\`.`;
     defaultVariants: { variant: "default" }
   });
   function SelectItem3({ id, label, disabled, variant, icon }) {
-    return (0, import_jsx_runtime214.jsxs)(SelectItem, { value: toRadixValue(id), disabled, "data-variant": variant, className: cn(dropdownMenuItemVariants({ variant }), selectItemVariants({ variant })), children: [icon, (0, import_jsx_runtime214.jsx)("span", { className: "min-w-0 flex-1 truncate", children: (0, import_jsx_runtime214.jsx)(SelectItemText, { children: label }) }), (0, import_jsx_runtime214.jsx)(SelectItemIndicator, { className: "shrink-0 text-ink-highlight", children: (0, import_jsx_runtime214.jsx)(Check, { "aria-hidden": true }) })] });
+    return (0, import_jsx_runtime218.jsxs)(SelectItem, { value: toRadixValue(id), disabled, "data-variant": variant, className: cn(dropdownMenuItemVariants({ variant }), selectItemVariants({ variant })), children: [icon, (0, import_jsx_runtime218.jsx)("span", { className: "min-w-0 flex-1 truncate", children: (0, import_jsx_runtime218.jsx)(SelectItemText, { children: label }) }), (0, import_jsx_runtime218.jsx)(SelectItemIndicator, { className: "shrink-0 text-ink-highlight", children: (0, import_jsx_runtime218.jsx)(Check, { "aria-hidden": true }) })] });
   }
 
   // dist/components/Select/SelectList.js
   init_define_import_meta_env();
-  var import_jsx_runtime215 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime219 = __toESM(require_react_shim(), 1);
   var selectContentVariants = cva2(cn(
     dropdownMenuContentVariants(),
     // As wide as the field, border included
@@ -30658,12 +31028,12 @@ Defaulting to \`null\`.`;
         restoreFocus(triggerRef.current, { preventScroll: true });
       }
     };
-    return (0, import_jsx_runtime215.jsx)(SelectPortal, { container, children: (0, import_jsx_runtime215.jsx)(SelectContent, { position: "popper", align: "start", sideOffset: 5, alignOffset: -1, collisionPadding: 8, className: selectContentVariants(), onCloseAutoFocus: handleCloseAutoFocus, children: (0, import_jsx_runtime215.jsx)(SelectViewport, { className: selectViewportVariants(), children }) }) });
+    return (0, import_jsx_runtime219.jsx)(SelectPortal, { container, children: (0, import_jsx_runtime219.jsx)(SelectContent, { position: "popper", align: "start", sideOffset: 5, alignOffset: -1, collisionPadding: 8, className: selectContentVariants(), onCloseAutoFocus: handleCloseAutoFocus, children: (0, import_jsx_runtime219.jsx)(SelectViewport, { className: selectViewportVariants(), children }) }) });
   }
 
   // dist/components/Select/SelectTrigger.js
   init_define_import_meta_env();
-  var import_jsx_runtime216 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime220 = __toESM(require_react_shim(), 1);
   var selectTriggerVariants = cva2(cn(
     "group/select flex h-full w-full min-w-0 items-center justify-between gap-2",
     "cursor-pointer bg-transparent text-start text-ink-primary outline-none",
@@ -30710,7 +31080,7 @@ Defaulting to \`null\`.`;
         onClear();
       }
     };
-    return (0, import_jsx_runtime216.jsxs)(SelectTrigger, { ref, id, "data-slot": "input-group-control", "aria-label": ariaLabel, "aria-invalid": isInvalid || void 0, "aria-keyshortcuts": clearable ? "Backspace Delete" : void 0, className: selectTriggerVariants({ size: size4 }), onKeyDown: handleKeyDown, children: [(0, import_jsx_runtime216.jsx)(SelectValue, { placeholder, className: selectValueVariants({ size: size4, withClear: clearable }), children: valueText }), (0, import_jsx_runtime216.jsx)(SelectIcon, { asChild: true, children: (0, import_jsx_runtime216.jsx)(ChevronDown, { "aria-hidden": true, className: "shrink-0 text-ink-secondary transition-transform duration-200 group-disabled/select:text-ink-inactive group-data-[state=open]/select:rotate-180" }) })] });
+    return (0, import_jsx_runtime220.jsxs)(SelectTrigger, { ref, id, "data-slot": "input-group-control", "aria-label": ariaLabel, "aria-invalid": isInvalid || void 0, "aria-keyshortcuts": clearable ? "Backspace Delete" : void 0, className: selectTriggerVariants({ size: size4 }), onKeyDown: handleKeyDown, children: [(0, import_jsx_runtime220.jsx)(SelectValue, { placeholder, className: selectValueVariants({ size: size4, withClear: clearable }), children: valueText }), (0, import_jsx_runtime220.jsx)(SelectIcon, { asChild: true, children: (0, import_jsx_runtime220.jsx)(ChevronDown, { "aria-hidden": true, className: "shrink-0 text-ink-secondary transition-transform duration-200 group-disabled/select:text-ink-inactive group-data-[state=open]/select:rotate-180" }) })] });
   }
 
   // dist/components/Select/Select.js
@@ -30726,10 +31096,10 @@ Defaulting to \`null\`.`;
     }
   });
   function Select3({ options: options2, value, defaultValue, id, name, label, labelHint, "aria-label": ariaLabel, placeholder, required = false, disabled, isInvalid = false, errorText, clearable = false, clearLabel = "Clear selection", size: size4 = "md", className, onValueChange, getOptionLabel = (option) => option.label ?? option.id, getOptionDisabled = (option) => Boolean(option.disabled) }) {
-    const generatedId = (0, import_react119.useId)();
+    const generatedId = (0, import_react120.useId)();
     const fieldId = id ?? generatedId;
-    const triggerRef = (0, import_react119.useRef)(null);
-    const [ownValue, setOwnValue] = (0, import_react119.useState)(defaultValue ?? null);
+    const triggerRef = (0, import_react120.useRef)(null);
+    const [ownValue, setOwnValue] = (0, import_react120.useState)(defaultValue ?? null);
     const current = value === void 0 ? ownValue : value;
     const chosen = options2.find((option) => option.id === current);
     const showClear = clearable && !required && !disabled && Boolean(chosen);
@@ -30739,12 +31109,12 @@ Defaulting to \`null\`.`;
       onValueChange?.(next);
     };
     const clear = () => onValueChangeHandler(null);
-    return (0, import_jsx_runtime217.jsxs)(Select2, { value: chosen ? toRadixValue(chosen.id) : "", onValueChange: (next) => onValueChangeHandler(next === "" ? null : fromRadixValue(next)), required, disabled, children: [(0, import_jsx_runtime217.jsxs)(InputGroup, { size: size4, label, labelHint, required, inputId: fieldId, isInvalid, errorText, className: cn(selectGroupVariants({ isInvalid }), className), children: [(0, import_jsx_runtime217.jsx)(SelectTrigger3, { ref: triggerRef, id: fieldId, valueText: chosen ? getOptionLabel(chosen) : void 0, placeholder, "aria-label": ariaLabel, isInvalid, clearable: showClear, size: size4, onClear: clear }), showClear && (0, import_jsx_runtime217.jsx)(SelectClearButton, { label: clearLabel, size: size4, onClear: clear })] }), name && (0, import_jsx_runtime217.jsx)("input", { type: "hidden", name, value: chosen?.id ?? "", disabled }), (0, import_jsx_runtime217.jsx)(SelectList, { triggerRef, children: options2.map((option) => (0, import_jsx_runtime217.jsx)(SelectItem3, { id: option.id, label: getOptionLabel(option), disabled: getOptionDisabled(option), variant: option.variant, icon: option.icon }, option.id)) })] });
+    return (0, import_jsx_runtime221.jsxs)(Select2, { value: chosen ? toRadixValue(chosen.id) : "", onValueChange: (next) => onValueChangeHandler(next === "" ? null : fromRadixValue(next)), required, disabled, children: [(0, import_jsx_runtime221.jsxs)(InputGroup, { size: size4, label, labelHint, required, inputId: fieldId, isInvalid, errorText, className: cn(selectGroupVariants({ isInvalid }), className), children: [(0, import_jsx_runtime221.jsx)(SelectTrigger3, { ref: triggerRef, id: fieldId, valueText: chosen ? getOptionLabel(chosen) : void 0, placeholder, "aria-label": ariaLabel, isInvalid, clearable: showClear, size: size4, onClear: clear }), showClear && (0, import_jsx_runtime221.jsx)(SelectClearButton, { label: clearLabel, size: size4, onClear: clear })] }), name && (0, import_jsx_runtime221.jsx)("input", { type: "hidden", name, value: chosen?.id ?? "", disabled }), (0, import_jsx_runtime221.jsx)(SelectList, { triggerRef, children: options2.map((option) => (0, import_jsx_runtime221.jsx)(SelectItem3, { id: option.id, label: getOptionLabel(option), disabled: getOptionDisabled(option), variant: option.variant, icon: option.icon }, option.id)) })] });
   }
 
   // dist/components/SelectableListCard/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime218 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime222 = __toESM(require_react_shim(), 1);
   var CHECKBOX_ALIGN = {
     "first-line": "h-5 self-start",
     center: "self-center"
@@ -30758,13 +31128,13 @@ Defaulting to \`null\`.`;
     };
     if (props.layout === "row") {
       const { checkboxAlign = "first-line", cardClassName: cardClassName2, selectedClassName: selectedClassName2, cardContent: cardContent2, rightSlot: rightSlot2, menu, menuLabel } = props;
-      return (0, import_jsx_runtime218.jsxs)(Card, { variant: "row", fullWidth: true, tabIndex: 0, "aria-selected": isSelected, className: cn(cardClassName2, isSelected && [
+      return (0, import_jsx_runtime222.jsxs)(Card, { variant: "row", fullWidth: true, tabIndex: 0, "aria-selected": isSelected, className: cn(cardClassName2, isSelected && [
         "border-brand-primary bg-state-pressed shadow-sm",
         // No separate selected+hover fill: a selected row keeps its own
         // surface under the pointer, and controls on it composite on top.
         "hover:border-brand-primary hover:bg-state-pressed",
         "[&:has([data-state=open])]:border-brand-primary"
-      ], isSelected && selectedClassName2), onClick: onCardClick, onKeyDown, children: [(0, import_jsx_runtime218.jsx)("span", { className: cn("hidden flex-none items-center justify-center", CHECKBOX_ALIGN[checkboxAlign], "group-data-[has-selection]/list:flex", isSelected && "flex"), onClick: (e) => e.stopPropagation(), onKeyDown: (e) => e.stopPropagation(), children: (0, import_jsx_runtime218.jsx)(Checkbox3, { checked: isSelected, "aria-label": checkboxAriaLabel, onCheckedChange: onCheckboxToggle }) }), cardContent2, rightSlot2, menu ? (0, import_jsx_runtime218.jsx)(RowMenuButton, {
+      ], isSelected && selectedClassName2), onClick: onCardClick, onKeyDown, children: [(0, import_jsx_runtime222.jsx)("span", { className: cn("hidden flex-none items-center justify-center", CHECKBOX_ALIGN[checkboxAlign], "group-data-[has-selection]/list:flex", isSelected && "flex"), onClick: (e) => e.stopPropagation(), onKeyDown: (e) => e.stopPropagation(), children: (0, import_jsx_runtime222.jsx)(Checkbox3, { checked: isSelected, "aria-label": checkboxAriaLabel, onCheckedChange: onCheckboxToggle }) }), cardContent2, rightSlot2, menu ? (0, import_jsx_runtime222.jsx)(RowMenuButton, {
         "aria-label": menuLabel,
         // The right edge, whatever the content leaves free. And one text
         // line tall: the 24px trigger gives 4px back as a negative block
@@ -30775,7 +31145,7 @@ Defaulting to \`null\`.`;
       }) : null] });
     }
     const { mobileCheckboxClassName, contentClassName, cardClassName, cardContent, rightSlot, selectedClassName } = props;
-    return (0, import_jsx_runtime218.jsxs)("div", { className: "group/card relative", children: [(0, import_jsx_runtime218.jsx)("div", { className: cn("absolute top-1/2 -left-6 -translate-y-1/2", "pointer-events-none opacity-0", "transition-opacity delay-200 duration-150", "group-data-[has-selection]/list:pointer-events-auto group-data-[has-selection]/list:opacity-100 group-data-[has-selection]/list:delay-0", "max-md:hidden", "md:group-hover/card:pointer-events-auto md:group-hover/card:opacity-100 md:group-hover/card:delay-0"), children: (0, import_jsx_runtime218.jsx)(Checkbox3, { checked: isSelected, "aria-label": checkboxAriaLabel, onClick: (e) => e.stopPropagation(), onKeyDown: (e) => e.stopPropagation(), onCheckedChange: onCheckboxToggle }) }), (0, import_jsx_runtime218.jsx)(Card, { fullWidth: true, tabIndex: 0, "aria-selected": isSelected, className: cn(
+    return (0, import_jsx_runtime222.jsxs)("div", { className: "group/card relative", children: [(0, import_jsx_runtime222.jsx)("div", { className: cn("absolute top-1/2 -left-6 -translate-y-1/2", "pointer-events-none opacity-0", "transition-opacity delay-200 duration-150", "group-data-[has-selection]/list:pointer-events-auto group-data-[has-selection]/list:opacity-100 group-data-[has-selection]/list:delay-0", "max-md:hidden", "md:group-hover/card:pointer-events-auto md:group-hover/card:opacity-100 md:group-hover/card:delay-0"), children: (0, import_jsx_runtime222.jsx)(Checkbox3, { checked: isSelected, "aria-label": checkboxAriaLabel, onClick: (e) => e.stopPropagation(), onKeyDown: (e) => e.stopPropagation(), onCheckedChange: onCheckboxToggle }) }), (0, import_jsx_runtime222.jsx)(Card, { fullWidth: true, tabIndex: 0, "aria-selected": isSelected, className: cn(
       "cursor-pointer",
       // `secondary` is a surface and draws no focus of its own; as a tab
       // stop it takes the system ring, held off by the page it sits on.
@@ -30783,21 +31153,21 @@ Defaulting to \`null\`.`;
       "focus-visible:ring-offset-surface-page",
       cardClassName,
       isSelected && selectedClassName
-    ), variant: "secondary", onClick: onCardClick, onKeyDown, children: (0, import_jsx_runtime218.jsxs)("div", { className: cn("flex gap-3", contentClassName), children: [(0, import_jsx_runtime218.jsx)("div", { className: cn("md:!hidden hidden shrink-0 group-data-[has-selection]/list:block", mobileCheckboxClassName), children: (0, import_jsx_runtime218.jsx)(Checkbox3, { checked: isSelected, "aria-label": checkboxAriaLabel, onClick: (e) => e.stopPropagation(), onKeyDown: (e) => e.stopPropagation(), onCheckedChange: onCheckboxToggle }) }), cardContent] }) }), rightSlot] });
+    ), variant: "secondary", onClick: onCardClick, onKeyDown, children: (0, import_jsx_runtime222.jsxs)("div", { className: cn("flex gap-3", contentClassName), children: [(0, import_jsx_runtime222.jsx)("div", { className: cn("md:!hidden hidden shrink-0 group-data-[has-selection]/list:block", mobileCheckboxClassName), children: (0, import_jsx_runtime222.jsx)(Checkbox3, { checked: isSelected, "aria-label": checkboxAriaLabel, onClick: (e) => e.stopPropagation(), onKeyDown: (e) => e.stopPropagation(), onCheckedChange: onCheckboxToggle }) }), cardContent] }) }), rightSlot] });
   };
   SelectableListCard.displayName = "SelectableListCard";
 
   // dist/components/Sheet/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime219 = __toESM(require_react_shim(), 1);
-  var import_react120 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime223 = __toESM(require_react_shim(), 1);
+  var import_react121 = __toESM(require_react_shim(), 1);
   var DEFAULT_CLOSE_LABEL2 = "Close";
   var Sheet = Dialog;
   var SheetTrigger = DialogTrigger;
   var SheetClose = DialogClose;
   var SheetPortal = DialogPortal;
   function SheetOverlay({ className, ref, ...props }) {
-    return (0, import_jsx_runtime219.jsx)(DialogOverlay, { "data-modal-overlay": "", className: cn(
+    return (0, import_jsx_runtime223.jsx)(DialogOverlay, { "data-modal-overlay": "", className: cn(
       "fixed inset-0 z-50",
       "bg-overlay-scrim",
       // Closed state
@@ -30868,16 +31238,16 @@ Defaulting to \`null\`.`;
   });
   function SheetContent({ side = "right", className, children, ref, isCloseButtonVisible = true, sheetOverlayClassName, closeButtonProps, ...props }) {
     const { className: closeButtonClassName, "aria-label": closeLabel = DEFAULT_CLOSE_LABEL2, ...restCloseButtonProps } = closeButtonProps ?? {};
-    return (0, import_jsx_runtime219.jsxs)(SheetPortal, { children: [(0, import_jsx_runtime219.jsx)(SheetOverlay, { className: sheetOverlayClassName }), (0, import_jsx_runtime219.jsxs)(DialogContent, { ref, "aria-describedby": void 0, className: cn(sheetVariants({ side }), className), ...props, children: [children, (0, import_jsx_runtime219.jsx)(DialogTitleFallback, { children: props["aria-label"] }), isCloseButtonVisible && // The close control is an IconButton `tertiary` at the 24px
+    return (0, import_jsx_runtime223.jsxs)(SheetPortal, { children: [(0, import_jsx_runtime223.jsx)(SheetOverlay, { className: sheetOverlayClassName }), (0, import_jsx_runtime223.jsxs)(DialogContent, { ref, "aria-describedby": void 0, className: cn(sheetVariants({ side }), className), ...props, children: [children, (0, import_jsx_runtime223.jsx)(DialogTitleFallback, { children: props["aria-label"] }), isCloseButtonVisible && // The close control is an IconButton `tertiary` at the 24px
     // row-action size — hover, pressed and the focus ring are all
     // inherited from that variant; the Sheet adds no bespoke styling.
-    (0, import_jsx_runtime219.jsx)(DialogClose, { ...restCloseButtonProps, asChild: true, children: (0, import_jsx_runtime219.jsx)(IconButton, { variant: "tertiary", size: "2xs", className: cn("absolute top-5 right-4", closeButtonClassName), "aria-label": closeLabel, children: (0, import_jsx_runtime219.jsx)(X, {}) }) })] })] });
+    (0, import_jsx_runtime223.jsx)(DialogClose, { ...restCloseButtonProps, asChild: true, children: (0, import_jsx_runtime223.jsx)(IconButton, { variant: "tertiary", size: "2xs", className: cn("absolute top-5 right-4", closeButtonClassName), "aria-label": closeLabel, children: (0, import_jsx_runtime223.jsx)(X, {}) }) })] })] });
   }
   function SheetHeader({ className, ...props }) {
-    return (0, import_jsx_runtime219.jsx)("div", { className: cn("flex flex-col space-y-2 text-center sm:text-left", className), ...props });
+    return (0, import_jsx_runtime223.jsx)("div", { className: cn("flex flex-col space-y-2 text-center sm:text-left", className), ...props });
   }
   function SheetTitle({ className, ref, ...props }) {
-    return (0, import_jsx_runtime219.jsx)(DialogTitle, {
+    return (0, import_jsx_runtime223.jsx)(DialogTitle, {
       ref,
       // Title/16 — the drawer heading sits one step below a modal title.
       className: cn("font-semibold text-base text-ink-primary", className),
@@ -30885,12 +31255,12 @@ Defaulting to \`null\`.`;
     });
   }
   function SheetDescription({ className, ref, ...props }) {
-    return (0, import_jsx_runtime219.jsx)(DialogDescription, { ref, className: cn("text-ink-secondary text-sm", className), ...props });
+    return (0, import_jsx_runtime223.jsx)(DialogDescription, { ref, className: cn("text-ink-secondary text-sm", className), ...props });
   }
   function SheetBody({ ref, className, style, ...props }) {
-    const bodyRef = (0, import_react120.useRef)(null);
+    const bodyRef = (0, import_react121.useRef)(null);
     const inset = useGutterInset(bodyRef);
-    return (0, import_jsx_runtime219.jsx)("div", { ref: (node) => {
+    return (0, import_jsx_runtime223.jsx)("div", { ref: (node) => {
       bodyRef.current = node;
       if (typeof ref === "function")
         ref(node);
@@ -30899,16 +31269,16 @@ Defaulting to \`null\`.`;
     }, className: cn("scrollbar-thin -mx-6 flex min-h-0 flex-1 flex-col overflow-y-auto px-6", className), style: { ...inset, ...style }, ...props });
   }
   function SheetFooter({ className, ...props }) {
-    return (0, import_jsx_runtime219.jsx)("div", { className: cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className), ...props });
+    return (0, import_jsx_runtime223.jsx)("div", { className: cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className), ...props });
   }
 
   // dist/components/Sidebar/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime243 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime247 = __toESM(require_react_shim(), 1);
 
   // dist/components/Sidebar/SidebarChatItem.js
   init_define_import_meta_env();
-  var import_jsx_runtime220 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime224 = __toESM(require_react_shim(), 1);
   var chatIndicatorVariants = cva2(cn("z-[1] flex size-4 shrink-0 items-center justify-center text-brand-primary", "transition-opacity duration-fast"), {
     variants: {
       hasCount: { true: "w-auto", false: "" },
@@ -30970,14 +31340,14 @@ Defaulting to \`null\`.`;
   function SidebarChatItem({ children, asChild = false, isActive = false, status, count: count3, countActive = false, countLabel, menu, menuLabel = "More actions", statusLabels = { loading: "In progress", new: "New activity" }, className, ref, ...props }) {
     const Comp = asChild ? Slot : "a";
     const hasCount = count3 !== void 0;
-    const counter = (0, import_jsx_runtime220.jsx)(Counter, { active: countActive, "aria-hidden": countLabel ? true : void 0, size: "sm", children: count3 });
+    const counter = (0, import_jsx_runtime224.jsx)(Counter, { active: countActive, "aria-hidden": countLabel ? true : void 0, size: "sm", children: count3 });
     const indicator = hasCount ? countLabel ? (
       // Not a tab stop: it sits inside the link, and a focusable element
       // inside an anchor is not markup. The keyboard hears the same words.
-      (0, import_jsx_runtime220.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime220.jsx)(TooltipTrigger3, { asChild: true, children: counter }), (0, import_jsx_runtime220.jsx)(TooltipContent3, { children: countLabel })] })
-    ) : counter : status === "loading" ? (0, import_jsx_runtime220.jsx)("span", { className: "size-2.5 animate-spin rounded-full border-[1.5px] border-current border-r-transparent" }) : status === "new" ? (0, import_jsx_runtime220.jsx)("span", { className: "size-1.5 rounded-full bg-current" }) : null;
+      (0, import_jsx_runtime224.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime224.jsx)(TooltipTrigger3, { asChild: true, children: counter }), (0, import_jsx_runtime224.jsx)(TooltipContent3, { children: countLabel })] })
+    ) : counter : status === "loading" ? (0, import_jsx_runtime224.jsx)("span", { className: "size-2.5 animate-spin rounded-full border-[1.5px] border-current border-r-transparent" }) : status === "new" ? (0, import_jsx_runtime224.jsx)("span", { className: "size-1.5 rounded-full bg-current" }) : null;
     const spoken = hasCount ? countLabel : status && statusLabels[status];
-    return (0, import_jsx_runtime220.jsxs)("div", { "data-sidebar": "chat-item", "data-active": isActive, className: cn(
+    return (0, import_jsx_runtime224.jsxs)("div", { "data-sidebar": "chat-item", "data-active": isActive, className: cn(
       "group/chat relative",
       // The fade's end colour, per state: the row's surface, pre-composited.
       // Hover and pressed use the same overlay strengths as the state tokens.
@@ -30987,17 +31357,17 @@ Defaulting to \`null\`.`;
       "has-[[data-sidebar=chat-link]:active]:[--chat-fade:color-mix(in_srgb,hsl(var(--state-overlay))_var(--tint-12),hsl(var(--surface-card)))]",
       "data-[active=true]:[--chat-fade:color-mix(in_srgb,hsl(var(--state-overlay))_var(--tint-12),hsl(var(--surface-card)))]",
       "group-data-[collapsible=icon]:hidden"
-    ), children: [(0, import_jsx_runtime220.jsxs)(Comp, { ref, "aria-busy": status === "loading" || void 0, "data-sidebar": "chat-link", className: cn(chatLinkVariants({ menu: Boolean(menu), hasCount }), className), "data-active": isActive, ...props, children: [(0, import_jsx_runtime220.jsx)("span", { className: "min-w-0 flex-1 overflow-hidden whitespace-nowrap", children }), indicator ? (0, import_jsx_runtime220.jsx)("span", { "aria-hidden": hasCount ? void 0 : true, className: chatIndicatorVariants({
+    ), children: [(0, import_jsx_runtime224.jsxs)(Comp, { ref, "aria-busy": status === "loading" || void 0, "data-sidebar": "chat-link", className: cn(chatLinkVariants({ menu: Boolean(menu), hasCount }), className), "data-active": isActive, ...props, children: [(0, import_jsx_runtime224.jsx)("span", { className: "min-w-0 flex-1 overflow-hidden whitespace-nowrap", children }), indicator ? (0, import_jsx_runtime224.jsx)("span", { "aria-hidden": hasCount ? void 0 : true, className: chatIndicatorVariants({
       hasCount,
       menu: Boolean(menu)
-    }), children: indicator }) : null, spoken ? (0, import_jsx_runtime220.jsx)("span", { className: "sr-only", children: spoken }) : null] }), menu ? (0, import_jsx_runtime220.jsxs)(DropdownMenu2, { children: [(0, import_jsx_runtime220.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime220.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime220.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime220.jsx)(IconButton, { "aria-label": menuLabel, className: cn("absolute top-1/2 right-1 z-[2] -translate-y-1/2", "pointer-events-none opacity-0", "focus-visible:pointer-events-auto focus-visible:opacity-100", "group-focus-within/chat:pointer-events-auto group-focus-within/chat:opacity-100", "group-hover/chat:pointer-events-auto group-hover/chat:opacity-100", "aria-expanded:pointer-events-auto aria-expanded:opacity-100", "max-lg:pointer-events-auto max-lg:opacity-100", "[@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100"), size: "2xs", variant: "tertiary", children: (0, import_jsx_runtime220.jsx)(EllipsisVertical, {}) }) }) }), (0, import_jsx_runtime220.jsx)(TooltipContent3, { children: menuLabel })] }), (0, import_jsx_runtime220.jsx)(DropdownMenuContent3, { align: "end", children: menu })] }) : null] });
+    }), children: indicator }) : null, spoken ? (0, import_jsx_runtime224.jsx)("span", { className: "sr-only", children: spoken }) : null] }), menu ? (0, import_jsx_runtime224.jsxs)(DropdownMenu2, { children: [(0, import_jsx_runtime224.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime224.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime224.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime224.jsx)(IconButton, { "aria-label": menuLabel, className: cn("absolute top-1/2 right-1 z-[2] -translate-y-1/2", "pointer-events-none opacity-0", "focus-visible:pointer-events-auto focus-visible:opacity-100", "group-focus-within/chat:pointer-events-auto group-focus-within/chat:opacity-100", "group-hover/chat:pointer-events-auto group-hover/chat:opacity-100", "aria-expanded:pointer-events-auto aria-expanded:opacity-100", "max-lg:pointer-events-auto max-lg:opacity-100", "[@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100"), size: "2xs", variant: "tertiary", children: (0, import_jsx_runtime224.jsx)(EllipsisVertical, {}) }) }) }), (0, import_jsx_runtime224.jsx)(TooltipContent3, { children: menuLabel })] }), (0, import_jsx_runtime224.jsx)(DropdownMenuContent3, { align: "end", children: menu })] }) : null] });
   }
 
   // dist/components/Sidebar/SidebarContent.js
   init_define_import_meta_env();
-  var import_jsx_runtime221 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime225 = __toESM(require_react_shim(), 1);
   function SidebarContent({ className, ref, ...props }) {
-    return (0, import_jsx_runtime221.jsx)("div", { ref, "data-sidebar": "content", className: cn(
+    return (0, import_jsx_runtime225.jsx)("div", { ref, "data-sidebar": "content", className: cn(
       // `px-2` is the nav column's own gutter, and without it the rail has
       // none: nothing between the sidebar edge and a row button supplies one,
       // so the icons sat on 8 while the brand mark sits on 16. With it the
@@ -31014,23 +31384,23 @@ Defaulting to \`null\`.`;
 
   // dist/components/Sidebar/SidebarFooter.js
   init_define_import_meta_env();
-  var import_jsx_runtime222 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime226 = __toESM(require_react_shim(), 1);
   function SidebarFooter({ className, ref, ...props }) {
-    return (0, import_jsx_runtime222.jsx)("div", { ref, "data-sidebar": "footer", className: cn("relative mt-auto flex flex-col gap-2 border-stroke border-t p-2", className), ...props });
+    return (0, import_jsx_runtime226.jsx)("div", { ref, "data-sidebar": "footer", className: cn("relative mt-auto flex flex-col gap-2 border-stroke border-t p-2", className), ...props });
   }
 
   // dist/components/Sidebar/SidebarGroup.js
   init_define_import_meta_env();
-  var import_jsx_runtime223 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime227 = __toESM(require_react_shim(), 1);
   function SidebarGroup({ className, ref, ...props }) {
-    return (0, import_jsx_runtime223.jsx)("div", { ref, "data-sidebar": "group", className: cn("relative flex w-full min-w-0 flex-col", className), ...props });
+    return (0, import_jsx_runtime227.jsx)("div", { ref, "data-sidebar": "group", className: cn("relative flex w-full min-w-0 flex-col", className), ...props });
   }
 
   // dist/components/Sidebar/SidebarHeader.js
   init_define_import_meta_env();
-  var import_jsx_runtime224 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime228 = __toESM(require_react_shim(), 1);
   function SidebarHeader({ className, ref, ...props }) {
-    return (0, import_jsx_runtime224.jsx)("div", { ref, "data-sidebar": "header", className: cn(
+    return (0, import_jsx_runtime228.jsx)("div", { ref, "data-sidebar": "header", className: cn(
       "flex flex-col gap-0 ps-4 pe-2 pt-3 pb-2 empty:pb-0",
       // Collapsed the rail is 48px and the asymmetric inset stops being an
       // inset: 16/8 puts the surviving control's centre on 28 while every nav
@@ -31044,9 +31414,9 @@ Defaulting to \`null\`.`;
 
   // dist/components/Sidebar/SidebarInset.js
   init_define_import_meta_env();
-  var import_jsx_runtime225 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime229 = __toESM(require_react_shim(), 1);
   function SidebarInset({ className, ref, ...props }) {
-    return (0, import_jsx_runtime225.jsx)("main", { ref, className: cn(
+    return (0, import_jsx_runtime229.jsx)("main", { ref, className: cn(
       "relative flex min-h-svh flex-1 flex-col",
       "bg-surface-page",
       "overflow-hidden",
@@ -31064,22 +31434,22 @@ Defaulting to \`null\`.`;
 
   // dist/components/Sidebar/SidebarMenu.js
   init_define_import_meta_env();
-  var import_jsx_runtime226 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime230 = __toESM(require_react_shim(), 1);
   function SidebarMenu({ className, ref, ...props }) {
-    return (0, import_jsx_runtime226.jsx)("ul", { ref, "data-sidebar": "menu", className: cn("flex w-full min-w-0 flex-col gap-0.5", className), ...props });
+    return (0, import_jsx_runtime230.jsx)("ul", { ref, "data-sidebar": "menu", className: cn("flex w-full min-w-0 flex-col gap-0.5", className), ...props });
   }
 
   // dist/components/Sidebar/SidebarMenuButton.js
   init_define_import_meta_env();
-  var import_jsx_runtime228 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime232 = __toESM(require_react_shim(), 1);
 
   // dist/components/Sidebar/SidebarProvider.js
   init_define_import_meta_env();
-  var import_jsx_runtime227 = __toESM(require_react_shim(), 1);
-  var import_react121 = __toESM(require_react_shim(), 1);
-  var SidebarContext = (0, import_react121.createContext)(null);
+  var import_jsx_runtime231 = __toESM(require_react_shim(), 1);
+  var import_react122 = __toESM(require_react_shim(), 1);
+  var SidebarContext = (0, import_react122.createContext)(null);
   function useSidebar() {
-    const context = (0, import_react121.useContext)(SidebarContext);
+    const context = (0, import_react122.useContext)(SidebarContext);
     if (!context) {
       throw new Error("useSidebar must be used within a SidebarProvider.");
     }
@@ -31087,14 +31457,14 @@ Defaulting to \`null\`.`;
   }
   function SidebarProvider({ defaultOpen = true, open: openProp, onOpenChange: setOpenProp, sheetBreakpoint = BREAKPOINTS.lg, className, style, children, ref, ...props }) {
     const isMobile = useMaxWidth(sheetBreakpoint);
-    const [openMobile, setOpenMobile] = (0, import_react121.useState)(false);
-    (0, import_react121.useEffect)(() => {
+    const [openMobile, setOpenMobile] = (0, import_react122.useState)(false);
+    (0, import_react122.useEffect)(() => {
       if (!isMobile)
         setOpenMobile(false);
     }, [isMobile]);
-    const [_open, _setOpen] = (0, import_react121.useState)(defaultOpen);
+    const [_open, _setOpen] = (0, import_react122.useState)(defaultOpen);
     const open = openProp ?? _open;
-    const setOpen = (0, import_react121.useCallback)((value) => {
+    const setOpen = (0, import_react122.useCallback)((value) => {
       const openState = typeof value === "function" ? value(open) : value;
       if (setOpenProp) {
         setOpenProp(openState);
@@ -31102,11 +31472,11 @@ Defaulting to \`null\`.`;
         _setOpen(openState);
       }
     }, [setOpenProp, open]);
-    const toggleSidebar = (0, import_react121.useCallback)(() => {
+    const toggleSidebar = (0, import_react122.useCallback)(() => {
       return isMobile ? setOpenMobile((open2) => !open2) : setOpen((open2) => !open2);
     }, [isMobile, setOpen]);
     const state = open ? "expanded" : "collapsed";
-    const contextValue = (0, import_react121.useMemo)(() => ({
+    const contextValue = (0, import_react122.useMemo)(() => ({
       state,
       open,
       isMobile,
@@ -31115,7 +31485,7 @@ Defaulting to \`null\`.`;
       setOpenMobile,
       toggleSidebar
     }), [state, open, isMobile, openMobile, setOpen, toggleSidebar]);
-    return (0, import_jsx_runtime227.jsx)(SidebarContext.Provider, { value: contextValue, children: (0, import_jsx_runtime227.jsx)(TooltipProvider2, { children: (0, import_jsx_runtime227.jsx)("div", { style, className: cn("group/sidebar-wrapper flex min-h-svh w-full", "has-[[data-variant=inset]]:bg-surface-card", className), ref, ...props, children }) }) });
+    return (0, import_jsx_runtime231.jsx)(SidebarContext.Provider, { value: contextValue, children: (0, import_jsx_runtime231.jsx)(TooltipProvider2, { children: (0, import_jsx_runtime231.jsx)("div", { style, className: cn("group/sidebar-wrapper flex min-h-svh w-full", "has-[[data-variant=inset]]:bg-surface-card", className), ref, ...props, children }) }) });
   }
 
   // dist/components/Sidebar/SidebarMenuButton.js
@@ -31211,38 +31581,38 @@ Defaulting to \`null\`.`;
   function SidebarMenuButton({ asChild = false, isActive = false, variant = "default", size: size4 = "default", tooltip, className, ref, ...props }) {
     const Comp = asChild ? Slot : "button";
     const { isMobile, state } = useSidebar();
-    const button = (0, import_jsx_runtime228.jsx)(Comp, { ref, "data-sidebar": "menu-button", "data-size": size4, "data-active": isActive, className: cn(sidebarMenuButtonVariants({ variant, size: size4 }), className), ...props });
+    const button = (0, import_jsx_runtime232.jsx)(Comp, { ref, "data-sidebar": "menu-button", "data-size": size4, "data-active": isActive, className: cn(sidebarMenuButtonVariants({ variant, size: size4 }), className), ...props });
     if (!tooltip) {
       return button;
     }
-    return (0, import_jsx_runtime228.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime228.jsx)(TooltipTrigger3, { asChild: true, children: button }), (0, import_jsx_runtime228.jsx)(TooltipContent3, { side: "right", align: "center", hidden: state !== "collapsed" || isMobile, ...tooltip })] });
+    return (0, import_jsx_runtime232.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime232.jsx)(TooltipTrigger3, { asChild: true, children: button }), (0, import_jsx_runtime232.jsx)(TooltipContent3, { side: "right", align: "center", hidden: state !== "collapsed" || isMobile, ...tooltip })] });
   }
 
   // dist/components/Sidebar/SidebarMenuItem.js
   init_define_import_meta_env();
-  var import_jsx_runtime229 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime233 = __toESM(require_react_shim(), 1);
   function SidebarMenuItem({ className, ref, ...props }) {
-    return (0, import_jsx_runtime229.jsx)("li", { ref, "data-sidebar": "menu-item", className: cn("group/menu-item relative", className), ...props });
+    return (0, import_jsx_runtime233.jsx)("li", { ref, "data-sidebar": "menu-item", className: cn("group/menu-item relative", className), ...props });
   }
 
   // dist/components/Sidebar/SidebarMenuRow.js
   init_define_import_meta_env();
-  var import_jsx_runtime230 = __toESM(require_react_shim(), 1);
-  var SidebarMenuRow = ({ icon: Icon2, label, isExternal = false, trailingSlot, className, onSelect }) => (0, import_jsx_runtime230.jsx)(Button, { variant: "tertiary", size: "sm", align: "left", fullWidth: true, leftSlot: Icon2 && (0, import_jsx_runtime230.jsx)(Icon2, { className: "text-ink-secondary" }), rightSlot: trailingSlot ?? (isExternal && (0, import_jsx_runtime230.jsx)(ArrowUpRight, { className: "ms-auto size-3.5 text-ink-secondary" })), onClick: onSelect, className: cn("max-h-8 gap-2.5 px-2 py-1.5 font-normal", className), children: label });
+  var import_jsx_runtime234 = __toESM(require_react_shim(), 1);
+  var SidebarMenuRow = ({ icon: Icon2, label, isExternal = false, trailingSlot, className, onSelect }) => (0, import_jsx_runtime234.jsx)(Button, { variant: "tertiary", size: "sm", align: "left", fullWidth: true, leftSlot: Icon2 && (0, import_jsx_runtime234.jsx)(Icon2, { className: "text-ink-secondary" }), rightSlot: trailingSlot ?? (isExternal && (0, import_jsx_runtime234.jsx)(ArrowUpRight, { className: "ms-auto size-3.5 text-ink-secondary" })), onClick: onSelect, className: cn("max-h-8 gap-2.5 px-2 py-1.5 font-normal", className), children: label });
   SidebarMenuRow.displayName = "SidebarMenuRow";
 
   // dist/components/Sidebar/SidebarMenuSub.js
   init_define_import_meta_env();
-  var import_jsx_runtime231 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime235 = __toESM(require_react_shim(), 1);
   function SidebarMenuSub({ className, ref, ...props }) {
-    return (0, import_jsx_runtime231.jsx)("ul", { ref, "data-sidebar": "menu-sub", className: cn("mt-1 flex min-w-0 flex-col gap-1", "ms-6 px-2.5 py-0 ps-2", "border-stroke border-l", "translate-x-px", "group-data-[collapsible=icon]:hidden", className), ...props });
+    return (0, import_jsx_runtime235.jsx)("ul", { ref, "data-sidebar": "menu-sub", className: cn("mt-1 flex min-w-0 flex-col gap-1", "ms-6 px-2.5 py-0 ps-2", "border-stroke border-l", "translate-x-px", "group-data-[collapsible=icon]:hidden", className), ...props });
   }
   function SidebarMenuSubItem({ ref, ...props }) {
-    return (0, import_jsx_runtime231.jsx)("li", { ref, ...props });
+    return (0, import_jsx_runtime235.jsx)("li", { ref, ...props });
   }
   function SidebarMenuSubButton({ asChild = false, size: size4 = "md", isActive, className, ref, ...props }) {
     const Comp = asChild ? Slot : "a";
-    return (0, import_jsx_runtime231.jsx)(Comp, { ref, "data-sidebar": "menu-sub-button", "data-size": size4, "data-active": isActive, className: cn(
+    return (0, import_jsx_runtime235.jsx)(Comp, { ref, "data-sidebar": "menu-sub-button", "data-size": size4, "data-active": isActive, className: cn(
       "flex h-7 min-w-0 items-center gap-2 rounded-md px-2",
       "-translate-x-px overflow-hidden",
       // Kit chat row: 13px Text/Secondary, no brand ink in any state.
@@ -31271,24 +31641,24 @@ Defaulting to \`null\`.`;
 
   // dist/components/Sidebar/SidebarMobileTrigger.js
   init_define_import_meta_env();
-  var import_jsx_runtime232 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime236 = __toESM(require_react_shim(), 1);
   function SidebarMobileTrigger({ className, ref, label = "Toggle Sidebar", "aria-label": ariaLabel, icon, tooltip = false, tooltipSide = "bottom", variant = "tertiary", size: size4 = "sm", onClick, ...props }) {
     const { toggleSidebar } = useSidebar();
     const name = ariaLabel ?? label;
-    const trigger = (0, import_jsx_runtime232.jsx)(IconButton, { ref, variant, size: size4, "aria-label": name, onClick: (event) => {
+    const trigger = (0, import_jsx_runtime236.jsx)(IconButton, { ref, variant, size: size4, "aria-label": name, onClick: (event) => {
       onClick?.(event);
       toggleSidebar();
-    }, className: cn("pointer-events-auto z-10 [&_svg]:size-[18px]", className), ...props, children: icon ?? (0, import_jsx_runtime232.jsx)(Menu, {}) });
+    }, className: cn("pointer-events-auto z-10 [&_svg]:size-[18px]", className), ...props, children: icon ?? (0, import_jsx_runtime236.jsx)(Menu, {}) });
     if (!tooltip) {
       return trigger;
     }
-    return (0, import_jsx_runtime232.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime232.jsx)(TooltipTrigger3, { asChild: true, children: trigger }), (0, import_jsx_runtime232.jsx)(TooltipContent3, { side: tooltipSide, children: name })] });
+    return (0, import_jsx_runtime236.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime236.jsx)(TooltipTrigger3, { asChild: true, children: trigger }), (0, import_jsx_runtime236.jsx)(TooltipContent3, { side: tooltipSide, children: name })] });
   }
 
   // dist/components/Sidebar/SidebarNavItem.js
   init_define_import_meta_env();
-  var import_jsx_runtime233 = __toESM(require_react_shim(), 1);
-  var import_react122 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime237 = __toESM(require_react_shim(), 1);
+  var import_react123 = __toESM(require_react_shim(), 1);
   var sidebarNavItemVariants = cva2(cn(
     "flex h-8 items-center gap-2 rounded-md px-2",
     // Kit `.sbx-nav-item`: Label L — 14/20 medium, the same label the
@@ -31314,41 +31684,41 @@ Defaulting to \`null\`.`;
   });
   var SidebarNavItem = ({ icon: Icon2, label, badge, activatable = true, withTooltip = false, tooltipSide = "right", className, href, asChild = false, children, onClick }) => {
     const rowClassName = cn(sidebarNavItemVariants({ activatable }), className);
-    const badgeId = (0, import_react122.useId)();
+    const badgeId = (0, import_react123.useId)();
     const describedBy = badge ? { "aria-describedby": badgeId } : null;
     const iconClassName = "size-4 shrink-0 group-data-[collapsible=icon]:size-3.5";
-    const icon = (0, import_react122.isValidElement)(Icon2) ? (0, import_jsx_runtime233.jsx)("span", { "aria-hidden": "true", className: cn("flex items-center justify-center [&>*]:size-full", iconClassName), children: Icon2 }) : (0, import_jsx_runtime233.jsx)(Icon2, { className: iconClassName });
-    const text = (0, import_jsx_runtime233.jsx)("span", { className: "min-w-0 flex-1 truncate group-data-[collapsible=icon]:hidden", children: label });
-    const trailing = badge ? (0, import_jsx_runtime233.jsx)("span", { id: badgeId, className: "flex shrink-0 items-center group-data-[collapsible=icon]:hidden", children: badge }) : null;
-    const row = asChild ? (0, import_jsx_runtime233.jsxs)(Slot, { className: rowClassName, "aria-label": label, ...describedBy, onClick, children: [(0, import_jsx_runtime233.jsx)(Slottable, { children }), icon, text, trailing] }) : (0, import_jsx_runtime233.jsxs)("a", { href, className: rowClassName, "aria-label": label, ...describedBy, onClick, children: [icon, text, trailing] });
+    const icon = (0, import_react123.isValidElement)(Icon2) ? (0, import_jsx_runtime237.jsx)("span", { "aria-hidden": "true", className: cn("flex items-center justify-center [&>*]:size-full", iconClassName), children: Icon2 }) : (0, import_jsx_runtime237.jsx)(Icon2, { className: iconClassName });
+    const text = (0, import_jsx_runtime237.jsx)("span", { className: "min-w-0 flex-1 truncate group-data-[collapsible=icon]:hidden", children: label });
+    const trailing = badge ? (0, import_jsx_runtime237.jsx)("span", { id: badgeId, className: "flex shrink-0 items-center group-data-[collapsible=icon]:hidden", children: badge }) : null;
+    const row = asChild ? (0, import_jsx_runtime237.jsxs)(Slot, { className: rowClassName, "aria-label": label, ...describedBy, onClick, children: [(0, import_jsx_runtime237.jsx)(Slottable, { children }), icon, text, trailing] }) : (0, import_jsx_runtime237.jsxs)("a", { href, className: rowClassName, "aria-label": label, ...describedBy, onClick, children: [icon, text, trailing] });
     if (!withTooltip) {
       return row;
     }
-    return (0, import_jsx_runtime233.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime233.jsx)(TooltipTrigger3, { asChild: true, children: row }), (0, import_jsx_runtime233.jsx)(TooltipContent3, { side: tooltipSide, children: label })] });
+    return (0, import_jsx_runtime237.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime237.jsx)(TooltipTrigger3, { asChild: true, children: row }), (0, import_jsx_runtime237.jsx)(TooltipContent3, { side: tooltipSide, children: label })] });
   };
   SidebarNavItem.displayName = "SidebarNavItem";
 
   // dist/components/Sidebar/SidebarNavigationItems.js
   init_define_import_meta_env();
-  var import_jsx_runtime235 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime239 = __toESM(require_react_shim(), 1);
 
   // dist/components/TruncatedTitleTooltip/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime234 = __toESM(require_react_shim(), 1);
-  var import_react123 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime238 = __toESM(require_react_shim(), 1);
+  var import_react124 = __toESM(require_react_shim(), 1);
   var defaultGetTarget = (trigger) => trigger.querySelector(":scope > span:last-child");
   var isOverflowing = (node) => Boolean(node && node.scrollWidth > node.clientWidth);
   function TruncatedTitleTooltip({ title, children, getTruncationTarget = defaultGetTarget, side = "top", className }) {
-    const [isTruncated, setIsTruncated] = (0, import_react123.useState)(false);
-    const wrapperRef = (0, import_react123.useRef)(null);
-    const measure = (0, import_react123.useCallback)(() => {
+    const [isTruncated, setIsTruncated] = (0, import_react124.useState)(false);
+    const wrapperRef = (0, import_react124.useRef)(null);
+    const measure = (0, import_react124.useCallback)(() => {
       const trigger = wrapperRef.current?.firstElementChild;
       if (!trigger)
         return;
       const target = getTruncationTarget(trigger) ?? trigger;
       setIsTruncated(isOverflowing(target));
     }, [getTruncationTarget]);
-    return (0, import_jsx_runtime234.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime234.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime234.jsx)("span", { ref: wrapperRef, className: "flex w-full min-w-0", onPointerEnter: measure, onFocus: measure, children }) }), (0, import_jsx_runtime234.jsx)(Portal3, { children: (0, import_jsx_runtime234.jsx)(TooltipContent3, {
+    return (0, import_jsx_runtime238.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime238.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime238.jsx)("span", { ref: wrapperRef, className: "flex w-full min-w-0", onPointerEnter: measure, onFocus: measure, children }) }), (0, import_jsx_runtime238.jsx)(Portal3, { children: (0, import_jsx_runtime238.jsx)(TooltipContent3, {
       side,
       align: "center",
       hidden: !isTruncated,
@@ -31381,21 +31751,21 @@ Defaulting to \`null\`.`;
       if (renderLink) {
         return renderLink(item, options2);
       }
-      return (0, import_jsx_runtime235.jsxs)("a", { href: item.url, children: [item.icon && (0, import_jsx_runtime235.jsx)(item.icon, {}), (0, import_jsx_runtime235.jsx)("span", { className: "font-medium", children: item.title })] });
+      return (0, import_jsx_runtime239.jsxs)("a", { href: item.url, children: [item.icon && (0, import_jsx_runtime239.jsx)(item.icon, {}), (0, import_jsx_runtime239.jsx)("span", { className: "font-medium", children: item.title })] });
     };
     const renderViewAllLink = (item) => {
       if (renderLink) {
         return renderLink(item, {
           className: "flex items-center gap-0.5",
           onClick: stopMenuButtonPropagation,
-          trailingChildren: (0, import_jsx_runtime235.jsx)(ChevronRight, { className: "size-4 shrink-0" })
+          trailingChildren: (0, import_jsx_runtime239.jsx)(ChevronRight, { className: "size-4 shrink-0" })
         });
       }
-      return (0, import_jsx_runtime235.jsxs)("a", { href: item.url, className: "flex items-center gap-0.5", onClick: stopMenuButtonPropagation, children: [(0, import_jsx_runtime235.jsx)("span", { className: "font-medium", children: item.title }), (0, import_jsx_runtime235.jsx)(ChevronRight, { className: "size-4 shrink-0" })] });
+      return (0, import_jsx_runtime239.jsxs)("a", { href: item.url, className: "flex items-center gap-0.5", onClick: stopMenuButtonPropagation, children: [(0, import_jsx_runtime239.jsx)("span", { className: "font-medium", children: item.title }), (0, import_jsx_runtime239.jsx)(ChevronRight, { className: "size-4 shrink-0" })] });
     };
     const renderItem = (item) => {
       if (isNavigationItem(item)) {
-        return (0, import_jsx_runtime235.jsx)(SidebarMenuItem, { children: (0, import_jsx_runtime235.jsx)(SidebarMenuButton, { asChild: true, className: menuButtonClassName, tooltip: { children: item.title }, children: renderItemLink(item) }) }, item.id ?? item.title);
+        return (0, import_jsx_runtime239.jsx)(SidebarMenuItem, { children: (0, import_jsx_runtime239.jsx)(SidebarMenuButton, { asChild: true, className: menuButtonClassName, tooltip: { children: item.title }, children: renderItemLink(item) }) }, item.id ?? item.title);
       }
       if (isNavigationGroup(item)) {
         const Icon2 = item.icon;
@@ -31408,15 +31778,15 @@ Defaulting to \`null\`.`;
               icon: item.icon,
               title: item.title
             };
-            return (0, import_jsx_runtime235.jsx)(SidebarMenuItem, { children: (0, import_jsx_runtime235.jsx)(SidebarMenuButton, { asChild: true, isActive: item.isActive, className: menuButtonClassName, tooltip: { children: item.title }, children: renderItemLink(viewAllAsItem, { controlledActive: true }) }) }, collapsedKey);
+            return (0, import_jsx_runtime239.jsx)(SidebarMenuItem, { children: (0, import_jsx_runtime239.jsx)(SidebarMenuButton, { asChild: true, isActive: item.isActive, className: menuButtonClassName, tooltip: { children: item.title }, children: renderItemLink(viewAllAsItem, { controlledActive: true }) }) }, collapsedKey);
           }
-          return (0, import_jsx_runtime235.jsx)(SidebarMenuItem, { children: (0, import_jsx_runtime235.jsxs)(SidebarMenuButton, { isActive: item.isActive, className: menuButtonClassName, tooltip: { children: item.title }, children: [Icon2 && (0, import_jsx_runtime235.jsx)(Icon2, {}), (0, import_jsx_runtime235.jsx)("span", { className: "font-medium", children: item.title })] }) }, collapsedKey);
+          return (0, import_jsx_runtime239.jsx)(SidebarMenuItem, { children: (0, import_jsx_runtime239.jsxs)(SidebarMenuButton, { isActive: item.isActive, className: menuButtonClassName, tooltip: { children: item.title }, children: [Icon2 && (0, import_jsx_runtime239.jsx)(Icon2, {}), (0, import_jsx_runtime239.jsx)("span", { className: "font-medium", children: item.title })] }) }, collapsedKey);
         }
         return (
           // Key includes isEmpty so Collapsible remounts when items first arrive,
           // resetting defaultOpen to true. Without this the group starts collapsed
           // even after conversations are fetched.
-          (0, import_jsx_runtime235.jsx)(Collapsible3, { asChild: true, defaultOpen: item.defaultOpen ?? !isEmpty, className: "group/collapsible", children: (0, import_jsx_runtime235.jsxs)(SidebarMenuItem, { children: [(0, import_jsx_runtime235.jsxs)("div", { className: "group/trigger-row relative", children: [(0, import_jsx_runtime235.jsx)(CollapsibleTrigger3, { asChild: true, children: (0, import_jsx_runtime235.jsxs)(SidebarMenuButton, { isActive: item.isActive, className: cn("group/collapsible-trigger !pe-0", menuButtonClassName), children: [Icon2 && (0, import_jsx_runtime235.jsx)(Icon2, {}), (0, import_jsx_runtime235.jsx)("span", { className: "font-medium", children: item.title }), (0, import_jsx_runtime235.jsx)(ChevronRight, { className: "opacity-0 transition-transform duration-base group-hover/trigger-row:opacity-100 group-data-[state=open]/collapsible:rotate-90" })] }) }), item.viewAll && (0, import_jsx_runtime235.jsx)(SidebarMenuButton, { asChild: true, "data-sidebar": "menu-action", className: cn(
+          (0, import_jsx_runtime239.jsx)(Collapsible3, { asChild: true, defaultOpen: item.defaultOpen ?? !isEmpty, className: "group/collapsible", children: (0, import_jsx_runtime239.jsxs)(SidebarMenuItem, { children: [(0, import_jsx_runtime239.jsxs)("div", { className: "group/trigger-row relative", children: [(0, import_jsx_runtime239.jsx)(CollapsibleTrigger3, { asChild: true, children: (0, import_jsx_runtime239.jsxs)(SidebarMenuButton, { isActive: item.isActive, className: cn("group/collapsible-trigger !pe-0", menuButtonClassName), children: [Icon2 && (0, import_jsx_runtime239.jsx)(Icon2, {}), (0, import_jsx_runtime239.jsx)("span", { className: "font-medium", children: item.title }), (0, import_jsx_runtime239.jsx)(ChevronRight, { className: "opacity-0 transition-transform duration-base group-hover/trigger-row:opacity-100 group-data-[state=open]/collapsible:rotate-90" })] }) }), item.viewAll && (0, import_jsx_runtime239.jsx)(SidebarMenuButton, { asChild: true, "data-sidebar": "menu-action", className: cn(
             "!bg-transparent",
             "absolute end-0 top-1/2 -translate-y-1/2",
             "h-4 w-fit gap-0.5 p-0 text-sm",
@@ -31424,20 +31794,20 @@ Defaulting to \`null\`.`;
             "!text-brand-primary hover:!text-brand-hover",
             "opacity-0 transition-opacity duration-base",
             "group-hover/trigger-row:opacity-100"
-          ), children: renderViewAllLink(item.viewAll) })] }), (0, import_jsx_runtime235.jsx)(CollapsibleContent3, { children: (0, import_jsx_runtime235.jsx)(SidebarMenuSub, { children: isEmpty && item.emptyMessage ? (0, import_jsx_runtime235.jsx)(SidebarMenuSubItem, { className: "flex items-center py-1", children: (0, import_jsx_runtime235.jsx)("span", { className: "ps-2 text-ink-secondary text-xs", children: item.emptyMessage }) }) : item.items.map((subItem) => (0, import_jsx_runtime235.jsx)(SidebarMenuSubItem, { children: (0, import_jsx_runtime235.jsx)(TruncatedTitleTooltip, { title: subItem.title, children: (0, import_jsx_runtime235.jsx)(SidebarMenuSubButton, { asChild: true, className: "px-1.5", children: renderItemLink(subItem) }) }) }, subItem.id ?? subItem.title)) }) })] }) }, `${item.id ?? item.title}-${isEmpty ? "empty" : "filled"}`)
+          ), children: renderViewAllLink(item.viewAll) })] }), (0, import_jsx_runtime239.jsx)(CollapsibleContent3, { children: (0, import_jsx_runtime239.jsx)(SidebarMenuSub, { children: isEmpty && item.emptyMessage ? (0, import_jsx_runtime239.jsx)(SidebarMenuSubItem, { className: "flex items-center py-1", children: (0, import_jsx_runtime239.jsx)("span", { className: "ps-2 text-ink-secondary text-xs", children: item.emptyMessage }) }) : item.items.map((subItem) => (0, import_jsx_runtime239.jsx)(SidebarMenuSubItem, { children: (0, import_jsx_runtime239.jsx)(TruncatedTitleTooltip, { title: subItem.title, children: (0, import_jsx_runtime239.jsx)(SidebarMenuSubButton, { asChild: true, className: "px-1.5", children: renderItemLink(subItem) }) }) }, subItem.id ?? subItem.title)) }) })] }) }, `${item.id ?? item.title}-${isEmpty ? "empty" : "filled"}`)
         );
       }
     };
-    return (0, import_jsx_runtime235.jsx)(SidebarGroup, { children: (0, import_jsx_runtime235.jsx)(SidebarMenu, { children: items.map((item) => renderItem(item)) }) });
+    return (0, import_jsx_runtime239.jsx)(SidebarGroup, { children: (0, import_jsx_runtime239.jsx)(SidebarMenu, { children: items.map((item) => renderItem(item)) }) });
   }
 
   // dist/components/Sidebar/SidebarPanelHeader.js
   init_define_import_meta_env();
-  var import_jsx_runtime237 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime241 = __toESM(require_react_shim(), 1);
 
   // dist/components/Sidebar/SidebarTrigger.js
   init_define_import_meta_env();
-  var import_jsx_runtime236 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime240 = __toESM(require_react_shim(), 1);
   function SidebarTrigger({
     className,
     onClick,
@@ -31455,14 +31825,14 @@ Defaulting to \`null\`.`;
     ...props
   }) {
     const { toggleSidebar, isMobile } = useSidebar();
-    const trigger = (0, import_jsx_runtime236.jsxs)(Button, { ref, "data-sidebar": "trigger", className: cn("h-7 w-7 p-0", className), variant, onClick: (event) => {
+    const trigger = (0, import_jsx_runtime240.jsxs)(Button, { ref, "data-sidebar": "trigger", className: cn("h-7 w-7 p-0", className), variant, onClick: (event) => {
       onClick?.(event);
       toggleSidebar();
-    }, ...props, children: [icon ?? (0, import_jsx_runtime236.jsx)(PanelLeft, {}), (0, import_jsx_runtime236.jsx)("span", { className: "sr-only", children: label })] });
+    }, ...props, children: [icon ?? (0, import_jsx_runtime240.jsx)(PanelLeft, {}), (0, import_jsx_runtime240.jsx)("span", { className: "sr-only", children: label })] });
     if (!tooltip || isMobile) {
       return trigger;
     }
-    return (0, import_jsx_runtime236.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime236.jsx)(TooltipTrigger3, { asChild: true, children: trigger }), (0, import_jsx_runtime236.jsx)(TooltipContent3, { side: tooltipSide, children: label })] });
+    return (0, import_jsx_runtime240.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime240.jsx)(TooltipTrigger3, { asChild: true, children: trigger }), (0, import_jsx_runtime240.jsx)(TooltipContent3, { side: tooltipSide, children: label })] });
   }
 
   // dist/components/Sidebar/SidebarPanelHeader.js
@@ -31472,53 +31842,53 @@ Defaulting to \`null\`.`;
     logoIcon,
     // `xs`: the kit's collapse control is `iconbtn-tertiary iconbtn-xs`. The
     // variant is `SidebarTrigger`'s own default.
-    sidebarTrigger = (0, import_jsx_runtime237.jsx)(SidebarTrigger, { size: "xs", className: "shrink-0 p-0" }),
+    sidebarTrigger = (0, import_jsx_runtime241.jsx)(SidebarTrigger, { size: "xs", className: "shrink-0 p-0" }),
     className
-  }) => (0, import_jsx_runtime237.jsxs)("div", { className: cn("group/brand flex h-8 min-w-0 items-center justify-between gap-2", "group-data-[collapsible=icon]:relative", "group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-7 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0", className), children: [(0, import_jsx_runtime237.jsx)(Slot, { className: sidebarPanelHeaderSlotClassName, children: logoIcon }), (0, import_jsx_runtime237.jsx)("div", { className: sidebarPanelHeaderTriggerSlotClassName, children: sidebarTrigger })] });
+  }) => (0, import_jsx_runtime241.jsxs)("div", { className: cn("group/brand flex h-8 min-w-0 items-center justify-between gap-2", "group-data-[collapsible=icon]:relative", "group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-7 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0", className), children: [(0, import_jsx_runtime241.jsx)(Slot, { className: sidebarPanelHeaderSlotClassName, children: logoIcon }), (0, import_jsx_runtime241.jsx)("div", { className: sidebarPanelHeaderTriggerSlotClassName, children: sidebarTrigger })] });
   SidebarPanelHeader.displayName = "SidebarPanelHeader";
 
   // dist/components/Sidebar/SidebarPromo.js
   init_define_import_meta_env();
-  var import_jsx_runtime238 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime242 = __toESM(require_react_shim(), 1);
   function SidebarPromo({ className, ref, ...props }) {
-    return (0, import_jsx_runtime238.jsx)("div", { ref, "data-sidebar": "promo", className: cn("shrink-0 px-2 pb-2", "group-data-[collapsible=icon]:hidden", className), ...props });
+    return (0, import_jsx_runtime242.jsx)("div", { ref, "data-sidebar": "promo", className: cn("shrink-0 px-2 pb-2", "group-data-[collapsible=icon]:hidden", className), ...props });
   }
 
   // dist/components/Sidebar/SidebarRail.js
   init_define_import_meta_env();
-  var import_jsx_runtime239 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime243 = __toESM(require_react_shim(), 1);
   function SidebarRail({ className, label = "Toggle Sidebar", ...props }) {
     const { toggleSidebar } = useSidebar();
-    return (0, import_jsx_runtime239.jsx)("button", { "data-sidebar": "rail", "data-slot": "sidebar-rail", "aria-label": label, tabIndex: -1, onClick: toggleSidebar, title: label, className: cn("absolute inset-y-0 z-20 hidden w-4", "transition-all ease-linear", "after:absolute after:inset-y-0 after:start-1/2 after:w-[2px]", "group-data-[side=left]:-right-4", "group-data-[side=right]:left-0", "sm:flex", "ltr:-translate-x-1/2", "rtl:-translate-x-1/2", "cursor-e-resize", "group-data-[collapsible=offcanvas]:translate-x-0", "group-data-[collapsible=offcanvas]:after:left-full", "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2", "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2", className), ...props });
+    return (0, import_jsx_runtime243.jsx)("button", { "data-sidebar": "rail", "data-slot": "sidebar-rail", "aria-label": label, tabIndex: -1, onClick: toggleSidebar, title: label, className: cn("absolute inset-y-0 z-20 hidden w-4", "transition-all ease-linear", "after:absolute after:inset-y-0 after:start-1/2 after:w-[2px]", "group-data-[side=left]:-right-4", "group-data-[side=right]:left-0", "sm:flex", "ltr:-translate-x-1/2", "rtl:-translate-x-1/2", "cursor-e-resize", "group-data-[collapsible=offcanvas]:translate-x-0", "group-data-[collapsible=offcanvas]:after:left-full", "[[data-side=left][data-collapsible=offcanvas]_&]:-right-2", "[[data-side=right][data-collapsible=offcanvas]_&]:-left-2", className), ...props });
   }
 
   // dist/components/Sidebar/SidebarSection.js
   init_define_import_meta_env();
-  var import_jsx_runtime240 = __toESM(require_react_shim(), 1);
-  var import_react124 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime244 = __toESM(require_react_shim(), 1);
+  var import_react125 = __toESM(require_react_shim(), 1);
   function SidebarSection({ label, action, defaultOpen = true, open: openProp, onOpenChange, className, children, ref, ...props }) {
-    const [openState, setOpenState] = (0, import_react124.useState)(defaultOpen);
+    const [openState, setOpenState] = (0, import_react125.useState)(defaultOpen);
     const open = openProp ?? openState;
-    const listId = (0, import_react124.useId)();
+    const listId = (0, import_react125.useId)();
     const toggle2 = () => {
       const next = !open;
       if (openProp === void 0)
         setOpenState(next);
       onOpenChange?.(next);
     };
-    return (0, import_jsx_runtime240.jsxs)("section", { ref, "data-sidebar": "section", "data-state": open ? "open" : "closed", className: cn(
+    return (0, import_jsx_runtime244.jsxs)("section", { ref, "data-sidebar": "section", "data-state": open ? "open" : "closed", className: cn(
       "group/section flex flex-col gap-px",
       // SidebarContent's own 8px gap plus this: 16px under the nav rows,
       // 12px between two sections — the kit's two rhythms.
       "mt-2 [[data-sidebar=section]+&]:mt-1",
       "group-data-[collapsible=icon]:hidden",
       className
-    ), ...props, children: [(0, import_jsx_runtime240.jsxs)("div", { className: "group/head flex h-6 items-center justify-between gap-2 px-2", children: [(0, import_jsx_runtime240.jsxs)("button", { "aria-controls": listId, "aria-expanded": open, className: cn("group/label flex min-w-0 flex-1 items-center gap-1 rounded-sm text-left", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"), onClick: toggle2, type: "button", children: [(0, import_jsx_runtime240.jsx)("span", { className: cn("truncate font-semibold text-xxs uppercase leading-4 tracking-caps", "text-ink-inactive transition-colors duration-fast", "group-hover/head:text-ink-primary"), children: label }), (0, import_jsx_runtime240.jsx)(ChevronDown, { "aria-hidden": "true", className: cn("size-2.5 shrink-0 text-brand-tertiary", "opacity-0 transition-[opacity,transform] duration-fast", "group-hover/head:opacity-100 group-focus-visible/label:opacity-100", "group-data-[state=closed]/section:-rotate-90 group-data-[state=closed]/section:opacity-100", "max-lg:opacity-100 [@media(hover:none)]:opacity-100") })] }), action ? (0, import_jsx_runtime240.jsx)("span", { className: cn("flex shrink-0 text-xs leading-4", "opacity-0 transition-opacity duration-fast", "focus-within:opacity-100 group-hover/head:opacity-100", "max-lg:opacity-100 [@media(hover:none)]:opacity-100"), children: action }) : null] }), open ? (0, import_jsx_runtime240.jsx)("div", { className: "flex flex-col gap-px", id: listId, children }) : null] });
+    ), ...props, children: [(0, import_jsx_runtime244.jsxs)("div", { className: "group/head flex h-6 items-center justify-between gap-2 px-2", children: [(0, import_jsx_runtime244.jsxs)("button", { "aria-controls": listId, "aria-expanded": open, className: cn("group/label flex min-w-0 flex-1 items-center gap-1 rounded-sm text-left", "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"), onClick: toggle2, type: "button", children: [(0, import_jsx_runtime244.jsx)("span", { className: cn("truncate font-semibold text-xxs uppercase leading-4 tracking-caps", "text-ink-inactive transition-colors duration-fast", "group-hover/head:text-ink-primary"), children: label }), (0, import_jsx_runtime244.jsx)(ChevronDown, { "aria-hidden": "true", className: cn("size-2.5 shrink-0 text-brand-tertiary", "opacity-0 transition-[opacity,transform] duration-fast", "group-hover/head:opacity-100 group-focus-visible/label:opacity-100", "group-data-[state=closed]/section:-rotate-90 group-data-[state=closed]/section:opacity-100", "max-lg:opacity-100 [@media(hover:none)]:opacity-100") })] }), action ? (0, import_jsx_runtime244.jsx)("span", { className: cn("flex shrink-0 text-xs leading-4", "opacity-0 transition-opacity duration-fast", "focus-within:opacity-100 group-hover/head:opacity-100", "max-lg:opacity-100 [@media(hover:none)]:opacity-100"), children: action }) : null] }), open ? (0, import_jsx_runtime244.jsx)("div", { className: "flex flex-col gap-px", id: listId, children }) : null] });
   }
 
   // dist/components/Sidebar/SidebarStat.js
   init_define_import_meta_env();
-  var import_jsx_runtime241 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime245 = __toESM(require_react_shim(), 1);
 
   // dist/components/Sidebar/footer-row.js
   init_define_import_meta_env();
@@ -31527,34 +31897,34 @@ Defaulting to \`null\`.`;
   // dist/components/Sidebar/SidebarStat.js
   function SidebarStat({ label, value, icon, asChild = false, className, type = "button", children, ref, ...props }) {
     const Comp = asChild ? Slot : "button";
-    return (0, import_jsx_runtime241.jsxs)(Comp, {
+    return (0, import_jsx_runtime245.jsxs)(Comp, {
       ref,
       "data-sidebar": "stat",
       className: cn(sidebarFooterRowVariants(), "justify-between gap-2 px-1.5 py-1", "group-data-[collapsible=icon]:hidden", className),
       // The caller's element decides its own type — a `<div>` takes none.
       type: asChild ? void 0 : type,
       ...props,
-      children: [asChild ? (0, import_jsx_runtime241.jsx)(Slottable, { children }) : null, (0, import_jsx_runtime241.jsx)("span", { className: "font-medium text-ink-secondary text-xs leading-4", children: label }), (0, import_jsx_runtime241.jsxs)("span", { className: "inline-flex items-center gap-1.5 text-ink-primary text-xs tabular-nums leading-4", children: [icon ? (0, import_jsx_runtime241.jsx)("span", { "aria-hidden": "true", className: "flex rounded-full bg-state-hover p-[3px] [&_svg]:size-3", children: icon }) : null, value] })]
+      children: [asChild ? (0, import_jsx_runtime245.jsx)(Slottable, { children }) : null, (0, import_jsx_runtime245.jsx)("span", { className: "font-medium text-ink-secondary text-xs leading-4", children: label }), (0, import_jsx_runtime245.jsxs)("span", { className: "inline-flex items-center gap-1.5 text-ink-primary text-xs tabular-nums leading-4", children: [icon ? (0, import_jsx_runtime245.jsx)("span", { "aria-hidden": "true", className: "flex rounded-full bg-state-hover p-[3px] [&_svg]:size-3", children: icon }) : null, value] })]
     });
   }
 
   // dist/components/Sidebar/SidebarUser.js
   init_define_import_meta_env();
-  var import_jsx_runtime242 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime246 = __toESM(require_react_shim(), 1);
   function SidebarUser({ avatar, name, meta, className, type = "button", ref, ...props }) {
-    return (0, import_jsx_runtime242.jsxs)("button", { ref, "data-sidebar": "user", className: cn(sidebarFooterRowVariants(), "gap-2 p-1", "group-data-[collapsible=icon]:size-7 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:self-center group-data-[collapsible=icon]:p-0", className), type, ...props, children: [(0, import_jsx_runtime242.jsx)("span", { className: "flex shrink-0 [&>*]:size-6 [&_*]:text-xxs", children: avatar }), (0, import_jsx_runtime242.jsxs)("span", { className: "flex min-w-0 flex-1 flex-col gap-px group-data-[collapsible=icon]:sr-only", children: [(0, import_jsx_runtime242.jsx)("span", { className: "truncate font-semibold text-ink-primary text-xs leading-4", children: name }), meta ? (0, import_jsx_runtime242.jsx)("span", { className: "truncate text-ink-secondary text-xxs leading-4", children: meta }) : null] }), (0, import_jsx_runtime242.jsx)(ChevronsUpDown, { "aria-hidden": "true", className: "size-3.5 shrink-0 text-ink-body opacity-70 group-data-[collapsible=icon]:hidden" })] });
+    return (0, import_jsx_runtime246.jsxs)("button", { ref, "data-sidebar": "user", className: cn(sidebarFooterRowVariants(), "gap-2 p-1", "group-data-[collapsible=icon]:size-7 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:self-center group-data-[collapsible=icon]:p-0", className), type, ...props, children: [(0, import_jsx_runtime246.jsx)("span", { className: "flex shrink-0 [&>*]:size-6 [&_*]:text-xxs", children: avatar }), (0, import_jsx_runtime246.jsxs)("span", { className: "flex min-w-0 flex-1 flex-col gap-px group-data-[collapsible=icon]:sr-only", children: [(0, import_jsx_runtime246.jsx)("span", { className: "truncate font-semibold text-ink-primary text-xs leading-4", children: name }), meta ? (0, import_jsx_runtime246.jsx)("span", { className: "truncate text-ink-secondary text-xxs leading-4", children: meta }) : null] }), (0, import_jsx_runtime246.jsx)(ChevronsUpDown, { "aria-hidden": "true", className: "size-3.5 shrink-0 text-ink-body opacity-70 group-data-[collapsible=icon]:hidden" })] });
   }
 
   // dist/components/Sidebar/index.js
   function Sidebar({ side = "left", variant = "sidebar", collapsible = "offcanvas", className, children, sheetClassname, ref, ...props }) {
     const { isMobile, state, openMobile, setOpenMobile } = useSidebar();
     if (collapsible === "none") {
-      return (0, import_jsx_runtime243.jsx)("div", { className: cn("flex h-full w-[--sidebar-width] flex-col bg-surface-card text-ink-primary", className), ref, ...props, children });
+      return (0, import_jsx_runtime247.jsx)("div", { className: cn("flex h-full w-[--sidebar-width] flex-col bg-surface-card text-ink-primary", className), ref, ...props, children });
     }
     if (isMobile) {
-      return (0, import_jsx_runtime243.jsx)(Sheet, { open: openMobile, onOpenChange: setOpenMobile, ...props, children: (0, import_jsx_runtime243.jsx)(SheetContent, { "data-sidebar": "sidebar", "data-mobile": "true", side: "left", className: cn("w-[--sidebar-width] bg-surface-card p-0 [--sidebar-width:var(--sidebar-width-mobile)] [&>button]:hidden", "data-[state=closed]:duration-500", "data-[state=open]:duration-500", sheetClassname), children: (0, import_jsx_runtime243.jsx)("div", { className: "flex h-full w-full flex-col", children }) }) });
+      return (0, import_jsx_runtime247.jsx)(Sheet, { open: openMobile, onOpenChange: setOpenMobile, ...props, children: (0, import_jsx_runtime247.jsx)(SheetContent, { "data-sidebar": "sidebar", "data-mobile": "true", side: "left", className: cn("w-[--sidebar-width] bg-surface-card p-0 [--sidebar-width:var(--sidebar-width-mobile)] [&>button]:hidden", "data-[state=closed]:duration-500", "data-[state=open]:duration-500", sheetClassname), children: (0, import_jsx_runtime247.jsx)("div", { className: "flex h-full w-full flex-col", children }) }) });
     }
-    return (0, import_jsx_runtime243.jsxs)("div", { ref, className: "group peer hidden lg:block", "data-state": state, "data-collapsible": state === "collapsed" ? collapsible : "", "data-variant": variant, "data-side": side, children: [(0, import_jsx_runtime243.jsx)("div", { className: cn("relative w-[--sidebar-width]", "bg-transparent", "transition-[width] duration-base ease-linear", "group-data-[collapsible=offcanvas]:w-0", "group-data-[side=right]:rotate-180", variant === "floating" || variant === "inset" ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4))]" : "group-data-[collapsible=icon]:w-[--sidebar-width-icon]") }), (0, import_jsx_runtime243.jsx)("div", { className: cn(
+    return (0, import_jsx_runtime247.jsxs)("div", { ref, className: "group peer hidden lg:block", "data-state": state, "data-collapsible": state === "collapsed" ? collapsible : "", "data-variant": variant, "data-side": side, children: [(0, import_jsx_runtime247.jsx)("div", { className: cn("relative w-[--sidebar-width]", "bg-transparent", "transition-[width] duration-base ease-linear", "group-data-[collapsible=offcanvas]:w-0", "group-data-[side=right]:rotate-180", variant === "floating" || variant === "inset" ? "group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4))]" : "group-data-[collapsible=icon]:w-[--sidebar-width-icon]") }), (0, import_jsx_runtime247.jsx)("div", { className: cn(
       "fixed inset-y-0 z-10",
       "hidden lg:flex",
       // Width only. The height comes from `inset-y-0`, which resolves
@@ -31570,18 +31940,18 @@ Defaulting to \`null\`.`;
       side === "left" ? "left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]" : "right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]",
       variant === "floating" || variant === "inset" ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)_+_theme(spacing.4)_+2px)]" : "border-stroke group-data-[collapsible=icon]:w-[--sidebar-width-icon] group-data-[side=left]:border-r group-data-[side=right]:border-l",
       className
-    ), ...props, children: (0, import_jsx_runtime243.jsx)("div", { "data-sidebar": "sidebar", className: cn("flex h-full w-full flex-col", "bg-surface-card", "group-data-[variant=floating]:rounded-md", "group-data-[variant=floating]:border", "group-data-[variant=floating]:border-stroke", "group-data-[variant=floating]:shadow"), children }) })] });
+    ), ...props, children: (0, import_jsx_runtime247.jsx)("div", { "data-sidebar": "sidebar", className: cn("flex h-full w-full flex-col", "bg-surface-card", "group-data-[variant=floating]:rounded-md", "group-data-[variant=floating]:border", "group-data-[variant=floating]:border-stroke", "group-data-[variant=floating]:shadow"), children }) })] });
   }
 
   // dist/components/SortableList/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime245 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime249 = __toESM(require_react_shim(), 1);
 
   // dist/components/SortableList/SortHandle.js
   init_define_import_meta_env();
-  var import_jsx_runtime244 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime248 = __toESM(require_react_shim(), 1);
   function SortHandle({ "aria-label": ariaLabel = "Drag to reorder", size: size4 = "2xs", className, ...props }) {
-    return (0, import_jsx_runtime244.jsx)(IconButton, {
+    return (0, import_jsx_runtime248.jsx)(IconButton, {
       "data-slot": "sort-handle",
       "aria-label": ariaLabel,
       variant: "tertiary",
@@ -31590,20 +31960,20 @@ Defaulting to \`null\`.`;
       // scroll the page.
       className: cn("cursor-grab pressed:cursor-grabbing touch-none", className),
       ...props,
-      children: (0, import_jsx_runtime244.jsx)(GripVertical, {})
+      children: (0, import_jsx_runtime248.jsx)(GripVertical, {})
     });
   }
 
   // dist/components/SortableList/useSortable.js
   init_define_import_meta_env();
-  var import_react125 = __toESM(require_react_shim(), 1);
+  var import_react126 = __toESM(require_react_shim(), 1);
   var everyRowMoves = () => true;
   function useSortable({ onReorder, canMove = everyRowMoves }) {
-    const [drag, setDrag] = (0, import_react125.useState)(null);
-    const dragRef = (0, import_react125.useRef)(null);
-    const containerRef = (0, import_react125.useRef)(null);
-    const focusKey = (0, import_react125.useRef)(null);
-    (0, import_react125.useEffect)(() => {
+    const [drag, setDrag] = (0, import_react126.useState)(null);
+    const dragRef = (0, import_react126.useRef)(null);
+    const containerRef = (0, import_react126.useRef)(null);
+    const focusKey = (0, import_react126.useRef)(null);
+    (0, import_react126.useEffect)(() => {
       if (focusKey.current === null || !containerRef.current)
         return;
       const key = focusKey.current;
@@ -31747,11 +32117,11 @@ Defaulting to \`null\`.`;
         zIndex: 50,
         pointerEvents: "none"
       } : void 0;
-      return (0, import_jsx_runtime245.jsx)(ItemTag, { "data-slot": "sortable-list-item", tabIndex: 0, ...rowProps, className: cn("rounded-md outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand", "data-[dragging]:cursor-grabbing data-[dragging]:bg-surface-card data-[dragging]:shadow-lift-hover", itemClassName), style: liftedStyle, children: renderItem(item, index2, movable ? getHandleProps(index2) : null) }, key);
+      return (0, import_jsx_runtime249.jsx)(ItemTag, { "data-slot": "sortable-list-item", tabIndex: 0, ...rowProps, className: cn("rounded-md outline-none focus-visible:ring-2 focus-visible:ring-focus-ring-brand", "data-[dragging]:cursor-grabbing data-[dragging]:bg-surface-card data-[dragging]:shadow-lift-hover", itemClassName), style: liftedStyle, children: renderItem(item, index2, movable ? getHandleProps(index2) : null) }, key);
     });
     if (drag) {
       const [liftedRow] = rows.splice(drag.from, 1);
-      rows.splice(drag.to, 0, (0, import_jsx_runtime245.jsx)(ItemTag, {
+      rows.splice(drag.to, 0, (0, import_jsx_runtime249.jsx)(ItemTag, {
         "data-slot": "sortable-list-gap",
         "aria-hidden": "true",
         // Dashed and brand-tinted, so it reads as "this is where it lands"
@@ -31762,18 +32132,21 @@ Defaulting to \`null\`.`;
       if (liftedRow)
         rows.push(liftedRow);
     }
-    return (0, import_jsx_runtime245.jsx)(Tag, { ref: containerRef, "data-slot": "sortable-list", className: cn("m-0 list-none p-0", className), ...props, children: rows });
+    return (0, import_jsx_runtime249.jsx)(Tag, { ref: containerRef, "data-slot": "sortable-list", className: cn("m-0 list-none p-0", className), ...props, children: rows });
   }
 
   // dist/components/SplitPane/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime246 = __toESM(require_react_shim(), 1);
-  var splitPaneVariants = cva2("flex border-stroke border-t", {
+  var import_jsx_runtime250 = __toESM(require_react_shim(), 1);
+  var splitPaneVariants = cva2("flex border-stroke", {
     variants: {
+      /** The rule on top, under a card's head. Off where it is the first thing in its card — the card's own
+          edge is the line there, and a second one doubled it. */
+      ruled: { true: "border-t", false: "" },
       /** Below `stackBelow`: the list over the content. */
       stacked: { true: "flex-col", false: "" }
     },
-    defaultVariants: { stacked: false }
+    defaultVariants: { stacked: false, ruled: true }
   });
   var splitPaneListVariants = cva2("flex shrink-0 flex-col border-stroke", {
     variants: {
@@ -31782,19 +32155,20 @@ Defaulting to \`null\`.`;
     },
     defaultVariants: { stacked: false }
   });
-  function SplitPane({ head = null, list, foot = null, children, listWidth = "20rem", stickyTop = "0px", stickyBottom = "0px", viewHeight = "100vh", stackBelow = BREAKPOINTS.md, className, ...props }) {
+  function SplitPane({ head = null, list, foot = null, children, listWidth = "20rem", stickyTop = "0px", stickyBottom = "0px", viewHeight = "100vh", pin = "list", stackBelow = BREAKPOINTS.md, ruled = true, className, ...props }) {
     const stacked = useMaxWidth(stackBelow);
-    const headBlock = head ? (0, import_jsx_runtime246.jsx)("div", { "data-slot": "split-pane-head", className: "shrink-0 border-stroke border-b", children: head }) : null;
-    const footBlock = foot ? (0, import_jsx_runtime246.jsx)("div", { "data-slot": "split-pane-foot", className: "shrink-0", children: foot }) : null;
-    return (0, import_jsx_runtime246.jsxs)("div", { "data-slot": "split-pane", "data-stacked": stacked || void 0, className: cn(splitPaneVariants({ stacked }), className), ...props, children: [(0, import_jsx_runtime246.jsx)("div", { "data-slot": "split-pane-list", className: splitPaneListVariants({ stacked }), style: stacked ? void 0 : { width: listWidth }, children: stacked ? (0, import_jsx_runtime246.jsxs)(import_jsx_runtime246.Fragment, { children: [headBlock, list, footBlock] }) : (0, import_jsx_runtime246.jsxs)("div", { className: "sticky flex flex-col", style: {
+    const pinned = {
       top: stickyTop,
       maxHeight: `calc(${viewHeight} - ${stickyTop} - ${stickyBottom})`
-    }, children: [headBlock, (0, import_jsx_runtime246.jsx)(ScrollShadow, { className: "flex min-h-0 flex-col", children: list }), footBlock] }) }), (0, import_jsx_runtime246.jsx)("div", { "data-slot": "split-pane-content", className: "flex min-w-0 flex-1 flex-col", children })] });
+    };
+    const headBlock = head ? (0, import_jsx_runtime250.jsx)("div", { "data-slot": "split-pane-head", className: "shrink-0 border-stroke border-b", children: head }) : null;
+    const footBlock = foot ? (0, import_jsx_runtime250.jsx)("div", { "data-slot": "split-pane-foot", className: "shrink-0", children: foot }) : null;
+    return (0, import_jsx_runtime250.jsxs)("div", { "data-slot": "split-pane", "data-stacked": stacked || void 0, className: cn(splitPaneVariants({ stacked, ruled }), className), ...props, children: [(0, import_jsx_runtime250.jsx)("div", { "data-slot": "split-pane-list", className: splitPaneListVariants({ stacked }), style: stacked ? void 0 : { width: listWidth }, children: stacked || pin === "content" ? (0, import_jsx_runtime250.jsxs)(import_jsx_runtime250.Fragment, { children: [headBlock, list, footBlock] }) : (0, import_jsx_runtime250.jsxs)("div", { className: "sticky flex flex-col", style: pinned, children: [headBlock, (0, import_jsx_runtime250.jsx)(ScrollShadow, { className: "flex min-h-0 flex-col", children: list }), footBlock] }) }), (0, import_jsx_runtime250.jsx)("div", { "data-slot": "split-pane-content", className: "flex min-w-0 flex-1 flex-col", children: pin === "content" && !stacked ? (0, import_jsx_runtime250.jsx)("div", { className: "sticky flex flex-col", style: pinned, children: (0, import_jsx_runtime250.jsx)(ScrollShadow, { className: "flex min-h-0 flex-1 flex-col", children }) }) : children })] });
   }
 
   // dist/components/Spotlight/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime247 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime251 = __toESM(require_react_shim(), 1);
   var spotlightVariants = cva2(cn("pointer-events-none fixed inset-0 z-[var(--spotlight-z)] motion-reduce:animate-none", "[:root:has(&)_[data-sonner-toaster]]:z-[calc(var(--spotlight-z)-1)]", "[:root:has(&)_[data-radix-popper-content-wrapper]]:!z-[calc(var(--spotlight-z)+1)]"), {
     variants: {
       leaving: {
@@ -31835,7 +32209,7 @@ Defaulting to \`null\`.`;
       height: h,
       clipPath: r2 ? holePath(w, h, r2.left - b.left, r2.top - b.top, r2.right - r2.left, r2.bottom - r2.top, corner) : void 0
     };
-    return portal((0, import_jsx_runtime247.jsxs)("div", { ref, "data-slot": "spotlight", "data-state": leaving ? "leaving" : "open", className: cn(spotlightVariants({ leaving }), className), children: [(0, import_jsx_runtime247.jsx)("div", { "data-slot": "spotlight-veil", "aria-hidden": "true", className: cn(spotlightVeilVariants()), style: veilStyle, onClick: onScrimClick }), r2 ? (0, import_jsx_runtime247.jsx)("div", { "data-slot": "spotlight-frame", "aria-hidden": "true", className: cn(spotlightFrameVariants({ pulse })), style: {
+    return portal((0, import_jsx_runtime251.jsxs)("div", { ref, "data-slot": "spotlight", "data-state": leaving ? "leaving" : "open", className: cn(spotlightVariants({ leaving }), className), children: [(0, import_jsx_runtime251.jsx)("div", { "data-slot": "spotlight-veil", "aria-hidden": "true", className: cn(spotlightVeilVariants()), style: veilStyle, onClick: onScrimClick }), r2 ? (0, import_jsx_runtime251.jsx)("div", { "data-slot": "spotlight-frame", "aria-hidden": "true", className: cn(spotlightFrameVariants({ pulse })), style: {
       left: r2.left,
       top: r2.top,
       width: r2.right - r2.left,
@@ -31847,7 +32221,7 @@ Defaulting to \`null\`.`;
 
   // dist/components/StatTile/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime248 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime252 = __toESM(require_react_shim(), 1);
   var statTileVariants = cva2(cn(
     "flex flex-col",
     // The kit's outline tile is filled and does not react to hover; the
@@ -31882,36 +32256,36 @@ Defaulting to \`null\`.`;
     },
     defaultVariants: { part: "header" }
   });
-  var StatTile = ({ label, value, description, rightSlot, size: size4, className, ...props }) => (0, import_jsx_runtime248.jsxs)(Card, { variant: "outline", "data-slot": "stat-tile", className: cn(statTileVariants({ size: size4 }), className), ...props, children: [(0, import_jsx_runtime248.jsxs)("div", { "data-slot": "stat-tile-header", className: statTilePartVariants({ part: "header" }), children: [(0, import_jsx_runtime248.jsx)(Typography, { variant: "span", textColor: "secondary", "data-slot": "stat-tile-label", className: statTilePartVariants({ part: "label" }), children: label }), rightSlot] }), (0, import_jsx_runtime248.jsx)(Typography, { variant: "span", textColor: "primary", "data-slot": "stat-tile-value", className: statTileValueVariants({ size: size4 }), children: value }), description ? (0, import_jsx_runtime248.jsx)(Typography, { variant: "span", textColor: "secondary", "data-slot": "stat-tile-description", className: statTilePartVariants({ part: "description" }), children: description }) : null] });
+  var StatTile = ({ label, value, description, rightSlot, size: size4, className, ...props }) => (0, import_jsx_runtime252.jsxs)(Card, { variant: "outline", "data-slot": "stat-tile", className: cn(statTileVariants({ size: size4 }), className), ...props, children: [(0, import_jsx_runtime252.jsxs)("div", { "data-slot": "stat-tile-header", className: statTilePartVariants({ part: "header" }), children: [(0, import_jsx_runtime252.jsx)(Typography, { variant: "span", textColor: "secondary", "data-slot": "stat-tile-label", className: statTilePartVariants({ part: "label" }), children: label }), rightSlot] }), (0, import_jsx_runtime252.jsx)(Typography, { variant: "span", textColor: "primary", "data-slot": "stat-tile-value", className: statTileValueVariants({ size: size4 }), children: value }), description ? (0, import_jsx_runtime252.jsx)(Typography, { variant: "span", textColor: "secondary", "data-slot": "stat-tile-description", className: statTilePartVariants({ part: "description" }), children: description }) : null] });
   StatTile.displayName = "StatTile";
 
   // dist/components/StatusLine/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime249 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime253 = __toESM(require_react_shim(), 1);
   var statusLineVariants = cva2("flex items-start gap-2");
   var TONES = /* @__PURE__ */ new Set(["neutral", "warning", "error"]);
   function StatusLine({ variant = "neutral", className, children, ...props }) {
     const tone = TONES.has(variant) ? variant : "neutral";
-    return (0, import_jsx_runtime249.jsxs)("div", { "data-slot": "status-line", className: cn(statusLineVariants(), className), ...props, children: [(0, import_jsx_runtime249.jsx)("span", { "data-slot": "status-line-mark", className: "flex h-5 shrink-0 items-center", children: (0, import_jsx_runtime249.jsx)(StatusMark, { variant: tone }) }), (0, import_jsx_runtime249.jsx)(Typography, { element: "span", textStyle: "body14", textColor: "primary", "data-slot": "status-line-text", className: "min-w-0 text-pretty", children })] });
+    return (0, import_jsx_runtime253.jsxs)("div", { "data-slot": "status-line", className: cn(statusLineVariants(), className), ...props, children: [(0, import_jsx_runtime253.jsx)("span", { "data-slot": "status-line-mark", className: "flex h-5 shrink-0 items-center", children: (0, import_jsx_runtime253.jsx)(StatusMark, { variant: tone }) }), (0, import_jsx_runtime253.jsx)(Typography, { element: "span", textStyle: "body14", textColor: "primary", "data-slot": "status-line-text", className: "min-w-0 text-pretty", children })] });
   }
 
   // dist/components/StatusView/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime253 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime257 = __toESM(require_react_shim(), 1);
 
   // dist/components/StatusView/EmptySearchIllustration.js
   init_define_import_meta_env();
-  var import_jsx_runtime250 = __toESM(require_react_shim(), 1);
-  var EmptySearchIllustration = ({ className }) => (0, import_jsx_runtime250.jsxs)("svg", { "aria-hidden": "true", className: cn("h-auto w-[150px] shrink-0", className), fill: "none", viewBox: "0 0 150 104", children: [(0, import_jsx_runtime250.jsxs)("g", { className: "[filter:drop-shadow(0_2px_5px_rgb(15_23_42/0.10))]", children: [(0, import_jsx_runtime250.jsx)("rect", { className: "fill-surface-card stroke-stroke-hover", height: "28", rx: "8", width: "132", x: "9", y: "4" }), (0, import_jsx_runtime250.jsx)("circle", { className: "stroke-ink-inactive", cx: "24", cy: "17", r: "5", strokeWidth: "1.5" }), (0, import_jsx_runtime250.jsx)("path", { className: "stroke-ink-inactive", d: "M27.8 20.8 L31 24", strokeLinecap: "round", strokeWidth: "1.5" }), (0, import_jsx_runtime250.jsx)("rect", { className: "fill-ink-inactive/55", height: "6", rx: "3", width: "52", x: "38", y: "15" })] }), (0, import_jsx_runtime250.jsx)("g", { children: (0, import_jsx_runtime250.jsx)("rect", { className: "fill-surface-card stroke-stroke-hover", height: "22", rx: "8", width: "132", x: "9", y: "44", strokeDasharray: "4 4" }) }), (0, import_jsx_runtime250.jsx)("g", { opacity: "0.5", children: (0, import_jsx_runtime250.jsx)("rect", { className: "fill-surface-card stroke-stroke-hover", height: "22", rx: "8", width: "132", x: "9", y: "74", strokeDasharray: "4 4" }) })] });
+  var import_jsx_runtime254 = __toESM(require_react_shim(), 1);
+  var EmptySearchIllustration = ({ className }) => (0, import_jsx_runtime254.jsxs)("svg", { "aria-hidden": "true", className: cn("h-auto w-[150px] shrink-0", className), fill: "none", viewBox: "0 0 150 104", children: [(0, import_jsx_runtime254.jsxs)("g", { className: "[filter:drop-shadow(0_2px_5px_rgb(15_23_42/0.10))]", children: [(0, import_jsx_runtime254.jsx)("rect", { className: "fill-surface-card stroke-stroke-hover", height: "28", rx: "8", width: "132", x: "9", y: "4" }), (0, import_jsx_runtime254.jsx)("circle", { className: "stroke-ink-inactive", cx: "24", cy: "17", r: "5", strokeWidth: "1.5" }), (0, import_jsx_runtime254.jsx)("path", { className: "stroke-ink-inactive", d: "M27.8 20.8 L31 24", strokeLinecap: "round", strokeWidth: "1.5" }), (0, import_jsx_runtime254.jsx)("rect", { className: "fill-ink-inactive/55", height: "6", rx: "3", width: "52", x: "38", y: "15" })] }), (0, import_jsx_runtime254.jsx)("g", { children: (0, import_jsx_runtime254.jsx)("rect", { className: "fill-surface-card stroke-stroke-hover", height: "22", rx: "8", width: "132", x: "9", y: "44", strokeDasharray: "4 4" }) }), (0, import_jsx_runtime254.jsx)("g", { opacity: "0.5", children: (0, import_jsx_runtime254.jsx)("rect", { className: "fill-surface-card stroke-stroke-hover", height: "22", rx: "8", width: "132", x: "9", y: "74", strokeDasharray: "4 4" }) })] });
 
   // dist/components/StatusView/EmptyStateIllustration.js
   init_define_import_meta_env();
-  var import_jsx_runtime251 = __toESM(require_react_shim(), 1);
-  var EmptyStateIllustration = ({ className }) => (0, import_jsx_runtime251.jsxs)("svg", { "aria-hidden": "true", className: cn("h-auto w-[150px] shrink-0", className), fill: "none", viewBox: "0 0 150 104", children: [(0, import_jsx_runtime251.jsxs)("g", { className: "[filter:drop-shadow(0_2px_5px_rgb(15_23_42/0.10))]", children: [(0, import_jsx_runtime251.jsx)("rect", { className: "fill-surface-card stroke-stroke", height: "26", rx: "8", width: "132", x: "9", y: "4" }), (0, import_jsx_runtime251.jsx)("rect", { className: "fill-ink-inactive/55", height: "12", rx: "4", width: "12", x: "18", y: "11" }), (0, import_jsx_runtime251.jsx)("rect", { className: "fill-ink-inactive/35", height: "6", rx: "3", width: "80", x: "36", y: "14" })] }), (0, import_jsx_runtime251.jsxs)("g", { opacity: "0.55", children: [(0, import_jsx_runtime251.jsx)("rect", { className: "fill-surface-card stroke-stroke", height: "26", rx: "8", width: "132", x: "9", y: "38" }), (0, import_jsx_runtime251.jsx)("rect", { className: "fill-ink-inactive/55", height: "12", rx: "4", width: "12", x: "18", y: "45" }), (0, import_jsx_runtime251.jsx)("rect", { className: "fill-ink-inactive/35", height: "6", rx: "3", width: "64", x: "36", y: "48" })] }), (0, import_jsx_runtime251.jsxs)("g", { opacity: "0.28", children: [(0, import_jsx_runtime251.jsx)("rect", { className: "fill-surface-card stroke-stroke", height: "26", rx: "8", width: "132", x: "9", y: "72" }), (0, import_jsx_runtime251.jsx)("rect", { className: "fill-ink-inactive/55", height: "12", rx: "4", width: "12", x: "18", y: "79" }), (0, import_jsx_runtime251.jsx)("rect", { className: "fill-ink-inactive/35", height: "6", rx: "3", width: "72", x: "36", y: "82" })] })] });
+  var import_jsx_runtime255 = __toESM(require_react_shim(), 1);
+  var EmptyStateIllustration = ({ className }) => (0, import_jsx_runtime255.jsxs)("svg", { "aria-hidden": "true", className: cn("h-auto w-[150px] shrink-0", className), fill: "none", viewBox: "0 0 150 104", children: [(0, import_jsx_runtime255.jsxs)("g", { className: "[filter:drop-shadow(0_2px_5px_rgb(15_23_42/0.10))]", children: [(0, import_jsx_runtime255.jsx)("rect", { className: "fill-surface-card stroke-stroke", height: "26", rx: "8", width: "132", x: "9", y: "4" }), (0, import_jsx_runtime255.jsx)("rect", { className: "fill-ink-inactive/55", height: "12", rx: "4", width: "12", x: "18", y: "11" }), (0, import_jsx_runtime255.jsx)("rect", { className: "fill-ink-inactive/35", height: "6", rx: "3", width: "80", x: "36", y: "14" })] }), (0, import_jsx_runtime255.jsxs)("g", { opacity: "0.55", children: [(0, import_jsx_runtime255.jsx)("rect", { className: "fill-surface-card stroke-stroke", height: "26", rx: "8", width: "132", x: "9", y: "38" }), (0, import_jsx_runtime255.jsx)("rect", { className: "fill-ink-inactive/55", height: "12", rx: "4", width: "12", x: "18", y: "45" }), (0, import_jsx_runtime255.jsx)("rect", { className: "fill-ink-inactive/35", height: "6", rx: "3", width: "64", x: "36", y: "48" })] }), (0, import_jsx_runtime255.jsxs)("g", { opacity: "0.28", children: [(0, import_jsx_runtime255.jsx)("rect", { className: "fill-surface-card stroke-stroke", height: "26", rx: "8", width: "132", x: "9", y: "72" }), (0, import_jsx_runtime255.jsx)("rect", { className: "fill-ink-inactive/55", height: "12", rx: "4", width: "12", x: "18", y: "79" }), (0, import_jsx_runtime255.jsx)("rect", { className: "fill-ink-inactive/35", height: "6", rx: "3", width: "72", x: "36", y: "82" })] })] });
 
   // dist/components/StatusView/GlyphIllustration.js
   init_define_import_meta_env();
-  var import_jsx_runtime252 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime256 = __toESM(require_react_shim(), 1);
   var glyphIllustrationVariants = cva2("relative isolate block shrink-0 [&_svg]:stroke-2", {
     variants: {
       /**
@@ -31944,7 +32318,7 @@ Defaulting to \`null\`.`;
     defaultVariants: { tone: "info", size: "lg" }
   });
   var glyphIllustrationGlyphVariants = cva2(cn("absolute inset-0 flex items-center justify-center", "[&_svg]:size-[42.86%]", "[&_svg_*]:[vector-effect:non-scaling-stroke]"));
-  var GlyphIllustration = ({ glyph, tone, size: size4, className }) => (0, import_jsx_runtime252.jsxs)("span", { className: cn(glyphIllustrationVariants({ tone, size: size4 }), className), "data-slot": "glyph-illustration", children: [(0, import_jsx_runtime252.jsxs)("svg", { "aria-hidden": "true", className: "absolute inset-0 size-full", fill: "none", viewBox: "0 0 112 112", children: [(0, import_jsx_runtime252.jsx)("circle", { className: "fill-current [opacity:var(--tint-6)]", cx: "56", cy: "56", r: "52" }), (0, import_jsx_runtime252.jsx)("circle", { className: "fill-current [opacity:var(--tint-12)]", cx: "56", cy: "56", r: "40" })] }), (0, import_jsx_runtime252.jsx)("span", { "aria-hidden": "true", className: glyphIllustrationGlyphVariants(), children: glyph })] });
+  var GlyphIllustration = ({ glyph, tone, size: size4, className }) => (0, import_jsx_runtime256.jsxs)("span", { className: cn(glyphIllustrationVariants({ tone, size: size4 }), className), "data-slot": "glyph-illustration", children: [(0, import_jsx_runtime256.jsxs)("svg", { "aria-hidden": "true", className: "absolute inset-0 size-full", fill: "none", viewBox: "0 0 112 112", children: [(0, import_jsx_runtime256.jsx)("circle", { className: "fill-current [opacity:var(--tint-6)]", cx: "56", cy: "56", r: "52" }), (0, import_jsx_runtime256.jsx)("circle", { className: "fill-current [opacity:var(--tint-12)]", cx: "56", cy: "56", r: "40" })] }), (0, import_jsx_runtime256.jsx)("span", { "aria-hidden": "true", className: glyphIllustrationGlyphVariants(), children: glyph })] });
   GlyphIllustration.displayName = "GlyphIllustration";
 
   // dist/components/StatusView/index.js
@@ -32101,30 +32475,30 @@ Defaulting to \`null\`.`;
     xl: "lg"
   };
   var TONE_DEFAULT_ICON = {
-    neutral: (0, import_jsx_runtime253.jsx)(Inbox, { "aria-hidden": "true" }),
-    muted: (0, import_jsx_runtime253.jsx)(Inbox, { "aria-hidden": "true" }),
-    error: (0, import_jsx_runtime253.jsx)(CircleAlert, { "aria-hidden": "true" }),
-    info: (0, import_jsx_runtime253.jsx)(Info, { "aria-hidden": "true" }),
-    success: (0, import_jsx_runtime253.jsx)(CircleCheck, { "aria-hidden": "true" }),
+    neutral: (0, import_jsx_runtime257.jsx)(Inbox, { "aria-hidden": "true" }),
+    muted: (0, import_jsx_runtime257.jsx)(Inbox, { "aria-hidden": "true" }),
+    error: (0, import_jsx_runtime257.jsx)(CircleAlert, { "aria-hidden": "true" }),
+    info: (0, import_jsx_runtime257.jsx)(Info, { "aria-hidden": "true" }),
+    success: (0, import_jsx_runtime257.jsx)(CircleCheck, { "aria-hidden": "true" }),
     transparent: null
   };
   var KINDS = {
     /** 404 — the address is not there. */
-    notFound: { glyph: (0, import_jsx_runtime253.jsx)(SearchX, {}), tone: "info" },
+    notFound: { glyph: (0, import_jsx_runtime257.jsx)(SearchX, {}), tone: "info" },
     /** 401 / 403 — the reader is not allowed in. */
-    auth: { glyph: (0, import_jsx_runtime253.jsx)(ShieldAlert, {}), tone: "error" },
+    auth: { glyph: (0, import_jsx_runtime257.jsx)(ShieldAlert, {}), tone: "error" },
     /** 500 and up — the request arrived and failed. */
-    server: { glyph: (0, import_jsx_runtime253.jsx)(ServerCrash, {}), tone: "error" },
+    server: { glyph: (0, import_jsx_runtime257.jsx)(ServerCrash, {}), tone: "error" },
     /** The request never left the browser. */
-    network: { glyph: (0, import_jsx_runtime253.jsx)(WifiOff, {}), tone: "info" },
+    network: { glyph: (0, import_jsx_runtime257.jsx)(WifiOff, {}), tone: "info" },
     /** Anything that cannot be classified. */
-    unknown: { glyph: (0, import_jsx_runtime253.jsx)(TriangleAlert, {}), tone: "error" }
+    unknown: { glyph: (0, import_jsx_runtime257.jsx)(TriangleAlert, {}), tone: "error" }
   };
   var DEFAULT_RETRY_BUTTON = {
     variant: "secondary",
     size: "sm",
     rounded: "full",
-    leftSlot: (0, import_jsx_runtime253.jsx)(RefreshCw, {})
+    leftSlot: (0, import_jsx_runtime257.jsx)(RefreshCw, {})
   };
   var StatusView = ({ kind, tone, size: size4, surface, icon, iconSize, withIconHalo, title, titleSize, contentWidth, description, actions, actionsOrientation = "inline", actionsFill = false, retryLabel, retryButton, className, ref, onRetry, ...props }) => {
     const kindConfig = kind ? KINDS[kind] : null;
@@ -32135,14 +32509,14 @@ Defaulting to \`null\`.`;
     const blockWidth = contentWidth ?? CONTENT_WIDTH_BY_SIZE[size4 ?? "md"];
     const capsMessage = blockWidth === "md";
     const showHalo = withIconHalo ?? !kindConfig;
-    const kindIcon = kindConfig ? (0, import_jsx_runtime253.jsx)(GlyphIllustration, { glyph: kindConfig.glyph, size: ILLUSTRATION_BY_SIZE[size4 ?? "md"], tone: kindConfig.tone }) : null;
+    const kindIcon = kindConfig ? (0, import_jsx_runtime257.jsx)(GlyphIllustration, { glyph: kindConfig.glyph, size: ILLUSTRATION_BY_SIZE[size4 ?? "md"], tone: kindConfig.tone }) : null;
     const resolvedIcon = icon === null ? null : icon ?? kindIcon ?? TONE_DEFAULT_ICON[resolvedTone];
     const { variant: retryVariant = DEFAULT_RETRY_BUTTON.variant, size: retrySize = DEFAULT_RETRY_BUTTON.size, rounded: retryRounded = DEFAULT_RETRY_BUTTON.rounded, leftSlot: retryLeftSlot = DEFAULT_RETRY_BUTTON.leftSlot } = retryButton ?? {};
-    const resolvedActions = actions ?? (onRetry && retryLabel ? (0, import_jsx_runtime253.jsx)(Button, { variant: retryVariant, size: retrySize, rounded: retryRounded, leftSlot: retryLeftSlot, onClick: onRetry, children: retryLabel }) : null);
-    return (0, import_jsx_runtime253.jsxs)("div", { ref, role: isError ? "alert" : void 0, "aria-live": isError ? "assertive" : void 0, className: cn(containerVariants({ size: size4, surface }), className), ...props, children: [resolvedIcon && (showHalo ? (0, import_jsx_runtime253.jsx)("span", { className: haloVariants({
+    const resolvedActions = actions ?? (onRetry && retryLabel ? (0, import_jsx_runtime257.jsx)(Button, { variant: retryVariant, size: retrySize, rounded: retryRounded, leftSlot: retryLeftSlot, onClick: onRetry, children: retryLabel }) : null);
+    return (0, import_jsx_runtime257.jsxs)("div", { ref, role: isError ? "alert" : void 0, "aria-live": isError ? "assertive" : void 0, className: cn(containerVariants({ size: size4, surface }), className), ...props, children: [resolvedIcon && (showHalo ? (0, import_jsx_runtime257.jsx)("span", { className: haloVariants({
       tone: resolvedTone,
       size: iconSize ?? size4
-    }), children: resolvedIcon }) : resolvedIcon), (0, import_jsx_runtime253.jsxs)("div", { className: contentVariants({ width: blockWidth }), children: [(0, import_jsx_runtime253.jsx)(Typography, { align: "center", element: titleStyle.element, textColor: "primary", textStyle: titleStyle.textStyle, children: title }), description && (0, import_jsx_runtime253.jsx)(Typography, {
+    }), children: resolvedIcon }) : resolvedIcon), (0, import_jsx_runtime257.jsxs)("div", { className: contentVariants({ width: blockWidth }), children: [(0, import_jsx_runtime257.jsx)(Typography, { align: "center", element: titleStyle.element, textColor: "primary", textStyle: titleStyle.textStyle, children: title }), description && (0, import_jsx_runtime257.jsx)(Typography, {
       align: "center",
       /* `.empty-msg` in the kit: `max-width:32ch` and
                      `text-wrap:balance`, on every size. Both were conditional here —
@@ -32171,7 +32545,7 @@ Defaulting to \`null\`.`;
       textColor: "secondary",
       textStyle: DESCRIPTION_BY_SIZE[size4 ?? "md"],
       children: description
-    })] }), resolvedActions && (0, import_jsx_runtime253.jsx)("div", {
+    })] }), resolvedActions && (0, import_jsx_runtime257.jsx)("div", {
       /* One action or two, and no more. One is the thing the state is
                    missing; two is that plus its alternative — never two primaries,
                    and never a third, because an empty state that offers three ways
@@ -32193,11 +32567,11 @@ Defaulting to \`null\`.`;
 
   // dist/components/StepProgress/StepProgress.js
   init_define_import_meta_env();
-  var import_jsx_runtime256 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime260 = __toESM(require_react_shim(), 1);
 
   // dist/components/StepProgress/StepProgressBar.js
   init_define_import_meta_env();
-  var import_jsx_runtime254 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime258 = __toESM(require_react_shim(), 1);
   var stepProgressStepVariants = cva2("group/step flex items-center rounded border-0 bg-transparent p-0", {
     variants: {
       stretched: {
@@ -32266,23 +32640,23 @@ Defaulting to \`null\`.`;
       stretched: isStretched,
       interactive: isInteractive
     }));
-    const bar = (0, import_jsx_runtime254.jsx)("span", { "aria-hidden": true, "data-slot": "step-progress-bar", className: cn(stepProgressBarVariants({
+    const bar = (0, import_jsx_runtime258.jsx)("span", { "aria-hidden": true, "data-slot": "step-progress-bar", className: cn(stepProgressBarVariants({
       filled: isFilled,
       stretched: isStretched,
       interactive: isInteractive
     })) });
     if (!isInteractive) {
-      return (0, import_jsx_runtime254.jsx)("span", { "aria-hidden": true, "data-slot": "step-progress-step", "data-state": state, className: stepClassName, children: bar });
+      return (0, import_jsx_runtime258.jsx)("span", { "aria-hidden": true, "data-slot": "step-progress-step", "data-state": state, className: stepClassName, children: bar });
     }
-    const button = (0, import_jsx_runtime254.jsx)("button", { type: "button", "data-slot": "step-progress-step", "data-state": state, "aria-label": step.ariaLabel ?? step.title, "aria-current": isCurrent ? "step" : void 0, className: stepClassName, onClick: onSelect, children: bar });
+    const button = (0, import_jsx_runtime258.jsx)("button", { type: "button", "data-slot": "step-progress-step", "data-state": state, "aria-label": step.ariaLabel ?? step.title, "aria-current": isCurrent ? "step" : void 0, className: stepClassName, onClick: onSelect, children: bar });
     if (!step.title)
       return button;
-    return (0, import_jsx_runtime254.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime254.jsx)(TooltipTrigger3, { asChild: true, children: button }), (0, import_jsx_runtime254.jsx)(TooltipContent3, { children: step.title })] });
+    return (0, import_jsx_runtime258.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime258.jsx)(TooltipTrigger3, { asChild: true, children: button }), (0, import_jsx_runtime258.jsx)(TooltipContent3, { children: step.title })] });
   };
 
   // dist/components/StepProgress/StepProgressHeader.js
   init_define_import_meta_env();
-  var import_jsx_runtime255 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime259 = __toESM(require_react_shim(), 1);
   var stepProgressHeaderVariants = cva2("flex min-w-0 items-center gap-3", {
     variants: {
       stretched: {
@@ -32312,7 +32686,7 @@ Defaulting to \`null\`.`;
     }
   });
   var stepProgressTitleVariants = cva2("truncate text-xs");
-  var StepProgressHeader = ({ label, stepTitle, isStretched, size: size4 = "md" }) => (0, import_jsx_runtime255.jsxs)("div", { "data-slot": "step-progress-header", className: cn(stepProgressHeaderVariants({ stretched: isStretched, size: size4 })), children: [label != null && (0, import_jsx_runtime255.jsx)(Typography, { element: "span", variant: "p", textColor: "secondary", noWrap: true, "aria-live": "polite", "data-slot": "step-progress-label", className: cn(stepProgressLabelVariants({ size: size4 })), children: label }), stepTitle && (0, import_jsx_runtime255.jsx)(Typography, { element: "span", variant: "p", textColor: "secondary", "data-slot": "step-progress-title", className: cn(stepProgressTitleVariants()), children: stepTitle })] });
+  var StepProgressHeader = ({ label, stepTitle, isStretched, size: size4 = "md" }) => (0, import_jsx_runtime259.jsxs)("div", { "data-slot": "step-progress-header", className: cn(stepProgressHeaderVariants({ stretched: isStretched, size: size4 })), children: [label != null && (0, import_jsx_runtime259.jsx)(Typography, { element: "span", variant: "p", textColor: "secondary", noWrap: true, "aria-live": "polite", "data-slot": "step-progress-label", className: cn(stepProgressLabelVariants({ size: size4 })), children: label }), stepTitle && (0, import_jsx_runtime259.jsx)(Typography, { element: "span", variant: "p", textColor: "secondary", "data-slot": "step-progress-title", className: cn(stepProgressTitleVariants()), children: stepTitle })] });
 
   // dist/components/StepProgress/StepProgress.js
   var STRETCHED_POSITIONS = [
@@ -32362,22 +32736,22 @@ Defaulting to \`null\`.`;
     const isStretched = STRETCHED_POSITIONS.includes(labelPosition);
     const stepTitle = showStepTitle ? steps[current]?.title : void 0;
     const hasHeader = label != null || Boolean(stepTitle);
-    return (0, import_jsx_runtime256.jsxs)("div", { ref, "data-slot": "step-progress", "data-label-position": labelPosition, className: cn(stepProgressVariants({ labelPosition, size: size4 }), className), ...props, children: [(0, import_jsx_runtime256.jsx)("fieldset", { "aria-label": ariaLabel, "data-slot": "step-progress-steps", className: cn(stepProgressStepsVariants({ stretched: isStretched, size: size4 })), children: steps.map((step, index2) => (0, import_jsx_runtime256.jsx)(
+    return (0, import_jsx_runtime260.jsxs)("div", { ref, "data-slot": "step-progress", "data-label-position": labelPosition, className: cn(stepProgressVariants({ labelPosition, size: size4 }), className), ...props, children: [(0, import_jsx_runtime260.jsx)("fieldset", { "aria-label": ariaLabel, "data-slot": "step-progress-steps", className: cn(stepProgressStepsVariants({ stretched: isStretched, size: size4 })), children: steps.map((step, index2) => (0, import_jsx_runtime260.jsx)(
       StepProgressBar,
       { step, isCurrent: index2 === current, isStretched, onSelect: onStepSelect ? () => onStepSelect(index2) : void 0 },
       index2
-    )) }), hasHeader && (0, import_jsx_runtime256.jsx)(StepProgressHeader, { label, stepTitle, isStretched, size: size4 })] });
+    )) }), hasHeader && (0, import_jsx_runtime260.jsx)(StepProgressHeader, { label, stepTitle, isStretched, size: size4 })] });
   };
   StepProgress.displayName = "StepProgress";
 
   // dist/components/StepSlider/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime258 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime262 = __toESM(require_react_shim(), 1);
 
   // node_modules/.pnpm/@radix-ui+react-slider@1.4._e1295421719f590fb34d57f497378fc2/node_modules/@radix-ui/react-slider/dist/index.mjs
   init_define_import_meta_env();
   var React79 = __toESM(require_react_shim(), 1);
-  var import_jsx_runtime257 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime261 = __toESM(require_react_shim(), 1);
   var __defProp42 = Object.defineProperty;
   var __name41 = (target, value) => __defProp42(target, "name", { value, configurable: true });
   var PAGE_KEYS = ["PageUp", "PageDown"];
@@ -32476,7 +32850,7 @@ Defaulting to \`null\`.`;
         });
       }
       __name41(updateValues, "updateValues");
-      return /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
         SliderProvider,
         {
           scope: props.__scopeSlider,
@@ -32489,7 +32863,7 @@ Defaulting to \`null\`.`;
           values,
           orientation,
           form,
-          children: /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(Collection5.Provider, { scope: props.__scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(Collection5.Slot, { scope: props.__scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(Collection5.Provider, { scope: props.__scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(Collection5.Slot, { scope: props.__scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
             SliderOrientation,
             {
               "aria-disabled": disabled,
@@ -32578,7 +32952,7 @@ Defaulting to \`null\`.`;
         return value(pointerPosition - rect.left);
       }
       __name41(getValueFromPointer, "getValueFromPointer");
-      return /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
         SliderOrientationProvider,
         {
           scope: props.__scopeSlider,
@@ -32586,7 +32960,7 @@ Defaulting to \`null\`.`;
           endEdge: isSlidingFromLeft ? "right" : "left",
           direction: isSlidingFromLeft ? 1 : -1,
           size: "width",
-          children: /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
             SliderImpl,
             {
               dir: direction,
@@ -32645,7 +33019,7 @@ Defaulting to \`null\`.`;
         return value(pointerPosition - rect.top);
       }
       __name41(getValueFromPointer, "getValueFromPointer");
-      return /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
         SliderOrientationProvider,
         {
           scope: props.__scopeSlider,
@@ -32653,7 +33027,7 @@ Defaulting to \`null\`.`;
           endEdge: isSlidingFromBottom ? "top" : "bottom",
           size: "height",
           direction: isSlidingFromBottom ? 1 : -1,
-          children: /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
             SliderImpl,
             {
               "data-orientation": "vertical",
@@ -32699,7 +33073,7 @@ Defaulting to \`null\`.`;
         ...sliderProps
       } = props;
       const context = useSliderContext(SLIDER_NAME, __scopeSlider);
-      return /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
         Primitive.span,
         {
           ...sliderProps,
@@ -32783,7 +33157,7 @@ Defaulting to \`null\`.`;
       percent,
       size: size4
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(SliderThumbContextProvider, { scope: __scopeSlider, ...thumbContext, children: isFunction5(internal_do_not_use_render) ? internal_do_not_use_render(thumbContext) : children });
+    return /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(SliderThumbContextProvider, { scope: __scopeSlider, ...thumbContext, children: isFunction5(internal_do_not_use_render) ? internal_do_not_use_render(thumbContext) : children });
   }
   __name41(SliderThumbProvider, "SliderThumbProvider");
   var THUMB_TRIGGER_NAME = "SliderThumbTrigger";
@@ -32801,7 +33175,7 @@ Defaulting to \`null\`.`;
       const label = getLabel(index2, context.values.length);
       const orientationSize = size4?.[orientation.size];
       const thumbInBoundsOffset = orientationSize ? getThumbInBoundsOffset(orientationSize, percent, orientation.direction) : 0;
-      return /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
         "span",
         {
           style: {
@@ -32809,7 +33183,7 @@ Defaulting to \`null\`.`;
             position: "absolute",
             [orientation.startEdge]: `calc(${percent}% + ${thumbInBoundsOffset}px)`
           },
-          children: /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(Collection5.ItemSlot, { scope: __scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+          children: /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(Collection5.ItemSlot, { scope: __scopeSlider, children: /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
             Primitive.span,
             {
               role: "slider",
@@ -32836,13 +33210,13 @@ Defaulting to \`null\`.`;
   var SliderThumb = /* @__PURE__ */ React79.forwardRef(
     /* @__PURE__ */ __name41(function SliderThumb2(props, forwardedRef) {
       const { __scopeSlider, name, ...thumbProps } = props;
-      return /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
         SliderThumbProvider,
         {
           __scopeSlider,
           name,
-          internal_do_not_use_render: ({ index: index2, isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime257.jsxs)(import_jsx_runtime257.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+          internal_do_not_use_render: ({ index: index2, isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime261.jsxs)(import_jsx_runtime261.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
               SliderThumbTrigger,
               {
                 ...thumbProps,
@@ -32850,7 +33224,7 @@ Defaulting to \`null\`.`;
                 __scopeSlider
               }
             ),
-            isFormControl ? /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+            isFormControl ? /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
               SliderBubbleInput,
               {
                 __scopeSlider
@@ -32882,7 +33256,7 @@ Defaulting to \`null\`.`;
           input.dispatchEvent(event);
         }
       }, [prevValue, value]);
-      return /* @__PURE__ */ (0, import_jsx_runtime257.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime261.jsx)(
         Primitive.input,
         {
           style: { display: "none" },
@@ -33059,7 +33433,7 @@ Defaulting to \`null\`.`;
       if (nextStep && nextStep.value !== value)
         onValueChange?.(nextStep.value);
     };
-    return (0, import_jsx_runtime258.jsxs)(Slider, { ref, min: 0, max: maxIndex, step: 1, value: [selectedIndex], orientation: "horizontal", disabled, className: cn(stepSliderVariants({ size: size4 }), className), onValueChange: handleValueChange, ...props, children: [(0, import_jsx_runtime258.jsx)("div", { className: stepSliderStopsVariants({ size: size4 }), children: steps.map((step) => (0, import_jsx_runtime258.jsx)("span", { "aria-hidden": true, className: STEP_SLIDER_DOT_CLASSES }, step.value)) }), showStepTooltips && !disabled && (0, import_jsx_runtime258.jsx)("div", { "aria-hidden": true, className: cn(stepSliderStopsVariants({ size: size4 }), "pointer-events-auto z-10"), children: steps.map((step) => (0, import_jsx_runtime258.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime258.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime258.jsx)("span", { "data-slot": "step-slider-stop", className: STEP_SLIDER_HIT_CLASSES }) }), (0, import_jsx_runtime258.jsx)(TooltipContent3, { children: step.label })] }, step.value)) }), (0, import_jsx_runtime258.jsx)(SliderThumb, { "aria-label": ariaLabel, "aria-valuetext": steps[selectedIndex]?.label, className: stepSliderThumbVariants({ size: size4 }) })] });
+    return (0, import_jsx_runtime262.jsxs)(Slider, { ref, min: 0, max: maxIndex, step: 1, value: [selectedIndex], orientation: "horizontal", disabled, className: cn(stepSliderVariants({ size: size4 }), className), onValueChange: handleValueChange, ...props, children: [(0, import_jsx_runtime262.jsx)("div", { className: stepSliderStopsVariants({ size: size4 }), children: steps.map((step) => (0, import_jsx_runtime262.jsx)("span", { "aria-hidden": true, className: STEP_SLIDER_DOT_CLASSES }, step.value)) }), showStepTooltips && !disabled && (0, import_jsx_runtime262.jsx)("div", { "aria-hidden": true, className: cn(stepSliderStopsVariants({ size: size4 }), "pointer-events-auto z-10"), children: steps.map((step) => (0, import_jsx_runtime262.jsxs)(Tooltip2, { children: [(0, import_jsx_runtime262.jsx)(TooltipTrigger3, { asChild: true, children: (0, import_jsx_runtime262.jsx)("span", { "data-slot": "step-slider-stop", className: STEP_SLIDER_HIT_CLASSES }) }), (0, import_jsx_runtime262.jsx)(TooltipContent3, { children: step.label })] }, step.value)) }), (0, import_jsx_runtime262.jsx)(SliderThumb, { "aria-label": ariaLabel, "aria-valuetext": steps[selectedIndex]?.label, className: stepSliderThumbVariants({ size: size4 }) })] });
   };
   StepSlider.displayName = "StepSlider";
 
@@ -33068,40 +33442,40 @@ Defaulting to \`null\`.`;
 
   // dist/components/Stepper/Stepper.js
   init_define_import_meta_env();
-  var import_react127 = __toESM(require_react_shim(), 1);
+  var import_react128 = __toESM(require_react_shim(), 1);
 
   // dist/components/Stepper/use-stepper.js
   init_define_import_meta_env();
-  var import_react126 = __toESM(require_react_shim(), 1);
+  var import_react127 = __toESM(require_react_shim(), 1);
   function useStepper({ totalSteps, initialStep = 0, initialData, onStepChange }) {
-    const clampStep = (0, import_react126.useCallback)((step, totalSteps2) => {
+    const clampStep = (0, import_react127.useCallback)((step, totalSteps2) => {
       return Math.max(0, Math.min(totalSteps2 - 1, step));
     }, []);
-    const [currentStep, setCurrentStep] = (0, import_react126.useState)(() => clampStep(initialStep, totalSteps));
-    const [data, setData] = (0, import_react126.useState)(initialData);
-    const onStepChangeRef = (0, import_react126.useRef)(onStepChange);
+    const [currentStep, setCurrentStep] = (0, import_react127.useState)(() => clampStep(initialStep, totalSteps));
+    const [data, setData] = (0, import_react127.useState)(initialData);
+    const onStepChangeRef = (0, import_react127.useRef)(onStepChange);
     onStepChangeRef.current = onStepChange;
-    const prevStepRef = (0, import_react126.useRef)(currentStep);
-    (0, import_react126.useEffect)(() => {
+    const prevStepRef = (0, import_react127.useRef)(currentStep);
+    (0, import_react127.useEffect)(() => {
       if (prevStepRef.current !== currentStep) {
         prevStepRef.current = currentStep;
         onStepChangeRef.current?.(currentStep);
       }
     }, [currentStep]);
-    const goTo = (0, import_react126.useCallback)((index2) => {
+    const goTo = (0, import_react127.useCallback)((index2) => {
       setCurrentStep(Math.max(0, Math.min(totalSteps - 1, index2)));
     }, [totalSteps]);
-    const goNext = (0, import_react126.useCallback)(() => {
+    const goNext = (0, import_react127.useCallback)(() => {
       setCurrentStep((prev) => Math.min(prev + 1, totalSteps - 1));
     }, [totalSteps]);
-    const goBack = (0, import_react126.useCallback)(() => {
+    const goBack = (0, import_react127.useCallback)(() => {
       setCurrentStep((prev) => Math.max(prev - 1, 0));
     }, []);
-    const reset = (0, import_react126.useCallback)(() => {
+    const reset = (0, import_react127.useCallback)(() => {
       setCurrentStep(clampStep(initialStep, totalSteps));
       setData(initialData);
     }, [initialStep, initialData, totalSteps, clampStep]);
-    return (0, import_react126.useMemo)(() => ({
+    return (0, import_react127.useMemo)(() => ({
       currentStep,
       totalSteps,
       isFirst: currentStep === 0,
@@ -33123,7 +33497,7 @@ Defaulting to \`null\`.`;
       initialData,
       onStepChange
     });
-    (0, import_react127.useImperativeHandle)(ref, () => api, [api]);
+    (0, import_react128.useImperativeHandle)(ref, () => api, [api]);
     const currentRenderer = steps[api.currentStep];
     return currentRenderer ? currentRenderer(api) : null;
   }
@@ -33131,12 +33505,12 @@ Defaulting to \`null\`.`;
 
   // dist/components/Stepper/StepperIndicator.js
   init_define_import_meta_env();
-  var import_jsx_runtime259 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime263 = __toESM(require_react_shim(), 1);
   var MARKER = {
     sm: "size-5 text-xs",
     md: "size-7 text-sm"
   };
-  var GLYPH2 = { sm: 12, md: 14 };
+  var GLYPH3 = { sm: 12, md: 14 };
   var markerState = (isActive, isDone) => isActive ? "active" : isDone ? "done" : "upcoming";
   var stepperListVariants = cva2("flex gap-2", {
     variants: {
@@ -33178,14 +33552,14 @@ Defaulting to \`null\`.`;
     defaultVariants: { state: "upcoming" }
   });
   function StepperIndicator({ steps, current, orientation = "horizontal", navigable = "completed", onStepSelect, size: size4 = "md", "aria-label": ariaLabel = "Progress", className }) {
-    return (0, import_jsx_runtime259.jsx)("ol", { "aria-label": ariaLabel, className: cn(stepperListVariants({ orientation }), className), children: steps.map((step, index2) => {
+    return (0, import_jsx_runtime263.jsx)("ol", { "aria-label": ariaLabel, className: cn(stepperListVariants({ orientation }), className), children: steps.map((step, index2) => {
       const isDone = index2 < current;
       const isActive = index2 === current;
       const canGo = navigable === "all" || navigable === "completed" && (isDone || isActive);
       const interactive = canGo && Boolean(onStepSelect) && !isActive;
-      return (0, import_jsx_runtime259.jsxs)("li", { className: "flex items-center gap-2", children: [index2 > 0 ? (0, import_jsx_runtime259.jsx)("span", { "aria-hidden": true, className: stepperRuleVariants({ orientation }) }) : null, (0, import_jsx_runtime259.jsxs)("button", { type: "button", disabled: !interactive, "aria-current": isActive ? "step" : void 0, onClick: () => interactive && onStepSelect?.(index2), className: stepperStepVariants({ interactive }), children: [(0, import_jsx_runtime259.jsx)("span", { "aria-hidden": true, className: cn(MARKER[size4], stepperMarkerVariants({
+      return (0, import_jsx_runtime263.jsxs)("li", { className: "flex items-center gap-2", children: [index2 > 0 ? (0, import_jsx_runtime263.jsx)("span", { "aria-hidden": true, className: stepperRuleVariants({ orientation }) }) : null, (0, import_jsx_runtime263.jsxs)("button", { type: "button", disabled: !interactive, "aria-current": isActive ? "step" : void 0, onClick: () => interactive && onStepSelect?.(index2), className: stepperStepVariants({ interactive }), children: [(0, import_jsx_runtime263.jsx)("span", { "aria-hidden": true, className: cn(MARKER[size4], stepperMarkerVariants({
         state: markerState(isActive, isDone)
-      })), children: isDone ? (0, import_jsx_runtime259.jsx)(Check, { size: GLYPH2[size4] }) : index2 + 1 }), (0, import_jsx_runtime259.jsx)(Typography, {
+      })), children: isDone ? (0, import_jsx_runtime263.jsx)(Check, { size: GLYPH3[size4] }) : index2 + 1 }), (0, import_jsx_runtime263.jsx)(Typography, {
         element: "span",
         textStyle: "label14",
         // `light` IS ink-inactive. There is no `inactive` key —
@@ -33203,17 +33577,17 @@ Defaulting to \`null\`.`;
 
   // dist/components/Switch/Switch.js
   init_define_import_meta_env();
-  var import_jsx_runtime263 = __toESM(require_react_shim(), 1);
-  var import_react128 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime267 = __toESM(require_react_shim(), 1);
+  var import_react129 = __toESM(require_react_shim(), 1);
 
   // dist/components/Switch/SwitchControl.js
   init_define_import_meta_env();
-  var import_jsx_runtime262 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime266 = __toESM(require_react_shim(), 1);
 
   // node_modules/.pnpm/@radix-ui+react-switch@1.3._6942ef4354d0381c1f398974c27bdc78/node_modules/@radix-ui/react-switch/dist/index.mjs
   init_define_import_meta_env();
   var React80 = __toESM(require_react_shim(), 1);
-  var import_jsx_runtime260 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime264 = __toESM(require_react_shim(), 1);
   var __defProp43 = Object.defineProperty;
   var __name42 = (target, value) => __defProp43(target, "name", { value, configurable: true });
   var SWITCH_NAME = "Switch";
@@ -33269,7 +33643,7 @@ Defaulting to \`null\`.`;
       bubbleInput,
       setBubbleInput
     };
-    return /* @__PURE__ */ (0, import_jsx_runtime260.jsx)(SwitchProviderImpl, { scope: __scopeSwitch, ...context, children: isFunction6(internal_do_not_use_render) ? internal_do_not_use_render(context) : children });
+    return /* @__PURE__ */ (0, import_jsx_runtime264.jsx)(SwitchProviderImpl, { scope: __scopeSwitch, ...context, children: isFunction6(internal_do_not_use_render) ? internal_do_not_use_render(context) : children });
   }
   __name42(SwitchProvider, "SwitchProvider");
   var TRIGGER_NAME11 = "SwitchTrigger";
@@ -33299,7 +33673,7 @@ Defaulting to \`null\`.`;
           return () => associatedForm.removeEventListener("reset", reset);
         }
       }, [control, form, setChecked]);
-      return /* @__PURE__ */ (0, import_jsx_runtime260.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime264.jsx)(
         Primitive.button,
         {
           type: "button",
@@ -33339,7 +33713,7 @@ Defaulting to \`null\`.`;
         form,
         ...switchProps
       } = props;
-      return /* @__PURE__ */ (0, import_jsx_runtime260.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime264.jsx)(
         SwitchProvider,
         {
           __scopeSwitch,
@@ -33351,8 +33725,8 @@ Defaulting to \`null\`.`;
           name,
           form,
           value,
-          internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime260.jsxs)(import_jsx_runtime260.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime260.jsx)(
+          internal_do_not_use_render: ({ isFormControl }) => /* @__PURE__ */ (0, import_jsx_runtime264.jsxs)(import_jsx_runtime264.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime264.jsx)(
               SwitchTrigger,
               {
                 ...switchProps,
@@ -33360,7 +33734,7 @@ Defaulting to \`null\`.`;
                 __scopeSwitch
               }
             ),
-            isFormControl && /* @__PURE__ */ (0, import_jsx_runtime260.jsx)(
+            isFormControl && /* @__PURE__ */ (0, import_jsx_runtime264.jsx)(
               SwitchBubbleInput,
               {
                 __scopeSwitch
@@ -33376,7 +33750,7 @@ Defaulting to \`null\`.`;
     /* @__PURE__ */ __name42(function SwitchThumb2(props, forwardedRef) {
       const { __scopeSwitch, ...thumbProps } = props;
       const context = useSwitchContext(THUMB_NAME2, __scopeSwitch);
-      return /* @__PURE__ */ (0, import_jsx_runtime260.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime264.jsx)(
         Primitive.span,
         {
           "data-state": getState7(context.checked),
@@ -33433,7 +33807,7 @@ Defaulting to \`null\`.`;
         }
       }, [bubbleInput, checked, hasConsumerStoppedPropagationRef, userInteractionCount]);
       const defaultCheckedRef = React80.useRef(checked);
-      return /* @__PURE__ */ (0, import_jsx_runtime260.jsx)(
+      return /* @__PURE__ */ (0, import_jsx_runtime264.jsx)(
         Primitive.input,
         {
           type: "checkbox",
@@ -33479,10 +33853,10 @@ Defaulting to \`null\`.`;
 
   // dist/components/Switch/SwitchRoot.js
   init_define_import_meta_env();
-  var import_jsx_runtime261 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime265 = __toESM(require_react_shim(), 1);
   var joinIds = (...ids) => ids.filter(Boolean).join(" ") || void 0;
   function SwitchRoot({ "data-state": _tooltipState, "aria-describedby": tooltipDescribedBy, ownDescribedBy, ...props }) {
-    return (0, import_jsx_runtime261.jsx)(Switch, { "aria-describedby": joinIds(tooltipDescribedBy, ownDescribedBy), ...props });
+    return (0, import_jsx_runtime265.jsx)(Switch, { "aria-describedby": joinIds(tooltipDescribedBy, ownDescribedBy), ...props });
   }
 
   // dist/components/Switch/SwitchControl.js
@@ -33574,7 +33948,7 @@ Defaulting to \`null\`.`;
     const tip = resolveTooltip(tooltip, props["aria-label"]);
     const hasTooltip = tip !== void 0;
     const softDisabled = Boolean(disabled) && hasTooltip;
-    return (0, import_jsx_runtime262.jsx)(ControlTooltip, { content: tip, side: tooltipSide, children: (0, import_jsx_runtime262.jsx)(SwitchRoot, {
+    return (0, import_jsx_runtime266.jsx)(ControlTooltip, { content: tip, side: tooltipSide, children: (0, import_jsx_runtime266.jsx)(SwitchRoot, {
       ownDescribedBy: joinIds(ariaDescribedBy, descriptionId),
       className: cn(switchVariants({
         variant,
@@ -33586,7 +33960,7 @@ Defaulting to \`null\`.`;
       name: softDisabled ? void 0 : name,
       ...props,
       ...disabledProps(disabled, hasTooltip),
-      children: (0, import_jsx_runtime262.jsx)(SwitchThumb, { className: cn(switchThumbVariants({ variant, size: size4 })) })
+      children: (0, import_jsx_runtime266.jsx)(SwitchThumb, { className: cn(switchThumbVariants({ variant, size: size4 })) })
     }) });
   }
 
@@ -33630,37 +34004,49 @@ Defaulting to \`null\`.`;
   var switchLabelClasses = cn("cursor-pointer font-medium text-ink-body text-sm", "group-has-[[data-disabled]]/switch:cursor-not-allowed", "group-has-[[data-disabled]]/switch:opacity-disabled");
   var switchDescriptionClasses = cn("font-normal text-ink-secondary text-xs", "group-has-[[data-disabled]]/switch:opacity-disabled");
   var Switch3 = ({ className, label, description, labelPosition, gap, containerVariant, labelClassName, id: idProp, ...controlProps }) => {
-    const generatedId = (0, import_react128.useId)();
+    const generatedId = (0, import_react129.useId)();
     const id = idProp ?? generatedId;
-    const descriptionId = (0, import_react128.useId)();
+    const descriptionId = (0, import_react129.useId)();
     const withDescription = Boolean(description);
     if (!label && !description) {
-      return (0, import_jsx_runtime263.jsx)(SwitchControl, { id: idProp, className, ...controlProps });
+      return (0, import_jsx_runtime267.jsx)(SwitchControl, { id: idProp, className, ...controlProps });
     }
-    const labelElement = label ? (0, import_jsx_runtime263.jsx)("label", { htmlFor: id, className: cn(switchLabelClasses, labelClassName), children: label }) : null;
-    return (0, import_jsx_runtime263.jsxs)("div", { className: cn(switchContainerVariants({
+    const labelElement = label ? (0, import_jsx_runtime267.jsx)("label", { htmlFor: id, className: cn(switchLabelClasses, labelClassName), children: label }) : null;
+    return (0, import_jsx_runtime267.jsxs)("div", { className: cn(switchContainerVariants({
       labelPosition,
       gap,
       variant: containerVariant,
       withDescription
-    }), className), children: [(0, import_jsx_runtime263.jsx)(SwitchControl, { id, descriptionId: withDescription ? descriptionId : void 0, besideLabel: labelPosition !== "top" && labelPosition !== "bottom", ...controlProps }), withDescription ? (0, import_jsx_runtime263.jsxs)("div", { "data-slot": "switch-text", className: "flex min-w-0 flex-col gap-0.5", children: [labelElement, (0, import_jsx_runtime263.jsx)("span", { id: descriptionId, "data-slot": "switch-description", className: switchDescriptionClasses, children: description })] }) : labelElement] });
+    }), className), children: [(0, import_jsx_runtime267.jsx)(SwitchControl, { id, descriptionId: withDescription ? descriptionId : void 0, besideLabel: labelPosition !== "top" && labelPosition !== "bottom", ...controlProps }), withDescription ? (0, import_jsx_runtime267.jsxs)("div", { "data-slot": "switch-text", className: "flex min-w-0 flex-col gap-0.5", children: [labelElement, (0, import_jsx_runtime267.jsx)("span", { id: descriptionId, "data-slot": "switch-description", className: switchDescriptionClasses, children: description })] }) : labelElement] });
   };
   Switch3.displayName = "Switch";
+
+  // dist/components/TableRowName/index.js
+  init_define_import_meta_env();
+  var import_jsx_runtime268 = __toESM(require_react_shim(), 1);
+  var self = (trigger) => trigger;
+  function TableRowName({ name, href, second, children, className }) {
+    const text = href ? (0, import_jsx_runtime268.jsx)(Typography, { element: "a", href, textStyle: "label14", textColor: "primary", className: "min-w-0 truncate after:absolute after:inset-0", children: name }) : (0, import_jsx_runtime268.jsx)(Typography, { element: "span", textStyle: "label14", textColor: "primary", className: "min-w-0 truncate", children: name });
+    const line = (0, import_jsx_runtime268.jsxs)("div", { "data-slot": "table-row-name", className: cn("flex min-w-0 items-center gap-2", !second && className), children: [(0, import_jsx_runtime268.jsx)("span", { className: "flex min-w-0", children: (0, import_jsx_runtime268.jsx)(TruncatedTitleTooltip, { title: name, getTruncationTarget: self, children: text }) }), children ? (0, import_jsx_runtime268.jsx)("span", { "data-slot": "table-row-name-aside", className: "relative z-10 flex shrink-0 items-center gap-2", children }) : null] });
+    if (!second)
+      return line;
+    return (0, import_jsx_runtime268.jsxs)("div", { className: cn("flex min-w-0 flex-col", className), children: [line, (0, import_jsx_runtime268.jsx)("span", { "data-slot": "table-row-name-second", className: "flex min-w-0", children: (0, import_jsx_runtime268.jsx)(TruncatedTitleTooltip, { title: typeof second === "string" ? second : "", getTruncationTarget: self, children: (0, import_jsx_runtime268.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", className: "min-w-0 truncate", children: second }) }) })] });
+  }
 
   // dist/components/Tabs/index.js
   init_define_import_meta_env();
 
   // dist/components/Tabs/Tabs.js
   init_define_import_meta_env();
-  var import_jsx_runtime264 = __toESM(require_react_shim(), 1);
-  var import_react130 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime269 = __toESM(require_react_shim(), 1);
+  var import_react131 = __toESM(require_react_shim(), 1);
 
   // dist/components/Tabs/TabsContext.js
   init_define_import_meta_env();
-  var import_react129 = __toESM(require_react_shim(), 1);
-  var TabsContext = (0, import_react129.createContext)(null);
+  var import_react130 = __toESM(require_react_shim(), 1);
+  var TabsContext = (0, import_react130.createContext)(null);
   var useTabs = () => {
-    const context = (0, import_react129.useContext)(TabsContext);
+    const context = (0, import_react130.useContext)(TabsContext);
     if (!context) {
       throw new Error("Tabs components must be used within a Tabs root");
     }
@@ -33669,25 +34055,25 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tabs/Tabs.js
   var Tabs3 = ({ size: size4 = "md", className, value: valueProp, defaultValue, onValueChange, orientation = "horizontal", ...props }) => {
-    const [own, setOwn] = (0, import_react130.useState)(defaultValue);
+    const [own, setOwn] = (0, import_react131.useState)(defaultValue);
     const controlled = valueProp !== void 0;
     const value = controlled ? valueProp : own;
-    const refused = (0, import_react130.useRef)(/* @__PURE__ */ new Set());
-    const refuseTab = (0, import_react130.useCallback)((tab) => {
+    const refused = (0, import_react131.useRef)(/* @__PURE__ */ new Set());
+    const refuseTab = (0, import_react131.useCallback)((tab) => {
       refused.current.add(tab);
       return () => {
         refused.current.delete(tab);
       };
     }, []);
-    const change = (0, import_react130.useCallback)((next) => {
+    const change = (0, import_react131.useCallback)((next) => {
       if (refused.current.has(next))
         return;
       if (!controlled)
         setOwn(next);
       onValueChange?.(next);
     }, [controlled, onValueChange]);
-    const contextValue = (0, import_react130.useMemo)(() => ({ size: size4, value, onValueChange: change, orientation, refuseTab }), [size4, value, change, orientation, refuseTab]);
-    return (0, import_jsx_runtime264.jsx)(TabsContext.Provider, { value: contextValue, children: (0, import_jsx_runtime264.jsx)(Root24, {
+    const contextValue = (0, import_react131.useMemo)(() => ({ size: size4, value, onValueChange: change, orientation, refuseTab }), [size4, value, change, orientation, refuseTab]);
+    return (0, import_jsx_runtime269.jsx)(TabsContext.Provider, { value: contextValue, children: (0, import_jsx_runtime269.jsx)(Root24, {
       className,
       // Always a string, so Radix is always controlled and every path into
       // it ends in `change`. With `undefined` Radix keeps the open tab
@@ -33704,9 +34090,9 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tabs/TabsContent.js
   init_define_import_meta_env();
-  var import_jsx_runtime265 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime270 = __toESM(require_react_shim(), 1);
   var TabsContent3 = ({ className, ref, ...props }) => {
-    return (0, import_jsx_runtime265.jsx)(Content4, { ref, className: cn(
+    return (0, import_jsx_runtime270.jsx)(Content4, { ref, className: cn(
       // Radix hides the inactive panel with the `hidden` attribute, and that
       // is only `display:none` from the UA stylesheet — any display class a
       // consumer passes (`flex`, `grid`, `block`) outranks it and brings the
@@ -33721,8 +34107,8 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tabs/TabsList.js
   init_define_import_meta_env();
-  var import_jsx_runtime267 = __toESM(require_react_shim(), 1);
-  var import_react132 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime272 = __toESM(require_react_shim(), 1);
+  var import_react133 = __toESM(require_react_shim(), 1);
 
   // dist/components/Tabs/get-tabs-fit.js
   init_define_import_meta_env();
@@ -33747,8 +34133,8 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tabs/TabsTrigger.js
   init_define_import_meta_env();
-  var import_jsx_runtime266 = __toESM(require_react_shim(), 1);
-  var import_react131 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime271 = __toESM(require_react_shim(), 1);
+  var import_react132 = __toESM(require_react_shim(), 1);
   var tabsTriggerVariants = cva2(cn(
     "relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap",
     "cursor-pointer rounded-t border-0 bg-transparent font-medium text-ink-secondary",
@@ -33796,8 +34182,8 @@ Defaulting to \`null\`.`;
     const { size: size4, refuseTab } = useTabs();
     const reason = disabled ? disabledReason ?? void 0 : void 0;
     const soft = reason !== void 0;
-    (0, import_react131.useEffect)(() => soft ? refuseTab(value) : void 0, [soft, value, refuseTab]);
-    return (0, import_jsx_runtime266.jsx)(ControlTooltip, { content: reason, children: (0, import_jsx_runtime266.jsxs)(Trigger5, { ref, value, className: cn(tabsTriggerVariants({ size: size4 }), className), ...props, ...disabledProps(disabled, soft), children: [children, count3 === void 0 ? null : (0, import_jsx_runtime266.jsx)(Counter, { "aria-hidden": countLabel ? true : void 0, size: "sm", children: count3 }), countLabel ? (0, import_jsx_runtime266.jsx)("span", { className: "sr-only", children: countLabel }) : null] }) });
+    (0, import_react132.useEffect)(() => soft ? refuseTab(value) : void 0, [soft, value, refuseTab]);
+    return (0, import_jsx_runtime271.jsx)(ControlTooltip, { content: reason, children: (0, import_jsx_runtime271.jsxs)(Trigger5, { ref, value, className: cn(tabsTriggerVariants({ size: size4 }), className), ...props, ...disabledProps(disabled, soft), children: [children, count3 === void 0 ? null : (0, import_jsx_runtime271.jsx)(Counter, { "aria-hidden": countLabel ? true : void 0, size: "sm", children: count3 }), countLabel ? (0, import_jsx_runtime271.jsx)("span", { className: "sr-only", children: countLabel }) : null] }) });
   };
   TabsTrigger3.displayName = Trigger5.displayName;
 
@@ -33841,20 +34227,20 @@ Defaulting to \`null\`.`;
   var tabsMenuItemVariants = cva2("flex min-w-0 flex-col gap-0.5");
   var tabsMenuNameVariants = cva2("inline-flex items-center gap-1.5");
   var tabsMeasureVariants = cva2("pointer-events-none invisible absolute top-0 left-0 h-0 w-max overflow-hidden whitespace-nowrap");
-  var menuName = ({ children, count: count3, countLabel }) => count3 === void 0 ? children : (0, import_jsx_runtime267.jsxs)("span", { className: tabsMenuNameVariants(), children: [children, (0, import_jsx_runtime267.jsx)(Counter, { "aria-hidden": countLabel ? true : void 0, size: "sm", children: count3 }), countLabel ? (0, import_jsx_runtime267.jsx)("span", { className: "sr-only", children: countLabel }) : null] });
-  var flatten = (nodes) => import_react132.Children.toArray(nodes).flatMap((c) => (0, import_react132.isValidElement)(c) && c.type === import_react132.Fragment ? flatten(c.props.children) : [c]);
+  var menuName = ({ children, count: count3, countLabel }) => count3 === void 0 ? children : (0, import_jsx_runtime272.jsxs)("span", { className: tabsMenuNameVariants(), children: [children, (0, import_jsx_runtime272.jsx)(Counter, { "aria-hidden": countLabel ? true : void 0, size: "sm", children: count3 }), countLabel ? (0, import_jsx_runtime272.jsx)("span", { className: "sr-only", children: countLabel }) : null] });
+  var flatten = (nodes) => import_react133.Children.toArray(nodes).flatMap((c) => (0, import_react133.isValidElement)(c) && c.type === import_react133.Fragment ? flatten(c.props.children) : [c]);
   var measureKey = (m) => m ? [m.room, m.more, m.pad, m.gap, ...m.tabs].map((w) => w.toFixed(1)).join() : "";
   var TabsList3 = ({ className, style, ref, children, overflow = "scroll", moreLabel = "More", ...props }) => {
     const { size: size4, value, onValueChange, orientation } = useTabs();
-    const listRef = (0, import_react132.useRef)(null);
-    const copyRef = (0, import_react132.useRef)(null);
-    const scrollerRef = (0, import_react132.useRef)(null);
-    const [measure, setMeasure] = (0, import_react132.useState)(null);
+    const listRef = (0, import_react133.useRef)(null);
+    const copyRef = (0, import_react133.useRef)(null);
+    const scrollerRef = (0, import_react133.useRef)(null);
+    const [measure, setMeasure] = (0, import_react133.useState)(null);
     const all = flatten(children);
-    const tabs = all.filter((c) => (0, import_react132.isValidElement)(c) && typeof c.props.value === "string");
+    const tabs = all.filter((c) => (0, import_react133.isValidElement)(c) && typeof c.props.value === "string");
     const measured = overflow === "more" && orientation === "horizontal" && tabs.length > 1 && tabs.length === all.length;
     const scrolls = overflow === "scroll" && orientation === "horizontal";
-    (0, import_react132.useLayoutEffect)(() => {
+    (0, import_react133.useLayoutEffect)(() => {
       const scroller = scrollerRef.current;
       const list = scroller?.firstElementChild;
       if (!scrolls || !scroller || !list || value === void 0)
@@ -33878,7 +34264,7 @@ Defaulting to \`null\`.`;
       ro.observe(list);
       return () => ro.disconnect();
     }, [scrolls, value]);
-    (0, import_react132.useLayoutEffect)(() => {
+    (0, import_react133.useLayoutEffect)(() => {
       const list = listRef.current;
       const copy = copyRef.current;
       if (!measured || !list || !copy)
@@ -33906,38 +34292,38 @@ Defaulting to \`null\`.`;
       return () => ro.disconnect();
     }, [measured]);
     if (scrolls) {
-      return (0, import_jsx_runtime267.jsx)(ScrollShadow, { ref: scrollerRef, orientation: "horizontal", size: TABS_SCROLL_FADE, focusable: false, "data-slot": "tabs-scroller", className: cn(tabsScrollVariants(), className), style, children: (0, import_jsx_runtime267.jsx)(List, { ref, className: tabsListVariants({ layout: "scroll" }), ...props, children }) });
+      return (0, import_jsx_runtime272.jsx)(ScrollShadow, { ref: scrollerRef, orientation: "horizontal", size: TABS_SCROLL_FADE, focusable: false, "data-slot": "tabs-scroller", className: cn(tabsScrollVariants(), className), style, children: (0, import_jsx_runtime272.jsx)(List, { ref, className: tabsListVariants({ layout: "scroll" }), ...props, children }) });
     }
     if (!measured) {
-      return (0, import_jsx_runtime267.jsx)(List, { ref, className: cn(tabsListVariants(), className), style, ...props, children });
+      return (0, import_jsx_runtime272.jsx)(List, { ref, className: cn(tabsListVariants(), className), style, ...props, children });
     }
     const k = measure ? getTabsFit(measure) : null;
     const onStrip = k === null ? tabs : tabs.slice(0, k);
     const inMenu = k === null ? [] : tabs.slice(k);
     const openInMenu = inMenu.some((t) => t.props.value === value);
     const layout = k === null ? "fill" : "parts";
-    return (0, import_jsx_runtime267.jsxs)(List, { ref: composeRefs2(ref, listRef), className: cn(tabsListVariants({ layout }), className), style, ...props, children: [onStrip.map((t) => (0, import_react132.cloneElement)(t, {
+    return (0, import_jsx_runtime272.jsxs)(List, { ref: composeRefs2(ref, listRef), className: cn(tabsListVariants({ layout }), className), style, ...props, children: [onStrip.map((t) => (0, import_react133.cloneElement)(t, {
       key: t.props.value,
       className: cn(t.props.className, tabsPartVariants({ equal: k !== null }))
-    })), inMenu.length > 0 ? (0, import_jsx_runtime267.jsxs)(DropdownMenu2, { children: [(0, import_jsx_runtime267.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime267.jsxs)("button", { type: "button", "data-slot": "tabs-more", className: cn(tabsTriggerVariants({ size: size4, current: openInMenu }), tabsPartVariants({ equal: true })), children: [moreLabel, (0, import_jsx_runtime267.jsx)(ChevronDown, { size: 14, "aria-hidden": "true" })] }) }), (0, import_jsx_runtime267.jsx)(DropdownMenuContent3, { align: "end", children: (0, import_jsx_runtime267.jsx)(DropdownMenuRadioGroup3, { value, onValueChange, children: inMenu.map((t) => (0, import_jsx_runtime267.jsx)(DropdownMenuRadioItem3, { value: t.props.value, disabled: t.props.disabled, children: t.props.disabled && t.props.disabledReason ? (0, import_jsx_runtime267.jsxs)("span", { className: tabsMenuItemVariants(), children: [menuName(t.props), (0, import_jsx_runtime267.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", children: t.props.disabledReason })] }) : menuName(t.props) }, t.props.value)) }) })] }, "more") : null, (0, import_jsx_runtime267.jsx)("div", { ref: copyRef, "aria-hidden": "true", inert: true, className: tabsMeasureVariants(), children: (0, import_jsx_runtime267.jsx)(Root24, { value, children: (0, import_jsx_runtime267.jsxs)(List, { className: cn(tabsListVariants({ layout: "measure" }), className), children: [tabs.map((t) => (0, import_react132.cloneElement)(t, {
+    })), inMenu.length > 0 ? (0, import_jsx_runtime272.jsxs)(DropdownMenu2, { children: [(0, import_jsx_runtime272.jsx)(DropdownMenuTrigger3, { asChild: true, children: (0, import_jsx_runtime272.jsxs)("button", { type: "button", "data-slot": "tabs-more", className: cn(tabsTriggerVariants({ size: size4, current: openInMenu }), tabsPartVariants({ equal: true })), children: [moreLabel, (0, import_jsx_runtime272.jsx)(ChevronDown, { size: 14, "aria-hidden": "true" })] }) }), (0, import_jsx_runtime272.jsx)(DropdownMenuContent3, { align: "end", children: (0, import_jsx_runtime272.jsx)(DropdownMenuRadioGroup3, { value, onValueChange, children: inMenu.map((t) => (0, import_jsx_runtime272.jsx)(DropdownMenuRadioItem3, { value: t.props.value, disabled: t.props.disabled, children: t.props.disabled && t.props.disabledReason ? (0, import_jsx_runtime272.jsxs)("span", { className: tabsMenuItemVariants(), children: [menuName(t.props), (0, import_jsx_runtime272.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", children: t.props.disabledReason })] }) : menuName(t.props) }, t.props.value)) }) })] }, "more") : null, (0, import_jsx_runtime272.jsx)("div", { ref: copyRef, "aria-hidden": "true", inert: true, className: tabsMeasureVariants(), children: (0, import_jsx_runtime272.jsx)(Root24, { value, children: (0, import_jsx_runtime272.jsxs)(List, { className: cn(tabsListVariants({ layout: "measure" }), className), children: [tabs.map((t) => (0, import_react133.cloneElement)(t, {
       key: t.props.value,
       disabledReason: void 0
-    })), (0, import_jsx_runtime267.jsxs)("button", { type: "button", tabIndex: -1, "data-slot": "tabs-more", className: tabsTriggerVariants({ size: size4, current: false }), children: [moreLabel, (0, import_jsx_runtime267.jsx)(ChevronDown, { size: 14, "aria-hidden": "true" })] })] }) }) }, "measure")] });
+    })), (0, import_jsx_runtime272.jsxs)("button", { type: "button", tabIndex: -1, "data-slot": "tabs-more", className: tabsTriggerVariants({ size: size4, current: false }), children: [moreLabel, (0, import_jsx_runtime272.jsx)(ChevronDown, { size: 14, "aria-hidden": "true" })] })] }) }) }, "measure")] });
   };
   TabsList3.displayName = List.displayName;
 
   // dist/components/TextArea/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime270 = __toESM(require_react_shim(), 1);
-  var import_react134 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime275 = __toESM(require_react_shim(), 1);
+  var import_react135 = __toESM(require_react_shim(), 1);
 
   // dist/components/TextArea/TextAreaFooter.js
   init_define_import_meta_env();
-  var import_jsx_runtime269 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime274 = __toESM(require_react_shim(), 1);
 
   // dist/components/TextArea/TextAreaCount.js
   init_define_import_meta_env();
-  var import_jsx_runtime268 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime273 = __toESM(require_react_shim(), 1);
   var textAreaCountVariants = cva2("ms-auto shrink-0 text-xs tabular-nums", {
     variants: {
       overLimit: {
@@ -33951,7 +34337,7 @@ Defaulting to \`null\`.`;
   });
   var TextAreaCount = ({ id, length, limit, disabled = false }) => {
     const overLimit = !disabled && limit !== void 0 && length > limit;
-    return (0, import_jsx_runtime268.jsx)(Typography, { id, element: "span", textStyle: "body12", noWrap: true, className: textAreaCountVariants({ overLimit }), children: limit === void 0 ? length : `${length} / ${limit}` });
+    return (0, import_jsx_runtime273.jsx)(Typography, { id, element: "span", textStyle: "body12", noWrap: true, className: textAreaCountVariants({ overLimit }), children: limit === void 0 ? length : `${length} / ${limit}` });
   };
 
   // dist/components/TextArea/TextAreaFooter.js
@@ -33959,20 +34345,20 @@ Defaulting to \`null\`.`;
     if (!message2 && !countId) {
       return null;
     }
-    return (0, import_jsx_runtime269.jsxs)("div", { className: "flex items-start justify-between gap-4", children: [message2 && (0, import_jsx_runtime269.jsx)(FieldMessage, { message: message2, className: "min-w-0 flex-1" }), countId && (0, import_jsx_runtime269.jsx)(TextAreaCount, { id: countId, length, limit, disabled })] });
+    return (0, import_jsx_runtime274.jsxs)("div", { className: "flex items-start justify-between gap-4", children: [message2 && (0, import_jsx_runtime274.jsx)(FieldMessage, { message: message2, className: "min-w-0 flex-1" }), countId && (0, import_jsx_runtime274.jsx)(TextAreaCount, { id: countId, length, limit, disabled })] });
   };
 
   // dist/components/TextArea/use-value-length.js
   init_define_import_meta_env();
-  var import_react133 = __toESM(require_react_shim(), 1);
+  var import_react134 = __toESM(require_react_shim(), 1);
   var useValueLength = (ref, enabled) => {
-    const [length, setLength] = (0, import_react133.useState)(0);
-    const syncLength = (0, import_react133.useCallback)(() => {
+    const [length, setLength] = (0, import_react134.useState)(0);
+    const syncLength = (0, import_react134.useCallback)(() => {
       if (enabled && ref.current) {
         setLength(ref.current.value.length);
       }
     }, [enabled, ref]);
-    (0, import_react133.useLayoutEffect)(syncLength);
+    (0, import_react134.useLayoutEffect)(syncLength);
     return [length, syncLength];
   };
 
@@ -34037,8 +34423,8 @@ Defaulting to \`null\`.`;
   };
   var TextArea = ({ ref, variant, size: size4, rounded, maxRowsBeforeScroll = 15, rows = 8, value, defaultValue, className, id, label, labelHint, isInvalid = false, errorText, showCount = false, softLimit = false, maxLength, disabled, onInput, hintText, required = false, ...props }) => {
     const { "aria-describedby": ariaDescribedBy, ...restProps } = props;
-    const innerRef = (0, import_react134.useRef)(null);
-    const generatedId = (0, import_react134.useId)();
+    const innerRef = (0, import_react135.useRef)(null);
+    const generatedId = (0, import_react135.useId)();
     const fieldId = id ?? generatedId;
     const resolvedId = id ?? (label ? generatedId : void 0);
     const safeMaxRowsBeforeScroll = sanitizePositiveRowCount(maxRowsBeforeScroll, 15);
@@ -34051,11 +34437,11 @@ Defaulting to \`null\`.`;
     });
     const countId = showCount ? `${fieldId}-count` : void 0;
     const describedBy = [ariaDescribedBy, message2?.id, countId].filter(Boolean).join(" ") || void 0;
-    const handleRef = (0, import_react134.useCallback)((node) => {
+    const handleRef = (0, import_react135.useCallback)((node) => {
       innerRef.current = node;
       setRef4(ref, node);
     }, [ref]);
-    const resizeToContent = (0, import_react134.useCallback)(() => {
+    const resizeToContent = (0, import_react135.useCallback)(() => {
       const element = innerRef.current;
       if (!element) {
         return;
@@ -34072,10 +34458,10 @@ Defaulting to \`null\`.`;
       element.style.height = `${nextHeight}px`;
       element.style.overflowY = element.scrollHeight > maxHeight ? "auto" : "hidden";
     }, [safeMaxRowsBeforeScroll]);
-    (0, import_react134.useLayoutEffect)(() => {
+    (0, import_react135.useLayoutEffect)(() => {
       resizeToContent();
     }, [resizeToContent, value]);
-    const textareaElement = (0, import_jsx_runtime270.jsx)("textarea", { ref: handleRef, id: resolvedId, rows, value, defaultValue, maxLength: softLimit ? void 0 : maxLength, disabled, required, "aria-invalid": isInvalid || void 0, "aria-describedby": describedBy, onInput: (event) => {
+    const textareaElement = (0, import_jsx_runtime275.jsx)("textarea", { ref: handleRef, id: resolvedId, rows, value, defaultValue, maxLength: softLimit ? void 0 : maxLength, disabled, required, "aria-invalid": isInvalid || void 0, "aria-describedby": describedBy, onInput: (event) => {
       resizeToContent();
       syncLength();
       onInput?.(event);
@@ -34088,7 +34474,7 @@ Defaulting to \`null\`.`;
     if (!label && !labelHint && !errorText && !showCount && !hintText) {
       return textareaElement;
     }
-    return (0, import_jsx_runtime270.jsxs)("div", { className: "flex w-full flex-col gap-1", children: [label || labelHint ? (0, import_jsx_runtime270.jsx)(FieldLabel, { size: size4 ?? "md", required, hint: labelHint, htmlFor: resolvedId, children: label }) : null, textareaElement, (0, import_jsx_runtime270.jsx)(TextAreaFooter, { message: message2, countId, length, limit: maxLength, disabled })] });
+    return (0, import_jsx_runtime275.jsxs)("div", { className: "flex w-full flex-col gap-1", children: [label || labelHint ? (0, import_jsx_runtime275.jsx)(FieldLabel, { size: size4 ?? "md", required, hint: labelHint, htmlFor: resolvedId, children: label }) : null, textareaElement, (0, import_jsx_runtime275.jsx)(TextAreaFooter, { message: message2, countId, length, limit: maxLength, disabled })] });
   };
 
   // dist/components/Timeline/index.js
@@ -34096,29 +34482,29 @@ Defaulting to \`null\`.`;
 
   // dist/components/Timeline/Timeline.js
   init_define_import_meta_env();
-  var import_jsx_runtime271 = __toESM(require_react_shim(), 1);
-  var Timeline = ({ className, ref, ...props }) => (0, import_jsx_runtime271.jsx)(Root, { ref, "data-slot": "timeline", className: cn("flex w-full flex-col", className), ...props });
+  var import_jsx_runtime276 = __toESM(require_react_shim(), 1);
+  var Timeline = ({ className, ref, ...props }) => (0, import_jsx_runtime276.jsx)(Root, { ref, "data-slot": "timeline", className: cn("flex w-full flex-col", className), ...props });
   Timeline.displayName = "Timeline";
 
   // dist/components/Timeline/TimelineContent.js
   init_define_import_meta_env();
-  var import_jsx_runtime272 = __toESM(require_react_shim(), 1);
-  var TimelineContent = ({ className, children, ref, ...props }) => (0, import_jsx_runtime272.jsx)(Content, { ref, "data-slot": "timeline-content", className: cn("py-1", "overflow-hidden", "motion-reduce:animate-none", "data-[state=closed]:motion-safe:animate-collapsible-up", "data-[state=open]:motion-safe:animate-collapsible-down"), ...props, children: (0, import_jsx_runtime272.jsx)("div", { className: cn("flex flex-col pb-2", "[&>*:last-child_[data-slot=timeline-connector]]:hidden", className), children }) });
+  var import_jsx_runtime277 = __toESM(require_react_shim(), 1);
+  var TimelineContent = ({ className, children, ref, ...props }) => (0, import_jsx_runtime277.jsx)(Content, { ref, "data-slot": "timeline-content", className: cn("py-1", "overflow-hidden", "motion-reduce:animate-none", "data-[state=closed]:motion-safe:animate-collapsible-up", "data-[state=open]:motion-safe:animate-collapsible-down"), ...props, children: (0, import_jsx_runtime277.jsx)("div", { className: cn("flex flex-col pb-2", "[&>*:last-child_[data-slot=timeline-connector]]:hidden", className), children }) });
   TimelineContent.displayName = "TimelineContent";
 
   // dist/components/Timeline/TimelineHeader.js
   init_define_import_meta_env();
-  var import_jsx_runtime273 = __toESM(require_react_shim(), 1);
-  var TimelineHeader = ({ icon, className, children, ref, ...props }) => (0, import_jsx_runtime273.jsxs)(Trigger, { ref, "data-slot": "timeline-header", className: cn("group/timeline-header", "flex w-full items-center gap-2 py-2", "text-ink-secondary text-sm", "font-medium", "outline-none", "transition-colors", "hover:text-ink-primary", "focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card", className), ...props, children: [icon && (0, import_jsx_runtime273.jsx)("span", { className: "flex shrink-0 items-center [&_svg]:size-4", children: icon }), (0, import_jsx_runtime273.jsx)("span", { className: "truncate text-left", children }), (0, import_jsx_runtime273.jsx)(ChevronDown, { className: "pointer-events-none size-4 shrink-0 -rotate-90 transition-transform duration-base group-data-[state=open]/timeline-header:rotate-0" })] });
+  var import_jsx_runtime278 = __toESM(require_react_shim(), 1);
+  var TimelineHeader = ({ icon, className, children, ref, ...props }) => (0, import_jsx_runtime278.jsxs)(Trigger, { ref, "data-slot": "timeline-header", className: cn("group/timeline-header", "flex w-full items-center gap-2 py-2", "text-ink-secondary text-sm", "font-medium", "outline-none", "transition-colors", "hover:text-ink-primary", "focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card", className), ...props, children: [icon && (0, import_jsx_runtime278.jsx)("span", { className: "flex shrink-0 items-center [&_svg]:size-4", children: icon }), (0, import_jsx_runtime278.jsx)("span", { className: "truncate text-left", children }), (0, import_jsx_runtime278.jsx)(ChevronDown, { className: "pointer-events-none size-4 shrink-0 -rotate-90 transition-transform duration-base group-data-[state=open]/timeline-header:rotate-0" })] });
   TimelineHeader.displayName = "TimelineHeader";
 
   // dist/components/Timeline/TimelineStep.js
   init_define_import_meta_env();
-  var import_jsx_runtime275 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime280 = __toESM(require_react_shim(), 1);
 
   // dist/components/Timeline/TimelineStepMarker.js
   init_define_import_meta_env();
-  var import_jsx_runtime274 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime279 = __toESM(require_react_shim(), 1);
   var timelineStepMarkerVariants = cva2(cn("relative z-10 flex size-4 shrink-0 items-center justify-center rounded-full", "bg-surface-card", "[&_svg]:size-4"), {
     variants: {
       status: {
@@ -34134,14 +34520,14 @@ Defaulting to \`null\`.`;
   });
   var TimelineStepMarker = ({ status }) => {
     if (status === "active") {
-      return (0, import_jsx_runtime274.jsx)("span", { className: cn(timelineStepMarkerVariants({ status })), children: (0, import_jsx_runtime274.jsx)(Spinner, { size: "xs", color: "secondary" }) });
+      return (0, import_jsx_runtime279.jsx)("span", { className: cn(timelineStepMarkerVariants({ status })), children: (0, import_jsx_runtime279.jsx)(Spinner, { size: "xs", color: "secondary" }) });
     }
-    return (0, import_jsx_runtime274.jsxs)("span", { className: cn(timelineStepMarkerVariants({ status })), children: [status === "success" && (0, import_jsx_runtime274.jsx)(CircleCheck, {}), status === "error" && (0, import_jsx_runtime274.jsx)(CircleAlert, {}), status === "pending" && (0, import_jsx_runtime274.jsx)(Circle, {})] });
+    return (0, import_jsx_runtime279.jsxs)("span", { className: cn(timelineStepMarkerVariants({ status })), children: [status === "success" && (0, import_jsx_runtime279.jsx)(CircleCheck, {}), status === "error" && (0, import_jsx_runtime279.jsx)(CircleAlert, {}), status === "pending" && (0, import_jsx_runtime279.jsx)(Circle, {})] });
   };
   TimelineStepMarker.displayName = "TimelineStepMarker";
 
   // dist/components/Timeline/TimelineStep.js
-  var TimelineStep = ({ status, title, icon, open, defaultOpen = false, toggleLabel, className, contentClassName, children, ref, onOpenChange, ...props }) => (0, import_jsx_runtime275.jsxs)(Root, { ref, open, defaultOpen, onOpenChange, "data-slot": "timeline-step", className: cn("relative flex flex-col", className), ...props, children: [(0, import_jsx_runtime275.jsx)("span", { "aria-hidden": true, "data-slot": "timeline-connector", className: "absolute top-3 -bottom-3 left-2 w-px -translate-x-1/2 bg-stroke" }), (0, import_jsx_runtime275.jsxs)(Trigger, { "aria-label": toggleLabel, "data-slot": "timeline-step-trigger", className: cn("group/timeline-step", "relative flex w-full items-center gap-2 py-2", "outline-none", "focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"), children: [(0, import_jsx_runtime275.jsx)(TimelineStepMarker, { status }), icon && (0, import_jsx_runtime275.jsx)("span", { className: "flex shrink-0 items-center text-ink-secondary [&_svg]:size-4", children: icon }), (0, import_jsx_runtime275.jsx)("span", { className: "min-w-0 flex-initial truncate text-left font-mono text-ink-body text-sm transition-colors group-hover/timeline-step:text-ink-primary", children: title }), (0, import_jsx_runtime275.jsx)(ChevronDown, { className: "pointer-events-none -ml-0.5 size-3 shrink-0 -rotate-90 text-ink-secondary transition-transform duration-base group-hover/timeline-step:text-ink-primary group-data-[state=open]/timeline-step:rotate-0" })] }), (0, import_jsx_runtime275.jsx)(Content, { "data-slot": "timeline-step-content", className: cn("overflow-hidden", "motion-reduce:animate-none", "data-[state=closed]:motion-safe:animate-collapsible-up", "data-[state=open]:motion-safe:animate-collapsible-down"), children: (0, import_jsx_runtime275.jsx)("div", { className: cn("flex flex-col gap-3 pt-1 pb-2 pl-6", contentClassName), children }) })] });
+  var TimelineStep = ({ status, title, icon, open, defaultOpen = false, toggleLabel, className, contentClassName, children, ref, onOpenChange, ...props }) => (0, import_jsx_runtime280.jsxs)(Root, { ref, open, defaultOpen, onOpenChange, "data-slot": "timeline-step", className: cn("relative flex flex-col", className), ...props, children: [(0, import_jsx_runtime280.jsx)("span", { "aria-hidden": true, "data-slot": "timeline-connector", className: "absolute top-3 -bottom-3 left-2 w-px -translate-x-1/2 bg-stroke" }), (0, import_jsx_runtime280.jsxs)(Trigger, { "aria-label": toggleLabel, "data-slot": "timeline-step-trigger", className: cn("group/timeline-step", "relative flex w-full items-center gap-2 py-2", "outline-none", "focus-visible:rounded-sm focus-visible:ring-2 focus-visible:ring-state-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-surface-card"), children: [(0, import_jsx_runtime280.jsx)(TimelineStepMarker, { status }), icon && (0, import_jsx_runtime280.jsx)("span", { className: "flex shrink-0 items-center text-ink-secondary [&_svg]:size-4", children: icon }), (0, import_jsx_runtime280.jsx)("span", { className: "min-w-0 flex-initial truncate text-left font-mono text-ink-body text-sm transition-colors group-hover/timeline-step:text-ink-primary", children: title }), (0, import_jsx_runtime280.jsx)(ChevronDown, { className: "pointer-events-none -ml-0.5 size-3 shrink-0 -rotate-90 text-ink-secondary transition-transform duration-base group-hover/timeline-step:text-ink-primary group-data-[state=open]/timeline-step:rotate-0" })] }), (0, import_jsx_runtime280.jsx)(Content, { "data-slot": "timeline-step-content", className: cn("overflow-hidden", "motion-reduce:animate-none", "data-[state=closed]:motion-safe:animate-collapsible-up", "data-[state=open]:motion-safe:animate-collapsible-down"), children: (0, import_jsx_runtime280.jsx)("div", { className: cn("flex flex-col gap-3 pt-1 pb-2 pl-6", contentClassName), children }) })] });
   TimelineStep.displayName = "TimelineStep";
 
   // dist/components/Toast/index.js
@@ -34149,11 +34535,11 @@ Defaulting to \`null\`.`;
 
   // dist/components/Toast/Toaster.js
   init_define_import_meta_env();
-  var import_jsx_runtime276 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime281 = __toESM(require_react_shim(), 1);
 
   // node_modules/.pnpm/sonner@2.0.8_@types+react@1_8915214fe78a3a9151a0586d1784340a/node_modules/sonner/dist/index.mjs
   init_define_import_meta_env();
-  var import_react135 = __toESM(require_react_shim(), 1);
+  var import_react136 = __toESM(require_react_shim(), 1);
   var import_react_dom3 = __toESM(require_react_dom_shim(), 1);
   function __insertCSS(code) {
     if (!code || typeof document == "undefined") return;
@@ -34179,68 +34565,68 @@ Defaulting to \`null\`.`;
   };
   var bars = Array(12).fill(0);
   var Loader = ({ visible, className }) => {
-    return /* @__PURE__ */ import_react135.default.createElement("div", {
+    return /* @__PURE__ */ import_react136.default.createElement("div", {
       className: [
         "sonner-loading-wrapper",
         className
       ].filter(Boolean).join(" "),
       "data-visible": visible
-    }, /* @__PURE__ */ import_react135.default.createElement("div", {
+    }, /* @__PURE__ */ import_react136.default.createElement("div", {
       className: "sonner-spinner"
-    }, bars.map((_, i) => /* @__PURE__ */ import_react135.default.createElement("div", {
+    }, bars.map((_, i) => /* @__PURE__ */ import_react136.default.createElement("div", {
       className: "sonner-loading-bar",
       key: `spinner-bar-${i}`
     }))));
   };
-  var SuccessIcon = /* @__PURE__ */ import_react135.default.createElement("svg", {
+  var SuccessIcon = /* @__PURE__ */ import_react136.default.createElement("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 20 20",
     fill: "currentColor",
     height: "20",
     width: "20",
     "aria-hidden": "true"
-  }, /* @__PURE__ */ import_react135.default.createElement("path", {
+  }, /* @__PURE__ */ import_react136.default.createElement("path", {
     fillRule: "evenodd",
     d: "M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z",
     clipRule: "evenodd"
   }));
-  var WarningIcon = /* @__PURE__ */ import_react135.default.createElement("svg", {
+  var WarningIcon = /* @__PURE__ */ import_react136.default.createElement("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 24 24",
     fill: "currentColor",
     height: "20",
     width: "20",
     "aria-hidden": "true"
-  }, /* @__PURE__ */ import_react135.default.createElement("path", {
+  }, /* @__PURE__ */ import_react136.default.createElement("path", {
     fillRule: "evenodd",
     d: "M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003zM12 8.25a.75.75 0 01.75.75v3.75a.75.75 0 01-1.5 0V9a.75.75 0 01.75-.75zm0 8.25a.75.75 0 100-1.5.75.75 0 000 1.5z",
     clipRule: "evenodd"
   }));
-  var InfoIcon = /* @__PURE__ */ import_react135.default.createElement("svg", {
+  var InfoIcon = /* @__PURE__ */ import_react136.default.createElement("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 20 20",
     fill: "currentColor",
     height: "20",
     width: "20",
     "aria-hidden": "true"
-  }, /* @__PURE__ */ import_react135.default.createElement("path", {
+  }, /* @__PURE__ */ import_react136.default.createElement("path", {
     fillRule: "evenodd",
     d: "M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z",
     clipRule: "evenodd"
   }));
-  var ErrorIcon = /* @__PURE__ */ import_react135.default.createElement("svg", {
+  var ErrorIcon = /* @__PURE__ */ import_react136.default.createElement("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     viewBox: "0 0 20 20",
     fill: "currentColor",
     height: "20",
     width: "20",
     "aria-hidden": "true"
-  }, /* @__PURE__ */ import_react135.default.createElement("path", {
+  }, /* @__PURE__ */ import_react136.default.createElement("path", {
     fillRule: "evenodd",
     d: "M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-5a.75.75 0 01.75.75v4.5a.75.75 0 01-1.5 0v-4.5A.75.75 0 0110 5zm0 10a1 1 0 100-2 1 1 0 000 2z",
     clipRule: "evenodd"
   }));
-  var CloseIcon = /* @__PURE__ */ import_react135.default.createElement("svg", {
+  var CloseIcon = /* @__PURE__ */ import_react136.default.createElement("svg", {
     xmlns: "http://www.w3.org/2000/svg",
     width: "12",
     height: "12",
@@ -34251,20 +34637,20 @@ Defaulting to \`null\`.`;
     strokeLinecap: "round",
     strokeLinejoin: "round",
     "aria-hidden": "true"
-  }, /* @__PURE__ */ import_react135.default.createElement("line", {
+  }, /* @__PURE__ */ import_react136.default.createElement("line", {
     x1: "18",
     y1: "6",
     x2: "6",
     y2: "18"
-  }), /* @__PURE__ */ import_react135.default.createElement("line", {
+  }), /* @__PURE__ */ import_react136.default.createElement("line", {
     x1: "6",
     y1: "6",
     x2: "18",
     y2: "18"
   }));
   var useIsDocumentHidden = () => {
-    const [isDocumentHidden, setIsDocumentHidden] = import_react135.default.useState(document.hidden);
-    import_react135.default.useEffect(() => {
+    const [isDocumentHidden, setIsDocumentHidden] = import_react136.default.useState(document.hidden);
+    import_react136.default.useEffect(() => {
       const callback = () => {
         setIsDocumentHidden(document.hidden);
       };
@@ -34448,7 +34834,7 @@ Defaulting to \`null\`.`;
             "resolve",
             response
           ];
-          const isReactElementResponse = import_react135.default.isValidElement(response);
+          const isReactElementResponse = import_react136.default.isValidElement(response);
           if (isReactElementResponse) {
             shouldDismiss = false;
             this.create({
@@ -34460,7 +34846,7 @@ Defaulting to \`null\`.`;
             shouldDismiss = false;
             const promiseData = typeof data.error === "function" ? await data.error(`HTTP error! status: ${response.status}`) : data.error;
             const description = typeof data.description === "function" ? await data.description(`HTTP error! status: ${response.status}`) : data.description;
-            const isExtendedResult = typeof promiseData === "object" && !import_react135.default.isValidElement(promiseData);
+            const isExtendedResult = typeof promiseData === "object" && !import_react136.default.isValidElement(promiseData);
             const toastSettings = isExtendedResult ? promiseData : {
               message: promiseData
             };
@@ -34474,7 +34860,7 @@ Defaulting to \`null\`.`;
             shouldDismiss = false;
             const promiseData = typeof data.error === "function" ? await data.error(response) : data.error;
             const description = typeof data.description === "function" ? await data.description(response) : data.description;
-            const isExtendedResult = typeof promiseData === "object" && !import_react135.default.isValidElement(promiseData);
+            const isExtendedResult = typeof promiseData === "object" && !import_react136.default.isValidElement(promiseData);
             const toastSettings = isExtendedResult ? promiseData : {
               message: promiseData
             };
@@ -34488,7 +34874,7 @@ Defaulting to \`null\`.`;
             shouldDismiss = false;
             const promiseData = typeof data.success === "function" ? await data.success(response) : data.success;
             const description = typeof data.description === "function" ? await data.description(response) : data.description;
-            const isExtendedResult = typeof promiseData === "object" && !import_react135.default.isValidElement(promiseData);
+            const isExtendedResult = typeof promiseData === "object" && !import_react136.default.isValidElement(promiseData);
             const toastSettings = isExtendedResult ? promiseData : {
               message: promiseData
             };
@@ -34508,7 +34894,7 @@ Defaulting to \`null\`.`;
             shouldDismiss = false;
             const promiseData = typeof data.error === "function" ? await data.error(error) : data.error;
             const description = typeof data.description === "function" ? await data.description(error) : data.description;
-            const isExtendedResult = typeof promiseData === "object" && !import_react135.default.isValidElement(promiseData);
+            const isExtendedResult = typeof promiseData === "object" && !import_react136.default.isValidElement(promiseData);
             const toastSettings = isExtendedResult ? promiseData : {
               message: promiseData
             };
@@ -34609,18 +34995,18 @@ Defaulting to \`null\`.`;
   var Toast = (props) => {
     var _toast_classNames, _toast_classNames1, _toast_classNames2, _toast_classNames3, _toast_classNames4, _toast_classNames5, _toast_classNames6, _toast_classNames7, _toast_classNames8;
     const { invert: ToasterInvert, toast: toast3, unstyled, interacting, setHeights, visibleToasts, heights, index: index2, toasts, expanded, removeToast, defaultRichColors, closeButton: closeButtonFromToaster, style, cancelButtonStyle, actionButtonStyle, className = "", descriptionClassName = "", duration: durationFromToaster, position, gap, expandByDefault, classNames, icons, closeButtonAriaLabel = "Close toast" } = props;
-    const [swipeDirection, setSwipeDirection] = import_react135.default.useState(null);
-    const [swipeOutDirection, setSwipeOutDirection] = import_react135.default.useState(null);
-    const [mounted, setMounted] = import_react135.default.useState(false);
-    const [removed, setRemoved] = import_react135.default.useState(false);
-    const [swiping, setSwiping] = import_react135.default.useState(false);
-    const [swipeOut, setSwipeOut] = import_react135.default.useState(false);
-    const [isSwiped, setIsSwiped] = import_react135.default.useState(false);
-    const [offsetBeforeRemove, setOffsetBeforeRemove] = import_react135.default.useState(0);
-    const [initialHeight, setInitialHeight] = import_react135.default.useState(0);
-    const remainingTime = import_react135.default.useRef(toast3.duration || durationFromToaster || TOAST_LIFETIME);
-    const dragStartTime = import_react135.default.useRef(null);
-    const toastRef = import_react135.default.useRef(null);
+    const [swipeDirection, setSwipeDirection] = import_react136.default.useState(null);
+    const [swipeOutDirection, setSwipeOutDirection] = import_react136.default.useState(null);
+    const [mounted, setMounted] = import_react136.default.useState(false);
+    const [removed, setRemoved] = import_react136.default.useState(false);
+    const [swiping, setSwiping] = import_react136.default.useState(false);
+    const [swipeOut, setSwipeOut] = import_react136.default.useState(false);
+    const [isSwiped, setIsSwiped] = import_react136.default.useState(false);
+    const [offsetBeforeRemove, setOffsetBeforeRemove] = import_react136.default.useState(0);
+    const [initialHeight, setInitialHeight] = import_react136.default.useState(0);
+    const remainingTime = import_react136.default.useRef(toast3.duration || durationFromToaster || TOAST_LIFETIME);
+    const dragStartTime = import_react136.default.useRef(null);
+    const toastRef = import_react136.default.useRef(null);
     const isFront = index2 === 0;
     const isVisible = index2 + 1 <= visibleToasts;
     const toastType = toast3.type;
@@ -34628,27 +35014,27 @@ Defaulting to \`null\`.`;
     const dismissible = toast3.dismissible !== false;
     const toastClassname = toast3.className || "";
     const toastDescriptionClassname = toast3.descriptionClassName || "";
-    const heightIndex = import_react135.default.useMemo(() => heights.findIndex((height) => height.toastId === toast3.id) || 0, [
+    const heightIndex = import_react136.default.useMemo(() => heights.findIndex((height) => height.toastId === toast3.id) || 0, [
       heights,
       toast3.id
     ]);
-    const closeButton = import_react135.default.useMemo(() => {
+    const closeButton = import_react136.default.useMemo(() => {
       var _toast_closeButton;
       return (_toast_closeButton = toast3.closeButton) != null ? _toast_closeButton : closeButtonFromToaster;
     }, [
       toast3.closeButton,
       closeButtonFromToaster
     ]);
-    const duration = import_react135.default.useMemo(() => toast3.duration || durationFromToaster || TOAST_LIFETIME, [
+    const duration = import_react136.default.useMemo(() => toast3.duration || durationFromToaster || TOAST_LIFETIME, [
       toast3.duration,
       durationFromToaster
     ]);
-    const closeTimerStartTimeRef = import_react135.default.useRef(0);
-    const offset4 = import_react135.default.useRef(0);
-    const lastCloseTimerStartTimeRef = import_react135.default.useRef(0);
-    const pointerStartRef = import_react135.default.useRef(null);
+    const closeTimerStartTimeRef = import_react136.default.useRef(0);
+    const offset4 = import_react136.default.useRef(0);
+    const lastCloseTimerStartTimeRef = import_react136.default.useRef(0);
+    const pointerStartRef = import_react136.default.useRef(null);
     const [y, x] = position.split("-");
-    const toastsHeightBefore = import_react135.default.useMemo(() => {
+    const toastsHeightBefore = import_react136.default.useMemo(() => {
       return heights.reduce((prev, curr, reducerIndex) => {
         if (reducerIndex >= heightIndex) {
           return prev;
@@ -34660,7 +35046,7 @@ Defaulting to \`null\`.`;
       heightIndex
     ]);
     const isDocumentHidden = useIsDocumentHidden();
-    const swipeDirections = import_react135.default.useMemo(() => {
+    const swipeDirections = import_react136.default.useMemo(() => {
       var _props_swipeDirections;
       return (_props_swipeDirections = props.swipeDirections) != null ? _props_swipeDirections : getDefaultSwipeDirections(position);
     }, [
@@ -34669,19 +35055,19 @@ Defaulting to \`null\`.`;
     ]);
     const invert = toast3.invert || ToasterInvert;
     const disabled = toastType === "loading";
-    offset4.current = import_react135.default.useMemo(() => heightIndex * gap + toastsHeightBefore, [
+    offset4.current = import_react136.default.useMemo(() => heightIndex * gap + toastsHeightBefore, [
       heightIndex,
       toastsHeightBefore
     ]);
-    import_react135.default.useEffect(() => {
+    import_react136.default.useEffect(() => {
       remainingTime.current = duration;
     }, [
       duration
     ]);
-    import_react135.default.useEffect(() => {
+    import_react136.default.useEffect(() => {
       setMounted(true);
     }, []);
-    import_react135.default.useEffect(() => {
+    import_react136.default.useEffect(() => {
       const toastNode = toastRef.current;
       if (toastNode) {
         const height = toastNode.getBoundingClientRect().height;
@@ -34700,7 +35086,7 @@ Defaulting to \`null\`.`;
       setHeights,
       toast3.id
     ]);
-    import_react135.default.useLayoutEffect(() => {
+    import_react136.default.useLayoutEffect(() => {
       if (!mounted) return;
       const toastNode = toastRef.current;
       const originalHeight = toastNode.style.height;
@@ -34736,7 +35122,7 @@ Defaulting to \`null\`.`;
       toast3.action,
       toast3.cancel
     ]);
-    const deleteToast = import_react135.default.useCallback(() => {
+    const deleteToast = import_react136.default.useCallback(() => {
       setRemoved(true);
       setOffsetBeforeRemove(offset4.current);
       setHeights((h) => h.filter((height) => height.toastId !== toast3.id));
@@ -34749,7 +35135,7 @@ Defaulting to \`null\`.`;
       setHeights,
       offset4
     ]);
-    import_react135.default.useEffect(() => {
+    import_react136.default.useEffect(() => {
       if (toast3.promise && toastType === "loading" || toast3.duration === Infinity || toast3.type === "loading") return;
       let timeoutId;
       const pauseTimer = () => {
@@ -34781,7 +35167,7 @@ Defaulting to \`null\`.`;
       isDocumentHidden,
       deleteToast
     ]);
-    import_react135.default.useEffect(() => {
+    import_react136.default.useEffect(() => {
       if (toast3.delete) {
         deleteToast();
         toast3.onDismiss == null ? void 0 : toast3.onDismiss.call(toast3, toast3);
@@ -34794,19 +35180,19 @@ Defaulting to \`null\`.`;
       var _toast_classNames9;
       if (icons == null ? void 0 : icons.loading) {
         var _toast_classNames12;
-        return /* @__PURE__ */ import_react135.default.createElement("div", {
+        return /* @__PURE__ */ import_react136.default.createElement("div", {
           className: cn2(classNames == null ? void 0 : classNames.loader, toast3 == null ? void 0 : (_toast_classNames12 = toast3.classNames) == null ? void 0 : _toast_classNames12.loader, "sonner-loader"),
           "data-visible": toastType === "loading"
         }, icons.loading);
       }
-      return /* @__PURE__ */ import_react135.default.createElement(Loader, {
+      return /* @__PURE__ */ import_react136.default.createElement(Loader, {
         className: cn2(classNames == null ? void 0 : classNames.loader, toast3 == null ? void 0 : (_toast_classNames9 = toast3.classNames) == null ? void 0 : _toast_classNames9.loader),
         visible: toastType === "loading"
       });
     }
     const icon = toast3.icon || (icons == null ? void 0 : icons[toastType]) || getAsset(toastType);
     var _toast_richColors, _icons_close;
-    return /* @__PURE__ */ import_react135.default.createElement("li", {
+    return /* @__PURE__ */ import_react136.default.createElement("li", {
       tabIndex: 0,
       ref: toastRef,
       className: cn2(className, toastClassname, classNames == null ? void 0 : classNames.toast, toast3 == null ? void 0 : (_toast_classNames = toast3.classNames) == null ? void 0 : _toast_classNames.toast, classNames == null ? void 0 : classNames[toastTypeKey], toast3 == null ? void 0 : (_toast_classNames1 = toast3.classNames) == null ? void 0 : _toast_classNames1[toastTypeKey]),
@@ -34930,7 +35316,7 @@ Defaulting to \`null\`.`;
         (_toastRef_current = toastRef.current) == null ? void 0 : _toastRef_current.style.setProperty("--swipe-amount-x", `${swipeAmount.x}px`);
         (_toastRef_current1 = toastRef.current) == null ? void 0 : _toastRef_current1.style.setProperty("--swipe-amount-y", `${swipeAmount.y}px`);
       }
-    }, closeButton && !toast3.jsx && toastType !== "loading" ? /* @__PURE__ */ import_react135.default.createElement("button", {
+    }, closeButton && !toast3.jsx && toastType !== "loading" ? /* @__PURE__ */ import_react136.default.createElement("button", {
       "aria-label": closeButtonAriaLabel,
       "data-disabled": disabled,
       "data-close-button": true,
@@ -34940,19 +35326,19 @@ Defaulting to \`null\`.`;
         toast3.onDismiss == null ? void 0 : toast3.onDismiss.call(toast3, toast3);
       },
       className: cn2(classNames == null ? void 0 : classNames.closeButton, toast3 == null ? void 0 : (_toast_classNames2 = toast3.classNames) == null ? void 0 : _toast_classNames2.closeButton)
-    }, (_icons_close = icons == null ? void 0 : icons.close) != null ? _icons_close : CloseIcon) : null, (toastType || toast3.icon || toast3.promise) && toast3.icon !== null && ((icons == null ? void 0 : icons[toastType]) !== null || toast3.icon) ? /* @__PURE__ */ import_react135.default.createElement("div", {
+    }, (_icons_close = icons == null ? void 0 : icons.close) != null ? _icons_close : CloseIcon) : null, (toastType || toast3.icon || toast3.promise) && toast3.icon !== null && ((icons == null ? void 0 : icons[toastType]) !== null || toast3.icon) ? /* @__PURE__ */ import_react136.default.createElement("div", {
       "data-icon": "",
       className: cn2(classNames == null ? void 0 : classNames.icon, toast3 == null ? void 0 : (_toast_classNames3 = toast3.classNames) == null ? void 0 : _toast_classNames3.icon)
-    }, toastType === "loading" ? toast3.icon || getLoadingIcon() : toast3.promise ? getLoadingIcon() : null, toastType !== "loading" ? icon : null) : null, /* @__PURE__ */ import_react135.default.createElement("div", {
+    }, toastType === "loading" ? toast3.icon || getLoadingIcon() : toast3.promise ? getLoadingIcon() : null, toastType !== "loading" ? icon : null) : null, /* @__PURE__ */ import_react136.default.createElement("div", {
       "data-content": "",
       className: cn2(classNames == null ? void 0 : classNames.content, toast3 == null ? void 0 : (_toast_classNames4 = toast3.classNames) == null ? void 0 : _toast_classNames4.content)
-    }, /* @__PURE__ */ import_react135.default.createElement("div", {
+    }, /* @__PURE__ */ import_react136.default.createElement("div", {
       "data-title": "",
       className: cn2(classNames == null ? void 0 : classNames.title, toast3 == null ? void 0 : (_toast_classNames5 = toast3.classNames) == null ? void 0 : _toast_classNames5.title)
-    }, toast3.jsx ? toast3.jsx : typeof toast3.title === "function" ? toast3.title() : toast3.title), toast3.description ? /* @__PURE__ */ import_react135.default.createElement("div", {
+    }, toast3.jsx ? toast3.jsx : typeof toast3.title === "function" ? toast3.title() : toast3.title), toast3.description ? /* @__PURE__ */ import_react136.default.createElement("div", {
       "data-description": "",
       className: cn2(descriptionClassName, toastDescriptionClassname, classNames == null ? void 0 : classNames.description, toast3 == null ? void 0 : (_toast_classNames6 = toast3.classNames) == null ? void 0 : _toast_classNames6.description)
-    }, typeof toast3.description === "function" ? toast3.description() : toast3.description) : null), /* @__PURE__ */ import_react135.default.isValidElement(toast3.cancel) ? toast3.cancel : toast3.cancel && isAction(toast3.cancel) ? /* @__PURE__ */ import_react135.default.createElement("button", {
+    }, typeof toast3.description === "function" ? toast3.description() : toast3.description) : null), /* @__PURE__ */ import_react136.default.isValidElement(toast3.cancel) ? toast3.cancel : toast3.cancel && isAction(toast3.cancel) ? /* @__PURE__ */ import_react136.default.createElement("button", {
       "data-button": true,
       "data-cancel": true,
       style: toast3.cancelButtonStyle || cancelButtonStyle,
@@ -34963,7 +35349,7 @@ Defaulting to \`null\`.`;
         deleteToast();
       },
       className: cn2(classNames == null ? void 0 : classNames.cancelButton, toast3 == null ? void 0 : (_toast_classNames7 = toast3.classNames) == null ? void 0 : _toast_classNames7.cancelButton)
-    }, toast3.cancel.label) : null, /* @__PURE__ */ import_react135.default.isValidElement(toast3.action) ? toast3.action : toast3.action && isAction(toast3.action) ? /* @__PURE__ */ import_react135.default.createElement("button", {
+    }, toast3.cancel.label) : null, /* @__PURE__ */ import_react136.default.isValidElement(toast3.action) ? toast3.action : toast3.action && isAction(toast3.action) ? /* @__PURE__ */ import_react136.default.createElement("button", {
       "data-button": true,
       "data-action": true,
       style: toast3.actionButtonStyle || actionButtonStyle,
@@ -35025,13 +35411,13 @@ Defaulting to \`null\`.`;
     });
     return styles;
   }
-  var Toaster = /* @__PURE__ */ import_react135.default.forwardRef(function Toaster2(props, ref) {
+  var Toaster = /* @__PURE__ */ import_react136.default.forwardRef(function Toaster2(props, ref) {
     const { id, invert, position = "bottom-right", hotkey = [
       "altKey",
       "KeyT"
     ], expand, closeButton, className, offset: offset4, mobileOffset, theme = "light", richColors, duration, style, visibleToasts = VISIBLE_TOASTS_AMOUNT, toastOptions, dir = getDocumentDirection(), gap = GAP, icons, customAriaLabel, containerAriaLabel = "Notifications" } = props;
-    const [toasts, setToasts] = import_react135.default.useState([]);
-    const filteredToasts = import_react135.default.useMemo(() => {
+    const [toasts, setToasts] = import_react136.default.useState([]);
+    const filteredToasts = import_react136.default.useMemo(() => {
       if (id) {
         return toasts.filter((toast3) => toast3.toasterId === id);
       }
@@ -35040,7 +35426,7 @@ Defaulting to \`null\`.`;
       toasts,
       id
     ]);
-    const possiblePositions = import_react135.default.useMemo(() => {
+    const possiblePositions = import_react136.default.useMemo(() => {
       return Array.from(new Set([
         position
       ].concat(filteredToasts.filter((toast3) => toast3.position).map((toast3) => toast3.position))));
@@ -35048,15 +35434,15 @@ Defaulting to \`null\`.`;
       filteredToasts,
       position
     ]);
-    const [heights, setHeights] = import_react135.default.useState([]);
-    const [expanded, setExpanded] = import_react135.default.useState(false);
-    const [interacting, setInteracting] = import_react135.default.useState(false);
-    const [actualTheme, setActualTheme] = import_react135.default.useState(theme !== "system" ? theme : typeof window !== "undefined" ? window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" : "light");
-    const listRef = import_react135.default.useRef(null);
+    const [heights, setHeights] = import_react136.default.useState([]);
+    const [expanded, setExpanded] = import_react136.default.useState(false);
+    const [interacting, setInteracting] = import_react136.default.useState(false);
+    const [actualTheme, setActualTheme] = import_react136.default.useState(theme !== "system" ? theme : typeof window !== "undefined" ? window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" : "light");
+    const listRef = import_react136.default.useRef(null);
     const hotkeyLabel = hotkey.join("+").replace(/Key/g, "").replace(/Digit/g, "");
-    const lastFocusedElementRef = import_react135.default.useRef(null);
-    const isFocusWithinRef = import_react135.default.useRef(false);
-    const removeToast = import_react135.default.useCallback((toastToRemove) => {
+    const lastFocusedElementRef = import_react136.default.useRef(null);
+    const isFocusWithinRef = import_react136.default.useRef(false);
+    const removeToast = import_react136.default.useCallback((toastToRemove) => {
       setToasts((toasts2) => {
         var _toasts_find;
         if (!((_toasts_find = toasts2.find((toast3) => toast3.id === toastToRemove.id)) == null ? void 0 : _toasts_find.delete)) {
@@ -35065,7 +35451,7 @@ Defaulting to \`null\`.`;
         return toasts2.filter(({ id: id2 }) => id2 !== toastToRemove.id);
       });
     }, []);
-    import_react135.default.useEffect(() => {
+    import_react136.default.useEffect(() => {
       return ToastState.subscribe((toast3) => {
         if (toast3.dismiss) {
           requestAnimationFrame(() => {
@@ -35099,7 +35485,7 @@ Defaulting to \`null\`.`;
         });
       });
     }, []);
-    import_react135.default.useEffect(() => {
+    import_react136.default.useEffect(() => {
       if (theme !== "system") {
         setActualTheme(theme);
         return;
@@ -35137,14 +35523,14 @@ Defaulting to \`null\`.`;
     }, [
       theme
     ]);
-    import_react135.default.useEffect(() => {
+    import_react136.default.useEffect(() => {
       if (toasts.length <= 1) {
         setExpanded(false);
       }
     }, [
       toasts
     ]);
-    import_react135.default.useEffect(() => {
+    import_react136.default.useEffect(() => {
       const handleKeyDown = (event) => {
         var _listRef_current;
         const isHotkeyPressed = hotkey.length > 0 && hotkey.every((key) => event[key] || event.code === key);
@@ -35162,7 +35548,7 @@ Defaulting to \`null\`.`;
     }, [
       hotkey
     ]);
-    import_react135.default.useEffect(() => {
+    import_react136.default.useEffect(() => {
       if (listRef.current) {
         return () => {
           if (lastFocusedElementRef.current) {
@@ -35179,7 +35565,7 @@ Defaulting to \`null\`.`;
     ]);
     return (
       // Remove item from normal navigation flow, only available via hotkey
-      /* @__PURE__ */ import_react135.default.createElement("section", {
+      /* @__PURE__ */ import_react136.default.createElement("section", {
         ref,
         "aria-label": customAriaLabel != null ? customAriaLabel : `${containerAriaLabel} ${hotkeyLabel}`,
         tabIndex: -1,
@@ -35192,7 +35578,7 @@ Defaulting to \`null\`.`;
         var _heights_;
         const [y, x] = position2.split("-");
         if (!filteredToasts.length) return null;
-        return /* @__PURE__ */ import_react135.default.createElement("ol", {
+        return /* @__PURE__ */ import_react136.default.createElement("ol", {
           key: position2,
           dir: dir === "auto" ? getDocumentDirection() : dir,
           tabIndex: -1,
@@ -35244,7 +35630,7 @@ Defaulting to \`null\`.`;
           onPointerUp: () => setInteracting(false)
         }, filteredToasts.filter((toast3) => !toast3.position && index2 === 0 || toast3.position === position2).map((toast3, index3) => {
           var _toastOptions_duration, _toastOptions_closeButton;
-          return /* @__PURE__ */ import_react135.default.createElement(Toast, {
+          return /* @__PURE__ */ import_react136.default.createElement(Toast, {
             key: toast3.id,
             icons,
             index: index3,
@@ -35283,13 +35669,13 @@ Defaulting to \`null\`.`;
   var OFFSET = { bottom: `calc(24px + ${CLEAR2})` };
   var MOBILE_OFFSET = { bottom: `calc(16px + ${CLEAR2})` };
   function Toaster3({ position = "top-right", gap = 8, offset: offset4 = OFFSET, mobileOffset = MOBILE_OFFSET, ...props }) {
-    return (0, import_jsx_runtime276.jsx)(Toaster, { position, gap, offset: offset4, mobileOffset, ...props });
+    return (0, import_jsx_runtime281.jsx)(Toaster, { position, gap, offset: offset4, mobileOffset, ...props });
   }
   Toaster3.displayName = "Toaster";
 
   // dist/components/Toast/ToastMessage/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime278 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime283 = __toESM(require_react_shim(), 1);
 
   // dist/components/Toast/ToastMessage/constants.js
   init_define_import_meta_env();
@@ -35336,15 +35722,15 @@ Defaulting to \`null\`.`;
 
   // dist/components/Toast/ToastMessage/ToastProgress.js
   init_define_import_meta_env();
-  var import_jsx_runtime277 = __toESM(require_react_shim(), 1);
-  var import_react136 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime282 = __toESM(require_react_shim(), 1);
+  var import_react137 = __toESM(require_react_shim(), 1);
   var ToastProgress = ({ progressColor, duration }) => {
-    const [started, setStarted] = (0, import_react136.useState)(false);
-    (0, import_react136.useEffect)(() => {
+    const [started, setStarted] = (0, import_react137.useState)(false);
+    (0, import_react137.useEffect)(() => {
       const id = requestAnimationFrame(() => setStarted(true));
       return () => cancelAnimationFrame(id);
     }, []);
-    return (0, import_jsx_runtime277.jsx)("div", { className: cn("absolute bottom-0 left-0 h-[3px]", progressColor), style: {
+    return (0, import_jsx_runtime282.jsx)("div", { className: cn("absolute bottom-0 left-0 h-[3px]", progressColor), style: {
       width: started ? "0%" : "100%",
       transition: `width ${duration}ms linear`
     } });
@@ -35355,21 +35741,21 @@ Defaulting to \`null\`.`;
     const showProgress = Number.isFinite(duration);
     const { icon: iconColor, progress: progressColor } = VARIANT_COLOR_MAP[variant];
     const IconComponent = VARIANT_ICON_MAP[variant];
-    return (0, import_jsx_runtime278.jsxs)("div", { className: cn("relative", "flex w-full flex-col gap-3", "overflow-hidden", "rounded-lg", "border", VARIANT_BORDER_MAP[variant], "p-4", VARIANT_BG_MAP[variant], "shadow-lg", className), ...props, children: [(0, import_jsx_runtime278.jsxs)("div", { className: "flex flex-1 items-start justify-between gap-3", children: [(0, import_jsx_runtime278.jsxs)("div", { className: "flex min-w-0 flex-1 items-start gap-3", children: [icon ?? (0, import_jsx_runtime278.jsx)(IconComponent, { className: cn("mb-auto size-5 shrink-0", iconColor) }), (0, import_jsx_runtime278.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col gap-0.5 text-left", children: [(0, import_jsx_runtime278.jsx)(Typography, { variant: "span", weight: "medium", className: "text-ink-primary", children: message2 }), description && (0, import_jsx_runtime278.jsx)("span", { className: "text-ink-secondary text-xs leading-snug", children: description })] })] }), onClose && (0, import_jsx_runtime278.jsx)(IconButton, { variant: "transparent", size: "sm", className: "mt-0.5 shrink-0 text-ink-body", "aria-label": closeLabel, onClick: onClose, children: (0, import_jsx_runtime278.jsx)(X, { className: "size-4" }) })] }), action && (0, import_jsx_runtime278.jsx)(Button, { variant: "outline", size: "xs", onClick: () => {
+    return (0, import_jsx_runtime283.jsxs)("div", { className: cn("relative", "flex w-full flex-col gap-3", "overflow-hidden", "rounded-lg", "border", VARIANT_BORDER_MAP[variant], "p-4", VARIANT_BG_MAP[variant], "shadow-lg", className), ...props, children: [(0, import_jsx_runtime283.jsxs)("div", { className: "flex flex-1 items-start justify-between gap-3", children: [(0, import_jsx_runtime283.jsxs)("div", { className: "flex min-w-0 flex-1 items-start gap-3", children: [icon ?? (0, import_jsx_runtime283.jsx)(IconComponent, { className: cn("mb-auto size-5 shrink-0", iconColor) }), (0, import_jsx_runtime283.jsxs)("div", { className: "flex min-w-0 flex-1 flex-col gap-0.5 text-left", children: [(0, import_jsx_runtime283.jsx)(Typography, { variant: "span", weight: "medium", className: "text-ink-primary", children: message2 }), description && (0, import_jsx_runtime283.jsx)("span", { className: "text-ink-secondary text-xs leading-snug", children: description })] })] }), onClose && (0, import_jsx_runtime283.jsx)(IconButton, { variant: "transparent", size: "sm", className: "mt-0.5 shrink-0 text-ink-body", "aria-label": closeLabel, onClick: onClose, children: (0, import_jsx_runtime283.jsx)(X, { className: "size-4" }) })] }), action && (0, import_jsx_runtime283.jsx)(Button, { variant: "outline", size: "xs", onClick: () => {
       action.onClick();
       onClose?.();
-    }, children: action.label }), showProgress && (0, import_jsx_runtime278.jsx)(ToastProgress, { progressColor, duration })] });
+    }, children: action.label }), showProgress && (0, import_jsx_runtime283.jsx)(ToastProgress, { progressColor, duration })] });
   }
   ToastMessage.displayName = "ToastMessage";
 
   // dist/components/Toast/toast.js
   init_define_import_meta_env();
-  var import_jsx_runtime279 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime284 = __toESM(require_react_shim(), 1);
   var TOAST_FITTED_WIDTH = "min(var(--width), calc(100vw - var(--mobile-offset-left, 16px) - var(--mobile-offset-right, 16px)))";
   function createToast(variant, message2, options2) {
     const duration = options2?.duration ?? getUndoWindow();
     const position = options2?.position ?? getDefaultPosition();
-    return toast.custom((id) => (0, import_jsx_runtime279.jsx)(ToastMessage, { variant, message: message2, description: options2?.description, action: options2?.action, icon: options2?.icon, duration, onClose: () => toast.dismiss(options2?.id || id), closeLabel: options2?.closeLabel }), {
+    return toast.custom((id) => (0, import_jsx_runtime284.jsx)(ToastMessage, { variant, message: message2, description: options2?.description, action: options2?.action, icon: options2?.icon, duration, onClose: () => toast.dismiss(options2?.id || id), closeLabel: options2?.closeLabel }), {
       duration,
       position,
       ...options2?.id ? { id: options2.id } : {},
@@ -35393,13 +35779,13 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tour/index.js
   init_define_import_meta_env();
-  var import_jsx_runtime281 = __toESM(require_react_shim(), 1);
-  var import_react138 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime286 = __toESM(require_react_shim(), 1);
+  var import_react139 = __toESM(require_react_shim(), 1);
 
   // dist/components/Tour/TourCard.js
   init_define_import_meta_env();
-  var import_jsx_runtime280 = __toESM(require_react_shim(), 1);
-  var import_react137 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime285 = __toESM(require_react_shim(), 1);
+  var import_react138 = __toESM(require_react_shim(), 1);
 
   // dist/components/Tour/place.js
   init_define_import_meta_env();
@@ -35462,10 +35848,10 @@ Defaulting to \`null\`.`;
   var samePosition = (a, b) => a.x === b.x && a.y === b.y && a.side === b.side && a.arrowOffset === b.arrowOffset;
   function TourCard({ rect, bounds, prefer, onPlace, className, ref, ...props }) {
     const portal = usePortal();
-    const own = (0, import_react137.useRef)(null);
-    const [pos, setPos] = (0, import_react137.useState)(null);
-    const reported = (0, import_react137.useRef)("");
-    const setRef5 = (0, import_react137.useCallback)((node) => {
+    const own = (0, import_react138.useRef)(null);
+    const [pos, setPos] = (0, import_react138.useState)(null);
+    const reported = (0, import_react138.useRef)("");
+    const setRef5 = (0, import_react138.useCallback)((node) => {
       own.current = node;
       if (typeof ref === "function")
         ref(node);
@@ -35479,7 +35865,7 @@ Defaulting to \`null\`.`;
       reported.current = key;
       onPlace?.(placement);
     };
-    (0, import_react137.useLayoutEffect)(() => {
+    (0, import_react138.useLayoutEffect)(() => {
       const el = own.current;
       if (!el)
         return;
@@ -35492,7 +35878,7 @@ Defaulting to \`null\`.`;
       setPos((prev) => prev && samePosition(prev, next) ? prev : next);
       report({ top: next.y, bottom: next.y + el.offsetHeight, side: next.side });
     });
-    return portal((0, import_jsx_runtime280.jsx)(GuideCard, { ref: setRef5, tabIndex: -1, side: pos?.side, arrowOffset: pos?.arrowOffset, className: cn(tourCardVariants({ measuring: !pos && !isPhoneViewport() }), className), style: pos ? { left: pos.x, top: pos.y } : void 0, ...props }));
+    return portal((0, import_jsx_runtime285.jsx)(GuideCard, { ref: setRef5, tabIndex: -1, side: pos?.side, arrowOffset: pos?.arrowOffset, className: cn(tourCardVariants({ measuring: !pos && !isPhoneViewport() }), className), style: pos ? { left: pos.x, top: pos.y } : void 0, ...props }));
   }
   TourCard.displayName = "TourCard";
 
@@ -35519,11 +35905,11 @@ Defaulting to \`null\`.`;
     const current = steps[i] ?? {};
     const last = i === steps.length - 1;
     const L = { ...DEFAULT_LABELS, ...labels };
-    const titleId = (0, import_react138.useId)();
-    const descriptionId = (0, import_react138.useId)();
-    const [shown, setShown] = (0, import_react138.useState)(open);
-    const [leaving, setLeaving] = (0, import_react138.useState)(false);
-    (0, import_react138.useEffect)(() => {
+    const titleId = (0, import_react139.useId)();
+    const descriptionId = (0, import_react139.useId)();
+    const [shown, setShown] = (0, import_react139.useState)(open);
+    const [leaving, setLeaving] = (0, import_react139.useState)(false);
+    (0, import_react139.useEffect)(() => {
       if (open) {
         setShown(true);
         setLeaving(false);
@@ -35543,10 +35929,10 @@ Defaulting to \`null\`.`;
       padding,
       boundary
     });
-    const card = (0, import_react138.useRef)(null);
-    const [nudge, setNudge] = (0, import_react138.useState)(0);
-    const [placed, setPlaced] = (0, import_react138.useState)(null);
-    const props = (0, import_react138.useRef)({ onStepChange, onClose, onBeforeFirst });
+    const card = (0, import_react139.useRef)(null);
+    const [nudge, setNudge] = (0, import_react139.useState)(0);
+    const [placed, setPlaced] = (0, import_react139.useState)(null);
+    const props = (0, import_react139.useRef)({ onStepChange, onClose, onBeforeFirst });
     props.current = { onStepChange, onClose, onBeforeFirst };
     const canBack = i > 0 || Boolean(onBeforeFirst);
     const go = (n) => props.current.onStepChange?.(n);
@@ -35562,7 +35948,7 @@ Defaulting to \`null\`.`;
       else
         props.current.onBeforeFirst?.();
     };
-    (0, import_react138.useEffect)(() => {
+    (0, import_react139.useEffect)(() => {
       if (!open)
         return;
       const first = resolveTargets(current.target)[0];
@@ -35570,7 +35956,7 @@ Defaulting to \`null\`.`;
       const timer = setTimeout(() => card.current?.focus({ preventScroll: true }), 60);
       return () => clearTimeout(timer);
     }, [open, i]);
-    (0, import_react138.useEffect)(() => {
+    (0, import_react139.useEffect)(() => {
       if (!open)
         return;
       const onKey = (event) => {
@@ -35609,15 +35995,15 @@ Defaulting to \`null\`.`;
     const annotations = current.annotations ?? [];
     const r2 = geo.rect;
     const annotationTop = r2 ? Math.max(r2.bottom, placed && placed.side === "bottom" ? placed.bottom : 0) + ANNOTATION_GAP : null;
-    const body = current.content || annotations.length ? (0, import_jsx_runtime281.jsxs)(import_jsx_runtime281.Fragment, { children: [current.content, annotations.length ? (0, import_jsx_runtime281.jsx)("ul", { "data-slot": "tour-annotation-list", className: TOUR_LIST, children: annotations.map((a, k) => (
+    const body = current.content || annotations.length ? (0, import_jsx_runtime286.jsxs)(import_jsx_runtime286.Fragment, { children: [current.content, annotations.length ? (0, import_jsx_runtime286.jsx)("ul", { "data-slot": "tour-annotation-list", className: TOUR_LIST, children: annotations.map((a, k) => (
       // biome-ignore lint/suspicious/noArrayIndexKey: annotations are positional within a step
-      (0, import_jsx_runtime281.jsxs)("li", { className: TOUR_LIST_ITEM, children: [a.icon ? (0, import_jsx_runtime281.jsx)("span", { className: TOUR_LIST_ICON, children: a.icon }) : null, (0, import_jsx_runtime281.jsx)("span", { children: a.text })] }, k)
+      (0, import_jsx_runtime286.jsxs)("li", { className: TOUR_LIST_ITEM, children: [a.icon ? (0, import_jsx_runtime286.jsx)("span", { className: TOUR_LIST_ICON, children: a.icon }) : null, (0, import_jsx_runtime286.jsx)("span", { children: a.text })] }, k)
     )) }) : null] }) : null;
-    const footer = (0, import_jsx_runtime281.jsxs)(import_jsx_runtime281.Fragment, { children: [canBack ? (0, import_jsx_runtime281.jsx)(Button, { variant: "tertiary", size: "sm", type: "button", onClick: back, children: L.back }) : null, (0, import_jsx_runtime281.jsx)("span", { "data-slot": "tour-spacer", className: "flex-1" }), last ? null : (0, import_jsx_runtime281.jsx)(Button, { variant: "tertiary", size: "sm", type: "button", onClick: () => props.current.onClose?.("skip"), children: L.skip }), (0, import_jsx_runtime281.jsx)(Button, { variant: "primary", size: "sm", type: "button", "data-tour-next": "", onClick: next, children: last ? L.finish : L.next })] });
-    return (0, import_jsx_runtime281.jsxs)(import_jsx_runtime281.Fragment, { children: [(0, import_jsx_runtime281.jsx)(Spotlight, { rect: r2, bounds: geo.bounds, radius: geo.radius, leaving, onScrimClick: () => setNudge((n) => n + 1) }), annotations.length ? (0, import_jsx_runtime281.jsx)(AnnotationGroup, { top: annotationTop, leaving, children: annotations.map((a, k) => (
+    const footer = (0, import_jsx_runtime286.jsxs)(import_jsx_runtime286.Fragment, { children: [canBack ? (0, import_jsx_runtime286.jsx)(Button, { variant: "tertiary", size: "sm", type: "button", onClick: back, children: L.back }) : null, (0, import_jsx_runtime286.jsx)("span", { "data-slot": "tour-spacer", className: "flex-1" }), last ? null : (0, import_jsx_runtime286.jsx)(Button, { variant: "tertiary", size: "sm", type: "button", onClick: () => props.current.onClose?.("skip"), children: L.skip }), (0, import_jsx_runtime286.jsx)(Button, { variant: "primary", size: "sm", type: "button", "data-tour-next": "", onClick: next, children: last ? L.finish : L.next })] });
+    return (0, import_jsx_runtime286.jsxs)(import_jsx_runtime286.Fragment, { children: [(0, import_jsx_runtime286.jsx)(Spotlight, { rect: r2, bounds: geo.bounds, radius: geo.radius, leaving, onScrimClick: () => setNudge((n) => n + 1) }), annotations.length ? (0, import_jsx_runtime286.jsx)(AnnotationGroup, { top: annotationTop, leaving, children: annotations.map((a, k) => (
       // biome-ignore lint/suspicious/noArrayIndexKey: annotations are positional within a step
-      (0, import_jsx_runtime281.jsx)(Annotation, { target: a.target, icon: a.icon, children: a.text }, k)
-    )) }) : null, (0, import_jsx_runtime281.jsx)(TourCard, { ref: card, rect: r2, bounds: geo.bounds, prefer, onPlace: setPlaced, role: "dialog", "aria-modal": "false", "aria-labelledby": current.title ? titleId : void 0, "aria-describedby": body ? descriptionId : void 0, titleId, descriptionId, width: current.width, nudgeCount: nudge, isLeaving: leaving, header: (0, import_jsx_runtime281.jsx)(StepProgress, { size: "sm", labelPosition: "top", showStepTitle: true, steps: progSteps, current: progCurrent, label: `Step ${progCurrent + 1} of ${progSteps.length}`, "aria-label": "Progress" }), icon: current.icon, title: current.title, footer, children: body })] });
+      (0, import_jsx_runtime286.jsx)(Annotation, { target: a.target, icon: a.icon, children: a.text }, k)
+    )) }) : null, (0, import_jsx_runtime286.jsx)(TourCard, { ref: card, rect: r2, bounds: geo.bounds, prefer, onPlace: setPlaced, role: "dialog", "aria-modal": "false", "aria-labelledby": current.title ? titleId : void 0, "aria-describedby": body ? descriptionId : void 0, titleId, descriptionId, width: current.width, nudgeCount: nudge, isLeaving: leaving, header: (0, import_jsx_runtime286.jsx)(StepProgress, { size: "sm", labelPosition: "top", showStepTitle: true, steps: progSteps, current: progCurrent, label: `Step ${progCurrent + 1} of ${progSteps.length}`, "aria-label": "Progress" }), icon: current.icon, title: current.title, footer, children: body })] });
   }
   Tour.displayName = "Tour";
 
@@ -35626,21 +36012,21 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tree/context.js
   init_define_import_meta_env();
-  var import_react139 = __toESM(require_react_shim(), 1);
+  var import_react140 = __toESM(require_react_shim(), 1);
   var TREE_INDENT = 28;
   var treeStep = (levels) => `calc(${levels} * var(--tree-indent, ${TREE_INDENT}px))`;
-  var TreeContext = (0, import_react139.createContext)({ inset: 16 });
+  var TreeContext = (0, import_react140.createContext)({ inset: 16 });
 
   // dist/components/Tree/Tree.js
   init_define_import_meta_env();
-  var import_jsx_runtime282 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime287 = __toESM(require_react_shim(), 1);
   var treeVariants = cva2("flex flex-col [--tree-indent:28px] max-sm:[--tree-indent:12px]");
-  var Tree = ({ inset = 16, className, children, ...props }) => (0, import_jsx_runtime282.jsx)(TreeContext.Provider, { value: { inset }, children: (0, import_jsx_runtime282.jsx)("div", { "data-slot": "tree", className: cn(treeVariants(), className), ...props, children }) });
+  var Tree = ({ inset = 16, className, children, ...props }) => (0, import_jsx_runtime287.jsx)(TreeContext.Provider, { value: { inset }, children: (0, import_jsx_runtime287.jsx)("div", { "data-slot": "tree", className: cn(treeVariants(), className), ...props, children }) });
 
   // dist/components/Tree/TreeItem.js
   init_define_import_meta_env();
-  var import_jsx_runtime283 = __toESM(require_react_shim(), 1);
-  var import_react140 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime288 = __toESM(require_react_shim(), 1);
+  var import_react141 = __toESM(require_react_shim(), 1);
   var treeItemIconVariants = cva2("flex shrink-0 items-center text-ink-secondary max-sm:h-5", {
     variants: {
       // A head carries its own mark (a source's logo) at its own size.
@@ -35686,12 +36072,12 @@ Defaulting to \`null\`.`;
     defaultVariants: { variant: "default", expandable: false }
   });
   var TreeItem = ({ name, level = 0, label, icon, expandable = false, open = false, onOpenChange, query = "", struck = false, loading = false, after, actions, expandLabel = "Expand", collapseLabel = "Collapse", variant, className, style, onClick, ...props }) => {
-    const { inset } = (0, import_react140.useContext)(TreeContext);
+    const { inset } = (0, import_react141.useContext)(TreeContext);
     const toggle2 = () => onOpenChange?.(!open);
     const head = variant === "head";
     return (
       // biome-ignore lint/a11y/useKeyWithClickEvents: a pointer convenience over the whole band; the keyboard opens the row with its toggle
-      (0, import_jsx_runtime283.jsxs)("div", {
+      (0, import_jsx_runtime288.jsxs)("div", {
         "data-slot": "tree-item",
         "data-level": level,
         "data-state": expandable ? open ? "open" : "closed" : void 0,
@@ -35709,12 +36095,12 @@ Defaulting to \`null\`.`;
           ...style
         },
         ...props,
-        children: [(0, import_jsx_runtime283.jsx)("span", { "data-slot": "tree-item-toggle", className: "flex size-5 shrink-0 items-center justify-center", children: expandable ? (0, import_jsx_runtime283.jsx)(IconButton, { "aria-label": `${open ? collapseLabel : expandLabel} ${name}`, "aria-expanded": open, size: "3xs", variant: "secondary", onClick: (e) => {
+        children: [(0, import_jsx_runtime288.jsx)("span", { "data-slot": "tree-item-toggle", className: "flex size-5 shrink-0 items-center justify-center", children: expandable ? (0, import_jsx_runtime288.jsx)(IconButton, { "aria-label": `${open ? collapseLabel : expandLabel} ${name}`, "aria-expanded": open, size: "3xs", variant: "secondary", onClick: (e) => {
           e.stopPropagation();
           toggle2();
-        }, children: open ? (0, import_jsx_runtime283.jsx)(Minus, {}) : (0, import_jsx_runtime283.jsx)(Plus, {}) }) : null }), icon ? (0, import_jsx_runtime283.jsx)("span", { "data-slot": "tree-item-icon", className: treeItemIconVariants({ head }), children: icon }) : null, (0, import_jsx_runtime283.jsxs)(Typography, { element: "span", textStyle: head ? "title14" : "body14", textColor: struck ? "secondary" : "primary", lineThrough: struck, className: treeItemNameVariants(), children: [label ? (0, import_jsx_runtime283.jsxs)("span", { className: "text-ink-secondary", children: [label, " \xB7 "] }) : null, loading ? (0, import_jsx_runtime283.jsx)(Skeleton, { isLoaded: false, rounded: "sm", animation: "shimmer", className: "align-middle", children: name }) : (0, import_jsx_runtime283.jsx)(HighlightText, { text: name, query, breakAfterSeparators: true })] }), after, actions ? (
+        }, children: open ? (0, import_jsx_runtime288.jsx)(Minus, {}) : (0, import_jsx_runtime288.jsx)(Plus, {}) }) : null }), icon ? (0, import_jsx_runtime288.jsx)("span", { "data-slot": "tree-item-icon", className: treeItemIconVariants({ head }), children: icon }) : null, (0, import_jsx_runtime288.jsxs)(Typography, { element: "span", textStyle: head ? "title14" : "body14", textColor: struck ? "secondary" : "primary", lineThrough: struck, className: treeItemNameVariants(), children: [label ? (0, import_jsx_runtime288.jsxs)("span", { className: "text-ink-secondary", children: [label, " \xB7 "] }) : null, loading ? (0, import_jsx_runtime288.jsx)(Skeleton, { isLoaded: false, rounded: "sm", animation: "shimmer", className: "align-middle", children: name }) : (0, import_jsx_runtime288.jsx)(HighlightText, { text: name, query, breakAfterSeparators: true })] }), after, actions ? (
           // biome-ignore lint/a11y/useKeyWithClickEvents: only stops the row's own click; the controls inside carry the keyboard
-          (0, import_jsx_runtime283.jsx)("span", { "data-slot": "tree-item-actions", onClick: (e) => e.stopPropagation(), className: treeItemActionsVariants(), children: actions })
+          (0, import_jsx_runtime288.jsx)("span", { "data-slot": "tree-item-actions", onClick: (e) => e.stopPropagation(), className: treeItemActionsVariants(), children: actions })
         ) : null]
       })
     );
@@ -35722,23 +36108,23 @@ Defaulting to \`null\`.`;
 
   // dist/components/Tree/TreeLoadingRow.js
   init_define_import_meta_env();
-  var import_jsx_runtime284 = __toESM(require_react_shim(), 1);
-  var import_react141 = __toESM(require_react_shim(), 1);
+  var import_jsx_runtime289 = __toESM(require_react_shim(), 1);
+  var import_react142 = __toESM(require_react_shim(), 1);
   var TreeLoadingRow = ({ level = 0, text, className, style, ...props }) => {
-    const { inset } = (0, import_react141.useContext)(TreeContext);
+    const { inset } = (0, import_react142.useContext)(TreeContext);
     return (
       // biome-ignore lint/a11y/useSemanticElements: <output> is a phrasing-only form result, not a row of a tree
-      (0, import_jsx_runtime284.jsxs)("div", { "data-slot": "tree-loading-row", role: "status", className: cn("flex min-h-10 items-center gap-2 border-stroke border-b py-1 last:border-b-transparent", className), style: {
+      (0, import_jsx_runtime289.jsxs)("div", { "data-slot": "tree-loading-row", role: "status", className: cn("flex min-h-10 items-center gap-2 border-stroke border-b py-1 last:border-b-transparent", className), style: {
         paddingInlineStart: `calc(${inset}px + ${treeStep(level + 1)})`,
         paddingInlineEnd: inset,
         ...style
-      }, ...props, children: [(0, import_jsx_runtime284.jsx)("span", { className: "flex w-3.5 shrink-0 justify-center", children: (0, import_jsx_runtime284.jsx)(Spinner, { size: "xs" }) }), (0, import_jsx_runtime284.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", children: text })] })
+      }, ...props, children: [(0, import_jsx_runtime289.jsx)("span", { className: "flex w-3.5 shrink-0 justify-center", children: (0, import_jsx_runtime289.jsx)(Spinner, { size: "xs" }) }), (0, import_jsx_runtime289.jsx)(Typography, { element: "span", textStyle: "body12", textColor: "secondary", children: text })] })
     );
   };
 
   // dist/components/Tree/tree-data.js
   init_define_import_meta_env();
-  var import_react142 = __toESM(require_react_shim(), 1);
+  var import_react143 = __toESM(require_react_shim(), 1);
   var has = (name, q2) => name.toLowerCase().includes(q2);
   var holdsMatch = (node, q2) => node.children.some((c) => has(c.name, q2) || holdsMatch(c, q2));
   function prune(node, q2, inMatch) {
@@ -35758,13 +36144,13 @@ Defaulting to \`null\`.`;
   }
   function filterTree(node, keep) {
     const kids = node.children.map((c) => filterTree(c, keep)).filter((c) => c !== null);
-    const self = keep(node);
-    if (!self && kids.length === 0)
+    const self2 = keep(node);
+    if (!self2 && kids.length === 0)
       return null;
     return {
       ...node,
       children: kids,
-      forced: node.forced || !self && kids.length > 0
+      forced: node.forced || !self2 && kids.length > 0
     };
   }
   var without = (set, key) => {
@@ -35774,17 +36160,17 @@ Defaulting to \`null\`.`;
   };
   var adding = (set, key) => new Set(set).add(key);
   function useTreeState(initialOpen = [], { load, needsLoad, loaded: sharedLoaded } = {}) {
-    const ownLoaded = (0, import_react142.useRef)(/* @__PURE__ */ new Set());
+    const ownLoaded = (0, import_react143.useRef)(/* @__PURE__ */ new Set());
     const loaded = sharedLoaded ?? ownLoaded.current;
-    const [open, setOpen] = (0, import_react142.useState)(() => {
+    const [open, setOpen] = (0, import_react143.useState)(() => {
       const keys = new Set(initialOpen);
       for (const k of keys)
         loaded.add(k);
       return keys;
     });
-    const [loading, setLoading] = (0, import_react142.useState)(() => /* @__PURE__ */ new Set());
-    const [closed, setClosed] = (0, import_react142.useState)(() => /* @__PURE__ */ new Set());
-    const read = (0, import_react142.useCallback)(async (node) => {
+    const [loading, setLoading] = (0, import_react143.useState)(() => /* @__PURE__ */ new Set());
+    const [closed, setClosed] = (0, import_react143.useState)(() => /* @__PURE__ */ new Set());
+    const read = (0, import_react143.useCallback)(async (node) => {
       setLoading((s) => adding(s, node.key));
       try {
         await load?.(node);
@@ -35793,8 +36179,8 @@ Defaulting to \`null\`.`;
         setLoading((s) => without(s, node.key));
       }
     }, [load, loaded]);
-    const isOpen = (0, import_react142.useCallback)((node) => node.forced ? !closed.has(node.key) : open.has(node.key), [open, closed]);
-    const toggle2 = (0, import_react142.useCallback)((node) => {
+    const isOpen = (0, import_react143.useCallback)((node) => node.forced ? !closed.has(node.key) : open.has(node.key), [open, closed]);
+    const toggle2 = (0, import_react143.useCallback)((node) => {
       if (node.forced) {
         setClosed((s) => s.has(node.key) ? without(s, node.key) : adding(s, node.key));
         return;
@@ -35810,8 +36196,8 @@ Defaulting to \`null\`.`;
       }
       read(node).then(() => setOpen((s) => adding(s, node.key)));
     }, [open, load, needsLoad, loaded, read]);
-    const refresh = (0, import_react142.useCallback)((node) => read(node), [read]);
-    const reopen = (0, import_react142.useCallback)(() => setClosed((s) => s.size ? /* @__PURE__ */ new Set() : s), []);
+    const refresh = (0, import_react143.useCallback)((node) => read(node), [read]);
+    const reopen = (0, import_react143.useCallback)(() => setClosed((s) => s.size ? /* @__PURE__ */ new Set() : s), []);
     return { open, closed, loading, isOpen, toggle: toggle2, refresh, reopen };
   }
   return __toCommonJS(ds_entry_exports);
@@ -35822,8 +36208,10 @@ lucide-react/dist/esm/shared/src/utils.js:
 lucide-react/dist/esm/defaultAttributes.js:
 lucide-react/dist/esm/Icon.js:
 lucide-react/dist/esm/createLucideIcon.js:
+lucide-react/dist/esm/icons/arrow-down.js:
 lucide-react/dist/esm/icons/arrow-left.js:
 lucide-react/dist/esm/icons/arrow-up-right.js:
+lucide-react/dist/esm/icons/arrow-up.js:
 lucide-react/dist/esm/icons/check.js:
 lucide-react/dist/esm/icons/chevron-down.js:
 lucide-react/dist/esm/icons/chevron-left.js:

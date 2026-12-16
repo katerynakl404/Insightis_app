@@ -15,6 +15,8 @@ export interface ListPageLayoutProps {
   bodyClassName?: string;
   /** Pixels of scroll after which the sticky header condenses: its inset tightens and a render-function header receives `cond */
   condenseAfter?: number;
+  /** The header stays sticky — and condenses — at every width, not only below `lg`: a form page (a new item), whose title, Ba */
+  pinnedHeader?: boolean;
   onScrollElementChange?: (element: HTMLDivElement | null) => void;
 }
 

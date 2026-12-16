@@ -51,6 +51,7 @@
     "Counter",
     "CtaBanner",
     "DateRangePicker",
+    "DeltaBadge",
     "DialogTitleFallback",
     "DropdownMenu",
     "DropdownMenuCheckboxItem",
@@ -87,6 +88,7 @@
     "InputGroupAction",
     "InputGroupAddon",
     "InputGroupInput",
+    "LineChart",
     "LinkButton",
     "ListPageLayout",
     "ListSelectionBar",
@@ -181,6 +183,7 @@
     "SortHandle",
     "SortableList",
     "Spacing",
+    "Sparkline",
     "Spinner",
     "SplitPane",
     "Spotlight",
@@ -199,9 +202,11 @@
     "TableCaption",
     "TableCell",
     "TableFooter",
+    "TableGroupTitle",
     "TableHead",
     "TableHeader",
     "TableRow",
+    "TableRowName",
     "TableSortCell",
     "Tabs",
     "TabsContent",
@@ -818,8 +823,8 @@
     {
       "name": "Button",
       "group": "components",
-      "srcSha": "70d5fe294775",
-      "sourceKey": "847febee790b6ff5",
+      "srcSha": "7b620080b937",
+      "sourceKey": "a9045022b2af0799",
       "cfgSlice": "747719d9d59ff6ad0a5984f423b458ca0f634c2ca2b5795db2565b5d0bb64df2",
       "stories": [
         {
@@ -875,6 +880,12 @@
           "name": "Full Width",
           "exportKey": "FullWidth",
           "emitted": "FullWidth"
+        },
+        {
+          "id": "components-button--flush",
+          "name": "Flush",
+          "exportKey": "Flush",
+          "emitted": "Flush"
         },
         {
           "id": "components-button--as-child",
@@ -1515,6 +1526,45 @@
       ]
     },
     {
+      "name": "DeltaBadge",
+      "group": "components",
+      "srcSha": "f85194ee674c",
+      "sourceKey": "6ff6244b27dfd4b8",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": [
+        {
+          "id": "components-deltabadge--default",
+          "name": "Default",
+          "exportKey": "Default",
+          "emitted": "Default"
+        },
+        {
+          "id": "components-deltabadge--states",
+          "name": "States",
+          "exportKey": "States",
+          "emitted": "States"
+        },
+        {
+          "id": "components-deltabadge--with-period-and-format",
+          "name": "With Period And Format",
+          "exportKey": "WithPeriodAndFormat",
+          "emitted": "WithPeriodAndFormat"
+        },
+        {
+          "id": "components-deltabadge--from-two-values",
+          "name": "From Two Values",
+          "exportKey": "FromTwoValues",
+          "emitted": "FromTwoValues"
+        },
+        {
+          "id": "components-deltabadge--sizes",
+          "name": "Sizes",
+          "exportKey": "Sizes",
+          "emitted": "Sizes"
+        }
+      ]
+    },
+    {
       "name": "DropdownMenu",
       "group": "components",
       "srcSha": "ec1368957ffb",
@@ -2121,6 +2171,39 @@
       ]
     },
     {
+      "name": "LineChart",
+      "group": "components",
+      "srcSha": "9b4f695bb9cf",
+      "sourceKey": "050516a76cd0aed2",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": [
+        {
+          "id": "components-linechart--default",
+          "name": "Default",
+          "exportKey": "Default",
+          "emitted": "Default"
+        },
+        {
+          "id": "components-linechart--muted",
+          "name": "Muted",
+          "exportKey": "Muted",
+          "emitted": "Muted"
+        },
+        {
+          "id": "components-linechart--with-headline",
+          "name": "With Headline",
+          "exportKey": "WithHeadline",
+          "emitted": "WithHeadline"
+        },
+        {
+          "id": "components-linechart--ticks-and-shapes",
+          "name": "Ticks And Shapes",
+          "exportKey": "TicksAndShapes",
+          "emitted": "TicksAndShapes"
+        }
+      ]
+    },
+    {
       "name": "LinkButton",
       "group": "components",
       "srcSha": "82504fdda2f8",
@@ -2474,8 +2557,8 @@
     {
       "name": "PageHeader",
       "group": "components",
-      "srcSha": "475991f0b63c",
-      "sourceKey": "118d173312ea5920",
+      "srcSha": "22b6a4d47371",
+      "sourceKey": "ab8f9f98fd6e1c5c",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -2513,6 +2596,12 @@
           "name": "With Title Right",
           "exportKey": "WithTitleRight",
           "emitted": "WithTitleRight"
+        },
+        {
+          "id": "components-pageheader--with-title-badge",
+          "name": "With Title Badge",
+          "exportKey": "WithTitleBadge",
+          "emitted": "WithTitleBadge"
         },
         {
           "id": "components-pageheader--with-title-left-and-right",
@@ -3888,6 +3977,51 @@
       ]
     },
     {
+      "name": "Sparkline",
+      "group": "components",
+      "srcSha": "3efedb3397c2",
+      "sourceKey": "e4d91046dc196534",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": [
+        {
+          "id": "components-sparkline--default",
+          "name": "Default",
+          "exportKey": "Default",
+          "emitted": "Default"
+        },
+        {
+          "id": "components-sparkline--variants",
+          "name": "Variants",
+          "exportKey": "Variants",
+          "emitted": "Variants"
+        },
+        {
+          "id": "components-sparkline--shapes",
+          "name": "Shapes",
+          "exportKey": "Shapes",
+          "emitted": "Shapes"
+        },
+        {
+          "id": "components-sparkline--in-a-row",
+          "name": "In A Row",
+          "exportKey": "InARow",
+          "emitted": "InARow"
+        },
+        {
+          "id": "components-sparkline--labelled",
+          "name": "Labelled",
+          "exportKey": "Labelled",
+          "emitted": "Labelled"
+        },
+        {
+          "id": "components-sparkline--geometry",
+          "name": "Geometry",
+          "exportKey": "Geometry",
+          "emitted": "Geometry"
+        }
+      ]
+    },
+    {
       "name": "Spinner",
       "group": "components",
       "srcSha": "a9a80238a4bd",
@@ -3917,8 +4051,8 @@
     {
       "name": "SplitPane",
       "group": "components",
-      "srcSha": "fc26c9404b5c",
-      "sourceKey": "819ed1af338c68bd",
+      "srcSha": "19749a3a298c",
+      "sourceKey": "ce2c15bb867d52bf",
       "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
       "stories": [
         {
@@ -3932,6 +4066,12 @@
           "name": "With Foot",
           "exportKey": "WithFoot",
           "emitted": "WithFoot"
+        },
+        {
+          "id": "components-splitpane--pin-content",
+          "name": "Pin Content",
+          "exportKey": "PinContent",
+          "emitted": "PinContent"
         },
         {
           "id": "components-splitpane--stacked",
@@ -4478,8 +4618,8 @@
     {
       "name": "Table",
       "group": "components",
-      "srcSha": "225509f69b37",
-      "sourceKey": "5b154cdc1f558515",
+      "srcSha": "f18a57fb6aa2",
+      "sourceKey": "d47d51841b02b19c",
       "cfgSlice": "747719d9d59ff6ad0a5984f423b458ca0f634c2ca2b5795db2565b5d0bb64df2",
       "stories": [
         {
@@ -4565,6 +4705,51 @@
           "name": "Reorderable Rows",
           "exportKey": "ReorderableRows",
           "emitted": "ReorderableRows"
+        },
+        {
+          "id": "components-table--group-rows",
+          "name": "Group Rows",
+          "exportKey": "GroupRows",
+          "emitted": "GroupRows"
+        },
+        {
+          "id": "components-table--hide-columns-below",
+          "name": "Hide Columns Below",
+          "exportKey": "HideColumnsBelow",
+          "emitted": "HideColumnsBelow"
+        }
+      ]
+    },
+    {
+      "name": "TableRowName",
+      "group": "components",
+      "srcSha": "33d23f7906b6",
+      "sourceKey": "50ad54a8af77e3f1",
+      "cfgSlice": "5ff899b099eb6923833804cda955efdd69101524bec86f67dac5537cd81802e8",
+      "stories": [
+        {
+          "id": "components-tablerowname--default",
+          "name": "Default",
+          "exportKey": "Default",
+          "emitted": "Default"
+        },
+        {
+          "id": "components-tablerowname--with-link",
+          "name": "With Link",
+          "exportKey": "WithLink",
+          "emitted": "WithLink"
+        },
+        {
+          "id": "components-tablerowname--with-second",
+          "name": "With Second",
+          "exportKey": "WithSecond",
+          "emitted": "WithSecond"
+        },
+        {
+          "id": "components-tablerowname--with-aside",
+          "name": "With Aside",
+          "exportKey": "WithAside",
+          "emitted": "WithAside"
         }
       ]
     },

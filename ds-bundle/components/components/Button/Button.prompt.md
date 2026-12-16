@@ -1,6 +1,6 @@
 Button from @devart/ui-react. Use via `window.DevartUI.Button` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Button.html`): Button, Primary, Variants, Sizes, With Icons, Loading, Disabled, With Tooltip, Full Width, As Child.
+Variants (see `Button.html`): Button, Primary, Variants, Sizes, With Icons, Loading, Disabled, With Tooltip, Full Width, Flush, As Child.
 
 ## Props
 
@@ -25,6 +25,7 @@ interface ButtonProps {
   align?: "center" | "right" | "left";
   fullWidth?: boolean;
   square?: boolean;
+  flush?: boolean | "end";
 }
 ```
 
@@ -156,6 +157,12 @@ export const Variants: Story = {
 
 ```jsx
 /* Full Width */ compose(S2, "FullWidth")
+```
+
+### Flush
+
+```jsx
+/* Flush */ compose(S2, "Flush")
 ```
 
 ### AsChild

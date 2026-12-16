@@ -16,6 +16,10 @@ export interface PageHeaderProps {
   titleLeft?: React.ReactNode;
   /** Content immediately after the title, inside the title cluster — an info control, a status chip, the data source a form i */
   titleRight?: React.ReactNode;
+  /** The title's chip — a state ("Inactive"), the source a form is for — drawn by the header so it is one size everywhere: `B */
+  titleBadge?: React.ReactNode;
+  /** A mark at the start of `titleBadge` — the source's logo. */
+  titleBadgeIcon?: React.ReactNode;
   /** DRAFT. The same header, shorter: a `heading20` where the full one has a `heading30` (`heading24` below `md`), and the ba */
   condensed?: boolean;
   /** The title wraps onto as many lines as it needs instead of truncating. For a title that must be read whole: on a phone a  */

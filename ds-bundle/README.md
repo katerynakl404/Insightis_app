@@ -340,7 +340,7 @@ Library components carry the design language; the agent's own glue (`flex`,
 # DevartUI (@devart/ui-react@1.0.0)
 
 This design system is the published @devart/ui-react React library, bundled as a single
-browser global. All 100 components are the real upstream code.
+browser global. All 104 components are the real upstream code.
 
 ## Where things are
 
@@ -377,7 +377,7 @@ Wrap the tree in the provider — most components read theme/i18n from context:
 
 ## Tokens
 
-392 CSS custom properties from @devart/ui-react. Names are
+393 CSS custom properties from @devart/ui-react. Names are
 preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (this DS ships one compiled stylesheet rather than separate token files).
 
 - **color** (52): `--surface-card`, `--surface-card2`, `--surface-chips`, …
@@ -385,7 +385,7 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - **typography** (33): `--font-sans`, `--font-size-xxs`, `--font-size-xs`, …
 - **radius** (7): `--radius-sm`, `--radius`, `--radius-md`, …
 - **shadow** (19): `--shadow-thumb`, `--shadow-thumb-hover`, `--shadow-modal`, …
-- **other** (278): `--modal-max-h`, `--modal-w-sm`, `--modal-w-md`, …
+- **other** (279): `--modal-max-h`, `--modal-w-sm`, `--modal-w-md`, …
 
 ## Components
 
@@ -410,12 +410,14 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - `CopyButton`
 - `CountDisclosure`
 - `Counter`
+- `DeltaBadge`
 - `DropdownMenu` — The root component that manages the open/closed state of the dropdown.
 - `HighlightText`
 - `IconButton`
 - `IconHint`
 - `Input`
 - `InputGroup` — A composite container that wraps an input and associated addons (icons, text, buttons)
+- `LineChart`
 - `LinkButton` — A text link.
 - `ListPageLayout`
 - `ListSkeleton`
@@ -439,6 +441,7 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - `SingleDatePicker` — A complete single date picker with calendar, text input, and confirm button.
 - `Skeleton`
 - `SortableList` — Drag-to-reorder for a list of anything  a queue, a set of steps, pinned
+- `Sparkline`
 - `Spinner`
 - `SplitPane`
 - `StatusLine`
@@ -450,6 +453,7 @@ preserved verbatim from upstream. They are declared inside `_ds_bundle.css` (thi
 - `StepSlider` — Slider constrained to a short list of named stops, drawn as dots on the
 - `Switch` — A switch with an optional label and description beside it.
 - `Table`
+- `TableRowName`
 - `Tabs` — Underline tabs  the active tab is marked by a brand-coloured bottom
 - `TextArea`
 - `Timeline`

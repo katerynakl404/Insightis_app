@@ -29,6 +29,7 @@ interface SidebarTriggerProps {
   align?: "center" | "right" | "left";
   fullWidth?: boolean;
   square?: boolean;
+  flush?: boolean | "end";
 }
 ```
 

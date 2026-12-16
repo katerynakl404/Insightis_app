@@ -6,6 +6,8 @@ import * as React from 'react';
 export interface SplitPaneProps {
   /** Pinned above the list's rows: its search. */
   head?: React.ReactNode;
+  /** The rule on top (default) — off when the pane is the first thing in its card. */
+  ruled?: boolean;
   /** The rows. */
   list: React.ReactNode;
   /** Pinned below the list's rows: an Add. */
@@ -19,6 +21,8 @@ export interface SplitPaneProps {
   stickyBottom?: string;
   /** The height of the scrolling window. */
   viewHeight?: string;
+  /** Which pane pins and scrolls on its own; the other scrolls with the page. */
+  pin?: "content" | "list";
   /** Below this width the panes stack. */
   stackBelow?: number;
   ref?: React.Ref;

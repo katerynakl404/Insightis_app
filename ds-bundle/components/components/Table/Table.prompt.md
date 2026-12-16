@@ -1,6 +1,6 @@
 Table from @devart/ui-react. Use via `window.DevartUI.Table` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `Table.html`): Table, Default, With Footer And Caption, Selectable Rows, Interactive Rows, Sortable Header, With Row Actions, Always Visible Actions, Width Ladder, Fixed Layout, Select All, Empty, Loading, Reorderable Rows.
+Variants (see `Table.html`): Table, Default, With Footer And Caption, Selectable Rows, Interactive Rows, Sortable Header, With Row Actions, Always Visible Actions, Width Ladder, Fixed Layout, Select All, Empty, Loading, Reorderable Rows, Group Rows, Hide Columns Below.
 
 ## Props
 
@@ -213,3 +213,19 @@ export const WithFooterAndCaption: Story = {
 ```jsx
 /* Reorderable Rows */ compose(S2, "ReorderableRows")
 ```
+
+### GroupRows
+
+```jsx
+/* Group Rows */ compose(S2, "GroupRows")
+```
+
+### HideColumnsBelow
+
+```jsx
+/* Hide Columns Below */ compose(S2, "HideColumnsBelow")
+```
+
+## Related
+
+`TableRowName`

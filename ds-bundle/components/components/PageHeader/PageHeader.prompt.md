@@ -1,6 +1,6 @@
 PageHeader from @devart/ui-react. Use via `window.DevartUI.PageHeader` (bundle loaded from the root `_ds_bundle.js`). Wrap the tree in `<TooltipProvider>` (full provider chain in README.md — components read theme/i18n from that context).
 
-Variants (see `PageHeader.html`): PageHeader, Default, With Back, With Actions, Back And Actions, With Title Right, With Title Left And Right, With Title Right And Actions, Long Title, Wrap Title, Wrap title (phone), Condensed, Condensed Wrap Title, Loading, Loading With Custom Content, Title Left Only.
+Variants (see `PageHeader.html`): PageHeader, Default, With Back, With Actions, Back And Actions, With Title Right, With Title Badge, With Title Left And Right, With Title Right And Actions, Long Title, Wrap Title, Wrap title (phone), Condensed, Condensed Wrap Title, Loading, Loading With Custom Content, Title Left Only.
 
 ## Props
 
@@ -18,6 +18,10 @@ interface PageHeaderProps {
   titleLeft?: React.ReactNode;
   /** Content immediately after the title, inside the title cluster — an info control, a status chip, the data source a form i */
   titleRight?: React.ReactNode;
+  /** The title's chip — a state ("Inactive"), the source a form is for — drawn by the header so it is one size everywhere: `B */
+  titleBadge?: React.ReactNode;
+  /** A mark at the start of `titleBadge` — the source's logo. */
+  titleBadgeIcon?: React.ReactNode;
   /** DRAFT. The same header, shorter: a `heading20` where the full one has a `heading30` (`heading24` below `md`), and the ba */
   condensed?: boolean;
   /** The title wraps onto as many lines as it needs instead of truncating. For a title that must be read whole: on a phone a  */
@@ -129,6 +133,12 @@ export const WithBack: Story = {
 
 ```jsx
 /* With Title Right */ compose(S2, "WithTitleRight")
+```
+
+### WithTitleBadge
+
+```jsx
+/* With Title Badge */ compose(S2, "WithTitleBadge")
 ```
 
 ### WithTitleLeftAndRight

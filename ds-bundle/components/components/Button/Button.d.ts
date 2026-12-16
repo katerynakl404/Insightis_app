@@ -24,6 +24,7 @@ export interface ButtonProps {
   align?: "center" | "right" | "left";
   fullWidth?: boolean;
   square?: boolean;
+  flush?: boolean | "end";
 }
 
 export declare const Button: React.ComponentType<ButtonProps>;

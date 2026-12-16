@@ -90,6 +90,7 @@ var __dsPreview = (() => {
   var SplitPane_exports = {};
   __export(SplitPane_exports, {
     Default: () => Default2,
+    PinContent: () => PinContent2,
     Stacked: () => Stacked2,
     WithFoot: () => WithFoot2
   });
@@ -100,6 +101,7 @@ var __dsPreview = (() => {
   var SplitPane_stories_exports = {};
   __export(SplitPane_stories_exports, {
     Default: () => Default,
+    PinContent: () => PinContent,
     Stacked: () => Stacked,
     WithFoot: () => WithFoot,
     default: () => SplitPane_stories_default
@@ -180,12 +182,16 @@ var __dsPreview = (() => {
       }
     ) }, t)) });
   }
-  function Demo({ withFoot = false }) {
+  function Demo({
+    withFoot = false,
+    pin
+  }) {
     const [picked, setPicked] = (0, import_react.useState)("deals");
     return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "rounded-lg border border-stroke bg-surface-card", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
       ds_SplitPane_exports.SplitPane,
       {
         viewHeight: "32rem",
+        pin,
         head: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "p-3", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_SearchInput_exports.SearchInput, { placeholder: "Search tables" }) }),
         list: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rows, { picked, onPick: setPicked }),
         foot: withFoot ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "border-stroke border-t p-3", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ds_Button_exports.Button, { variant: "tertiary", size: "sm", children: "Add Table" }) }) : null,
@@ -217,6 +223,7 @@ var __dsPreview = (() => {
   var SplitPane_stories_default = meta;
   var Default = {};
   var WithFoot = { render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Demo, { withFoot: true }) };
+  var PinContent = { render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Demo, { pin: "content" }) };
   var Stacked = {
     render: () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Demo, {}),
     globals: { viewport: { value: "mobile1" } }
@@ -266,6 +273,10 @@ var __dsPreview = (() => {
   var WithFoot2 = (
     /* With Foot */
     compose(SplitPane_stories_exports, "WithFoot")
+  );
+  var PinContent2 = (
+    /* Pin Content */
+    compose(SplitPane_stories_exports, "PinContent")
   );
   var Stacked2 = (
     /* Stacked */
