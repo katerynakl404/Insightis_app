@@ -956,7 +956,9 @@
   };
 
   /* ── hrefs ─────────────────────────────────────────────────────────────────────────────────── */
-  var KEEP = ['ws', 'wothers', 'names', 'shared', 'trial', 'wdata', 'wshare', 'wowner', 'list', 'fav'];
+  /* 'version' travels too: a link out of a redesigned page landed on the approved one, so half the links led
+     somewhere else than they said (user, 2026-12-17: «обов'язково перевір, щоб всі лінки працювали») */
+  var KEEP = ['ws', 'wothers', 'names', 'shared', 'trial', 'wdata', 'wshare', 'wowner', 'list', 'fav', 'version'];
   IK.wsHref = function (rel, p) {
     var u = new URL(IK.pageHref(rel)), q = new URLSearchParams(location.search);
     KEEP.forEach(function (k) { if (q.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, q.get(k)); });

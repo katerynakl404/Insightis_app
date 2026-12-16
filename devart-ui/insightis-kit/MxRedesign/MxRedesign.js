@@ -85,6 +85,8 @@
         var d = (IK.DS_SHARED_DATASETS || []).filter(function (x) {
           return x.connection === m.connection && (x.tableId === t || x.id === t);
         })[0] || null;
+        /* it is the owner's: whatever opens it reads it and nothing more */
+        if (d) d = Object.assign({ shared: true, by: m.shared && m.shared.by, muted: !!(m.shared && m.shared.muted) }, d);
         return { table: t, dataset: d, state: 'ok' };
       }).filter(function (x) { return x.dataset; });
       return { connected: true, ready: true, failing: false, tables: st };
@@ -1327,7 +1329,9 @@
       h(IK.DatasetCreate, { target: buildPage ? null : build, variant: p.builder || 'list', columnsAs: p.columnsAs, connections: conns, datasets: datasets,
         onClose: function () { setBuild(null); },
         onSave: function (d) { setBuild(null); if (p.onSaveDataset) p.onSaveDataset(d); } }),
-      h(IK.DatasetDetails, { dataset: dsPanel, onOpenChange: function (o) { if (!o) setDsPanel(null); },
+      /* a dataset shared with the person is read, not run: the panel keeps Open Data and drops every act that
+         would change someone else's dataset — the same set Data Sources strips (SHARED_DS_RO) */
+      h(IK.DatasetDetails, Object.assign({ dataset: dsPanel, onOpenChange: function (o) { if (!o) setDsPanel(null); },
         /* the same panel as on Data Sources; it shares with no one — the redesign has no workspaces (user, 2026-12-10) */
         onConnection: function (label) { var c = conns.filter(function (x) { return (x.label || x.name) === label; })[0];
           if (c) setConnPanel({ key: label, metrics: countFor(label) }); },
@@ -1335,7 +1339,9 @@
         /* the same acts as on Data Sources: Refresh Now loads it again, Open Data and its errors open here */
         onRefresh: retryLoad, onOpenData: function (d) { setDsPanel(null); setOpen(null); setDataView(d); }, onErrors: function (d) { setErrView(d); },
         onAddMetric: function (d, how) { setDsPanel(null); if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection }); else setPicker({ source: d.connector, connection: d.connection, table: d.id }); }, onDelete: function (d) { dsGo({ dsof: (d || dsPanel).connection }); },
-        onEdit: function (d) { dsGo({ dsof: (d || dsPanel).connection }); } }),
+        onEdit: function (d) { dsGo({ dsof: (d || dsPanel).connection }); } },
+        dsPanel && dsPanel.shared ? { onConnection: undefined, onRefresh: undefined, onDelete: undefined, onEdit: undefined,
+          onErrors: undefined, onAddMetric: undefined, onEditMetric: undefined, onDeleteMetric: undefined } : null)),
       p.builderAs === 'page' ? null : h(IK.DsDataView, { dataset: viewDs, onClose: function () { setDataView(null); }, onDetails: viewDetails }),
       h(IK.DsRefreshErrors, { dataset: errView ? datasets.filter(function (d) { return d.id === errView.id && d.connection === errView.connection; })[0] || null : null,
         onOpenChange: function (o) { if (!o) setErrView(null); } }),
