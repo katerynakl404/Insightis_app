@@ -100,4 +100,26 @@
        (user, 2026-12-17: «давно узгоджене рішення про таби»); a review switch lives only while a choice is open */
     return { value: 'tab', on: on, tab: on, rows: false, set: update, control: null };
   };
+
+  /* how the Datasets tab is arranged, while the choice is open (user, 2026-12-17: «підготую два альтернативних
+     концепти з датасетами»):
+       'grouped'  one's own under the connection each reads, what others shared under its source
+       'flat'     no groups at all — one list, every row naming its source
+     var dg = RK.useDatasetGrouping();  dg.flat · dg.grouped · dg.control */
+  RK.useDatasetGrouping = function () {
+    var KEY = 'rk-dsgroup', norm = function (v) { return v === 'flat' || v === 'grouped' ? v : null; };
+    var q = norm(new URLSearchParams(location.search).get('dsgroup'));
+    var s = R.useState(function () { try { return q || norm(sessionStorage.getItem(KEY)) || 'grouped'; } catch (e) { return q || 'grouped'; } });
+    var v = s[0], set = s[1];
+    var update = R.useCallback(function (next) {
+      set(next);
+      try { sessionStorage.setItem(KEY, next); } catch (e) {}
+      var u = new URL(location.href);
+      if (next === 'grouped') u.searchParams.delete('dsgroup'); else u.searchParams.set('dsgroup', next);
+      history.replaceState(null, '', u);
+    }, []);
+    return { value: v, flat: v === 'flat', grouped: v === 'grouped', set: update,
+      control: { label: 'Datasets', value: v, onChange: update,
+        options: [{ value: 'grouped', label: 'Grouped' }, { value: 'flat', label: 'One list' }] } };
+  };
 })();

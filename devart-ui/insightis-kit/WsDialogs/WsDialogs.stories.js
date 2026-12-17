@@ -18,23 +18,6 @@
       return h(IK.WsInviteDialog, { open: o, onOpenChange: set, ws: ws.owned[0], check: function () { return null; }, onInvite: close(set) });
     } });
   } });
-  IK.story('WsDialogs', { title: 'Add connections — where each is already shared, then "N metric definitions will become visible"', render: function () {
-    return h(Opener, { label: 'Add Connection', render: function (o, set, ws) {
-      var w = ws.owned[0];
-      return h(IK.WsAddConnectionsDialog, { open: o, onOpenChange: set, ws: w, connections: IK.WS_CONNECTIONS, onAdd: close(set),
-        where: function (cid) { return IK.wsWhereShared(ws.list, cid).filter(function (x) { return x.id !== w.id; }).map(function (x) { return x.name; }); } });
-    } });
-  } });
-  /* the redesign: a connection carries its tables, and the Owner may leave some out — unticking one
-     makes it an exception, so tables made later still come */
-  IK.story('WsDialogs', { title: 'Add connections, the redesign — which of its tables go: all of them (later ones too), or all but the unticked', render: function () {
-    return h(Opener, { label: 'Add Connection', render: function (o, set, ws) {
-      var w = ws.owned[0], ds = IK.DS_SEED_DATASETS || [];
-      return h(IK.WsAddConnectionsDialog, { open: o, onOpenChange: set, ws: w, connections: IK.WS_CONNECTIONS, onAdd: close(set),
-        datasetsOf: function (c) { return ds.filter(function (d) { return d.connection === (c.label || c.name); }); },
-        where: function (cid) { return IK.wsWhereShared(ws.list, cid).filter(function (x) { return x.id !== w.id; }).map(function (x) { return x.name; }); } });
-    } });
-  } });
   IK.story('WsDialogs', { title: 'Add datasets — the tables grouped under their connection; one whose connection the workspace lacks says it comes too', render: function () {
     return h(Opener, { label: 'Add Datasets', render: function (o, set, ws) {
       var w = ws.owned[0], ds = IK.DS_SEED_DATASETS || [];

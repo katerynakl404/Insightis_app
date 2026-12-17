@@ -54,13 +54,11 @@
   /* one step of every load in the list */
   function tick() {
     var s = IK.sharedRead('loads', LOADS);
-    if (!s.items.length) return;
-    var ids = s.items.filter(function (x) { return x.kind === 'dataset'; });
-    function mine(d) { return ids.some(function (x) { return x.id === d.id && (!x.connection || x.connection === d.connection); }); }
-    if (dsAll().some(function (d) { return d.status === 'loading' && mine(d); })) {
+    if (!s.items.length && !dsAll().some(function (d) { return d.status === 'loading'; })) return;
+    if (dsAll().some(function (d) { return d.status === 'loading'; })) {
       IK.sharedWrite('datasets', function (l) {
         return l.map(function (d) {
-          if (d.status !== 'loading' || !mine(d)) return d;
+          if (d.status !== 'loading') return d;
           /* a small table lands in a few ticks, a large one crawls; a connection whose last check failed fails it at 40% */
           var pct = Math.min(100, (d.pct || 0) + Math.max(3, Math.min(25, Math.round(300000 / Math.max(d.rows, 1)))));
           var c = IK.ownConnectionByLabel(d.connection);
@@ -110,7 +108,8 @@
     var l = IK.useShared('datasets', IK.dsSeedDatasets)[0];
     IK.useShared('metrics', MX_SEED);
     var bump = R.useState(0)[1];
-    var live = st.items.length > 0;
+    /* ticking while anything loads, listed or not — a dismissed tray must not freeze a load (user, 2026-12-17) */
+    var live = st.items.length > 0 || l.some(function (d) { return d.status === 'loading'; });
     R.useEffect(function () {
       if (!live) return;
       var t = setInterval(function () { tick(); bump(function (n) { return n + 1; }); }, 300);

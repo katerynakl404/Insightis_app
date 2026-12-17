@@ -344,13 +344,19 @@
      its first row is the connection's head (the chevron folds the datasets under it), its column heads, then the
      datasets — as My metrics' group cards */
   function Group(p) {
-    var c = p.c, list = IK.dsUnderConn(p.c, p.datasets), s = R.useState(true), open = s[0] && list.length > 0, setOpen = s[1];
+    /* flat: the band is a title, not a connection — the tables shared with the person and a workspace's own
+       (a connection is never shared, so there is nothing to group them under; user, 2026-12-17). Each row then
+       carries its Source, and a shared one who shares it. */
+    var flat = !!p.flat, srcCol = flat && !p.noSource;   /* grouped by source: the band names it, the rows do not */
+    var c = p.c, list = flat ? (p.datasets || []) : IK.dsUnderConn(p.c, p.datasets), s = R.useState(true), open = s[0] && list.length > 0, setOpen = s[1];
     /* nothing to hover with on a phone: the ⋮ at rest there, as the approved lists (WsList, WsMembers) */
     var phone = D.useMaxWidth(768);
     /* shared with the person: its datasets are its owner's — read here, changed there */
-    var shared = !!(c.shared || c.by), name = c.label || c.name, canAdd = !shared && !c.removed && p.onAdd && IK.dsCatalogOf(c.name).length;
+    var shared = flat ? !!p.by : !!(c.shared || c.by), name = flat ? p.title : (c.label || c.name);
+    var canAdd = !flat && !shared && !c.removed && p.onAdd && IK.dsCatalogOf(c.name).length;
     /* no row action to offer (shared, or a list that only reads — a workspace's tab): no ⋮ and no Actions column */
-    var acts = !!p.onRemoveHere || (!shared && !!(p.onEdit || p.onRefresh || p.onDelete || p.onAddToWorkspace)), span = 6;   /* in a workspace the Owner's Remove */
+    var acts = !!p.onRemoveHere || (!shared && !!(p.onEdit || p.onRefresh || p.onDelete || p.onAddToWorkspace));
+    var span = srcCol ? 7 : 6;   /* a Source column of its own; in a workspace the Owner's Remove */
     /* the groups are stacked tables: each keeps the Actions column's room even with nothing in it, so a shared group's
        columns line up with the person's own (user, 2026-12-10: «що це за зміщення») — no header word, no cell content */
     var head = h(D.TableRow, null,
@@ -359,33 +365,38 @@
         /* DevartUI TableGroupTitle: the connection's name links to its details (user, 2026-12-08), its count is the
            tabs' Counter (count / countLabel — «різні каунтери»); on a phone the actions wrap under the name. Nothing to
            show under it (one shared with none of its datasets here): no toggle, no count — no "No datasets yet" */
-        h(D.TableGroupTitle, { name: c.label && c.label !== c.name ? c.name + ' · ' + c.label : name,   /* Source · Connection, as Metrics' groups (user, 2026-12-09) */
+        h(D.TableGroupTitle, { name: flat ? name : (c.label && c.label !== c.name ? c.name + ' · ' + c.label : name),   /* Source · Connection, as Metrics' groups (user, 2026-12-09) */
           toggle: list.length ? h(IK.DsDatasetToggle, { open: open, name: name, onToggle: function () { setOpen(!open); } }) : undefined,
-          icon: h(IK.ConnectorMark, { connector: c.name, size: 'xs' }),
+          icon: flat ? (p.mark ? h(IK.ConnectorMark, { connector: p.mark, size: 'xs' }) : null) : h(IK.ConnectorMark, { connector: c.name, size: 'xs' }),
           className: phone ? 'flex-nowrap' : undefined,   /* one line on a phone: the name truncates, the + stays in the corner */
-          onNameClick: p.onConnection && !shared && !c.removed ? function () { p.onConnection(c); } : undefined,
+          onNameClick: !flat && p.onConnection && !shared && !c.removed ? function () { p.onConnection(c); } : undefined,
           count: list.length || undefined, countLabel: list.length === 1 ? '1 dataset' : list.length + ' datasets',
           actions: h(R.Fragment, null,
-            shared ? h('span', { className: 'text-xs text-ink-secondary' }, 'Shared by ' + ((c.shared && c.shared.by) || c.by)) : null,
+            shared ? h('span', { className: 'text-xs text-ink-secondary' }, 'Shared by ' + (flat ? p.by : ((c.shared && c.shared.by) || c.by))) : null,
             /* its owner's plan lapsed: the warning every other list carries */
-            shared && c.muted ? h(IK.WsSharedMark, { name: c.label || c.name, by: (c.shared && c.shared.by) || c.by,
+            shared && !flat && c.muted ? h(IK.WsSharedMark, { name: c.label || c.name, by: (c.shared && c.shared.by) || c.by,
               ws: c.wsNames || (c.shared && c.shared.ws), muted: true, noun: 'datasets' }) : null,
             canAdd ? addDatasetBtn(c, p.onAdd, null, !shared && !c.removed && p.menu ? true : 'end', phone) : null,
             !shared && !c.removed && p.menu ? p.menu(c) : null) })));
     /* what is wrong with the connection, said once under its head (connNotice — the rows layout's too); a shared one's
        check is its owner's to fix */
-    var notice = shared && !c.removed ? null : connNotice(c, Object.assign({}, p, { bleed: true }));
+    var notice = flat || (shared && !c.removed) ? null : connNotice(c, Object.assign({}, p, { bleed: true }));
     /* a connection always has datasets: they are made when it connects (Auto), so there is no empty group
        (user, 2026-12-08: «не може такого бути») */
     var body = !open ? [] : list.map(function (d) {
       return h(D.TableRow, { key: d.id, 'data-interactive': '', className: p.selected === d.id ? 'is-selected' : undefined,
         onClick: function () { if (p.onOpen) p.onOpen(d); } },
         h(D.TableCell, null, h(IK.DsDatasetName, { d: d })),
+        /* flat: what it reads is its source, never its connection — a connection is not shared (user, 2026-12-17:
+           «з поширених датасетів повністю забираємо коннекшени … лишаємо тільки source») */
+        srcCol ? h(D.TableCell, null, h('span', { className: 'flex min-w-0 items-center gap-2' },
+          h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }),
+          h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'truncate' }, d.connector))) : null,
         h(D.TableCell, null, h(IK.DsDatasetCreated, { d: d })),
         /* Metrics before Rows (user, 2026-12-10: «поміняй місцями») */
         /* the cell is part of the row (its click opens the dataset); only its own button or link keeps the click (user,
            2026-12-15: «клік на весь рядок, окрім місць, де є інші екшени, мав би відкривати панель датасета») */
-        h(D.TableCell, null, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd || shared })),
+        h(D.TableCell, null, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd })),
         h(D.TableCell, { className: 'text-right' }, h(IK.DsDatasetSize, { d: d })),
         /* Last load — one cell (IK.DsDatasetStatus): the time as quiet text, the badge only when something is wrong */
         h(D.TableCell, null, h(IK.DsDatasetStatus, { d: d, onRefresh: shared ? undefined : p.onRefresh })),
@@ -398,15 +409,36 @@
     /* the notice is about the connection: right under its band, above the column heads */
     var noticeRow = (open || !list.length) && notice ? h(D.TableRow, { className: 'hover:bg-transparent' }, h(D.TableCell, { colSpan: span, className: 'p-0' }, h('div', { className: 'whitespace-normal' }, notice))) : null;   /* the cell keeps the table's nowrap: the strip wraps on a narrow screen */
     /* the column heads under the band, as My metrics' (user, 2026-12-08: «чому на метриках є а на датасеті ні») */
-    var cols = open ? h(D.TableRow, null, h(D.TableHead, null, 'Dataset'), h(D.TableHead, null, 'Created'), h(D.TableHead, null, 'Metrics'),
+    var cols = open ? h(D.TableRow, null, h(D.TableHead, null, 'Dataset'), srcCol ? h(D.TableHead, null, 'Source') : null,
+      h(D.TableHead, null, 'Created'), h(D.TableHead, null, 'Metrics'),
       h(D.TableHead, { className: 'text-right' }, 'Rows'), h(D.TableHead, null, 'Last load'),
       acts ? h(D.TableHead, { className: 'text-right' }, phone ? h('span', { className: 'sr-only' }, 'Actions') : 'Actions') : h(D.TableHead, { 'aria-hidden': 'true' })) : null;
     /* the widths are classes: on a phone Created, Rows and Metrics fold away (visibility: collapse) — the details panel has them */
-    return h(D.Table, { layout: 'fixed', className: 'ik-dsd-card', 'aria-label': 'Datasets of ' + name },
-      h('colgroup', null, h('col', { className: 'ik-dsd-c-name' }), h('col', { className: 'ik-dsd-c-made ik-dsd-c-opt' }), h('col', { className: 'ik-dsd-c-met ik-dsd-c-opt' }),
+    return h(D.Table, { layout: 'fixed', className: 'ik-dsd-card', 'aria-label': flat ? name : 'Datasets of ' + name },
+      h('colgroup', null, h('col', { className: 'ik-dsd-c-name' }), srcCol ? h('col', { className: 'ik-dsd-c-src ik-dsd-c-opt' }) : null,
+        h('col', { className: 'ik-dsd-c-made ik-dsd-c-opt' }), h('col', { className: 'ik-dsd-c-met ik-dsd-c-opt' }),
         h('col', { className: 'ik-dsd-c-cols ik-dsd-c-opt' }), h('col', { className: 'ik-dsd-c-last' }), h('col', { className: 'ik-dsd-c-act' })),
       h(D.TableHeader, null, head, noticeRow, cols), h(D.TableBody, null, body));
   }
+
+  /* one band over tables of several connections (or none of one's own): what others shared, and a
+     workspace's own tab. h(IK.DsDatasetList, { title, datasets, by — who shares them, said on the band, …Group's props }) */
+  IK.DsDatasetList = function DsDatasetList(p) {
+    if (p.loading) return h(IK.DsDatasetsSkeleton, null);
+    return h('div', { className: 'flex flex-col gap-4' }, h(Group, Object.assign({ flat: true, c: {} }, p)));
+  };
+  /* the same list cut per source — one band a source, its mark on it (the "Grouped" concept) */
+  IK.DsDatasetsBySource = function DsDatasetsBySource(p) {
+    if (p.loading) return h(IK.DsDatasetsSkeleton, null);
+    var keys = [], by = {};
+    (p.datasets || []).forEach(function (d) { if (!by[d.connector]) { by[d.connector] = []; keys.push(d.connector); } by[d.connector].push(d); });
+    return h('div', { className: 'flex flex-col gap-4' }, keys.sort().map(function (k) {
+      var list = by[k], names = [];
+      list.forEach(function (d) { var n = d.by || (d.shared && d.shared.by); if (n && names.indexOf(n) < 0) names.push(n); });
+      return h(Group, Object.assign({}, p, { key: k, flat: true, noSource: true, c: { name: k }, title: k, datasets: list,
+        mark: k, by: p.by === false ? undefined : (names.length > 2 ? names.length + ' people' : names.join(' and ')) }));
+    }));
+  };
 
   IK.DsDatasetGroups = function DsDatasetGroups(p) {
     /* the list loads as one: every group ghosts together (IK.DsDatasetsSkeleton) */

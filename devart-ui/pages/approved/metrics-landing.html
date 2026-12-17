@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1b80ac508c">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1b80ac508c">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=561b0f5d17">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=561b0f5d17">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=1b80ac508c"></script>
-<script src="../../review-kit/review-kit.js?v=1b80ac508c"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=561b0f5d17"></script>
+<script src="../../review-kit/review-kit.js?v=561b0f5d17"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -532,15 +532,10 @@
       var known = (IK.WS_CONNECTIONS || []).filter(function (x) { return x.label === (dc.label || dc.name); })[0];
       var base = known || { id: 'c-' + String(dc.label || dc.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'), lastSync: T0 - 2 * 3600e3 };
       var c = Object.assign({}, base, dc, cx[base.id]);
-      var w = wsOn ? IK.wsWhereShared(ws.list, c.id) : [];
-      return { connection: Object.assign({}, c, { sharedWith: w.map(function (x) { return x.name; }), links: IK.wsLinks(w) }),
-        free: free, wsLocked: free,
+      /* a connection is never shared: its panel says nothing about workspaces (user, 2026-12-17) */
+      return { connection: c, free: free, wsLocked: free,
         onTest: function () { connTest(c); },
-        onDetails: function () { IK.wsToast.checkFailed(c); },
-        onAddToWorkspace: wsOn ? function () { setShareFor(c); } : undefined,
-        onRemoveFromWorkspace: wsOn ? function (it) {
-          rm.ask({ kind: 'connection', name: c.label, metrics: c.metrics, wsName: it.name, run: function () { ws.removeConnection(it.id, c.id); } });
-        } : undefined };
+        onDetails: function () { IK.wsToast.checkFailed(c); } };
     }
     /* Edit: the new name is the connection's everywhere in the library — what its metrics are linked to */
     function connRename(c, v) {
@@ -570,7 +565,6 @@
       IK.wsToast.disconnected(c.label, c.metrics);
     }
     /* the connection's Share dialog (from its details, opened over a metric's), as on Data Sources */
-    var shs = R.useState(null), shareFor = shs[0], setShareFor = shs[1];
     /* a table on its way into a workspace, and where each table is already read — the data and the panels
        opened from Metrics carry the same workspace side as Data Sources (user, 2026-12-17: «куди ділись
        воркспейси … неможливо зараз поділитися цим датасетом в воркспейсі») */
@@ -1002,10 +996,7 @@
               t.forEach(function (g) { g.children.forEach(function (k) { if (!v && k.label === c.label) v = k.value; }); if (!v && g.label === c.label) v = g.value; });
               setApplied(true); setProvF(v || 'all'); setConnPrev(null); closeSheet();
             },
-            onAddToWorkspace: function () { setShareFor(c); },
-            onRemoveFromWorkspace: function (it) {
-              rm.ask({ kind: 'connection', name: c.label, metrics: c.metrics, wsName: it.name, run: function () { ws.removeConnection(it.id, c.id); } });
-            } });
+            });
       })() : null,
       /* a shared connection's details: what it is and who shared it, nothing to change — IK.ConnectionDetails' own
          shared mode, as Data Sources opens it */
@@ -1038,11 +1029,12 @@
           open: !!addWsDs, onOpenChange: function (o) { if (!o) setAddWsDs(null); }, dataset: d, tables: tables,
           workspaces: ws.owned, createLocked: free,
           taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, x) { return ws.create(n, x); },
-          onAdd: function (ids, out) {
+          onAdd: function (ids, out, withMx) {
             /* the metrics that read this table come with it */
             var on = (IK.MXR_METRICS || []).filter(function (x) {
               return x.added && (x.tables || []).length && (x.tables || []).every(function (tb) { return tb === d.id; });
             }).map(function (x) { return { name: x.name, alias: x.alias, desc: x.desc, custom: !!x.custom, active: x.active !== false }; });
+            if (!withMx) on = [];
             (out || []).forEach(function (id) { ws.dropFromPick(id, d.connection, tables, d.id); });
             ids.forEach(function (id) { ws.shareDatasets(id, d.connection, [d.id], mine, on); });
             setAddWsDs(null);
@@ -1050,15 +1042,6 @@
           }
         };
       })()) : null,
-      wsOn ? h(IK.WsAddToWorkspacesDialog, {
-        open: !!shareFor, onOpenChange: function (o) { if (!o) setShareFor(null); }, connection: shareFor, workspaces: ws.owned, createLocked: free,
-        taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, d) { return ws.create(n, d); },
-        onAdd: function (ids) {
-          var c = shareFor;
-          ids.forEach(function (id) { ws.addConnections(id, [c]); });
-          setShareFor(null);
-          IK.wsToast.added(ws, ids, { kind: 'connection', name: c.label, metrics: c.metrics });
-        } }) : null,
       h(IK.ConnectDialog, {
         open: conn.open, connector: conn.source || 'New Connection', mark: 'logo' /* the logo, as on Data Sources — one popup */, note: conn.note,
         onOpenChange: function (v) { setConn(function (c) { return Object.assign({}, c, { open: v }); }); },

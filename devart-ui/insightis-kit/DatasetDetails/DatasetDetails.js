@@ -33,21 +33,15 @@
       after: !d.shared && !o.shared ? null
         : h(IK.WsSharedMark, { name: d.id, by: d.by || o.by, ws: o.wsNames, muted: !!d.muted, noun: 'datasets', renewal: o.renewal }),
       notice: notice,
-      /* where it is shared, and the way to share it: its connection goes with it, carrying this table
-         (user, 2026-12-16). A shared one (mode 'shared') only says which workspaces it came through. */
+      /* where it is shared, and the way to share it. The table travels on its own: its connection never does
+         (user, 2026-12-17: «всюди забираємо згадки про те, що датасет шериться з коннекшеном»). */
       access: o.shared ? { names: o.wsNames || [], links: o.links,
-          listLabel: 'Where you read it', empty: 'It came with a connection shared with you' }
+          listLabel: 'Where you read it', empty: 'Shared with you' + (d.by || o.by ? ' by ' + (d.by || o.by) : '') }
         : o.onAddToWorkspace || (o.wsNames && o.wsNames.length)
           ? { names: o.wsNames || [], links: o.links,
               onRemove: o.onRemoveFromWorkspace ? function (it) { o.onRemoveFromWorkspace(it, d); } : undefined,
-              /* the connection's name inside the line is a link, in the link's own ink and the line's size
-                 (user, 2026-12-17: «назва connection має бути так, як це лінк в тексті … стандартний лінк з
-                 кольором лінку») — it opens that connection's details over this panel */
-              note: { label: o.onConnection && d.connection
-                  ? h(R.Fragment, null, 'Its connection goes with it, ',
-                    h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); o.onConnection(d.connection); } }, d.connection))
-                  : 'Its connection goes with it' + (d.connection ? ', ' + d.connection : ''),
-                text: 'The workspace gets this table only — the rest of ' + (d.connection || 'the connection') + ' stays yours' },
+              note: { label: 'This table only, and the metrics you choose to send with it',
+                text: 'Members read it and use those metrics in their chats. A metric you write later stays yours until you share it.' },
               /* docked, the blocks are banners of one weight: the share is secondary there, primary in the panel */
               action: o.onAddToWorkspace ? shareBtn('Share via Workspace', o.wsLocked, function () { o.onAddToWorkspace(d); }, o.docked ? 'secondary' : 'primary') : null }
           : null,
@@ -67,7 +61,11 @@
            line wide beside Created — the head names it but does not lead anywhere, and the three lone rows
            left half the panel empty (user, 2026-12-17: «можна якось більш раціонально використати цей спейс,
            можливо повернути інформацію про connection назад в деталі») */
-        { label: 'Connection', half: !!o.docked, value: o.onConnection && d.status !== 'disconnected' ? IK.dpLink(d.connection, function () { o.onConnection(d.connection); }) : d.connection },
+        /* one shared with the person knows nothing of a connection — only what it reads from (user, 2026-12-17:
+           «забрати інформацію про connection з панелі деталей пошареного датасету … тільки про source») */
+        d.shared || o.shared
+          ? { label: 'Source', half: !!o.docked, value: d.connector || d.source || '—' }
+          : { label: 'Connection', half: !!o.docked, value: o.onConnection && d.status !== 'disconnected' ? IK.dpLink(d.connection, function () { o.onConnection(d.connection); }) : d.connection },
         /* two short values share a line (half): Size · Created, Load data for · Refresh rate */
         /* the longest values decide the panel's length (user, 2026-12-08: «оптимізуй … дуже довгим»): rows and columns one
            line, Created one word with its why in the hint, the earlier failures on the Last load line itself */
@@ -117,7 +115,10 @@
     /* always Delete — the metric goes from the system, not just from a list (user, 2026-12-15: «чому remove? Це ж видалення
        повністю метрики з системи»); a built-in one can be added from the Library again */
     var store = IK.useShared ? IK.useShared('metrics', IK.mxSeedMetrics)[0] : [];
-    function metricOf(n) { return store.filter(function (x) { return x.name === n && x.added; })[0] || { name: n, custom: true }; }
+    function metricOf(n) {
+      return store.filter(function (x) { return x.name === n && x.added; })[0]
+        || (IK.wsSharedMetric && IK.wsSharedMetric(n)) || { name: n, custom: true };
+    }
     var add = o.onAddMetric && d.status !== 'disconnected' ? function (variant) {
       return h(IK.MxAddMenu, { menu: true, source: d.connector, onLibrary: function () { o.onAddMetric(d, 'library'); }, onCustom: function () { o.onAddMetric(d, 'custom'); } },
         h(D.Button, { variant: variant, size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }, 'Add Metric'));
@@ -164,15 +165,24 @@
                 h(IK.Icon, { name: 'onb-chart-pie', size: 16 })),
               h('span', { className: 'flex min-w-0 flex-1 flex-col' },
                 h('span', { className: 'flex min-w-0 items-center gap-2' },
-                  h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, n),
+                  /* the same type as the workspace card beside it — 14px medium (user, 2026-12-17: «чому в
+                     метриках інша типографія, ніж в таких самих картках на workspace?») */
+                  h('span', { className: 'min-w-0 truncate text-sm font-medium text-ink-primary' }, n),
                   /* the number in a badge: beside the name it read as part of it (user, 2026-12-17: «абсолютно
                      неочевидно, що це значення 1284 … поклади в бейдж») */
                   val ? h(D.Badge, { variant: 'secondary', size: 'sm', rounded: 'rounded', className: 'flex-none tabular-nums' }, val) : null),
-                m.alias ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, '@' + m.alias) : null));
+                /* one @ — a shared metric's alias is stored with it already */
+                m.alias ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' },
+                  '@' + String(m.alias).replace(/^@/, '')) : null));
           })(),
+          /* a table shared with the person: its metrics are its owner's — nothing to edit or delete here, the
+             mark says whose they are (user, 2026-12-17: «поширені метрик в поширеному датасеті ти не можеш
+             мати кнопку Edit. Замість цього … мала бути позначка, що це поширений датасет») */
+          d.shared || o.shared
+            ? h(IK.WsSharedMark, { name: n, by: d.by || o.by, ws: o.wsNames, noun: 'metrics' })
           /* ⋮ Edit · Delete — the metric is changed or deleted from its dataset too (user, 2026-12-14: «додай 3 крапки, її можна
              буде едітати з датасету. Або видалити»); the metrics list's ⋮ (RowMenuButton) */
-          o.onEditMetric || o.onDeleteMetric ? h('span', { className: 'flex flex-none', onClick: function (e) { e.stopPropagation(); }, onKeyDown: function (e) { e.stopPropagation(); } },
+          : o.onEditMetric || o.onDeleteMetric ? h('span', { className: 'flex flex-none', onClick: function (e) { e.stopPropagation(); }, onKeyDown: function (e) { e.stopPropagation(); } },
             h(D.RowMenuButton, { className: '-my-0.5' },
               o.onEditMetric ? h(D.DropdownMenuItem, { onSelect: function () { o.onEditMetric(d, n); } }, h(IK.Icon, { name: 'rename' }), 'Edit') : null,
               o.onDeleteMetric ? h(D.DropdownMenuItem, { variant: 'danger', onSelect: function () { var mm = metricOf(n); del.ask(mm, function () { o.onDeleteMetric(d, n); }, { remove: false }); } }, h(IK.Icon, { name: 'delete' }), 'Delete') : null)) : null);

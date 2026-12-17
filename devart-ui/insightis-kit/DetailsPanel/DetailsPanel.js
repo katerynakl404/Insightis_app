@@ -132,7 +132,9 @@
      things (user, 2026-12-17: «можна було б попробувати зробити 2 маленьких банерка з кнопкою … зараз воно
      виглядає по-різному і дивно») */
   IK.dpQuietEmpty = function (text, action) {
-    return h('div', { className: 'flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-lg border border-stroke px-3 py-2.5' },
+    /* no frame of its own: the section's heading already says what it is, and a box around one quiet line
+       read as clutter (user, 2026-12-17: «зайві оці бокси. Без боксів воно виглядатиме чистіше») */
+    return h('div', { className: 'flex flex-wrap items-center justify-between gap-x-3 gap-y-2' },
       h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', className: 'm-0 min-w-0' }, text),
       action ? h('span', { className: 'flex flex-none' }, action) : null);
   };
@@ -145,15 +147,21 @@
     /* nothing shared yet: what travels with it IS the explanation, so it is the empty state's own description —
        a line of its own over the illustration read as a stray sentence (user, 2026-12-17: «чому би не писати цей
        описовий текст якраз в описі empty state, а не займати верхній рядок») */
-    var noteLine = note ? h('span', { className: 'inline-flex min-w-0 flex-wrap items-center justify-center gap-1' },
-      note.label, note.text ? IK.InfoHint({ text: note.text }) : null) : null;
+    /* in none, the whole thing is said in the description: no ⓘ to open, since the empty state has the room
+       for both lines (user, 2026-12-17: «абсолютно нелогічна підказка, плюс зайва іконка … Поки він порожній») */
+    function noteBlock(centered) {
+      return note ? h('span', { className: IK.cx('flex min-w-0 flex-col gap-1', centered && 'items-center text-center') },
+        h('span', { className: 'min-w-0' }, note.label),
+        note.text ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0' }, note.text) : null) : null;
+    }
+    var noteLine = noteBlock(true);
     if (!items.length) return h('div', { className: 'flex flex-col gap-3' },
       a.notice || null,
       /* docked, the blocks run one under another, so this one says whose it is: without its heading the banner
          read as the tail of the metrics above it (user, 2026-12-17: «без заголовків конкретних воно наче
          злиплось … вони наче частина метрик») */
       p.quiet ? h(D.Typography, { element: 'h3', textStyle: 'title14', textColor: 'primary', className: 'm-0 min-w-0' }, a.emptyTitle || 'Workspaces') : null,
-      p.quiet ? IK.dpQuietEmpty(noteLine || a.empty || 'Share it with a workspace so your team can read it', a.action || null)
+      p.quiet ? IK.dpQuietEmpty(noteBlock(false) || a.empty || 'Share it with a workspace so your team can read it', a.action || null)
         : h(D.StatusView, { surface: 'embedded', size: 'md',
           title: a.emptyTitle || 'Not shared yet',
           description: noteLine || a.empty || 'Share it with a workspace so your team can read it',

@@ -100,7 +100,6 @@
     "UpgradeModal/UpgradeModal.js",
     "UpgradePopover/UpgradePopover.js",
     "Workspaces/Workspaces.js",
-    "WsConnections/WsConnections.js",
     "WsDialogs/WsDialogs.js",
     "WsEmail/WsEmail.js",
     "WsFiles/WsFiles.js",
@@ -199,7 +198,6 @@
     "UpgradeModal/UpgradeModal.stories.js",
     "UpgradePopover/UpgradePopover.stories.js",
     "Workspaces/Workspaces.stories.js",
-    "WsConnections/WsConnections.stories.js",
     "WsDialogs/WsDialogs.stories.js",
     "WsEmail/WsEmail.stories.js",
     "WsFiles/WsFiles.stories.js",
@@ -210,5 +208,5 @@
     "WsOverview/WsOverview.stories.js"
   ];
   if (me.hasAttribute('data-stories')) files = files.concat(stories);
-  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=1b80ac508c"><\/script>');
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=561b0f5d17"><\/script>');
 })();

@@ -139,7 +139,13 @@
     o = o || {};
     /* the columns: its dataset's, or (nothing loaded yet) the catalog table's; neither: no Measure / Dimensions / Date */
     var d0 = r.tables[0] && r.tables[0].dataset, cat = !d0 && m.tables[0] ? IK.dsTable(m.tables[0]) : null;
-    var cols = d0 ? IK.mxeColumnsOf(d0) : cat ? cat.cols : null;
+    /* a metric shared with the person reads a table of the person who shared it: its columns are in the shared
+       pool, not among one's own datasets and not always in the catalog — without them the panel had no
+       "How this metric is counted" at all (user, 2026-12-17: «в пошереній метриці ти досі не додав секцію
+       про те, як воно калькулюється») */
+    var shd = !d0 && !cat && m.tables[0] && IK.dsSharedPool
+      ? IK.dsSharedPool().filter(function (x) { return (x.tableId || x.id) === m.tables[0]; })[0] : null;
+    var cols = d0 ? IK.mxeColumnsOf(d0) : cat ? cat.cols : shd ? IK.mxeColumnsOf(shd) : null;
     var def = m.def || {}, known = !!cols || !!m.def;
     cols = cols || [];
     var measure = def.measure === '__rows' ? 'Number of rows' : def.measure || (cols.filter(function (c) { return IK.dsRoleOf(c) === 'value'; })[0] || {}).n || 'Number of rows';
@@ -508,7 +514,8 @@
            mark — no connector name after the connection's (user, 2026-12-07) */
         h(D.TableGroupTitle, { name: p.sub ? p.sub + ' · ' + name : name,   /* Source · Connection (user, 2026-12-09: «пиши зв'язку сорс.конекшн») */
           toggle: h(IK.DsDatasetToggle, { open: open, name: name, noun: 'metrics', onToggle: function () { setOpen(!open); } }),
-          icon: h(IK.ConnectorMark, { connector: p.connector, size: 'xs' }),
+          /* the shared group holds several sources: no one mark for its head */
+          icon: p.connector ? h(IK.ConnectorMark, { connector: p.connector, size: 'xs' }) : null,
           className: small ? 'flex-nowrap' : undefined,   /* one line on a phone, as Datasets' head */
           /* a source group (Group by: Source) has no details of its own: its name folds the group, as the chevron (user, 2026-12-09: «чому не клікабельний?») */
           onNameClick: p.onConnection ? function () { p.onConnection(name); }
@@ -1041,18 +1048,28 @@
     var groups = [];
     var order = sourcesOf(mine).concat(sourcesOf(metrics));   /* the sources in My metrics' order — both tabs */
     mine.forEach(function (m) {
-      var key = connectionOf(m);
+      var key = m.source;
       var g = groups.filter(function (x) { return x.key === key; })[0];
-      if (!g) { g = { key: key, connector: m.source, sub: key !== m.source ? m.source : null, metrics: [] }; groups.push(g); }
+      if (!g) { g = { key: key, connector: m.source, sub: null, metrics: [] }; groups.push(g); }
       g.metrics.push(m);
     });
     groups.sort(function (a, b) { return order.indexOf(a.connector) - order.indexOf(b.connector); });
+    /* what others shared: one group, whoever shared it — its head says who, as the shared datasets' does */
     sharedMx.forEach(function (m) {
-      var key = 'shared:' + m.connection, g = groups.filter(function (x) { return x.key === key; })[0];
-      if (!g) { g = { key: key, title: m.connection, connector: m.source, sub: m.source, shared: true, metrics: [],
+      var g = groups.filter(function (x) { return x.key === 'shared'; })[0];
+      if (!g) { g = { key: 'shared', title: 'Shared with me', connector: m.source, sub: null, shared: true, metrics: [],
         by: m.shared && m.shared.by, ws: (m.shared && m.shared.ws) || null, muted: !!(m.shared && m.shared.muted) }; groups.push(g); }
       g.metrics.push(m);
     });
+    /* several people sharing: the head names them all, not the first one */
+    (function () {
+      var g = groups.filter(function (x) { return x.key === 'shared'; })[0];
+      if (!g) return;
+      var by = [];
+      g.metrics.forEach(function (m) { var n = m.shared && m.shared.by; if (n && by.indexOf(n) < 0) by.push(n); });
+      g.by = by.length > 2 ? by.length + ' people' : by.join(' and ');
+      g.connector = null;
+    })();
     /* the page's Create Metric: each press bumps createTick — the picker first, as the mockup */
     R.useEffect(function () { if (!p.createTick) return; toLibrary(null); }, [p.createTick]);
     /* the page's menu: Create Metric */
@@ -1332,22 +1349,19 @@
           /* the Alias column as wide as the longest alias here, the same in every group's table — no fixed stretch (user, 2026-12-09:
              «забагато розтяжку»): ~6.6px a character at 12px, + Copy (28) + the cell's sides (32), from 7.5rem to 15rem */
           : h('div', { className: 'flex flex-col gap-4', style: { '--mxr-alias-w': Math.min(240, Math.max(120, Math.ceil(allMine.reduce(function (n, m) { return Math.max(n, (m.alias || '').length + 1); }, 0) * 6.6) + 60)) + 'px' } }, pageGroups.map(function (g) {
-            return h(MyGroup, { key: g.key, title: g.title || g.key, by: g.by, ws: g.ws, muted: !!g.muted,
-              /* a shared group's head is a connection too: it opens the shared connection's own details (user,
-                 2026-12-16: «чому connection не працює на клік? Він би мав відкривати прев'ю connection») */
-              onSharedConnection: g.shared && p.onSharedConnection ? function () { setOpen(null); p.onSharedConnection(g.title || g.key.replace(/^shared:/, '')); } : undefined,
-              onConnection: conns.some(function (c) { return (c.label || c.name) === g.key; }) ? function (k) { setOpen(null); setConnPanel({ key: k, metrics: countFor(k) }); } : undefined, connector: g.connector, sub: g.sub, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
+            /* the head is a source, or "Shared with me" — never a connection to open (user, 2026-12-17) */
+            return h(MyGroup, { key: g.key, title: g.title || g.key, by: g.by, ws: g.ws, muted: !!g.muted, connector: g.connector, sub: g.sub, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
               onOpen: function (m) { setOpen(m.id); }, onFavorite: function (m, on) { patch(m.id, { fav: on }); },
               onEdit: function (m) { setEditor({ metric: m }); },
               onDuplicate: duplicate,
               onVerify: p.owner === false ? undefined : function (m, on) { if (m && m.shared) return; if (on) IK.mxVerifyOpenPage(m, datasets, conns); else setUnverifyM(m); },   /* owner only; Verify opens its data first (IK.MxVerifyDialog) */
               onFix: function (kind, x) { if (kind === 'reauth') reauthConn(x); else if (kind === 'retry') retryLoad(x); else newDataset(x.r, x.source, x.table); },
               onRemove: function (m) { askRemove(m, function () { setOpen(null); }); },
-              /* grouped by connection, the metric goes with THAT connection: the picker carries it to add() */
+              /* grouped by source: a metric added from a group's head is for that source */
               readOnly: !!p.readOnly || !!g.shared,   /* shared: no Add, no ⋮ */
-              onAddFor: function () { setPicker({ source: g.connector, connection: g.key, menu: true }); },
+              onAddFor: function () { setPicker({ source: g.connector, menu: true }); },
               onCatalogFor: function () { toLibrary(g.connector); },
-              addMenu: true, onCustomFor: function () { setEditor({ metric: null, source: g.connector, connection: g.key }); } });
+              addMenu: true, onCustomFor: function () { setEditor({ metric: null, source: g.connector }); } });
           }).concat(h(IK.LoadMore, { key: 'more', left: shownGroups.length - pageGroups.length, onClick: function () { setMxShown(mxShown + MXPAGE); } }))))
           : p.mode === 'none' ? h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No metrics yet', description: 'Connect a data source — its built-in metrics come with it',
               actions: h(D.Button, { variant: 'primary', size: 'sm', onClick: function () { dsGo({}); } }, 'Connect a Data Source') })

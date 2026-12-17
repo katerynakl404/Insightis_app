@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1b80ac508c">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1b80ac508c">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=561b0f5d17">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=561b0f5d17">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=1b80ac508c"></script>
-<script src="../../review-kit/review-kit.js?v=1b80ac508c"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=561b0f5d17"></script>
+<script src="../../review-kit/review-kit.js?v=561b0f5d17"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -105,9 +105,7 @@
     var timers = R.useRef({});
     /* shared workspaces (on): what others shared, read-only, in My Connections with the people glyph after its name
        and an Owner filter (Owner is the one way, 2026-10-20). My Connections is never empty while anything is shared. */
-    var sp = R.useState(null), sharedPanel = sp[0], setSharedPanel = sp[1];
     /* Share via Workspace (a connection's ⋮): the connection being added */
-    var aw = R.useState(null), addWs = aw[0], setAddWs = aw[1];
     var awd = R.useState(null), addWsDs = awd[0], setAddWsDs = awd[1];   /* one table on its way into a workspace */
     function wsConn(c) {
       var k = c && (IK.WS_CONNECTIONS || []).filter(function (x) { return x.label === (c.label || c.name); })[0];
@@ -120,15 +118,13 @@
     var hasShared = sharedRows.length > 0;
     var inList = hasShared;
     /* Shared: Owner — one Owner filter instead of the chips */
-    var ofs = R.useState('any'), ownerF = inList ? ofs[0] : 'any', setOwnerF = ofs[1];
     /* the Datasets tab's own Owner filter, as My Connections' (a choice on one tab does not narrow the other) */
-    var dofs = R.useState('any'), dsOwnerF = inList ? dofs[0] : 'any', setDsOwnerF = dofs[1];
     var sharers = []; sharedRows.forEach(function (c) { if (sharers.indexOf(c.shared.by) < 0) sharers.push(c.shared.by); });
     var curTab = tab === 'shared' ? (hasConn || inList ? 'connections' : 'catalog') : tab;
     /* the person's own: where each is shared into (the Workspaces column, the details panel) */
     /* one's own can be in workspaces too (user, 2026-10-19): the Workspaces column shows in every
        option once anything is shared either way — Tag adds the tag, Workspaces column is the column alone */
-    var ownRows = wsOn ? list.map(function (c) { var w = sharedInto(c); return w.length ? Object.assign({}, c, { sharedWith: w.map(function (x) { return x.name; }), links: IK.wsLinks(w) }) : c; }) : list;
+    var ownRows = list;
     /* Add Metric (row ⋮, an empty Metrics cell, Connection Details): Create metric opens HERE, linked to this
        connection — no move to Metrics (user, 2026-10-20: "при додаванні метрики не перекидати"); the
        count on the row grows, and the toast offers the way to Metrics */
@@ -149,6 +145,9 @@
        keeps the approved connections list; Cards / Rows: the datasets under each connection in My Connections */
     var ver = RK.useVersion();
     var dsL = RK.useDatasetsLayout(), dsOn = dsL.on, dsTab = dsL.tab;
+    /* two concepts of the Datasets tab, side by side behind a switch (user, 2026-12-17: «підготую два
+       альтернативних концепти з датасетами») */
+    var dsG = RK.useDatasetGrouping();
     /* a dataset is never shared here: the datasets are the redesign, and the redesign has no workspaces (user,
        2026-12-10) — Share via Workspace, the form's Share with and a dataset's Access are parked with the rest of
        the workspace work, for a task of its own (_local/workspaces-on-redesign-2026-12-10/). */
@@ -174,19 +173,6 @@
     /* how many of a shared connection's tables he has — a line in the sharing glyph's own tooltip, never a
        second label on the row beside the Datasets column (user, 2026-12-17: «в чому сенс у цього дубляжу? …
        мало би сенс написати … в поповері до самого шерінгу, до іконки шерінгу») */
-    function sharedPickText(c) {
-      if (!wsOn || !dsOn || !c.shared) return null;
-      var k = c.label || c.name;
-      var every = IK.dsSharedPool().filter(function (d) { return d.connection === k; }).map(function (d) { return d.id; });
-      if (!every.length) return null;
-      var has = {};
-      ws.list.forEach(function (w) {
-        if (w.role !== 'member' || !w.connections.some(function (y) { return (y.label || y.name) === k; })) return;
-        IK.wsPickIds(w, k, every).forEach(function (id) { has[id] = true; });
-      });
-      var n = Object.keys(has).length;
-      return n >= every.length ? 'All ' + every.length + ' datasets' : n + ' of ' + every.length + ' datasets';
-    }
     /* a shared one's panel reads only: its metrics and Open Data — no Refresh Now, Edit, Delete, Add Metric */
     function wsOfDs(d) {
       if (!wsOn || !d) return [];
@@ -201,7 +187,10 @@
       var names = wsOfDs(d);
       return IK.wsLinks(ws.list.filter(function (w) { return names.indexOf(w.name) >= 0; }));
     }
-    var SHARED_DS_RO = { onConnection: undefined, onRefresh: undefined, onDelete: undefined, onEdit: undefined, onErrors: undefined, onAddMetric: undefined, onEditMetric: undefined, onDeleteMetric: undefined };
+    /* a table shared with the person is read-only — except that one may write one's own metric on it, which
+       stays with its author until they share it (user, 2026-12-17: «на чужий датасет можна створити свою
+       метрику. Але ця метрика лишається тільки в тебе, поки ти її не поширеш») */
+    var SHARED_DS_RO = { onConnection: undefined, onRefresh: undefined, onDelete: undefined, onEdit: undefined, onErrors: undefined, onEditMetric: undefined, onDeleteMetric: undefined };
     function dsById(id) { return datasets.concat(sharedDs).filter(function (d) { return d.id === id; })[0] || null; }
     /* "N metrics": the stored metrics that read this connection (IK.ownMetricCount) — the one count Metrics, the workspaces
        and this page share, whatever the Datasets layout */
@@ -231,6 +220,12 @@
     var PAGE = 20;
     var cpg = R.useState(PAGE), cShown = cpg[0], setCShown = cpg[1];
     var dpg = R.useState(PAGE), dShown = dpg[0], setDShown = dpg[1];
+    /* the Datasets tab narrows by source — the one thing a table is grouped and marked by now that no
+       connection is shared (user, 2026-12-17: «на мої датасети даю фільтр по сорсу») */
+    var sfs = R.useState('any'), srcF = sfs[0], setSrcF = sfs[1];
+    /* and whose they are, as before the lists were split — two filters, not one (user, 2026-12-17: «фільтра
+       на датасетах мало бути 2. За оверством не треба було видаляти») */
+    var dofs = R.useState('any'), dsOwnerF = dofs[0], setDsOwnerF = dofs[1];
     R.useEffect(function () { setCShown(PAGE); setDShown(PAGE); }, [connQ]);
     function pageOf(list, shown, setShown) {
       return { page: list.slice(0, shown),
@@ -333,7 +328,7 @@
     /* the next opening starts on the panel's own first tab again */
     R.useEffect(function () { if (!dsPanel) setDsPanelTab(undefined); }, [dsPanel]);
     /* which tab a dataset's panel opens on: Metrics when the count was pressed, its first otherwise */
-    function openRow(k) { if (sharedRows.some(function (c) { return c.id === k; })) { setPanel(null); setSharedPanel(k); } else { setSharedPanel(null); setPanel(k); } }
+    function openRow(k) { setPanel(k); }
     /* the person's own connection → the workspaces it is shared into (the Disconnect warning) */
     function sharedInto(c) {
       if (!wsOn || !c) return [];
@@ -475,7 +470,7 @@
 
     /* each tab with its count, as Metrics' Library / My metrics (user, 2026-12-08: «в чому сенс, що на метриках є в
        табах каунтери, а на коннекшенах немає?») — DevartUI TabsTrigger count, its Counter */
-    var tabConns = (hasConn ? ownRows : []).concat(inList ? sharedRows : []);
+    var tabConns = hasConn ? ownRows : [];
     var tabDsN = tabConns.reduce(function (n, c) { return n + datasetsOf(c).length; }, 0);
     function plural(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
     /* with datasets as accordions inside the connections, the tab is named and counted by its datasets (user, 2026-12-08:
@@ -521,6 +516,8 @@
           options: [{ value: 'empty', label: 'Empty' }, { value: 'connected', label: 'Connected' }, { value: 'many', label: 'Many' }] },
         { label: 'Page state', value: load[0], onChange: load[1],
           options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }] },
+        /* the two dataset concepts, while the choice is open */
+        dsOn && tab === 'datasets' ? dsG.control : null,
         /* where the datasets are was settled: a tab of their own (no switch) */
       ].concat(RK.workspaceControls({ here: 'data-sources' }))) }); })(),
       /* every load is in the tray, a refresh too — the row's own pill says it in place, the tray says it wherever
@@ -581,24 +578,56 @@
             /* ── Datasets (concept) — every dataset, by its connection: the connections that have one or have tables to
                offer, then the kept datasets of removed ones; a connection is managed on My Connections, so no menu here ── */
             dsTab ? h(D.TabsContent, { value: 'datasets', className: 'flex flex-col gap-4' }, (function () {
-              var mine = hasConn ? ownRows : [];
-              var all = mine.concat(inList ? sharedRows : []).filter(function (c) { return datasetsOf(c).length || (!c.shared && IK.dsCatalogOf(c.name).length); });
-              /* what others shared: read-only groups ("Shared by …", no ⋮, no ↻), narrowed by Owner as on My Connections */
-              var shown = findConns(all.filter(function (c) { return IK.wsOwnerPass(dsOwnerF, c.shared ? c.shared.by : null); }), true);
-              var ownerMenu = inList ? h('div', { className: 'flex' }, h(D.FilterMenu, { label: 'Owner', value: dsOwnerF, onValueChange: setDsOwnerF,
-                options: IK.wsOwnerOptions({ me: all.filter(function (c) { return !c.shared; }).reduce(function (n, c) { return n + datasetsOf(c).length; }, 0), shared: sharedDs.length }) })) : null;
+              /* one's own tables, under the connection each reads; what others shared stands apart, in a list of its
+                 own — their connection is not shared and is not named (user, 2026-12-17: «окремий акордіон з
+                 поширеними датасетами … лишаємо тільки source») */
+              var all = (hasConn ? ownRows : []).filter(function (c) { return datasetsOf(c).length || IK.dsCatalogOf(c.name).length; });
+              var srcPass = function (name) { return srcF === 'any' || name === srcF; };
+              var mineOn = IK.wsOwnerPass(dsOwnerF, null), sharedOn = inList && dsOwnerF !== 'me';
+              var shown = mineOn ? findConns(all.filter(function (c) { return srcPass(c.name); }), true) : [];
+              /* every source in play, each with how many tables it holds — one's own and the shared ones together */
+              var srcCount = {};
+              all.forEach(function (c) { srcCount[c.name] = (srcCount[c.name] || 0) + datasetsOf(c).length; });
+              sharedDs.forEach(function (d) { srcCount[d.connector] = (srcCount[d.connector] || 0) + 1; });
+              var srcOptions = [{ value: 'any', label: 'Any source', count: Object.keys(srcCount).reduce(function (n, k) { return n + srcCount[k]; }, 0) }]
+                .concat(Object.keys(srcCount).sort().map(function (k) { return { value: k, label: k, count: srcCount[k] }; }));
+              var ownerOptions = IK.wsOwnerOptions({ me: all.reduce(function (n, c) { return n + datasetsOf(c).length; }, 0), shared: sharedDs.length });
+              var filters = h('div', { className: 'flex flex-wrap gap-2' },
+                srcOptions.length > 2 ? h(D.FilterMenu, { label: 'Source', value: srcF, onValueChange: setSrcF, options: srcOptions }) : null,
+                inList ? h(D.FilterMenu, { label: 'Owner', value: dsOwnerF, onValueChange: setDsOwnerF, options: ownerOptions }) : null);
+              var shownShared = sharedOn ? sharedDs.filter(function (d) {
+                if (!IK.wsOwnerPass(dsOwnerF, d.by || (d.shared && d.shared.by))) return false;
+                var q = qOf();
+                return srcPass(d.connector) && (!q || ((d.id || '') + ' ' + (d.origin || '') + ' ' + (d.connector || '') + ' ' + (d.by || '')).toLowerCase().indexOf(q) !== -1);
+              }) : [];
+              var sharers = []; shownShared.forEach(function (d) { var by = d.by || (d.shared && d.shared.by); if (by && sharers.indexOf(by) < 0) sharers.push(by); });
+              var sharedProps = { datasets: shownShared, selected: dsPanel,
+                onOpen: function (d) { setPanel(null); setDsPanel(d.id); }, onMetric: dsHandlers.onMetric, onMetrics: dsHandlers.onMetrics };
+              /* One list: every row names its source; Grouped: a band per source, the rows without it */
+              var sharedList = !shownShared.length ? null
+                : dsG.flat ? h(IK.DsDatasetList, Object.assign({ title: 'Shared with me',
+                    by: sharers.length > 2 ? sharers.length + ' people' : sharers.join(' and ') }, sharedProps))
+                : h(IK.DsDatasetsBySource, sharedProps);
               /* loading: the groups ghost (IK.DsDatasetsSkeleton) — what is there is not known yet, so no empty state
                  and no Owner filter, whose counts come with the data */
-              if (loading) return h(IK.Fragment, null, searchBox('datasets and connections'), h(IK.DsDatasetGroups, { loading: true }));
+              if (loading) return h(IK.Fragment, null, searchBox('datasets'), h(IK.DsDatasetGroups, { loading: true }));
               /* nothing connected: Create Dataset would open an empty list of connections (user, 2026-12-08), so the way in is
                  connecting a source — the Catalog, as Create Connection does */
-              if (!all.length && !hasConn) return emptyConnect();
-              if (!all.length) return h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No datasets yet',
+              if (!all.length && !shownShared.length && !hasConn) return emptyConnect();
+              if (!all.length && !shownShared.length) return h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No datasets yet',
                 description: 'A dataset is one table of a connection, loaded into Insightis',
                 actions: h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, { variant: 'primary', size: 'sm', leftSlot: h(IK.Icon, { name: 'plus' }) /* a create button leads with +, as Create Metric and the group head's Create Dataset (user, 2026-12-15: «в чому сенс … інша лідінг-іконка») */, onClick: function () { setDsStart(true); } }, 'Create Dataset')) });
               var dpage = pageOf(shown, dShown, setDShown);
-              return h(IK.Fragment, null, searchBox('datasets and connections'), ownerMenu, !shown.length ? noMatch() : h(IK.Fragment, null, h(IK.DsDatasetGroups, Object.assign({ connections: dpage.page, datasetsOf: datasetsOfQ, selected: dsPanel,
-                onConnection: function (c) { setDsPanel(null); setPanel(keyC(c)); } }, dsHandlers)), dpage.more));
+              return h(IK.Fragment, null, searchBox('datasets'), filters,
+                !shown.length && !shownShared.length ? noMatch()
+                  : h(IK.Fragment, null,
+                      shown.length ? (dsG.flat
+                        /* One list: one's own tables together, each naming its source — no connection groups */
+                        ? h(IK.DsDatasetList, Object.assign({ title: 'My datasets', selected: dsPanel,
+                            datasets: shown.reduce(function (a2, c) { return a2.concat(datasetsOfQ(c)); }, []) }, dsHandlers))
+                        : h(IK.Fragment, null, h(IK.DsDatasetGroups, Object.assign({ connections: dpage.page, datasetsOf: datasetsOfQ, selected: dsPanel,
+                            onConnection: function (c) { setDsPanel(null); setPanel(keyC(c)); } }, dsHandlers)), dpage.more)) : null,
+                      sharedList));
             })()) : null,
 
             /* ── Catalog ── (a page of its own with Catalog: Page) */
@@ -648,7 +677,7 @@
               })(),
               /* Shared: Owner — Connections filter by owner only (user, 2026-10-19), a pill where filters start */
               hasConn || inList ? searchBox(connDs ? 'datasets and connections' : 'connections') : null,
-              inList ? h('div', { className: 'flex' }, h(D.FilterMenu, { label: 'Owner', value: ownerF, onValueChange: setOwnerF, options: IK.wsOwnerOptions({ me: list.length, shared: sharedRows.length }) })) : null,
+
               /* the Catalog on its own page: the tab's empty state is the Datasets tab's one, its way in Create Connection
                  (user, 2026-12-08: «ти думаєш це ок стан?» — the Catalog banner stood alone over an empty page) */
               connTabDisabled && catPage ? emptyConnect() :
@@ -662,17 +691,16 @@
                 action: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: openCatalog }, 'Browse Catalog')
               }) : null,
               h('div', { className: IK.cx('pg-conn-section', (hasConn || inList) && 'is-open') },
-                qOf() && !findConns(ownRows.concat(inList ? sharedRows : []), connDs).length && !loading ? noMatch() :
+                qOf() && !findConns(ownRows, connDs).length && !loading ? noMatch() :
                 h('div', { className: 'flex flex-col gap-4' }, h(IK.DsConnections, {
                   /* every count a link (user, 2026-12-07: «непослідовно» — Support Hub's was text): the workspace's own
                      address where it has one, else Metrics searched for the source */
                   metricsHref: IK.connMetricsHref,
-                  connections: pageOf(findConns((hasConn && IK.wsOwnerPass(ownerF, null) ? ownRows : []).concat(inList ? sharedRows.filter(function (c) { return IK.wsOwnerPass(ownerF, c.shared.by); }) : []), connDs), cShown, setCShown).page, loading: loading, selected: sharedPanel || panel, leaving: leaving,
+                  /* a connection is never shared: this list is one's own, always (user, 2026-12-17) */
+                  connections: pageOf(findConns(hasConn ? ownRows : [], connDs), cShown, setCShown).page, loading: loading, selected: panel, leaving: leaving,
                   /* no Workspaces column: where a connection is shared lives in its details panel (Access) only (user, 2026-10-20) */
                   wsCol: false,
                   ownerMark: true,
-                  /* a shared connection says how much of it he has, beside its name */
-                  pickTip: sharedPickText,
                   /* Owner only where the list mixes others' connections with one's own: alone, every row is You */
                   /* no Owner column in the one list: who shared it is in the people glyph's tooltip */
                   ownerCol: false,
@@ -689,9 +717,9 @@
                       rows: IK.dsDatasetRows(c, datasetsOfQ(c), Object.assign({ selected: dsPanel }, c.shared ? { onOpen: dsHandlers.onOpen } : dsHandlers)),
                       lines: IK.dsDatasetCardLines(c, datasetsOfQ(c), Object.assign({ selected: dsPanel }, c.shared ? { onOpen: dsHandlers.onOpen } : dsHandlers)) };
                   } : undefined,
-                  onAddToWorkspace: wsOn ? setAddWs : undefined, wsLocked: free
+                  wsLocked: free
                 }),
-                pageOf(findConns((hasConn && IK.wsOwnerPass(ownerF, null) ? ownRows : []).concat(inList ? sharedRows.filter(function (c) { return IK.wsOwnerPass(ownerF, c.shared.by); }) : []), connDs), cShown, setCShown).more))))),
+                pageOf(findConns(hasConn ? ownRows : [], connDs), cShown, setCShown).more))))),
         h(IK.ConnectionDetails, { connection: panelConn, onOpenChange: function (o) { if (!o) setPanel(null); },
           /* concept: its datasets, linked both ways */
           datasets: dsOn && panelConn ? datasetsOf(panelConn) : undefined,
@@ -700,17 +728,7 @@
             ? function (c) { setPanel(null); dsHandlers.onAdd(c.name, c.label || c.name); } : undefined,
           free: free, metricsHref: IK.connMetricsHref,   /* a link in the panel too, as in its row */
           onEdit: function (n) { setPanel(null); setEdit(n); }, onDisconnect: function (n) { setPanel(null); setDisc(n); },
-          onTest: test, onDetails: errToast, onAddToWorkspace: wsOn ? function (n) { setAddWs(n); } : undefined, wsLocked: free, onAddMetric: addMetric,
-          onRemoveFromWorkspace: wsOn ? function (it, x) {
-            var cc = wsConn(find(x.name));
-            var dsN = datasets.filter(function (y) { return y.connection === (x.label || x.name); }).length;
-            rm.ask({ kind: 'connection', name: x.label || x.name, metrics: x.metrics, datasets: dsN, wsName: it.name, run: function () { if (it.id && cc) ws.removeConnection(it.id, cc.id); } });
-          } : undefined })),
-      hasShared ? (function () {
-        var c = sharedRows.filter(function (x) { return x.id === sharedPanel; })[0];
-        return h(IK.ConnectionDetails, { connection: c || null, onOpenChange: function (o) { if (!o) setSharedPanel(null); },
-          mode: 'shared', metricsHref: IK.connMetricsHref, renewal: c ? IK.wsRenewal(ws, c.wsIds) : null });
-      })() : null,
+          onTest: test, onDetails: errToast, wsLocked: free, onAddMetric: addMetric })),
       wsOn && dsOn ? h(IK.WsAddToWorkspacesDialog, (function () {
         var d = addWsDs ? datasets.filter(function (x) { return x.id === addWsDs; })[0] : null;
         var mine = d ? (IK.WS_CONNECTIONS || []).filter(function (c) { return (c.label || c.name) === d.connection; })[0] : null;
@@ -719,29 +737,16 @@
           open: !!addWsDs, onOpenChange: function (o) { if (!o) setAddWsDs(null); }, dataset: d, tables: tables,
           workspaces: ws.owned, createLocked: free,
           taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, x) { return ws.create(n, x); },
-          onAdd: function (ids, out) {
+          onAdd: function (ids, out, withMx) {
             /* the metrics that read this table come with it — the ones a member could run on it */
             var on = (IK.MXR_METRICS || []).filter(function (x) {
               return x.added && (x.tables || []).length && (x.tables || []).every(function (tb) { return tb === d.id; });
             }).map(function (x) { return { name: x.name, alias: x.alias, desc: x.desc, custom: !!x.custom, active: x.active !== false }; });
+            if (!withMx) on = [];
             (out || []).forEach(function (id) { ws.dropFromPick(id, d.connection, tables, d.id); });
             ids.forEach(function (id) { ws.shareDatasets(id, d.connection, [d.id], mine, on); });
             setAddWsDs(null);
             IK.wsToast.added(ws, ids, { kind: 'dataset', name: d.id });
-          }
-        };
-      })()) : null,
-      wsOn ? h(IK.WsAddToWorkspacesDialog, (function () {
-        var c = addWs ? wsConn(find(addWs)) : null;
-        return {
-          open: !!addWs, onOpenChange: function (o) { if (!o) setAddWs(null); }, connection: c, workspaces: ws.owned, createLocked: free,
-          taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, d) { return ws.create(n, d); },
-          onAdd: function (ids, out) {
-            out = out || [];
-            ids.forEach(function (id) { ws.addConnections(id, [c]); });
-            out.forEach(function (id) { ws.removeConnection(id, c.id); });
-            setAddWs(null);
-            IK.wsToast.added(ws, ids, { kind: 'connection', name: c.label, metrics: c.metrics });
           }
         };
       })()) : null,

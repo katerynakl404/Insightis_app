@@ -8,7 +8,7 @@
 /* the card's columns; Last load and Actions are sized by what they hold (the widest status, a time and its mark;
    ⋮ or Delete), the name takes what is left; on a phone the dataset, its last load and ⋮ only — Created, Rows and
    Metrics fold away; Created holds the widest kind badge ("Manual", 54px) and the cell's 16px sides */
-.ik-dsd-c-name { width: auto; } .ik-dsd-c-made { width: 6rem; } .ik-dsd-c-cols { width: 12%; } .ik-dsd-c-met { width: 16%; } .ik-dsd-c-last { width: 10.5rem; } .ik-dsd-c-act { width: 5.5rem; }
+.ik-dsd-c-name { width: auto; } .ik-dsd-c-src { width: 9rem; } .ik-dsd-c-made { width: 6rem; } .ik-dsd-c-cols { width: 12%; } .ik-dsd-c-met { width: 16%; } .ik-dsd-c-last { width: 10.5rem; } .ik-dsd-c-act { width: 5.5rem; }
 /* below lg Created folds away (the details panel has it) and Metrics holds its widest button ("+ Create Metric") whole
    (user, 2026-12-11: «респонсив на нових датасетах поганий») */
 @media (max-width: 1023.98px) {

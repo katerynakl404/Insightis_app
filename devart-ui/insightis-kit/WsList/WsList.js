@@ -80,16 +80,17 @@
     var it = h(D.DropdownMenuItem, { variant: 'accent', onSelect: onSelect }, h(IK.Icon, { name: icon, size: 16 }), label);
     return blocked ? h(IK.Locked, { feature: 'workspaces', locked: true }, it) : it;
   }
-  function connCell(w, own, blocked, p) {
-    var n = w.connections.length;
-    if (!n) return own ? cellAction('Add Connection', act(p, 'add', w, 'connections'), blocked) : none();
-    return disclosure(plural(n, 'connection', 'connections'), w.connections.map(function (c) {
-      var m = Array.isArray(c.metrics) ? c.metrics.length : (c.metrics || 0);
-      return h(D.DropdownMenuItem, { key: c.id, onSelect: p.onConnection ? function () { p.onConnection(w, c); } : go(to(w, 'connections')) },
-        h(IK.ConnectorMark, { connector: c.name, size: 'xs' }),
-        h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'min-w-0 flex-1 truncate' }, c.label),
-        h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'shrink-0 tabular-nums' }, plural(m, 'metric', 'metrics')));
-    }), own ? footItem('Add Connection', 'plus', act(p, 'add', w, 'connections'), blocked) : null);
+  /* what the workspace holds: its tables, each naming its source — a connection is never shared, so the
+     column that counted connections is gone (user, 2026-12-17: «забери з воркспейсів») */
+  function dsCell(w, own, blocked, p) {
+    var list = IK.wsDatasets(w), n = list.length;
+    if (!n) return own ? cellAction('Add Datasets', act(p, 'datasets', w, 'datasets'), blocked) : none();
+    return disclosure(plural(n, 'dataset', 'datasets'), list.slice(0, 8).map(function (d) {
+      return h(D.DropdownMenuItem, { key: d.id, onSelect: go(to(w, 'datasets')) },
+        h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }),
+        h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'min-w-0 flex-1 truncate' }, d.id),
+        h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'shrink-0' }, d.connector));
+    }), own ? footItem('Add Datasets', 'plus', act(p, 'datasets', w, 'datasets'), blocked) : null);
   }
   function item(label, icon, onSelect, blocked, danger) {
     var it = h(D.DropdownMenuItem, { key: label, variant: danger ? 'danger' : undefined, onSelect: onSelect }, h(IK.Icon, { name: icon, size: 16 }), label);
@@ -162,7 +163,7 @@
         h(D.TableHead, null, 'Name'),
         h(D.TableHead, { style: { width: '15%' }, className: hideCol }, 'Owner'),
         h(D.TableHead, { style: { width: '9%' }, className: hideCol }, 'Members'),
-        h(D.TableHead, { style: { width: '19%' }, className: hideCol }, 'Connections'),
+        h(D.TableHead, { style: { width: '19%' }, className: hideCol }, 'Datasets'),
         h(D.TableHead, { style: { width: '14%' }, className: hideCol }, 'Last activity'),
         /* narrow: the column is the ⋮ and its insets, its head for the screen reader only (a clipped 'Action' read broken) */
         acts ? h(D.TableHead, { style: { width: small ? '3.5rem' : '5.5rem' }, className: 'text-right' }, small ? h('span', { className: 'sr-only' }, 'Actions') : 'Actions') : null)),
@@ -191,17 +192,17 @@
                         h('a', { href: href, className: IK.cx('min-w-0 truncate rounded-sm text-sm font-medium text-ink-primary', D.focusRing) }, w.name))),
                     mark(w, p)),
                   small ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'flex min-w-0' },
-                    fit(owner + ' · ' + plural(w.members.length, 'member', 'members') + ' · ' + plural(w.connections.length, 'connection', 'connections'))) : null)),
+                    fit(owner + ' · ' + plural(w.members.length, 'member', 'members') + ' · ' + plural(IK.wsDatasets(w).length, 'dataset', 'datasets'))) : null)),
               h(D.TableCell, { className: hideCol + ' max-w-48' },
                 h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'flex min-w-0' }, fit(owner))),
               h(D.TableCell, { className: hideCol + ' whitespace-nowrap' }, num(w.members.length)),
-              h(D.TableCell, { className: hideCol + ' whitespace-nowrap' }, connCell(w, own, blocked, p)),
+              h(D.TableCell, { className: hideCol + ' whitespace-nowrap' }, dsCell(w, own, blocked, p)),
               h(D.TableCell, { className: hideCol + ' whitespace-nowrap' }, quiet(IK.wsAgo(w.active || w.created))),
               /* the Insightis row menu: ⋮ revealed on row hover / focus / while open, always shown on a phone */
               acts ? h(D.TableActionsCell, { reveal: !phone, onClick: stop }, own
                 ? h(D.RowMenuButton, { reveal: false },
                     item('Invite Members', 'ws-users', act(p, 'invite', w, 'members'), blocked),
-                    item('Add Connection', 'plus', act(p, 'add', w, 'connections'), blocked),
+                    item('Add Datasets', 'plus', act(p, 'datasets', w, 'datasets'), blocked),
                     /* no Add Files here (user, 2026-10-20: "додавання файлу забери") — the Files tab and Files' ⋮ add them */
                     h(D.DropdownMenuSeparator, null),
                     item('Edit', 'rename', function () { p.onEdit(w); }),

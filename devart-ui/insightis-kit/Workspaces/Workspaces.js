@@ -1230,6 +1230,33 @@
     return k.all ? list.filter(function (x) { return k.not.indexOf(x) < 0; })
       : k.ids.filter(function (x) { return list.indexOf(x) !== -1; });
   };
+  /* a metric someone shared, by name: what the workspaces the person is a member of carry — its alias
+     and description live there, not in the person's own store (user, 2026-12-17: «куди ділася еліас») */
+  IK.wsSharedMetric = function (name) {
+    var list = IK._wsList || [];
+    var found = null;
+    list.forEach(function (w) {
+      (w.connections || []).forEach(function (c) {
+        (Array.isArray(c.metrics) ? c.metrics : []).forEach(function (m) { if (!found && m && m.name === name) found = m; });
+      });
+    });
+    return found;
+  };
+  /* every table a workspace holds — what it is made of now that a connection is never shared
+     (user, 2026-12-17). The Owner's own tables, a Member's the ones shared with him. */
+  IK.wsDatasets = function (w) {
+    if (!w) return [];
+    var pool = w.role === 'member' && IK.dsSharedPool ? IK.dsSharedPool()
+      : (IK.sharedRead && IK.dsSeedDatasets ? IK.sharedRead('datasets', IK.dsSeedDatasets) : []);
+    var out = [];
+    (w.connections || []).forEach(function (c) {
+      var key = c.label || c.name;
+      var all = pool.filter(function (d) { return d.connection === key; });
+      var ids = IK.wsPickIds(w, key, all.map(function (d) { return d.id; }));
+      out = out.concat(all.filter(function (d) { return ids.indexOf(d.id) !== -1; }));
+    });
+    return out;
+  };
   /* the words on the row. The Owner is told how much of it he gave; a Member only what he has —
      how many tables the Owner keeps back is not his business (user, 2026-12-16) */
   IK.wsPickText = function (w, conn, all, o) {
