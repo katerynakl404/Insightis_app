@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=9044495ee3">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=9044495ee3">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=34acb90603">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=34acb90603">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=9044495ee3"></script>
-<script src="../../review-kit/review-kit.js?v=9044495ee3"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=34acb90603"></script>
+<script src="../../review-kit/review-kit.js?v=34acb90603"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -570,6 +570,7 @@
        opened from Metrics carry the same workspace side as Data Sources (user, 2026-12-17: «куди ділись
        воркспейси … неможливо зараз поділитися цим датасетом в воркспейсі») */
     var awd = R.useState(null), addWsDs = awd[0], setAddWsDs = awd[1];
+    var awm = R.useState(null), addWsMx = awm[0], setAddWsMx = awm[1];   /* one metric, shared on its own */
     function dsWsNames(d) { return wsOn ? IK.wsWhereDataset(ws.list, d, mxDatasets) : []; }
     function dsWsLinks(d) {
       var names = dsWsNames(d);
@@ -937,6 +938,7 @@
           },
           redesign ? h(IK.Fragment, null,
             h(IK.MxRedesign, { cards: shape.cards,
+              onShareMetric: wsOn ? function (m) { setAddWsMx(m); } : undefined,
               onShareSaved: function (m, names) {
                 var d = mxDatasets.filter(function (x) { return x.id === (m.tables || [])[0]; })[0];
                 if (!d) return;
@@ -1052,6 +1054,27 @@
             ids.forEach(function (id) { ws.shareDatasets(id, d.connection, [d.id], mine, on); });
             setAddWsDs(null);
             IK.wsToast.added(ws, ids, { kind: 'dataset', name: d.id });
+          }
+        };
+      })()) : null,
+      wsOn ? h(IK.WsAddToWorkspacesDialog, (function () {
+        var m = addWsMx, tb = m ? (m.tables || []) : [];
+        var d = m ? mxDatasets.filter(function (x) { return x.id === tb[0]; })[0] : null;
+        return {
+          open: !!addWsMx, onOpenChange: function (o) { if (!o) setAddWsMx(null); }, metric: m, tables: tb,
+          workspaces: ws.owned, createLocked: free,
+          taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, x) { return ws.create(n, x); },
+          onAdd: function (ids) {
+            /* the dataset it reads goes with it — there is nothing to read it without */
+            if (d) {
+              var mine = dsWsConn(d.connection);
+              ids.forEach(function (id) {
+                ws.shareDatasets(id, d.connection, [d.id], mine,
+                  [{ name: m.name, alias: m.alias, desc: m.desc, custom: !!m.custom, active: m.active !== false }]);
+              });
+            }
+            setAddWsMx(null);
+            IK.wsToast.added(ws, ids, { kind: 'metric', name: m.name });
           }
         };
       })()) : null,

@@ -214,7 +214,8 @@
   IK.WsAddDatasetsDialog = function WsAddDatasetsDialog(p) {
     var ps = R.useState([]), picks = ps[0], setPicks = ps[1];
     var qs = R.useState(''), q = qs[0], setQ = qs[1];
-    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); } }, [p.open]);
+    var wm = R.useState(true), withMx = wm[0], setWithMx = wm[1];   /* the metrics on them come too, unless unticked */
+    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); setWithMx(true); } }, [p.open]);
     var w = p.ws || { name: '' };
     var inWs = p.inWs || [];
     var offer = (p.datasets || []).filter(function (d) { return inWs.indexOf(d.id) < 0 && d.status !== 'disconnected'; });
@@ -230,7 +231,7 @@
            not have yet says so once, over its tables */
         : pickList((function () {
             var keys = [], by = {};
-            shown.forEach(function (d) { if (!by[d.connection]) { by[d.connection] = []; keys.push(d.connection); } by[d.connection].push(d); });
+            shown.forEach(function (d) { if (!by[d.connector]) { by[d.connector] = []; keys.push(d.connector); } by[d.connector].push(d); });
             return keys.map(function (k) {
               var first = by[k][0];
               return h('div', { key: k, role: 'group', 'aria-label': first.connector, className: 'flex flex-col gap-2' },
@@ -245,10 +246,17 @@
                 }));
             });
           })(), 'Your datasets'));
-    var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen); } },
+    var nMx = chosen.reduce(function (n, d) { return n + ((d.metrics || []).length ? d.metrics.length : 0); }, 0);
+    var opt = nMx ? h('div', { className: 'flex items-center gap-2 border-t border-stroke px-6 pt-3' },
+      h(D.Checkbox, { checked: withMx, onCheckedChange: setWithMx, labelPosition: 'left',
+        label: nMx === 1 ? 'Share the 1 metric on it' : 'Share the ' + nMx + ' metrics on them' }),
+      h(IK.Tip, { tip: 'A metric you write later stays yours until you share it' },
+        h('span', { className: 'inline-flex flex-none text-ink-secondary', tabIndex: 0, role: 'note',
+          'aria-label': 'A metric you write later stays yours until you share it' }, h(IK.Icon, { name: 'info', size: 14 })))) : null;
+    var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen, nMx ? withMx : false); } },
       chosen.length > 1 ? 'Add ' + chosen.length + ' Datasets' : 'Add Dataset'));
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
-      h(D.ModalContent, { size: 'md' }, head('Add datasets', 'Share tables with ' + w.name), body, foot));
+      h(D.ModalContent, { size: 'md' }, head('Add datasets', 'Share data with ' + w.name), body, opt, foot));
   };
 
   /* ── Add metrics — the Owner's own metrics this workspace does not have yet, under their connections.
@@ -274,7 +282,7 @@
         /* under their connection, as the Metrics tab heads its groups */
         : pickList((function () {
             var keys = [], by = {};
-            shown.forEach(function (m) { if (!by[m.connection]) { by[m.connection] = []; keys.push(m.connection); } by[m.connection].push(m); });
+            shown.forEach(function (m) { if (!by[m.source]) { by[m.source] = []; keys.push(m.source); } by[m.source].push(m); });
             return keys.map(function (k) {
               var first = by[k][0];
               return h('div', { key: k, role: 'group', 'aria-label': first.source, className: 'flex flex-col gap-2' },
