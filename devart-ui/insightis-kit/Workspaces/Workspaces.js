@@ -1086,6 +1086,32 @@
      layers glyph in an outlined square — a workspace is not a person, so not a round avatar), its name as
      a link to it, and under it whose it is and how many are in it ("Olena Petrenko · 3 members", "You · 3
      members"). items: [{ name, href, owner, members }] — or names, looked up in the current world */
+  /* one block per workspace — the shape the approved panel has; wsGroup heads a kind of them */
+  function wsBlocks(items, p) {
+    return h('ul', { className: 'm-0 flex list-none flex-col gap-2 p-0' }, items.map(function (it) {
+        var meta = [it.owner, it.members != null ? it.members + (it.members === 1 ? ' member' : ' members') : null].filter(Boolean).join(' \u00b7 ');
+        function go() { if (it.href) location.assign(it.href); }
+        return h('li', { key: it.name, className: 'flex min-w-0' },
+          h(D.Card, { variant: 'row', role: it.href ? 'link' : undefined, tabIndex: it.href ? 0 : undefined, 'aria-label': it.href ? 'Open ' + it.name : undefined,
+            className: 'w-full min-w-0', onClick: it.href ? go : undefined,
+            onKeyDown: it.href ? function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } } : undefined },
+            h('span', { className: 'flex size-8 shrink-0 items-center justify-center rounded-md border border-stroke text-ink-secondary', 'aria-hidden': 'true' },
+              h(IK.Icon, { name: 'ws-layers', size: 16 })),
+            h('span', { className: 'flex min-w-0 flex-1 flex-col' },
+              h(D.TruncatedTitleTooltip, { title: it.name, getTruncationTarget: function (t) { return t; } },
+                h('span', { className: 'min-w-0 truncate text-sm font-medium text-ink-primary' }, it.name)),
+              meta ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, meta) : null),
+            /* onRemove (one's own item): Remove from Workspace on hover, as a row's ⋮ reveals — at rest on a phone or a
+               touch screen; it never opens the workspace (user, 2026-10-21: "в воркспейсах дати опцію видалення на ховер") */
+            /* the action's own name, as the ⋮ and the confirm say it (user, 2026-10-23: 'назва мала бути дженерал'); which workspace stays in the aria-label */
+            p.onRemove ? h(IK.Tip, { tip: 'Remove from Workspace' },
+              /* destructive — DevartUI's red ghost (user, 2026-10-21: "дія деструктивна") */
+              h(D.IconButton, { variant: 'destructiveTertiary', size: 'xs', type: 'button', 'aria-label': 'Remove from ' + it.name,
+                className: 'shrink-0 opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 max-md:opacity-100 [@media(hover:none)]:opacity-100',
+                onClick: function (e) { e.stopPropagation(); p.onRemove(it); }, onKeyDown: function (e) { e.stopPropagation(); } },
+                h(IK.Icon, { name: 'ws-remove' }))) : null));
+    }));
+  }
   IK.WsWorkspaceList = function WsWorkspaceList(p) {
     var world = IK._wsList || [], L = p.links || {};
     var items = p.items || (p.names || []).map(function (n) {
@@ -1095,29 +1121,12 @@
     /* blocks — each workspace a DevartUI Card "row" across the full width: the whole block opens it (its own rest
        border, hover, focus, press), the name in plain ink, no arrow — the block itself is the way in (user, 2026-10-21) (the details-panels concept —
        user, 2026-10-20: "попробуй на сторінці з панелями — не лінками, а блочками") */
-    if (p.blocks) return h('ul', { className: 'm-0 flex list-none flex-col gap-2 p-0' }, items.map(function (it) {
-      var meta = [it.owner, it.members != null ? it.members + (it.members === 1 ? ' member' : ' members') : null].filter(Boolean).join(' · ');
-      function go() { if (it.href) location.assign(it.href); }
-      return h('li', { key: it.name, className: 'flex min-w-0' },
-        h(D.Card, { variant: 'row', role: it.href ? 'link' : undefined, tabIndex: it.href ? 0 : undefined, 'aria-label': it.href ? 'Open ' + it.name : undefined,
-          className: 'w-full min-w-0', onClick: it.href ? go : undefined,
-          onKeyDown: it.href ? function (e) { if (e.key === 'Enter') { e.preventDefault(); go(); } } : undefined },
-          h('span', { className: 'flex size-8 shrink-0 items-center justify-center rounded-md border border-stroke text-ink-secondary', 'aria-hidden': 'true' },
-            h(IK.Icon, { name: 'ws-layers', size: 16 })),
-          h('span', { className: 'flex min-w-0 flex-1 flex-col' },
-            h(D.TruncatedTitleTooltip, { title: it.name, getTruncationTarget: function (t) { return t; } },
-              h('span', { className: 'min-w-0 truncate text-sm font-medium text-ink-primary' }, it.name)),
-            meta ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, meta) : null),
-          /* onRemove (one's own item): Remove from Workspace on hover, as a row's ⋮ reveals — at rest on a phone or a
-             touch screen; it never opens the workspace (user, 2026-10-21: "в воркспейсах дати опцію видалення на ховер") */
-          /* the action's own name, as the ⋮ and the confirm say it (user, 2026-10-23: 'назва мала бути дженерал'); which workspace stays in the aria-label */
-          p.onRemove ? h(IK.Tip, { tip: 'Remove from Workspace' },
-            /* destructive — DevartUI's red ghost (user, 2026-10-21: "дія деструктивна") */
-            h(D.IconButton, { variant: 'destructiveTertiary', size: 'xs', type: 'button', 'aria-label': 'Remove from ' + it.name,
-              className: 'shrink-0 opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 max-md:opacity-100 [@media(hover:none)]:opacity-100',
-              onClick: function (e) { e.stopPropagation(); p.onRemove(it); }, onKeyDown: function (e) { e.stopPropagation(); } },
-              h(IK.Icon, { name: 'ws-remove' }))) : null));
-    }));
+    /* one list, never split into "yours" and "shared": these are the workspaces this one item is in, and an
+     item cannot be in one's own and in other people's at the same time (user, 2026-12-17: «як взагалі якийсь
+     коннекшн може одночасно бути в твоїх коннекшенах і в поширених? це неможливо апріорі») — whose each
+     workspace is stands on its own row */
+    if (p.blocks) return wsBlocks(items, p);
+
     /* no plaque — the mark, the name as the link (DevartUI LinkButton, at the text's 14px), its owner and members
        under it (user, 2026-10-20: "плашки забери фон — верни свою ідею з лінком") */
     return h('ul', { className: 'm-0 flex list-none flex-col gap-3 p-0' }, items.map(function (it) {

@@ -127,10 +127,14 @@
      (user, 2026-12-17: «багато уваги до оцих емпті-стейтів … на details явно треба зменшити вагу цієї
      інформації»): in a tab the illustration and the primary action, in a section one quiet line and the
      action beside it. IK.dpQuietEmpty is the shape every section's empty uses. */
+  /* one small banner per empty block, every one the same: the line, then its action at the end, in the same
+     weight — a bare line with a secondary button over a bare line with a primary one read as two unrelated
+     things (user, 2026-12-17: «можна було б попробувати зробити 2 маленьких банерка з кнопкою … зараз воно
+     виглядає по-різному і дивно») */
   IK.dpQuietEmpty = function (text, action) {
-    return h('div', { className: 'flex flex-wrap items-center gap-x-3 gap-y-2' },
-      h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', className: 'm-0' }, text),
-      action || null);
+    return h('div', { className: 'flex flex-wrap items-center justify-between gap-x-3 gap-y-2 rounded-lg border border-stroke px-3 py-2.5' },
+      h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', className: 'm-0 min-w-0' }, text),
+      action ? h('span', { className: 'flex flex-none' }, action) : null);
   };
   function AccessTab(p) {
     var a = p.access, items = (a.items && a.items.length ? a.items : a.names) || [];
@@ -272,6 +276,9 @@
     var wsCount = ((p.access && (p.access.items || p.access.names)) || []).length;
     var tabs = asTab ? p.tabs.concat([{ value: 'workspaces', label: 'Workspaces', count: wsCount,
       countLabel: wsCount === 1 ? '1 workspace' : wsCount + ' workspaces',
+      /* docked and empty, the block is one banner — its own frame already parts it from what is above
+         (user, 2026-12-17: «сенс в дивайдерах, якщо вже контейнер виступає в ролі дивайдера») */
+      boxed: !!p.sections && !wsCount,
       content: h(AccessTab, { access: p.access, quiet: !!p.sections }) }]) : p.tabs;
     /* top: what the item is about at a glance (a metric's value and its months), then its description and its
        preview — the first tab's own content, so the tab row stays right under the name as a dataset's does */
@@ -287,7 +294,7 @@
          просто секціями розбити about, секція для метрик і секція workspaces») */
       p.sections && tabs && tabs.length
         ? h(R.Fragment, null, own, tabs.slice(1).map(function (t) {
-            return h('section', { key: t.value, className: 'flex flex-col gap-3 border-t border-stroke pt-5' }, t.content); }))
+            return h('section', { key: t.value, className: IK.cx('flex flex-col gap-3', t.boxed ? 'pt-2' : 'border-t border-stroke pt-5') }, t.content); }))
       /* keyed by the item: another one opens on its first tab */
       : tabs && tabs.length ? h(Tabbed, { key: String(p.name) + (p.tab || ''), tabs: tabs, own: h(R.Fragment, null, lead, own), initial: p.tab }) : own);
   }

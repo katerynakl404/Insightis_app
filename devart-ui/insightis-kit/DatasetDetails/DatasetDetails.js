@@ -40,9 +40,16 @@
         : o.onAddToWorkspace || (o.wsNames && o.wsNames.length)
           ? { names: o.wsNames || [], links: o.links,
               onRemove: o.onRemoveFromWorkspace ? function (it) { o.onRemoveFromWorkspace(it, d); } : undefined,
-              note: { label: 'Its connection goes with it' + (d.connection ? ', ' + d.connection : ''),
+              /* the connection's name inside the line is a link, in the link's own ink and the line's size
+                 (user, 2026-12-17: «назва connection має бути так, як це лінк в тексті … стандартний лінк з
+                 кольором лінку») — it opens that connection's details over this panel */
+              note: { label: o.onConnection && d.connection
+                  ? h(R.Fragment, null, 'Its connection goes with it, ',
+                    h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); o.onConnection(d.connection); } }, d.connection))
+                  : 'Its connection goes with it' + (d.connection ? ', ' + d.connection : ''),
                 text: 'The workspace gets this table only — the rest of ' + (d.connection || 'the connection') + ' stays yours' },
-              action: o.onAddToWorkspace ? shareBtn('Share via Workspace', o.wsLocked, function () { o.onAddToWorkspace(d); }, 'primary') : null }
+              /* docked, the blocks are banners of one weight: the share is secondary there, primary in the panel */
+              action: o.onAddToWorkspace ? shareBtn('Share via Workspace', o.wsLocked, function () { o.onAddToWorkspace(d); }, o.docked ? 'secondary' : 'primary') : null }
           : null,
       rows: [
         /* Refresh Now is the last load's own action (a row action, as Metrics' Add Metric): the footer keeps one primary
@@ -62,7 +69,10 @@
         /* two short values share a line (half): Size · Created, Load data for · Refresh rate */
         /* the longest values decide the panel's length (user, 2026-12-08: «оптимізуй … дуже довгим»): rows and columns one
            line, Created one word with its why in the hint, the earlier failures on the Last load line itself */
-        { label: 'Size', value: d.rows.toLocaleString('en-US') + ' rows · ' + d.cols + ' columns', half: true },
+        /* docked beside the data: the strip over the table already says how many rows, and the columns are in
+           front of the person (user, 2026-12-17: «розмір в панелі … просто дублюється, бо ми цю інформацію
+           бачимо з лівого боку») */
+        o.docked ? null : { label: 'Size', value: d.rows.toLocaleString('en-US') + ' rows · ' + d.cols + ' columns', half: true },
         { label: 'Created', value: h(IK.DsDatasetCreated, { d: d }), half: true },
         { label: 'Load data for', value: IK.dsHistLabel(d.hist), half: true },
         { label: 'Refresh rate', value: IK.dsRateLabel(d.rate), half: true },
@@ -80,6 +90,8 @@
       tab: o.tab,
       tabs: [{ value: 'about', label: 'About' },
         { value: 'metrics', label: 'Metrics', count: (d.metrics || []).length, countLabel: (d.metrics || []).length + ((d.metrics || []).length === 1 ? ' metric' : ' metrics'),
+          /* docked with nothing in it, the block is one banner, which parts itself from what is above */
+          boxed: !!o.docked && !(d.metrics || []).length,
           content: h(DatasetMetricsTab, { d: d, o: o }) }],
       acts: {
         /* no Open Data where the data is already open: the panel docked beside it gets no handler (user, 2026-12-16) */
@@ -140,11 +152,17 @@
                «вигляд карток по workspaces і по метрикам не можна було уніфікувати … value там виглядає
                відірваним») */
             return h('span', { className: 'flex min-w-0 flex-1 items-center gap-2' },
-              h(IK.Icon, { name: 'onb-chart-pie', size: 16, className: 'flex-none text-ink-secondary' }),
+              /* the glyph sits in the same outlined square the workspace card gives its own (user, 2026-12-17:
+                 «в картці workspace іконка знаходиться в такій ще плашці з рамкою, а в метриках … ти цю плашку
+                 забув») */
+              h('span', { className: 'flex size-8 shrink-0 items-center justify-center rounded-md border border-stroke text-ink-secondary', 'aria-hidden': 'true' },
+                h(IK.Icon, { name: 'onb-chart-pie', size: 16 })),
               h('span', { className: 'flex min-w-0 flex-1 flex-col' },
-                h('span', { className: 'flex min-w-0 items-baseline gap-2' },
+                h('span', { className: 'flex min-w-0 items-center gap-2' },
                   h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, n),
-                  val ? h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'flex-none tabular-nums' }, val) : null),
+                  /* the number in a badge: beside the name it read as part of it (user, 2026-12-17: «абсолютно
+                     неочевидно, що це значення 1284 … поклади в бейдж») */
+                  val ? h(D.Badge, { variant: 'secondary', size: 'sm', rounded: 'rounded', className: 'flex-none tabular-nums' }, val) : null),
                 m.alias ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, '@' + m.alias) : null));
           })(),
           /* ⋮ Edit · Delete — the metric is changed or deleted from its dataset too (user, 2026-12-14: «додай 3 крапки, її можна

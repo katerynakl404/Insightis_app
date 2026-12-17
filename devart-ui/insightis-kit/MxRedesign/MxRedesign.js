@@ -1117,6 +1117,8 @@
     var findFiltered = ftype !== 'all' || fsrcV.length > 0 || fver !== 'all' || favOnly || fown !== 'any';
     /* Delete: a custom metric is deleted; a built-in one only leaves My metrics — the Library keeps it, so it asks that */
     function askRemove(m, then) { del.ask(m, function () { patch(m.id, removed(m)); if (then) then(); }, { remove: !m.custom }); }
+    /* the metric a dataset's panel names, by its name */
+    function mxOf(name) { return metrics.filter(function (x) { return x.name === name; })[0]; }
     /* how many of the person's metrics go with a connection (its details' Metrics row) */
     function countFor(label) { return mine.filter(function (m) { return connectionOf(m) === label; }).length; }
     
@@ -1248,7 +1250,11 @@
          (user, 2026-12-17: «текст, що метрика шириться разом зі своїм датасетом. і лінк на датасет») */
       var mxDs = (r.tables.filter(function (t) { return t.dataset; })[0] || {}).dataset;
       if (props.access && mxDs) props.access.note = {
-        label: h(R.Fragment, null, 'Goes with its dataset, ', IK.dpLink(mxDs.id, function () { setDsPanel(mxDs); })),
+        /* a link met inside a line of text keeps the link's own ink and the line's size — IK.dpLink is the
+           rows' secondary 14px link, not this one (user, 2026-12-17: «коли в тексті зустрічається лінк, то він
+           має бути кольору лінка … для чого ти змінив там розмір тексту? Там же ж він наслідується») */
+        label: h(R.Fragment, null, 'Goes with its dataset, ',
+          h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); setDsPanel(mxDs); } }, mxDs.id)),
         text: 'Every workspace that reads ' + mxDs.id + ' sees this metric — ' + (opened.connection || opened.source) + ' carries the dataset there'
       };
       props.footNotice = more.note;   /* over the actions, pinned with them */
@@ -1368,7 +1374,11 @@
         /* the same acts as on Data Sources: Refresh Now loads it again, Open Data and its errors open here */
         onRefresh: retryLoad, onOpenData: function (d) { setDsPanel(null); setOpen(null); setDataView(d); }, onErrors: function (d) { setErrView(d); },
         onAddMetric: function (d, how) { setDsPanel(null); if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection }); else setPicker({ source: d.connector, connection: d.connection, table: d.id }); }, onDelete: function (d) { dsGo({ dsof: (d || dsPanel).connection }); },
-        onEdit: function (d) { dsGo({ dsof: (d || dsPanel).connection }); } },
+        onEdit: function (d) { dsGo({ dsof: (d || dsPanel).connection }); },
+        /* a metric is edited and taken away from its dataset here too, as on Data Sources — an action is in
+           every panel or in none (user, 2026-12-17: «чому метрику не можна видалити?») */
+        onEditMetric: function (d, name) { var m = mxOf(name); setDsPanel(null); if (m) setEditor({ metric: m }); },
+        onDeleteMetric: function (d, name) { var m = mxOf(name); if (m) patch(m.id, removed(m)); } },
         dsPanel && dsPanel.shared ? { onConnection: undefined, onRefresh: undefined, onDelete: undefined, onEdit: undefined,
           onErrors: undefined, onAddMetric: undefined, onEditMetric: undefined, onDeleteMetric: undefined } : null)),
       p.builderAs === 'page' ? null : h(IK.DsDataView, { dataset: viewDs, onClose: function () { setDataView(null); }, onDetails: viewDetails }),

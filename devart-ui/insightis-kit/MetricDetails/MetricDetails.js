@@ -24,6 +24,11 @@
   IK.metricDetails = function (m, o) {
     o = o || {};
     var kind = m.kind || (m.custom ? 'custom' : 'builtin'), free = !!o.free;
+    /* what a metric is for: asking it in a chat by its alias — the same action its row's ⋮ carries, so the panel
+       is not the one place without it (user, 2026-12-17: «досі не зроблено функціонал використати метрику в
+       чаті»); a library metric is not added yet, so there is nothing to ask about */
+    var useChat = kind === 'library' || !IK.mxUseChatHref ? null
+      : [act('Use in Chat', 'add-chat', { onClick: function () { location.assign(IK.mxUseChatHref({ alias: String(m.alias || '').replace(/^@/, '') })); } })];
     var off = kind === 'readonly' && !!(m.locked || m.muted), by = m.by || (m.ws && m.ws.owner && m.ws.owner.name);
     /* o.noActive: a product with no inactive metrics (the Metrics redesign, user 2026-12-09) — no Active switch */
     var control = o.noActive || kind === 'library' || kind === 'readonly' ? null : h('div', { className: 'flex items-center gap-1.5' },
@@ -80,11 +85,16 @@
                   text: 'Every workspace ' + conn + ' is in sees this metric — open the connection to share it or take it out of a workspace' }
               : { label: 'Goes with its connection' + (conn ? ', ' + conn : ''), text: 'Every workspace ' + (conn || 'its connection') + ' is in sees this metric — share or remove the connection to change that' },
             action: o.onShare && !o.onOpenConnection ? shareBtn('Share ' + (conn || 'Connection'), o.shareLocked, o.onShare) : null } : null,
-      acts: kind === 'custom' ? { main: [act('Edit', 'rename', { feature: 'metrics', locked: free, onClick: o.onEdit })], more: [act('Duplicate', 'duplicate', { feature: 'metrics', locked: free, onClick: o.onDuplicate })].concat(o.onVerify ? [act(o.verified ? 'Remove Verification' : 'Verify Metric', 'mxr-verified', { onClick: o.onVerify })] : []) /* o.onVerify + o.verified: verify it or take the mark off (user, 2026-12-09) */, danger: [act(o.deleteLabel || 'Delete', 'delete', { onClick: o.onDelete })] }
-        : kind === 'builtin' ? { specific: [act('Duplicate', 'duplicate', { feature: 'metrics', locked: free, onClick: o.onDuplicate })], mainVariant: 'secondary',
+      /* what a metric is for: asking it in a chat by its alias — the same action its row's ⋮ carries, so the panel
+         is not the one place without it (user, 2026-12-17: «досі не зроблено функціонал використати метрику в
+         чаті») */
+      acts: kind === 'custom' ? { main: [act('Edit', 'rename', { feature: 'metrics', locked: free, onClick: o.onEdit })], more: (useChat || []).concat([act('Duplicate', 'duplicate', { feature: 'metrics', locked: free, onClick: o.onDuplicate })]).concat(o.onVerify ? [act(o.verified ? 'Remove Verification' : 'Verify Metric', 'mxr-verified', { onClick: o.onVerify })] : []) /* o.onVerify + o.verified: verify it or take the mark off (user, 2026-12-09) */, danger: [act(o.deleteLabel || 'Delete', 'delete', { onClick: o.onDelete })] }
+        : kind === 'builtin' ? { specific: (useChat || []).concat([act('Duplicate', 'duplicate', { feature: 'metrics', locked: free, onClick: o.onDuplicate })]), mainVariant: 'secondary',
             note: h('div', { className: 'flex min-w-0 flex-col' },
               h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary' }, 'Duplicate'),
-              h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Your own copy with a custom formula')) } : null,
+              h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Your own copy with a custom formula')) }
+        /* someone else's metric: nothing to change, but it is still theirs to ask about */
+        : useChat ? { specific: useChat } : null,
       /* not connected yet: why and Connect, pinned at the bottom (the product's own block) */
       foot: kind === 'library' ? { block: h('div', { className: 'ik-mx-connect flex flex-col gap-3' },
         h('div', { className: 'flex items-start gap-2.5' },

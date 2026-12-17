@@ -76,6 +76,16 @@
     return { node: node, start: r.startOffset - m[2].length - 1, end: r.startOffset, query: m[2] };
   }
 
+  /* which aliases the person has starred, read from the metrics the pages share */
+  IK.chatFavAliases = function () {
+    var out = {};
+    try {
+      (IK.sharedRead && IK.mxSeedMetrics ? IK.sharedRead('metrics', IK.mxSeedMetrics) : []).forEach(function (m) {
+        if (m && m.fav && m.alias) out[String(m.alias).replace(/^@/, '')] = true;
+      });
+    } catch (e) { /* no store on this page */ }
+    return out;
+  };
   function Row(p) {
     var m = p.metric;
     var row = h('div', {
@@ -89,6 +99,11 @@
       h('span', { className: 'ik-mention-text' },
         h('span', { className: 'ik-mention-head' },
           h('span', { className: 'ik-mention-alias' }, '@', h(D.HighlightText, { text: m.alias, query: p.query })),
+          /* a favourite is marked here too, and comes first in the list — the star a person set on Metrics is
+             what they reach for in a chat (user, 2026-12-17: «в чаті ж в першу чергу мала би підсвічуватися …
+             метрика з фейворитом, з іконкою фейворита») */
+          m.fav ? h(IK.Tip, { tip: 'In your favorites' },
+            h('span', { className: 'flex flex-none text-brand-primary' }, h(IK.Icon, { name: 'fav-star', size: 12 }))) : null,
           /* who only, as the Metrics list says it; where it comes from is the token card's (as Metric details is on
              Metrics) — user, 2026-10-28: 'чому тут воркспейси якщо в інших місцях ні?' */
           m.shared ? h(IK.WsOwnerMark, { by: m.shared.by, inert: true }) : null),
@@ -100,6 +115,11 @@
     /* a plan without Metrics keeps the person's own listed (locked) but does not offer shared ones (the brief: unavailable
        on your plan — 'в чате не предлагается') */
     var metrics = (p.metrics || IK.CHAT_METRICS).filter(function (m) { return !(m.shared && (p.plan || IK.getPlan()) === 'free'); });
+    /* the favourites a person marked on Metrics come with them into the chat: starred here, and offered first
+       (user, 2026-12-17: «в чаті ж в першу чергу мала би підсвічуватися … метрика з фейворитом, з іконкою
+       фейворита … ти не протягнув цю функціональність ніде») */
+    var favs = IK.chatFavAliases();
+    metrics = metrics.map(function (m) { return !m.fav && favs[m.alias] ? Object.assign({}, m, { fav: true }) : m; });
     var plan = p.plan || IK.usePlan()[0];
     var free = plan === 'free';
     var elRef = R.useRef(null);
@@ -128,6 +148,8 @@
     }, []);
 
     var hits = query == null ? [] : metrics.filter(function (m) { return m.alias.toLowerCase().indexOf(query.toLowerCase()) >= 0; });
+    /* the favourites at the top, each kind keeping its own order */
+    hits = hits.filter(function (m) { return m.fav; }).concat(hits.filter(function (m) { return !m.fav; }));
     var listOpen = query != null && (hits.length > 0 || free);
 
     function hide() { ctxRef.current = null; setQuery(null); }
