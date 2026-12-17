@@ -82,7 +82,7 @@
        but the table it reads is named all the same (user, 2026-12-17: «в метриці поширеній не вказано датасет») */
     if (m.shared) {
       var st = (m.tables || []).map(function (t) {
-        var d = (IK.DS_SHARED_DATASETS || []).filter(function (x) {
+        var d = (IK.dsSharedPool ? IK.dsSharedPool() : IK.DS_SHARED_DATASETS || []).filter(function (x) {
           return x.connection === m.connection && (x.tableId === t || x.id === t);
         })[0] || null;
         /* it is the owner's: whatever opens it reads it and nothing more */
@@ -697,7 +697,7 @@
            connection brought — so a shared metric says how it is counted, as every other metric does
            (user, 2026-12-17: «чому в поширеній метриці немає інформації про те, як воно калькулюється») */
         /* the owner's tables of this connection; the one whose name the metric echoes, else the first */
-        var pool = (IK.DS_SHARED_DATASETS || []).filter(function (d) { return d.connection === c.label; });
+        var pool = (IK.dsSharedPool ? IK.dsSharedPool() : IK.DS_SHARED_DATASETS || []).filter(function (d) { return d.connection === c.label; });
         var key = alias.replace(/[^a-z0-9]/g, '');
         var dsOf = pool.filter(function (d) {
           var id = String(d.id).replace(/[^a-z0-9]/g, '');

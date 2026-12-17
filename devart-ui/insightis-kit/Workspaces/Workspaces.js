@@ -129,20 +129,22 @@
   function nm(key) { return NAMES[key].t; }
   function person(key, email) { var name = nm(key); return { name: name, email: email, initial: name.charAt(0) }; }
 
-  /* The person's own connections — the Data Sources seed (label = what they named it). `metrics` =
-     how many metric definitions sharing the connection makes visible. */
-  IK.WS_CONNECTIONS = [
-    { id: 'c-pg', name: 'PostgreSQL', label: 'Production DB', desc: 'Main analytics warehouse, syncs every 6 h', metrics: 0, lastSync: NOW - 2 * 3600e3, status: 'active' },
-    { id: 'c-sf', name: 'Salesforce', label: 'Main CRM', desc: 'Deals, contacts & pipeline metrics', metrics: 12, lastSync: NOW - 32 * 60e3, status: 'active' },
-    { id: 'c-st', name: 'Stripe', label: 'Stripe Payments', desc: 'Revenue and subscription data', metrics: 8, lastSync: NOW - 26 * 3600e3, status: 'error', error: 'API key expired or revoked (HTTP 401)', willFail: true },
-    { id: 'c-hs', name: 'HubSpot', label: 'Marketing Hub', desc: 'Campaign performance & lead scoring', metrics: 3, lastSync: NOW - 5 * 3600e3, status: 'active' }
-  ];
-  /* the seed's numbers above are only a fallback: the count is the stored metrics' (IK.ownMetricCount) */
-  IK.WS_CONNECTIONS.forEach(function (c) {
-    var fallback = c.metrics;
-    Object.defineProperty(c, 'metrics', { enumerable: true, configurable: true,
-      get: function () { return IK.ownMetricCount ? IK.ownMetricCount(c.label) : fallback; }, set: function (v) { fallback = v; } });
-  });
+  /* The person's own connections, as a workspace sees them: not a list of its own any more but the stored ones
+     Data Sources writes (IK.ownConnections) — so a connection the person has is one a workspace can be given, the
+     Many world's included, and Support Hub stops being missing from Add Connection (user, 2026-12-17: «Якщо вони є
+     в workspaces, вони мали б бути і в дата-сервісах»). The four seeded ones keep their short ids, since the sample
+     workspaces and IK.WS_METRIC_DEFS name them; every other takes one from its label.
+     `metrics` = how many metric definitions sharing the connection makes visible — the stored metrics' count. */
+  var WS_IDS = { 'Production DB': 'c-pg', 'Main CRM': 'c-sf', 'Stripe Payments': 'c-st', 'Marketing Hub': 'c-hs' };
+  IK.wsConnId = function (label) { return WS_IDS[label] || 'c-' + String(label).toLowerCase().replace(/[^a-z0-9]+/g, '-'); };
+  function wsConnOf(c) {
+    var label = c.label || c.name;
+    return { id: IK.wsConnId(label), name: c.name, label: label, desc: c.desc, lastSync: c.lastSync,
+      status: c.status, error: c.error, willFail: c.willFail,
+      get metrics() { return IK.ownMetricCount ? IK.ownMetricCount(label) : 0; } };
+  }
+  Object.defineProperty(IK, 'WS_CONNECTIONS', { enumerable: true, configurable: true,
+    get: function () { return (IK.ownConnections ? IK.ownConnections() : []).map(wsConnOf); } });
   function myConn(id) { return IK.WS_CONNECTIONS.filter(function (c) { return c.id === id; })[0]; }
   /* the built-in metrics each of the person's connections brings — its source's, shown under the source — what a
      workspace they share it into shows on its Metrics tab ([name, alias, definition]; counts match WS_CONNECTIONS) */
@@ -333,57 +335,16 @@
   var LAST = ['Koval', 'Bondar', 'Shevchuk', 'Tkachenko', 'Kravets', 'Melnyk', 'Moroz', 'Savchenko', 'Rudenko', 'Lysenko', 'Marchenko'];
   var DOCS = ['Pipeline review', 'Churn by cohort', 'Board deck notes', 'Pricing test results', 'Quarterly forecast', 'Win-loss interviews',
     'Campaign results', 'Support SLA report', 'Renewals list', 'Territory plan'];
-  /* the connections a Many world adds to an opened workspace: a real connector, the name a team would give it,
-     and the tables it brings — what the Datasets tab lists under it (c.ds, read by the page when the person's own
-     store has nothing for that connection) */
-  /* each a source the person does not already have: a second connection of the same source would land its
-     metrics under the wrong head on the Metrics tab (they group by source) */
-  var MANY_CONNS = [
-    ['Redshift', 'EU replica', ['orders_eu', 'customers_eu', 'refunds_eu', 'shipments']],
-    ['Snowflake', 'Warehouse — finance', ['gl_entries', 'invoices', 'budget_lines']],
-    ['BigQuery', 'Product events', ['events_daily', 'sessions', 'funnels', 'retention', 'feature_use']],
-    ['Pipedrive', 'Partner pipeline', ['partner_accounts', 'partner_deals', 'partner_leads']],
-    ['Zendesk', 'Support desk', ['tickets_all', 'satisfaction', 'agents']],
-    ['Jira', 'Delivery board', ['issues', 'sprints', 'releases']],
-    ['Shopify', 'Online store', ['store_orders', 'products', 'customers', 'discounts']],
-    ['Google Ads', 'Search campaigns', ['ad_spend', 'keywords', 'ad_groups']],
-    ['Mailchimp', 'Newsletters', ['campaigns_sent', 'audience', 'clicks']],
-    ['Intercom', 'In-app messages', ['conversations', 'contacts_ic']],
-    ['QuickBooks', 'Books — EU entity', ['qb_invoices_eu', 'qb_expenses_eu']],
-    ['Amplitude', 'Product analytics', ['amp_events', 'amp_cohorts', 'amp_funnels']],
-    ['Notion', 'Team wiki', ['pages', 'tasks']],
-    ['Airtable', 'Campaign tracker', ['campaign_rows', 'assets']],
-    ['Asana', 'Marketing plan', ['asana_tasks', 'asana_projects']],
-    ['Google Analytics', 'Site — EMEA', ['ga_sessions_emea', 'ga_pages_emea', 'ga_sources']],
-    ['Slack', 'Team channels', ['messages', 'channels']],
-    ['Amazon S3', 'Exports bucket', ['exports_csv', 'archives']],
-    ['MySQL', 'Legacy billing', ['subscriptions_old', 'payments_old', 'plans_old']],
-    ['WooCommerce', 'Store billing', ['store_charges', 'store_payouts', 'store_disputes']],
-    ['Marketo', 'Partner marketing', ['partner_contacts', 'partner_emails']],
-    ['Zoom', 'Webinars', ['webinars', 'attendees']]
-  ];
-  /* shared: a workspace of someone else's — there a connection carries the metric definitions it brings, not a
-     count (IK.wsMetricRows reads them), as the seeded invited workspaces do */
-  function manyConns(key, shared) {
-    return MANY_CONNS.map(function (c, i) {
-      var label = c[1], tables = c[2];
-      var defs = tables.slice(0, i % 3).map(function (t) {
-        return { name: t.replace(/_/g, ' ').replace(/^./, function (m) { return m.toUpperCase(); }) + ' count',
-          alias: '@' + t + '_count', desc: 'Rows in ' + t + ' in the period' };
-      });
-      return { id: 'many-' + key + i, name: c[0], label: label,
-        desc: 'Added when the team grew — ' + tables.length + (tables.length === 1 ? ' table' : ' tables'),
-        metrics: shared ? defs : (i % 4), lastSync: NOW - (i + 1) * 2 * 3600e3, status: i === 5 ? 'error' : 'active',
-        error: i === 5 ? 'The token expired — reauthorize the connection' : undefined,
-        /* its tables, in the shape a dataset row needs */
-        ds: tables.map(function (t, j) {
-          var loading = i === 2 && j === 1;
-          return { id: t, connection: label, connector: c[0], origin: t.replace(/_/g, ' ').replace(/^./, function (m) { return m.toUpperCase(); }),
-            rows: 1200 + i * 830 + j * 117, cols: 5 + ((i + j) % 9), mode: j % 3 === 0 ? 'manual' : 'auto',
-            status: i === 5 ? 'disconnected' : loading ? 'loading' : 'ready', pct: loading ? 48 : undefined,
-            last: i === 5 ? 'Never' : (j + 1) * 3 + ' hours ago', lastAt: NOW - ((j + 1) * 3) * 3600e3,
-            rate: '12h', hist: '12m', metrics: [] };
-        }) };
+  /* the connections a Many world adds to an opened workspace. They are NOT the workspace's own: the ones the
+     person owns are their own connections on Data Sources (IK.DS_MANY_CONNECTIONS, in the same stored world), the
+     ones in someone else's workspace are what its owner shared (IK.DS_MANY_SHARED_CONNECTIONS, whose tables are in
+     the shared pool) — user, 2026-12-17: «Якщо вони є в workspaces, вони мали б бути і в дата-сервісах». */
+  function manyConns(shared) {
+    if (shared) return (IK.DS_MANY_SHARED_CONNECTIONS || []).map(function (c) { return Object.assign({}, c); });
+    return (IK.DS_MANY_CONNECTIONS || []).map(function (c) {
+      /* an own connection in a workspace counts the person's metrics, as the seeded ones do (IK.ownMetricCount) */
+      return { id: IK.wsConnId(c.label), name: c.name, label: c.label, desc: c.desc, lastSync: c.lastSync,
+        status: c.status, error: c.error, willFail: c.willFail, metrics: 0 };
     });
   }
   function many(list, me) {
@@ -403,9 +364,9 @@
          (user, 2026-12-17: «Many в воркспейсі»). Each extra connection brings its own tables, so the Datasets tab
          grows with it; a Member's workspace gets the ones its owner shared. */
       if (w.id === 'sales') return Object.assign({}, w, { members: w.members.concat(ppl), invites: w.invites.concat(inv),
-        files: w.files.concat(docs), connections: w.connections.concat(manyConns('s')) });
+        files: w.files.concat(docs), connections: w.connections.concat(manyConns(false)) });
       if (w.id === 'marketing') return Object.assign({}, w, { files: w.files.concat(docs.map(function (d) { return Object.assign({}, d, { id: 'm' + d.id }); })),
-        connections: w.connections.concat(manyConns('m', true)) });
+        connections: w.connections.concat(manyConns(true)) });
       return w;
     });
     var owners = [person('olena', 'olena.petrenko@northwind.io'), person('mark', 'mark.shevchenko@northwind.io')];

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b848201236">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b848201236">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=99e844ab0a">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=99e844ab0a">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=b848201236"></script>
-<script src="../../review-kit/review-kit.js?v=b848201236"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=99e844ab0a"></script>
+<script src="../../review-kit/review-kit.js?v=99e844ab0a"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -177,7 +177,7 @@
     function sharedPickText(c) {
       if (!wsOn || !dsOn || !c.shared) return null;
       var k = c.label || c.name;
-      var every = IK.DS_SHARED_DATASETS.filter(function (d) { return d.connection === k; }).map(function (d) { return d.id; });
+      var every = IK.dsSharedPool().filter(function (d) { return d.connection === k; }).map(function (d) { return d.id; });
       if (!every.length) return null;
       var has = {};
       ws.list.forEach(function (w) {
@@ -192,7 +192,7 @@
       if (!wsOn || !d) return [];
       return ws.list.filter(function (w) {
         if (!w.connections.some(function (c) { return (c.label || c.name) === d.connection; })) return false;
-        var every = (d.shared ? IK.DS_SHARED_DATASETS : datasets).filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
+        var every = (d.shared ? IK.dsSharedPool() : datasets).filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
         return IK.wsPickIds(w, d.connection, every).indexOf(d.id) >= 0;
       }).map(function (w) { return w.name; });
     }
@@ -226,6 +226,16 @@
     var csq = R.useState(''), connQ = csq[0], setConnQ = csq[1];
     var connDs = dsOn && !dsTab;
     function qOf() { return connQ.trim().toLowerCase(); }
+    /* 20 at a time + Load more on both lists, as everywhere else (the workspace's tabs, Files): a Many world has
+       more connections than fit one screen. A new search starts from the first page. */
+    var PAGE = 20;
+    var cpg = R.useState(PAGE), cShown = cpg[0], setCShown = cpg[1];
+    var dpg = R.useState(PAGE), dShown = dpg[0], setDShown = dpg[1];
+    R.useEffect(function () { setCShown(PAGE); setDShown(PAGE); }, [connQ]);
+    function pageOf(list, shown, setShown) {
+      return { page: list.slice(0, shown),
+        more: h(IK.LoadMore, { left: list.length - Math.min(shown, list.length), onClick: function () { setShown(shown + PAGE); } }) };
+    }
     function nameHit(c) { var q = qOf(); return !q || ((c.label || '') + ' ' + c.name).toLowerCase().indexOf(q) !== -1; }
     function dsHits(c) { var q = qOf(); return datasetsOf(c).filter(function (d) { return (d.id + ' ' + (d.origin || '')).toLowerCase().indexOf(q) !== -1; }); }
     function findConns(arr, withDs) { return !qOf() ? arr : arr.filter(function (c) { return nameHit(c) || (withDs && dsHits(c).length); }); }
@@ -504,8 +514,11 @@
         dsOn && dsFor && !dsInline ? [{ label: 'Builder', value: dbQ[0], onChange: dbQ[1], options: [{ value: 'list', label: 'List' }, { value: 'tree', label: 'Tree' }] }] : [],
         /* only where the List's columns show (the Tree has its own) */
         dsOn && dsFor && (dsInline || dbQ[0] === 'list') ? [{ label: 'Columns', value: dcQ[0], onChange: dcQ[1], options: [{ value: 'cards', label: 'Cards' }, { value: 'table', label: 'Table' }] }] : []) : [
-        { label: 'Data state', value: seg[0], onChange: setSeg,
-          options: [{ value: 'empty', label: 'Empty' }, { value: 'connected', label: 'Connected' }] },
+        /* Many is the one world's, not this page's: the same wdata the workspaces read, so the connections a
+           workspace shows in Many are these (user, 2026-12-17) */
+        { label: 'Data state', value: IK.dsMany() ? 'many' : seg[0],
+          onChange: function (v) { if (v === 'many') { RK.setWs({ wdata: 'many' }); setSeg('connected'); } else { RK.setWs({ wdata: null }); setSeg(v); } },
+          options: [{ value: 'empty', label: 'Empty' }, { value: 'connected', label: 'Connected' }, { value: 'many', label: 'Many' }] },
         { label: 'Page state', value: load[0], onChange: load[1],
           options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }] },
         /* where the datasets are was settled: a tab of their own (no switch) */
@@ -583,8 +596,9 @@
               if (!all.length) return h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No datasets yet',
                 description: 'A dataset is one table of a connection, loaded into Insightis',
                 actions: h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, { variant: 'primary', size: 'sm', leftSlot: h(IK.Icon, { name: 'plus' }) /* a create button leads with +, as Create Metric and the group head's Create Dataset (user, 2026-12-15: «в чому сенс … інша лідінг-іконка») */, onClick: function () { setDsStart(true); } }, 'Create Dataset')) });
-              return h(IK.Fragment, null, searchBox('datasets and connections'), ownerMenu, !shown.length ? noMatch() : h(IK.DsDatasetGroups, Object.assign({ connections: shown, datasetsOf: datasetsOfQ, selected: dsPanel,
-                onConnection: function (c) { setDsPanel(null); setPanel(keyC(c)); } }, dsHandlers)));
+              var dpage = pageOf(shown, dShown, setDShown);
+              return h(IK.Fragment, null, searchBox('datasets and connections'), ownerMenu, !shown.length ? noMatch() : h(IK.Fragment, null, h(IK.DsDatasetGroups, Object.assign({ connections: dpage.page, datasetsOf: datasetsOfQ, selected: dsPanel,
+                onConnection: function (c) { setDsPanel(null); setPanel(keyC(c)); } }, dsHandlers)), dpage.more));
             })()) : null,
 
             /* ── Catalog ── (a page of its own with Catalog: Page) */
@@ -653,7 +667,7 @@
                   /* every count a link (user, 2026-12-07: «непослідовно» — Support Hub's was text): the workspace's own
                      address where it has one, else Metrics searched for the source */
                   metricsHref: IK.connMetricsHref,
-                  connections: findConns((hasConn && IK.wsOwnerPass(ownerF, null) ? ownRows : []).concat(inList ? sharedRows.filter(function (c) { return IK.wsOwnerPass(ownerF, c.shared.by); }) : []), connDs), loading: loading, selected: sharedPanel || panel, leaving: leaving,
+                  connections: pageOf(findConns((hasConn && IK.wsOwnerPass(ownerF, null) ? ownRows : []).concat(inList ? sharedRows.filter(function (c) { return IK.wsOwnerPass(ownerF, c.shared.by); }) : []), connDs), cShown, setCShown).page, loading: loading, selected: sharedPanel || panel, leaving: leaving,
                   /* no Workspaces column: where a connection is shared lives in its details panel (Access) only (user, 2026-10-20) */
                   wsCol: false,
                   ownerMark: true,
@@ -677,7 +691,7 @@
                   } : undefined,
                   onAddToWorkspace: wsOn ? setAddWs : undefined, wsLocked: free
                 }),
-                null))))),
+                pageOf(findConns((hasConn && IK.wsOwnerPass(ownerF, null) ? ownRows : []).concat(inList ? sharedRows.filter(function (c) { return IK.wsOwnerPass(ownerF, c.shared.by); }) : []), connDs), cShown, setCShown).more))))),
         h(IK.ConnectionDetails, { connection: panelConn, onOpenChange: function (o) { if (!o) setPanel(null); },
           /* concept: its datasets, linked both ways */
           datasets: dsOn && panelConn ? datasetsOf(panelConn) : undefined,

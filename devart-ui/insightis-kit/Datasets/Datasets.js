@@ -209,6 +209,84 @@
     { id: 'qb_invoices', connection: 'Company books', connector: 'QuickBooks', origin: 'Invoice', rows: 7215, cols: 11, mode: 'auto', status: 'ready', lastAt: NOW - HR * 9, rate: '24h', hist: '24', metrics: ['Invoices paid', 'Accounts receivable'] },
     { id: 'qb_payments', connection: 'Company books', connector: 'QuickBooks', origin: 'Payment', rows: 6480, cols: 7, mode: 'manual', status: 'ready', lastAt: NOW - HR * 9, rate: '24h', hist: '24', metrics: [] }
   ];
+  /* ── the Many world (the review switch Data = Many, wdata= in the URL). ONE world, not a workspace's own: a
+     connection a workspace shows in Many is the person's own connection on Data Sources, or one shared with them
+     there — never something that lives in a workspace alone (user, 2026-12-17: «Так не може бути, що якісь
+     дата-сервіси живуть тільки в workspaces»). The switch is live, so every read asks the URL. */
+  IK.dsMany = function () {
+    try { return new URLSearchParams(location.search).get('wdata') === 'many'; } catch (e) { return false; }
+  };
+  function originOf(t) { return t.replace(/_/g, ' ').replace(/^./, function (m) { return m.toUpperCase(); }); }
+  /* [source, the name a team gives the account, its tables] */
+  var MANY_OWN = [
+    ['Redshift', 'EU replica', ['orders_eu', 'customers_eu', 'refunds_eu', 'shipments']],
+    ['Snowflake', 'Warehouse — finance', ['gl_entries', 'invoices_wh', 'budget_lines']],
+    ['BigQuery', 'Product events', ['events_daily', 'sessions_bq', 'funnels', 'retention', 'feature_use']],
+    ['Zendesk', 'Support desk', ['tickets_all', 'satisfaction', 'agents']],
+    ['Jira Software Cloud', 'Delivery board', ['issues_own', 'sprints_own', 'releases']],
+    ['Shopify', 'Online store', ['store_orders', 'products', 'store_customers', 'discounts']],
+    ['Google Ads', 'Search campaigns', ['ad_spend', 'keywords', 'ad_groups']],
+    ['Mailchimp', 'Newsletters', ['campaigns_sent', 'audience', 'clicks']],
+    ['MySQL', 'Legacy billing', ['subscriptions_old', 'payments_old', 'plans_old']],
+    ['Amazon S3', 'Exports bucket', ['exports_csv', 'archives']],
+    ['Notion', 'Team wiki', ['pages', 'tasks']],
+    ['Amplitude', 'Product analytics', ['amp_events', 'amp_cohorts', 'amp_funnels']],
+    ['Intercom', 'In-app messages', ['conversations', 'contacts_ic']]
+  ];
+  var MANY_SHARED = [
+    ['Pipedrive', 'Partner pipeline', ['partner_accounts', 'partner_deals', 'partner_leads']],
+    ['QuickBooks', 'Books — EU entity', ['qb_invoices_eu', 'qb_expenses_eu']],
+    ['Airtable', 'Campaign tracker', ['campaign_rows', 'assets']],
+    ['Asana', 'Marketing plan', ['asana_tasks', 'asana_projects']],
+    ['Google Analytics', 'Site — EMEA', ['ga_sessions_emea', 'ga_pages_emea', 'ga_sources']],
+    ['Slack', 'Team channels', ['messages', 'channels']],
+    ['WooCommerce', 'Store billing', ['store_charges', 'store_payouts', 'store_disputes']],
+    ['Marketo', 'Partner marketing', ['partner_contacts', 'partner_emails']],
+    ['Zoom', 'Webinars', ['webinars', 'attendees']]
+  ];
+  /* one metric definition per table of the first two tables — what a shared connection brings with it */
+  function manyDefs(c) {
+    return c[2].slice(0, c[2].length > 2 ? 2 : 1).map(function (t) {
+      return { name: originOf(t) + ' count', alias: '@' + t + '_count', desc: 'Rows in ' + t + ' in the period' };
+    });
+  }
+  var MANY_BROKEN = 'Zendesk rejected the request: the token expired (HTTP 401)';
+  IK.DS_MANY_CONNECTIONS = MANY_OWN.map(function (c, i) {
+    var broken = i === 3;
+    return { name: c[0], label: c[1], status: broken ? 'error' : 'active',
+      desc: 'Added when the team grew — ' + c[2].length + (c[2].length === 1 ? ' table' : ' tables'),
+      lastSync: NOW - (i + 1) * 2 * HR, willFail: broken || undefined, error: broken ? MANY_BROKEN : undefined };
+  });
+  /* the connections the Marketing owner shares in the Many world — the shape a workspace's connection has */
+  IK.DS_MANY_SHARED_CONNECTIONS = MANY_SHARED.map(function (c, i) {
+    return { id: 'mshared-' + i, name: c[0], label: c[1], lastSync: NOW - (i + 2) * 3 * HR,
+      desc: 'Shared with the EMEA team — ' + c[2].length + (c[2].length === 1 ? ' table' : ' tables'),
+      metrics: manyDefs(c) };
+  });
+  function manyRows(defs, shared) {
+    var out = [];
+    defs.forEach(function (c, i) {
+      var names = shared ? manyDefs(c).map(function (m) { return m.name; }) : [];
+      c[2].forEach(function (t, j) {
+        var loading = !shared && i === 2 && j === 1, failed = !shared && i === 3;
+        out.push({ id: t, connection: c[1], connector: c[0], origin: originOf(t),
+          rows: 1200 + i * 830 + j * 117, cols: 5 + ((i + j) % 9), mode: j % 3 === 0 ? 'manual' : 'auto',
+          status: loading ? 'loading' : failed ? 'failed' : 'ready', pct: loading ? 48 : undefined,
+          last: failed ? '1 day ago' : (j + 1) * 3 + ' hours ago', lastAt: NOW - (failed ? 26 : (j + 1) * 3) * HR,
+          error: failed ? MANY_BROKEN : undefined, rate: '12h', hist: '12',
+          metrics: names[j] ? [names[j]] : [] });
+      });
+    });
+    return out;
+  }
+  IK.DS_MANY_DATASETS = manyRows(MANY_OWN, false);
+  IK.DS_MANY_SHARED_DATASETS = manyRows(MANY_SHARED, true);
+  /* every read of what others shared goes through here, so the Many world reaches Data Sources, Metrics and the
+     workspaces alike */
+  IK.dsSharedPool = function () {
+    return IK.dsMany() ? IK.DS_SHARED_DATASETS.concat(IK.DS_MANY_SHARED_DATASETS) : IK.DS_SHARED_DATASETS;
+  };
+
   /* what a member actually has of a shared connection: the tables its workspaces gave him. With no
      workspaces to read (the approved build), every table of it, as before. Two workspaces sharing the
      same connection add up — the wider pick wins (user, 2026-12-16). */
@@ -216,7 +294,7 @@
     var out = [];
     (rows || []).forEach(function (c) {
       var k = c.label || c.name;
-      var all = IK.DS_SHARED_DATASETS.filter(function (d) { return d.connection === k; });
+      var all = IK.dsSharedPool().filter(function (d) { return d.connection === k; });
       var from = { shared: true, by: (c.shared && c.shared.by) || c.by, muted: !!c.muted };
       if (!list) { out = out.concat(all.map(function (d) { return Object.assign({}, from, d); })); return; }
       var ids = {}, every = all.map(function (d) { return d.id; });
@@ -241,15 +319,20 @@
      is on Metrics, a metric added on Metrics stays after a move — every page of the tab reads and writes the same.
        var st = IK.useShared('datasets', seedFn);  st[0] the value, st[1](next | fn) sets it everywhere
        IK.dsResetData()  back to the sample (Reset Data) */
-  var SKEY = 'insightis.ds1.', subs = [], cache = {};
+  var SKEY = 'insightis.ds1.', subs = [], caches = { one: {}, many: {} };
+  /* a world of its own for Many (its own store, its own cache): flipping the switch is moving to that world, not
+     seeing this one half-filled — and what was changed here is still here on the way back */
+  function cacheNow() { return caches[IK.dsMany && IK.dsMany() ? 'many' : 'one']; }
+  function skey(k) { return SKEY + (IK.dsMany && IK.dsMany() ? 'many.' : '') + k; }
   function readShared(k, seed) {
+    var cache = cacheNow();
     if (k in cache) return cache[k];
-    try { var v = JSON.parse(sessionStorage.getItem(SKEY + k) || 'null'); if (v) return (cache[k] = v); } catch (e) {}
+    try { var v = JSON.parse(sessionStorage.getItem(skey(k)) || 'null'); if (v) return (cache[k] = v); } catch (e) {}
     return (cache[k] = seed());
   }
   function writeShared(k, v) {
-    cache[k] = v;
-    try { sessionStorage.setItem(SKEY + k, JSON.stringify(v)); } catch (e) {}
+    cacheNow()[k] = v;
+    try { sessionStorage.setItem(skey(k), JSON.stringify(v)); } catch (e) {}
     subs.slice().forEach(function (f) { f(k); });
   }
   /* which metrics read a dataset is not stored on it: it is the person's metrics (the shared 'metrics' store, the same
@@ -276,7 +359,7 @@
   IK.sharedWrite = function (k, next, seed) { writeShared(k, typeof next === 'function' ? next(readShared(k, seed)) : next); };
   IK.dsResetData = function () {
     try { Object.keys(sessionStorage).forEach(function (x) { if (x.indexOf(SKEY) === 0) sessionStorage.removeItem(x); }); } catch (e) {}
-    cache = {};
+    caches = { one: {}, many: {} };
   };
   /* ── ONE source of truth for the person's own metrics (user, 2026-12-08: «Yes, unify»): the stored 'metrics' (what
      Metrics adds and removes) over the stored 'datasets' and the stored 'connections'. Every "N metrics" of an own
@@ -308,12 +391,16 @@
      Reauthorize there is a working account here.
        var cs = IK.useConnections();   cs[0] the list, cs[1](next | fn) sets it everywhere
        IK.ownConnections()             the list now, outside a component */
-  IK.dsSeedConnections = function () { return IK.DS_DEMO_CONNECTIONS.map(function (c) { return Object.assign({}, c); }); };
+  IK.dsSeedConnections = function () {
+    return IK.DS_DEMO_CONNECTIONS.concat(IK.dsMany() ? IK.DS_MANY_CONNECTIONS : []).map(function (c) { return Object.assign({}, c); });
+  };
   IK.useConnections = function () { return IK.useShared('connections', IK.dsSeedConnections); };
   IK.ownConnections = function () { return readShared('connections', IK.dsSeedConnections); };
   /* a stored connection by its label (status, error, lastSync), for a copy kept elsewhere (a workspace's) */
   IK.ownConnectionByLabel = function (label) { return IK.ownConnections().filter(function (c) { return (c.label || c.name) === label; })[0] || null; };
-  IK.dsSeedDatasets = function () { return IK.DS_SEED_DATASETS.map(function (d) { return Object.assign({}, d); }); };
+  IK.dsSeedDatasets = function () {
+    return IK.DS_SEED_DATASETS.concat(IK.dsMany() ? IK.DS_MANY_DATASETS : []).map(function (d) { return Object.assign({}, d); });
+  };
 
   IK.DS_STATUS_NAMES = { ready: 'Loaded', loading: 'Loading', queued: 'Not loaded yet', failed: 'Last load failed', stale: 'Full reload queued' };
   IK.dsRateLabel = function (v) { var r = IK.DS_RATES.filter(function (x) { return x[0] === v; })[0]; return r ? r[1] : 'Never'; };

@@ -211,6 +211,17 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
     acts: Load animation appears on My metrics while a metric's details are open, because that is where
     the moment plays.
 
+15. **One world of data, whatever page shows it** (locked 2026-12-17). A connection, a dataset or a metric
+    is never invented for one page: everything the person owns is the stored world Data Sources writes
+    (`IK.useShared('connections' | 'datasets' | 'metrics')`, seeded by `IK.dsSeed*`), and everything
+    others share with them is the shared pool (`IK.dsSharedPool()`, which the workspaces' seed carries).
+    A workspace, the chat composer, a dialog and a picker all read those — so a source a workspace shows
+    is one Data Sources shows too (user, 2026-12-17: «Так не може бути, що якісь дата-сервіси живуть
+    тільки в workspaces. Якщо вони є в workspaces, вони мали б бути і в дата-сервісах. Крапка»). The Many
+    state is part of that world, not a workspace's own: `wdata=many` adds `IK.DS_MANY_CONNECTIONS` to the
+    person's own and `IK.DS_MANY_SHARED_CONNECTIONS` to what Olena shares, and each world keeps its own
+    store, so flipping the switch moves between worlds instead of mixing them.
+
 ## Verifying a page
 
 1. `node devart-ui/tools/check.mjs` — clean.

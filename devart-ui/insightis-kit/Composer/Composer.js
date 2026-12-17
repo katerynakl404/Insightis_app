@@ -87,6 +87,14 @@
     'model-brain': '<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/>'
   });
 
+  /* the connections the composer offers are the person's own, the ones Data Sources keeps — a chat cannot read a
+     connection that is nowhere else in the product (user, 2026-12-17: «Так не може бути, що якісь дата-сервіси
+     живуть тільки в …»). A failing one is off; the list below is only the fallback, for a page with no store. */
+  IK.composerConnections = function () {
+    var own = IK.ownConnections ? IK.ownConnections() : [];
+    if (!own.length) return IK.COMPOSER_CONNECTIONS;
+    return own.map(function (c) { return { logo: c.name, name: c.label || c.name, on: c.status !== 'error' }; });
+  };
   IK.COMPOSER_CONNECTIONS = [
     { logo: 'PostgreSQL', name: 'Production DB', on: true },
     { logo: 'Salesforce', name: 'Main CRM', on: true },
@@ -244,7 +252,7 @@
   IK.ComposerConnections = function ComposerConnections(p) {
     var plan = p.plan || IK.usePlan()[0];
     var free = plan === 'free';
-    var conns = p.connections || IK.COMPOSER_CONNECTIONS;
+    var conns = p.connections || IK.composerConnections();
     var o = R.useState(!!p.defaultOpen), open = o[0], setOpen = o[1];
     var st = R.useState(function () {
       var m = {}; conns.forEach(function (c) { m[c.name] = c.on; }); return m;
