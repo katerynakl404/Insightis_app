@@ -63,7 +63,7 @@
 .ik-dsd-rc-created { flex: none; width: 6rem; }
 .ik-dsd-rc-mx { flex: none; width: 10rem; min-width: 0; }
 .ik-dsd-rc-rows { flex: none; width: 8rem; }
-.ik-dsd-rc-last { flex: none; width: 10.5rem; }
+.ik-dsd-rc-last { flex: none; width: 10.5rem; margin-left: .75rem; }
 @media (max-width: 1100px) { .ik-dsd-rc-created, .ik-dsd-rc-rows { display: none; } }
 @media (max-width: 860px) { .ik-dsd-rc-mx { display: none; } }
 @media (max-width: 640px) {

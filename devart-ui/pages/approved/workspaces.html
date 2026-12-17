@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=5582b86cdd">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=5582b86cdd">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=14ec58cc90">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=14ec58cc90">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=5582b86cdd"></script>
-<script src="../../review-kit/review-kit.js?v=5582b86cdd"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=14ec58cc90"></script>
+<script src="../../review-kit/review-kit.js?v=14ec58cc90"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -340,7 +340,7 @@
     }
     function removeMember(m) {
       setDlg({ kind: 'confirm', title: 'Remove ' + m.name + ' from ' + w.name + '?',
-        text: 'They lose access to its connections, metrics and files at once. Their chats stay — answers already given remain.',
+        text: 'They lose access to its datasets, metrics and files at once. Their chats stay — answers already given remain.',
         confirm: 'Remove from Workspace', run: function () {
           ws.removeMember(w.id, m.email);
           D.toast.success(h(IK.Fragment, null, strong(m.name), ' removed from ', strong(w.name)));
@@ -694,8 +694,8 @@
           onConnection: owner ? function () { var c = w.connections.filter(function (x) { return (x.label || x.name) === d.connection; })[0]; if (c) { setDsPanel(null); setPanel(c.id); } } : undefined,
           onOpenData: function () { setDsData(d.id); },
           onAddMetric: function (x, how) { location.href = IK.dsAddMetricHref(x, how); },
-          /* the Owner's only action on it here, as on its row */
-          onRemoveHere: owner ? function () { dropDs(d); } : undefined });
+          wsNames: IK.wsNamesOfDataset ? IK.wsNamesOfDataset(ws.list, d) : [w.name],
+          onRemoveFromWorkspace: owner ? function () { dropDs(d); } : undefined });
       })(),
       dsData ? h(IK.DsDataView, { dataset: dsPool.filter(function (x) { return x.id === dsData; })[0],
         onClose: function () { setDsData(null); }, onDetails: function () { setDsData(null); setDsPanel(dsData); } }) : null,

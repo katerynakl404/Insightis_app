@@ -109,7 +109,7 @@
     return h(NameDialog, {
       open: p.open, onOpenChange: p.onOpenChange, taken: p.taken, name: '',
       title: 'Create workspace', action: 'Create', withDesc: true,
-      lead: 'Add connections, metrics and files to it, then invite colleagues by email to use them in their own chats',
+      lead: 'Add datasets, metrics and files to it, then invite colleagues by email to use them in their own chats',
       onDone: p.onCreate
     });
   };
@@ -232,11 +232,10 @@
             var keys = [], by = {};
             shown.forEach(function (d) { if (!by[d.connection]) { by[d.connection] = []; keys.push(d.connection); } by[d.connection].push(d); });
             return keys.map(function (k) {
-              var first = by[k][0], has = (p.hasConnection || function () { return true; })(k);
-              return h('div', { key: k, role: 'group', 'aria-label': first.connector + ' · ' + k, className: 'flex flex-col gap-2' },
+              var first = by[k][0];
+              return h('div', { key: k, role: 'group', 'aria-label': first.connector, className: 'flex flex-col gap-2' },
                 h('div', { className: 'flex items-center gap-2 pt-1' }, h(IK.ConnectorMark, { connector: first.connector, size: 'xs' }),
-                  h(D.Typography, { element: 'span', textStyle: 'label12', textColor: 'secondary', className: 'font-semibold' }, first.connector + ' · ' + k),
-                  has ? null : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, '· its connection comes too')),
+                  h(D.Typography, { element: 'span', textStyle: 'label12', textColor: 'secondary', className: 'font-semibold' }, first.connector)),
                 by[k].map(function (d) {
                   return h(D.ChoiceCard, { key: d.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(d.id) >= 0, title: d.id,
                     description: [d.origin && d.origin !== d.id ? 'from ' + d.origin : null,
@@ -277,11 +276,10 @@
             var keys = [], by = {};
             shown.forEach(function (m) { if (!by[m.connection]) { by[m.connection] = []; keys.push(m.connection); } by[m.connection].push(m); });
             return keys.map(function (k) {
-              var first = by[k][0], has = (p.hasConnection || function () { return true; })(k);
-              return h('div', { key: k, role: 'group', 'aria-label': first.source + ' · ' + k, className: 'flex flex-col gap-2' },
+              var first = by[k][0];
+              return h('div', { key: k, role: 'group', 'aria-label': first.source, className: 'flex flex-col gap-2' },
                 h('div', { className: 'flex items-center gap-2 pt-1' }, h(IK.ConnectorMark, { connector: first.source, size: 'xs' }),
-                  h(D.Typography, { element: 'span', textStyle: 'label12', textColor: 'secondary', className: 'font-semibold' }, first.source + ' · ' + k),
-                  has ? null : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, '· its connection comes too')),
+                  h(D.Typography, { element: 'span', textStyle: 'label12', textColor: 'secondary', className: 'font-semibold' }, first.source)),
                 by[k].map(function (m) {
                   var tb = m.tables || [];
                   return h(D.ChoiceCard, { key: m.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(m.id) >= 0, title: m.name,
@@ -463,7 +461,7 @@
   };
   IK.wsLeaveText = function (list) {
     return list.length > 1 ? 'You’ll lose access to everything in them. To rejoin, ask their owners to invite you'
-      : 'You’ll lose access to its connections, metrics and files. To rejoin, ask ' + ((list[0] && list[0].owner.name) || 'its owner') + ' to invite you';
+      : 'You’ll lose access to its datasets, metrics and files. To rejoin, ask ' + ((list[0] && list[0].owner.name) || 'its owner') + ' to invite you';
   };
   IK.WsDeleteConfirm = function WsDeleteConfirm(p) {
     var l = p.list || [], one = l.length === 1;

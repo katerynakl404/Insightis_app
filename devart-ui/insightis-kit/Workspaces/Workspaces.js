@@ -1230,6 +1230,16 @@
     return k.all ? list.filter(function (x) { return k.not.indexOf(x) < 0; })
       : k.ids.filter(function (x) { return list.indexOf(x) !== -1; });
   };
+  IK.wsNamesOfDataset = function (list, d) {
+    if (!d) return [];
+    return (list || []).filter(function (w) {
+      if (!(w.connections || []).some(function (c) { return (c.label || c.name) === d.connection; })) return false;
+      var pool = d.shared && IK.dsSharedPool ? IK.dsSharedPool() : (IK.sharedRead ? IK.sharedRead('datasets', IK.dsSeedDatasets) : []);
+      var every = pool.filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
+      return IK.wsPickIds(w, d.connection, every).indexOf(d.id) >= 0;
+    }).map(function (w) { return w.name; });
+  };
+
   /* a metric someone shared, by name: what the workspaces the person is a member of carry — its alias
      and description live there, not in the person's own store (user, 2026-12-17: «куди ділася еліас») */
   IK.wsSharedMetric = function (name) {
@@ -1540,7 +1550,7 @@
       description: p.module === 'Workspaces'
         ? h(IK.Fragment, null, 'Your plan doesn’t include what’s shared in them. ', upgradeLink('Upgrade to Starter', p.feature || 'connections'), ' to use it in your chats')
         : p.module === 'Workspace'
-        ? h(IK.Fragment, null, 'Your plan doesn’t include the connections, metrics and files shared here. ', upgradeLink('Upgrade to Starter', p.feature || 'connections'), ' to use them in your chats')
+        ? h(IK.Fragment, null, 'Your plan doesn’t include the datasets, metrics and files shared here. ', upgradeLink('Upgrade to Starter', p.feature || 'connections'), ' to use them in your chats')
         : h(IK.Fragment, null, 'Your plan doesn’t include ' + (p.module || 'Connectors') + '. ',
             upgradeLink('Upgrade to Starter', p.feature || 'connections'), ' to use them in your chats'),
       actions: dismiss(p.onDismiss)

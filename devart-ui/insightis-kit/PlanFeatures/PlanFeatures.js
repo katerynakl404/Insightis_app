@@ -99,7 +99,7 @@
       plan: 'Pro',
       name: 'Workspaces',
       title: 'Share your data with your team',
-      lead: 'Put connections, metrics and files in a workspace and invite colleagues to use them in their own chats.',
+      lead: 'Put datasets, metrics and files in a workspace and invite colleagues to use them in their own chats.',
       benefits: [
         'Invite colleagues by email — they use what you share, read-only',
         'Workspaces are included in the Pro plan'

@@ -99,9 +99,7 @@
         more: o.onEdit && d.status !== 'loading' && d.status !== 'stale' && d.status !== 'disconnected' ? [act('Edit', 'rename', { onClick: function () { o.onEdit(d); } })] : [],
         /* no onDelete (one shared with the person, a workspace's tab): nothing to delete here, so no Delete */
         danger: o.onDelete ? [act('Delete', 'delete', { onClick: function () { o.onDelete(d); } })] : [],
-        specific: o.onRemoveHere ? [/* the short word: the long one weighed more than Open Data beside it (user, 2026-12-17:
-           «кнопка "видалити з workspace" має бути меншою. просто remove, наприклад») */
-        act('Remove', 'ws-remove', { danger: true, onClick: function () { o.onRemoveHere(d); } })] : []
+        specific: []
       }
     };
   };
@@ -170,9 +168,7 @@
                   /* the same type as the workspace card beside it — 14px medium (user, 2026-12-17: «чому в
                      метриках інша типографія, ніж в таких самих картках на workspace?») */
                   h('span', { className: 'min-w-0 truncate text-sm font-medium text-ink-primary' }, n),
-                  /* the number in a badge: beside the name it read as part of it (user, 2026-12-17: «абсолютно
-                     неочевидно, що це значення 1284 … поклади в бейдж») */
-                  val ? h(D.Badge, { variant: 'secondary', size: 'sm', rounded: 'rounded', className: 'flex-none tabular-nums' }, val) : null),
+                  val ? h('span', { className: 'flex-none tabular-nums text-sm text-ink-primary' }, val) : null),
                 /* one @ — a shared metric's alias is stored with it already */
                 m.alias ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' },
                   '@' + String(m.alias).replace(/^@/, '')) : null));
