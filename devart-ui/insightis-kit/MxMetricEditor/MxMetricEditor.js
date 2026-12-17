@@ -235,6 +235,7 @@
     var connObj = conns.filter(function (c) { return (c.label || c.name) === dr.conn; })[0];
     var mine = datasets.filter(function (d) { return d.connection === dr.conn; });
     var ds = mine.filter(function (d) { return d.id === dr.table; })[0];
+    var sh = R.useState(false), shareOn = sh[0], setShareOn = sh[1];   /* send it where its dataset is shared */
     var cols = IK.mxeColumnsOf(ds);
     /* a field with ONE possible answer fills itself once the field above it is chosen — the only dataset of the connection,
        the only measure of the dataset (user, 2026-12-09: «чому б якщо лише один варіант не ставити його?»); a new metric
@@ -253,7 +254,7 @@
     var dirty = init.current !== JSON.stringify(dr);
     var guard = IK.useUnsavedGuard(!!p.open && dirty, { title: existing ? 'Discard your changes?' : 'Discard this metric?' });
     function close() { guard.ask(function () { forget(); p.onClose(); }); }
-    var vstep = IK.useMxVerifyStep({ existing: existing, onSave: function (m) { forget(); p.onSave(m); } });   /* MxVerifyStep: the verification variants under review */
+    var vstep = IK.useMxVerifyStep({ existing: existing, onSave: function (m) { forget(); p.onSave(m, shareOn ? dsWsNames : null); } });   /* MxVerifyStep: the verification variants under review */
     /* the value the preview shows is the value the saved metric carries (none yet while its table's first load runs) */
     var waiting = !!ds && (ds.status === 'queued' || (ds.status === 'loading' && ds.last === 'Never'));
     var pts = [], shown = null;
@@ -411,6 +412,15 @@
        над таблицею, над взагалі білою частиною і верни іконку») */
     var ownNotice = existing && !existing.custom && !existing.edited ? h(IK.Alert, { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }),
       title: 'Saving makes it your custom metric', description: 'Delete it later to get the built-in one back from the Library' }) : null;
+    /* the dataset it reads is already shared: a metric written on it stays the author's until they say
+       otherwise, and the switch here says it with them (user, 2026-12-17: «коли ти на поширеному датасеті
+       створюєш метрику, в тебе зверху має бути alert, що датасет цей поширено в певних workspaces.
+       якщо хочеш поширити, то включи … тогл») */
+    var dsWsNames = (p.wsNamesOf && ds ? p.wsNamesOf(ds) : (ds && ds.wsNames) || []) || [];
+    var shareNotice = !existing && dsWsNames.length ? h(IK.Alert, { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }),
+      title: ds.id + ' is shared in ' + (dsWsNames.length === 1 ? dsWsNames[0] : dsWsNames.length + ' workspaces'),
+      description: 'This metric stays yours unless you send it there too',
+      actions: h(D.Switch, { checked: !!shareOn, onCheckedChange: setShareOn, label: 'Share it there' }) }) : null;
 
     /* ── About ── */
     var GEN_BTN = h(IK.Tip, { tip: ds ? undefined : 'Choose a dataset first' }, h('span', { className: 'inline-flex', tabIndex: ds ? undefined : 0 },
@@ -446,6 +456,7 @@
        panel and the preview beside it from md up (user, 2026-12-08: «чому превью метрики внизу а не збоку?»), the commit
        as the card's sticky divided footer, Cancel · Save Metric, not in the page head (user: «чому зверху а не в футері?») */
     if (p.asPage) return h(IK.Fragment, null,
+      shareNotice ? h('div', { className: 'mb-4' }, shareNotice) : null,
       ownNotice ? h('div', { className: 'mb-4' }, ownNotice) : null,
       h(D.Card, { variant: 'outline', className: 'ik-dsb-inline-card' },
         vstep.stage(D.splitPane({ pin: 'content' /* the PAGE scrolls with the form, the preview pinned beside it — no form scrolling in its own box, cut under the footer (user, 2026-12-09: «проаналізуй цю скролабл поведінку - вона мені виглядає підозрілою» → page scroll) */, ruled: false /* the card's edge is the line (user: «зайве задвоєння») */, list: h('div', { className: 'ik-dsb-inline' }, h('section', { className: 'ik-dsb-band' }, data), h('section', { className: 'ik-dsb-band' }, about)   /* the data first: the preview waits on it, the name follows (user, 2026-12-09: Connection first) */),
@@ -468,7 +479,7 @@
         actions: fsCommit },
         h('div', { className: 'flex min-h-0 min-w-0 flex-1 flex-col' },
           /* full screen: the notice is a band flush under the head, edge to edge — DevartUI Alert bleed, no frame or padding around it (user, 2026-12-09: «alert приблизно під хедером, а не оце зайвий якийсь простір навколо нього») */
-          ownNotice ? h(IK.Alert, { variant: 'info', size: 'sm', bleed: true, icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' }) : null,
+          shareNotice, ownNotice ? h(IK.Alert, { variant: 'info', size: 'sm', bleed: true, icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' }) : null,
           vstep.stage(h('div', { className: 'ik-mxe-body' },
             h('main', { className: 'ik-dsb-main' }, preview),
             h('aside', { className: 'ik-mxe-side' }, data, PART, about)), verifyCtx),

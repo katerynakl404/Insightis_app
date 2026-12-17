@@ -121,7 +121,7 @@
     /* three concepts (user, 2026-12-17): Grouped — one's own under their connection, the shared ones in one
        list; Table — one table of them all, each row naming its source; Cards — the same one list as cards */
     return { value: v, flat: v !== 'grouped', cards: v === 'cards', grouped: v === 'grouped', set: update,
-      control: { label: 'Datasets', value: v, onChange: update,
+      control: { label: 'Lists', value: v, onChange: update,
         options: [{ value: 'grouped', label: 'Grouped' }, { value: 'flat', label: 'Table' }, { value: 'cards', label: 'Cards' }] } };
   };
 })();

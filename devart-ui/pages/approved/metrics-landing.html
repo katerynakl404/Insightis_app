@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1aa0ca8da5">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1aa0ca8da5">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=8828550293">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=8828550293">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=1aa0ca8da5"></script>
-<script src="../../review-kit/review-kit.js?v=1aa0ca8da5"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=8828550293"></script>
+<script src="../../review-kit/review-kit.js?v=8828550293"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -401,6 +401,7 @@
        Redesign (default, status In redesign) · Approved (the page as approved, its own switches). Its "Data" switch:
        Filled · Nothing connected; "Builder" List · Tree — the dataset builder a metric's New Dataset opens. */
     var ver = RK.useVersion(), redesign = ver.redesign;
+    var shape = RK.useDatasetGrouping();   /* table or cards — the one switch every list of metrics and datasets has */
     var mxdQ = RK.useQueryState('mxdata', 'filled');
     var mxbQ = RK.useQueryState('builder', 'list');
     var mlaA = IK.mxAddAnim.use();   /* the add's moment: Off · Orbit · Fly · Flip · Sparks */
@@ -882,6 +883,8 @@
       /* onboarding mode: no Plan (the free trial) and no Demo state (the library of the source just connected) */
       h(RK.ReviewBar, { title: 'Metrics', status: redesign ? 'wip' : 'approved', plan: !onbQ[0] && !RK.wsOwnsPlan(wsq), size: 'sm', controls: redesign ? [
         ver.control,
+        /* the list's shape — a table or cards, as everywhere a list of metrics or datasets is shown */
+        mxView.editor || mxView.builder || mxView.data ? null : shape.control,
         /* two states to review: the list with data, and nothing connected — the first load plays on its own,
            in the tray, and needed no option of its own (user, 2026-12-17: «first load зайве») */
         mxView.editor || mxView.builder || mxView.data ? null : { label: 'Data', value: mxdQ[0], onChange: mxdQ[1], options: [{ value: 'filled', label: 'Filled' }, { value: 'none', label: 'Nothing connected' }] },
@@ -933,7 +936,17 @@
               }) : null
           },
           redesign ? h(IK.Fragment, null,
-            h(IK.MxRedesign, { mode: mxdQ[0] === 'none' ? 'none' : 'filled', onConnectSource: openConnect,
+            h(IK.MxRedesign, { cards: shape.cards,
+              onShareSaved: function (m, names) {
+                var d = mxDatasets.filter(function (x) { return x.id === (m.tables || [])[0]; })[0];
+                if (!d) return;
+                var mine = dsWsConn(d.connection);
+                var tables = mxDatasets.filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
+                var ids = (ws.owned || []).filter(function (w) { return names.indexOf(w.name) >= 0; }).map(function (w) { return w.id; });
+                ids.forEach(function (id) { ws.shareDatasets(id, d.connection, [d.id], mine, [{ name: m.name, alias: m.alias, desc: m.desc, custom: true, active: true }]); });
+                if (ids.length) IK.wsToast.added(ws, ids, { kind: 'metric', name: m.name });
+              },
+              mode: mxdQ[0] === 'none' ? 'none' : 'filled', onConnectSource: openConnect,
               /* what others shared with the person (workspaces on): read-only groups after their own, the Owner filter */
               shared: wsOn ? IK.mxrSharedOf(ws.list) : undefined,
               /* a metric is not shared on its own: sharing happens on the dataset it reads, or on its connection
@@ -946,7 +959,7 @@
               /* a "N metrics" link elsewhere lands here searched (IK.mxMetricsHref: a dataset, a connection, a metric) */
               find: new URLSearchParams(location.search).get('mxfind') || undefined, edit: new URLSearchParams(location.search).get('mxedit') || undefined,
               libraryTable: new URLSearchParams(location.search).get('mxtable') || undefined, librarySource: new URLSearchParams(location.search).get('mxnew') ? undefined : new URLSearchParams(location.search).get('mxsource') || undefined, connections: mxConns, builder: mxbQ[0], builderAs: mxfQ[0], columnsAs: mxcQ[0], editorAs: mxfQ[0] === 'page' ? 'page' : 'overlay', onHead: setMxHead, onView: setMxView,
-              datasets: mxShown, createTick: mxCreate, customTick: mxCustom, customSource: new URLSearchParams(location.search).get('mxnew') ? new URLSearchParams(location.search).get('mxsource') || undefined : undefined, onSaveDataset: mxSaveDataset, connectionPanel: mxConnPanel,
+              datasets: mxShown, createTick: mxCreate, customTick: mxCustom, customSource: new URLSearchParams(location.search).get('mxnew') ? new URLSearchParams(location.search).get('mxsource') || undefined : undefined, customTable: new URLSearchParams(location.search).get('mxds') || undefined, onSaveDataset: mxSaveDataset, connectionPanel: mxConnPanel,
               onDatasets: setMxDatasets, onLoads: function (ids) { ids.forEach(function (id) { IK.loads.addDataset(id); }); },
               dsWs: wsOn ? { names: dsWsNames, links: dsWsLinks, locked: free,
                 onShare: function (d) { setAddWsDs(d.id); },

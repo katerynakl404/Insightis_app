@@ -581,7 +581,7 @@
     /* one list, every metric its own card (user, 2026-12-17: «окремі картки!») — the dataset panel's metric
        card grown to a row: the glyph in its outlined square, the name 14px medium with its marks, the alias
        under it, then the value and its trend, the verify badge, the load pill and the ⋮ */
-    if (!banded) return h('ul', { className: 'ik-mxr-cards m-0 flex list-none flex-col gap-2 p-0', 'aria-label': name },
+    if (!banded && p.cards) return h('ul', { className: 'ik-mxr-cards m-0 flex list-none flex-col gap-2 p-0', 'aria-label': name },
       rows.map(function (m) {
         var r = IK.mxrReadiness(m, p.datasets, p.connections);
         var lastOf = IK.mxrWhen(r.tables.map(function (t) { return t.dataset; }).filter(Boolean)[0]);
@@ -594,7 +594,7 @@
             onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.onOpen(m); } } },
             h('span', { className: 'flex min-w-0 flex-1 flex-col gap-0.5' },
               h('span', { className: 'flex min-w-0 items-center gap-1' },
-                h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary', className: 'ik-mxr-name min-w-0 truncate' }, m.name),
+                h(IK.ItemTitle, { className: 'ik-mxr-name' }, m.name),
                 /* its table is gone: the warning by the name, the panel says what to do (user, 2026-12-17) */
                 m.orphan ? h(IK.StatusMark, { name: m.name, problems: [{ kind: 'warning', text: 'The dataset it read was deleted — point it at another one' }] }) : null,
                 m.shared ? h('span', { className: 'inline-flex flex-none', onClick: stop },
@@ -636,7 +636,7 @@
           h(D.TableCell, null, h('div', { className: 'flex min-w-0 items-center gap-3' },
             h('div', { className: 'flex min-w-0 flex-1 flex-col gap-0.5' },
               h('span', { className: 'flex min-w-0 items-center gap-1' }, /* the marks close to the name (user, 2026-12-09: «задалеко») */
-                h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'ik-mxr-name min-w-0' }, m.name),
+                h(IK.ItemTitle, { className: 'ik-mxr-name' }, m.name),
                 /* one list, so each shared row says it itself (user, 2026-12-17) — superseding the 2026-12-16
                    rule that the group's head said it: «в чому сенс показувати на метриці, що вона поширена,
                    якщо шериться весь датасет або весь коннекшн?» */
@@ -1109,7 +1109,7 @@
     /* the page's Create Metric: each press bumps createTick — the picker first, as the mockup */
     R.useEffect(function () { if (!p.createTick) return; toLibrary(null); }, [p.createTick]);
     /* the page's menu: Create Metric */
-    R.useEffect(function () { if (p.customTick) setEditor({ metric: null, source: p.customSource || null }); }, [p.customTick]);
+    R.useEffect(function () { if (p.customTick) setEditor({ metric: null, source: p.customSource || null, table: p.customTable || null }); }, [p.customTick]);
     function patch(id, o) { setMetrics(function (l) { return l.map(function (m) { return m.id === id ? Object.assign({}, m, o) : m; }); }); }
 
     /* Add (library or picker): the metric, and the datasets it needs made for it */
@@ -1140,8 +1140,10 @@
       setMetrics(function (l) { return l.concat([copy]); });
       D.toast.success('Metric duplicated', { description: copy.name + ' is in My metrics' });
     }
-    function saveMetric(v) {
+    function saveMetric(v, shareTo) {
       var was = editor; setEditor(null);
+      /* the editor's switch: the metric goes where its dataset already is (user, 2026-12-17) */
+      if (shareTo && shareTo.length && p.onShareSaved) setTimeout(function () { p.onShareSaved(v, shareTo); }, 0);
       var full = Object.assign({ added: true, active: true, value: '—', trend: T(6) }, was && was.metric ? was.metric : {}, v);
       /* a built-in metric the person edits becomes their own in place; the Library keeps the original (user, 2026-12-07) */
       var madeCustom = was && was.metric && !was.metric.custom && !was.metric.edited;
@@ -1372,11 +1374,11 @@
       viewPage ? h(IK.DsDataView, Object.assign({ page: true, dock: dsDock, dataset: viewDs, onClose: function () { setDataView(null); },
         onDockClose: function () { setDsDock(false); }, onDetails: viewDetails, onMetric: function (name) { var m = mxOf(name); if (m) setOpen(m.id); },
         onConnection: function (label) { setConnPanel({ key: label, metrics: countFor(label) }); },
-        onAddMetric: function (d, how) { if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection }); else setPicker({ source: d.connector, table: d.id }); },
+        onAddMetric: function (d, how) { if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection, table: d.id }); else setPicker({ source: d.connector, table: d.id }); },
         onEditMetric: function (d, name) { var m = mxOf(name); if (m) setEditor({ metric: m }); },
         onDeleteMetric: function (d, name) { var m = mxOf(name); if (m) patch(m.id, removed(m)); },
         onShare: dsws.onShare }, dsWsProps(viewDs))) : null,
-      asPage ? h('div', { hidden: buildPage || viewPage }, h(IK.MxMetricEditor, { onConnectSource: p.onConnectSource, open: true, asPage: true, onHead: setEditorHead, metric: editor.metric, source: editor.source, connection: editor.connection, table: editor.table,
+      asPage ? h('div', { hidden: buildPage || viewPage }, h(IK.MxMetricEditor, { wsNamesOf: dsWsOf, onConnectSource: p.onConnectSource, open: true, asPage: true, onHead: setEditorHead, metric: editor.metric, source: editor.source, connection: editor.connection, table: editor.table,
         connections: conns, datasets: datasets, metrics: metrics, onClose: function () { setEditor(null); }, onSave: saveMetric,
         onNewDataset: function (c) { setBuild({ name: c.name, label: c.label || c.name, conn: c }); } })) : null,
       hideList || p.mineOnly ? null : h(D.Tabs, { value: tab, onValueChange: setTab },
@@ -1393,7 +1395,7 @@
              «забагато розтяжку»): ~6.6px a character at 12px, + Copy (28) + the cell's sides (32), from 7.5rem to 15rem */
           : h('div', { className: 'flex flex-col gap-4', style: { '--mxr-alias-w': Math.min(240, Math.max(120, Math.ceil(allMine.reduce(function (n, m) { return Math.max(n, (m.alias || '').length + 1); }, 0) * 6.6) + 60)) + 'px' } }, pageGroups.map(function (g) {
             /* the head is a source, or "Shared with me" — never a connection to open (user, 2026-12-17) */
-            return h(MyGroup, { key: g.key, title: g.title || g.key, by: g.by, ws: g.ws, muted: !!g.muted, connector: g.connector, sub: g.sub, bare: !!g.bare, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
+            return h(MyGroup, { key: g.key, title: g.title || g.key, by: g.by, ws: g.ws, muted: !!g.muted, connector: g.connector, sub: g.sub, bare: !!g.bare, cards: !!p.cards, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
               onOpen: function (m) { setOpen(m.id); }, onFavorite: function (m, on) { patch(m.id, { fav: on }); },
               onEdit: function (m) { setEditor({ metric: m }); },
               onDuplicate: duplicate,
@@ -1437,7 +1439,7 @@
         cancelLabel: 'Cancel', confirmLabel: 'Remove Verification',
         onOpenChange: function (o) { if (!o) setUnverifyM(null); },
         onConfirm: function () { var m = unverifyM; setUnverifyM(null); if (m) { patch(m.id, { verified: null }); D.toast.success('Verification removed', { description: m.name }); } } }),
-      asPage ? null : h(IK.MxMetricEditor, { onConnectSource: p.onConnectSource, open: !!editor && p.editorAs !== 'page', metric: editor ? editor.metric : null, source: editor ? editor.source : null, connection: editor ? editor.connection : null, table: editor ? editor.table : null,
+      asPage ? null : h(IK.MxMetricEditor, { wsNamesOf: dsWsOf, onConnectSource: p.onConnectSource, open: !!editor && p.editorAs !== 'page', metric: editor ? editor.metric : null, source: editor ? editor.source : null, connection: editor ? editor.connection : null, table: editor ? editor.table : null,
         connections: conns, datasets: datasets, metrics: metrics, onClose: function () { setEditor(null); }, onSave: saveMetric,
         onNewDataset: function (c) { setBuild({ name: c.name, label: c.label || c.name, conn: c }); } }),
       h(IK.DsDatasetStart, { open: !!pick, source: pick ? pick.source : undefined, connections: conns,
@@ -1470,7 +1472,7 @@
         onMetric: function (name) { var m = metrics.filter(function (x) { return x.name === name; })[0]; setDsPanel(null); if (m) setOpen(m.id); },
         /* the same acts as on Data Sources: Refresh Now loads it again, Open Data and its errors open here */
         onRefresh: retryLoad, onOpenData: function (d) { setDsPanel(null); setOpen(null); setDataView(d); }, onErrors: function (d) { setErrView(d); },
-        onAddMetric: function (d, how) { setDsPanel(null); if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection }); else setPicker({ source: d.connector, connection: d.connection, table: d.id }); }, onDelete: function (d) { dsGo({ dsof: (d || dsPanel).connection }); },
+        onAddMetric: function (d, how) { setDsPanel(null); if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection, table: d.id }); else setPicker({ source: d.connector, connection: d.connection, table: d.id }); }, onDelete: function (d) { dsGo({ dsof: (d || dsPanel).connection }); },
         onEdit: function (d) { setDsPanel(null); setDsEdit((d || dsPanel).id); },
         /* a metric is edited and taken away from its dataset here too, as on Data Sources — an action is in
            every panel or in none (user, 2026-12-17: «чому метрику не можна видалити?») */
@@ -1486,7 +1488,7 @@
         onEdit: function (d) { setDsEdit(d.id); },
         onMetric: function (name) { var m = mxOf(name); if (m) setOpen(m.id); },
         onConnection: function (label) { setConnPanel({ key: label, metrics: countFor(label) }); },
-        onAddMetric: function (d, how) { if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection }); else setPicker({ source: d.connector, table: d.id }); },
+        onAddMetric: function (d, how) { if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection, table: d.id }); else setPicker({ source: d.connector, table: d.id }); },
         onEditMetric: function (d, name) { var m = mxOf(name); if (m) setEditor({ metric: m }); },
         onDeleteMetric: function (d, name) { var m = mxOf(name); if (m) patch(m.id, removed(m)); },
         onShare: dsws.onShare }, dsWsProps(viewDs))),

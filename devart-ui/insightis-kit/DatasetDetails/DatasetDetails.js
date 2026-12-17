@@ -166,7 +166,7 @@
               h('span', { className: 'flex min-w-0 flex-1 flex-col' },
                 h('span', { className: 'flex min-w-0 items-center gap-2' },
                   /* the one card title, as every card in the product (user, 2026-12-17: «всі картки однакові») */
-                  h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary', className: 'min-w-0 truncate' }, n),
+                  h(IK.ItemTitle, null, n),
                   null),
                 /* one @ — a shared metric's alias is stored with it already */
                 m.alias ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' },

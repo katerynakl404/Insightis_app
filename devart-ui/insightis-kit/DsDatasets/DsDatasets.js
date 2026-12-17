@@ -52,7 +52,7 @@
       ? h(IK.WsSharedMark, { name: d.id, by: d.by || (d.shared && d.shared.by), ws: d.wsNames, muted: !!d.muted, noun: 'datasets' }) : null;
     if (p.card) return h('span', { className: 'flex min-w-0 flex-col' },
       h('span', { className: 'flex min-w-0 items-center gap-2' },
-        h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary', className: 'min-w-0 truncate' }, d.id), mark),
+        h(IK.ItemTitle, null, d.id), mark),
       same ? null : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, 'from ' + d.origin));
     return h(D.TableRowName, { name: d.id, second: same ? undefined : 'from ' + d.origin }, mark);
   };
@@ -146,7 +146,7 @@
      Version's Provider filter when it knows the connection */
   IK.connMetricsHref = function (c) { return c ? (IK.wsMetricsHref && IK.wsMetricsHref(c)) || IK.mxMetricsHref(c.label || c.name) : null; };
   /* Metrics' library narrowed to this dataset: its ready metrics, and Create Metric on it */
-  IK.dsAddMetricHref = function (d, how) { return IK.wsHref('approved/metrics-landing.html', how === 'custom' ? { mxnew: 1, mxsource: d.connector || '', w: null, tab: null } : { mxtable: d.id, mxsource: d.connector || '', w: null, tab: null }); };
+  IK.dsAddMetricHref = function (d, how) { return IK.wsHref('approved/metrics-landing.html', how === 'custom' ? { mxnew: 1, mxsource: d.connector || '', mxds: d.id, w: null, tab: null } : { mxtable: d.id, mxsource: d.connector || '', w: null, tab: null }); };
   IK.DsDatasetMetrics = function DsDatasetMetrics(p) {
     var m = p.d.metrics || [];
     /* none yet: the way to make one, not a dash (user, 2026-12-08: «чому не дати опцію зразу додати метрику»); a dataset

@@ -60,7 +60,7 @@
           onCancel: function () { setRenaming(false); }
         })
       /* the card title the metrics and datasets cards carry too (user, 2026-12-17: «всі картки однакові») */
-      : h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary', className: 'ik-chatrow-name' }, p.title);
+      : h(IK.ItemTitle, { className: 'ik-chatrow-name' }, p.title);
 
     var menu = p.menu === false ? undefined : [
       h(D.DropdownMenuItem, { key: 'pin', onSelect: function () { call(p.onTogglePin); } },

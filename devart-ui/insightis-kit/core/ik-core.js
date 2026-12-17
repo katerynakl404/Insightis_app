@@ -120,6 +120,13 @@
      The default belongs in дизайн DevartUI's Alert; it could not be bridged, because the bundle exports Alert
      as a non-configurable getter. ── */
   var ALERT_GLYPH = { error: 'circle-alert', warning: 'warning', success: 'circle-check', info: 'info', neutral: 'info' };
+  IK.ItemTitle = function ItemTitle(p) {
+    return R.createElement(D.Typography, {
+      element: p.element || 'span', textStyle: 'label14', textColor: 'primary',
+      className: IK.cx('min-w-0 truncate', p.className), title: p.title
+    }, p.children);
+  };
+
   IK.Alert = function Alert(p) {
     var D = window.DevartUI;
     if (p.icon || p.illustration) return IK.h(D.Alert, p);

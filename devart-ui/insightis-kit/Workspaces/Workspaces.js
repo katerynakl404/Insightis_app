@@ -1109,7 +1109,7 @@
               h(IK.Icon, { name: 'ws-layers', size: 16 })),
             h('span', { className: 'flex min-w-0 flex-1 flex-col' },
               h(D.TruncatedTitleTooltip, { title: it.name, getTruncationTarget: function (t) { return t; } },
-                h('span', { className: 'min-w-0 truncate text-sm font-medium text-ink-primary' }, it.name)),
+                h(IK.ItemTitle, null, it.name)),
               meta ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, meta) : null),
             /* onRemove (one's own item): Remove from Workspace on hover, as a row's ⋮ reveals — at rest on a phone or a
                touch screen; it never opens the workspace (user, 2026-10-21: "в воркспейсах дати опцію видалення на ховер") */
