@@ -352,10 +352,10 @@
     var ds = R.useState(''), desc = ds[0], setDesc = ds[1];
     var es = R.useState(null), err = es[0], setErr = es[1];
     var fr = R.useState(null), fresh = fr[0], setFresh = fr[1];
-    var all = p.workspaces || [];
+    var every = p.workspaces || [], all = every.filter(function (w) { return !p.has(w); });
     R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); setView('pick'); setName(''); setDesc(''); setErr(null); setFresh(null); } }, [p.open]);
     var shown = all.filter(function (w) { return matches(q, [w.name]); });
-    var added = all.filter(function (w) { return picks.indexOf(w.id) >= 0 && !p.has(w); });
+    var added = all.filter(function (w) { return picks.indexOf(w.id) >= 0; });
     function close() { p.onOpenChange(false); }
     function create(e) {
       if (e) e.preventDefault();
@@ -386,18 +386,19 @@
         head(p.title, p.subtitle || null),
         h('div', { className: 'flex min-h-0 flex-col gap-3' },
           all.length ? search(q, setQ, 'Search workspaces…') : null,
-          !all.length ? nothing('No workspace yet', 'Create one to share with your team')
+          !every.length ? nothing('No workspace yet', 'Create one to share with your team')
+            : !all.length ? nothing('It is in every workspace you have', 'Create a new one to share it wider')
             : !shown.length ? nothing('No workspace matches “' + q.trim() + '”', 'Try a different term, or create a new workspace')
             : pickList(shown.map(function (w) {
-                var blocked = w.status === 'blocked', there = p.has(w);
-                return h(D.ChoiceCard, { key: w.id, ref: w.id === fresh ? reveal : undefined, indicator: 'checkbox', indicatorSide: 'leading', selected: there || picks.indexOf(w.id) >= 0, title: w.name, disabled: blocked || there,
-                  description: there ? 'Already in it' : blocked ? 'Unavailable until you upgrade to Pro' : p.sub(w),
+                var blocked = w.status === 'blocked';
+                return h(D.ChoiceCard, { key: w.id, ref: w.id === fresh ? reveal : undefined, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(w.id) >= 0, title: w.name, disabled: blocked,
+                  description: blocked ? 'Unavailable until you upgrade to Pro' : p.sub(w),
                   onSelect: function (on) { setPicks(toggle(picks, w.id, on)); } });
               }), 'Your workspaces')),
         /* what else travels, decided here: the metrics already written on this table (user, 2026-12-17:
            «коли шариш датасет, просто додай галочку "Пошарити метрики в ньому"»). One written later
            stays with its author until they share it. */
-        p.option ? h('div', { className: 'flex items-center gap-2 border-t border-stroke px-6 pt-3' },
+        p.option && all.length ? h('div', { className: 'flex items-center gap-2 border-t border-stroke px-6 pt-3' },
           h(D.Checkbox, { checked: !!p.option.checked, onCheckedChange: p.option.onChange, labelPosition: 'left', label: p.option.label }),
           p.option.hint ? h(IK.Tip, { tip: p.option.hint },
             h('span', { className: 'inline-flex flex-none text-ink-secondary', tabIndex: 0, role: 'note', 'aria-label': p.option.hint },
@@ -407,12 +408,9 @@
             h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', className: 'me-auto', leftSlot: h(IK.Icon, { name: 'plus' }),
               onClick: function () { setView('create'); } }, 'Create Workspace')) : null,
           h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: close }, 'Cancel'),
-          /* nothing new ticked — the tick marks it is already in those, so Add has nothing to do and says so on
-             hover, instead of standing dead with no reason (user, 2026-12-17: «чому тут задізейблено? Яка в цьому
-             взагалі логіка?») */
           added.length ? h(D.Button, { variant: 'primary', size: 'sm', type: 'button',
               onClick: function () { p.onAdd(ids(added)); } }, added.length > 1 ? 'Add (' + added.length + ')' : 'Add')
-            : h(IK.Tip, { tip: 'Tick a workspace it is not in yet' },
+            : h(IK.Tip, { tip: 'Tick a workspace to share it with' },
                 h('span', { className: 'inline-flex' },
                   h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: true }, 'Add'))))));
   }
