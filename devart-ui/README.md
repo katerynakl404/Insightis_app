@@ -261,6 +261,26 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
     datasets and «Where is your data?» all search by name and source, with a no-match state of their own
     (user, 2026-12-17: «бракує пошуку в цьому попапі»).
 
+23. **A connection is never shared; data is** (locked 2026-12-17). A workspace holds datasets, metrics
+    and files — never a connection, and no copy anywhere may say otherwise. A shared dataset shows its
+    **source**, not the connection it came from; metrics are never grouped by connection and never name one.
+    A dataset travels with the metrics on it that the Owner ticks in the share dialog; one written later stays
+    its author's until they send it too — the metric editor says so, with the switch that does it. A metric can
+    be shared on its own, and its dataset goes with it. Anyone may write their own metric on a dataset shared
+    with them; it stays theirs. In the product's words it is **data** or a **dataset**, never «a table»
+    (user, 2026-12-17: «не тейбл, дані»).
+
+24. **One title component for every item** (locked 2026-12-17). The name of a row, a card or a metric in a
+    panel is `IK.ItemTitle` — DevartUI label14, ink-primary, the same in the chat rows, the metrics, the
+    datasets and the workspace cards. Never a hand-written `title14`/`text-sm font-medium`: that is how the
+    metrics table came to read heavier than the datasets table beside it (user, 2026-12-17: «зроби
+    уніфікований компонент, який використовується для тайтлу»).
+
+25. **Every list of datasets or metrics has the table-or-cards switch** (locked 2026-12-17). The ReviewBar's
+    **Lists** control (`RK.useDatasetGrouping`) governs Data Sources, Metrics and a workspace's tabs alike:
+    Grouped · Table · Cards, with the cards carrying the same columns the table shows (user, 2026-12-17:
+    «всюди, де зустрічаються метрики і датасети, зроби перемикач — таблиця чи картки»).
+
 ## Verifying a page
 
 1. `node devart-ui/tools/check.mjs` — clean.

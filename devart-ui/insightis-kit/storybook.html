@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis kit · Storybook</title>
 <link rel="stylesheet" href="../../ds-bundle/styles.css">
-<link rel="stylesheet" href="insightis-kit.css?v=8828550293">
-<link rel="stylesheet" href="../review-kit/review-kit.css?v=8828550293">
+<link rel="stylesheet" href="insightis-kit.css?v=9044495ee3">
+<link rel="stylesheet" href="../review-kit/review-kit.css?v=9044495ee3">
 <script src="../../ds-bundle/_vendor/react.js"></script>
 <script src="../../ds-bundle/_ds_bundle.js"></script>
-<script src="insightis-kit.js?v=8828550293" data-stories></script>
-<script src="../review-kit/review-kit.js?v=8828550293" data-stories></script>
+<script src="insightis-kit.js?v=9044495ee3" data-stories></script>
+<script src="../review-kit/review-kit.js?v=9044495ee3" data-stories></script>
 <style>
   /* storybook layout only */
   .pg-sb { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: calc(100svh - 3.5rem); }
@@ -207,6 +207,7 @@
     /* IK.Alert IS DevartUI's Alert, with its variant's glyph filled in (insightis-kit/core) — it belongs on the
        DevartUI shelf, not the kit's */
     if (/\bIK\.Alert\b/.test(code)) d.push('Alert');
+    if (/\bIK\.ItemTitle\b/.test(code)) d.push('Typography');
     d = uniq(d.map(root));
     var ik = uniq((code.match(/\b(?:IK|RK)\.[A-Z][A-Za-z0-9]*/g) || []).map(function (x) { return x.slice(3); }))
       .filter(function (n) { return n !== name && IK.stories.some(function (s) { return s.component === n; }); }).sort();

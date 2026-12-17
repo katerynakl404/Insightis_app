@@ -8,6 +8,12 @@
       onRefresh: toast('Refresh'), onDelete: toast('Delete'),
       menu: function (c) { return h(IK.DsConnectionMenu, { name: c.name, onEdit: function () {}, onTest: function () {}, onDisconnect: function () {} }); } });
   } });
+  IK.story('DsDatasets', { title: 'One list, a table — every dataset of the person and the ones shared with them, the shared ones marked', wide: true, render: function () {
+    return h(IK.DsDatasetList, { datasets: IK.DS_SEED_DATASETS.slice(0, 5), onOpen: toast('Open'), onRefresh: toast('Refresh'), onDelete: toast('Delete') });
+  } });
+  IK.story('DsDatasets', { title: 'The same list as cards — the ReviewBar’s Lists switch; one card a row, the same columns the table shows', wide: true, render: function () {
+    return h(IK.DsDatasetList, { cards: true, datasets: IK.DS_SEED_DATASETS.slice(0, 5), onOpen: toast('Open'), onRefresh: toast('Refresh'), onDelete: toast('Delete') });
+  } });
   IK.story('DsDatasets', { title: 'Every Last load state — loaded · loading · not loaded yet · failed · full reload queued · connection removed', render: function () {
     return h('div', { className: 'flex flex-wrap items-center gap-3' }, IK.DS_SEED_DATASETS.filter(function (d, i, a) {
       return a.findIndex(function (x) { return x.status === d.status; }) === i;
