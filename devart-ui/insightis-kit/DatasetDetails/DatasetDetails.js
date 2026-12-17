@@ -99,7 +99,9 @@
         more: o.onEdit && d.status !== 'loading' && d.status !== 'stale' && d.status !== 'disconnected' ? [act('Edit', 'rename', { onClick: function () { o.onEdit(d); } })] : [],
         /* no onDelete (one shared with the person, a workspace's tab): nothing to delete here, so no Delete */
         danger: o.onDelete ? [act('Delete', 'delete', { onClick: function () { o.onDelete(d); } })] : [],
-        specific: o.onRemoveHere ? [act('Remove from Workspace', 'ws-remove', { danger: true, onClick: function () { o.onRemoveHere(d); } })] : []
+        specific: o.onRemoveHere ? [/* the short word: the long one weighed more than Open Data beside it (user, 2026-12-17:
+           «кнопка "видалити з workspace" має бути меншою. просто remove, наприклад») */
+        act('Remove', 'ws-remove', { danger: true, onClick: function () { o.onRemoveHere(d); } })] : []
       }
     };
   };

@@ -79,6 +79,7 @@
   padding: .625rem 1rem;
   background: hsl(var(--surface-card)); border: 1px solid hsl(var(--stroke-border)); border-radius: .75rem;
   box-shadow: var(--shadow-rest); cursor: pointer;
+  font-size: .875rem; line-height: 1.25rem;   /* the table's own type: a card is not a cell */
   transition: box-shadow var(--motion-base), border-color var(--motion-base), background var(--motion-base);
 }
 .ik-mxr-card:hover { box-shadow: var(--shadow-lift-hover); border-color: var(--card-lift-border); }

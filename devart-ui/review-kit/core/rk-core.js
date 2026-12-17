@@ -120,6 +120,6 @@
     }, []);
     return { value: v, flat: v === 'flat', grouped: v === 'grouped', set: update,
       control: { label: 'Datasets', value: v, onChange: update,
-        options: [{ value: 'grouped', label: 'Grouped' }, { value: 'flat', label: 'One list' }] } };
+        options: [{ value: 'grouped', label: 'Table' }, { value: 'flat', label: 'Cards' }] } };
   };
 })();

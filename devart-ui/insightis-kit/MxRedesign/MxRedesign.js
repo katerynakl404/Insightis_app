@@ -1296,6 +1296,10 @@
       if (opened.verified) props.after = h(R.Fragment, null, props.after || null, h(IK.MxVerifiedMark, { verified: opened.verified }));
       /* the preview panel is tabbed, as a dataset's: About, then where it is read (user, 2026-12-17: «в preview
          details будуть таби на датасеті і метриках») — DetailsPanel adds the Workspaces tab itself (accessTab) */
+      if (opened.orphan) props.notice = h(D.Alert, { variant: 'warning', size: 'sm',
+        title: 'The dataset it read was deleted',
+        description: 'Point it at another table — until then it has no values.',
+        actions: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: function () { setEditor({ metric: opened }); } }, 'Edit Metric') });
       props.accessTab = true;
       props.tabs = [{ value: 'about', label: 'About' }];
       /* a metric reads a dataset, so that is the thing it travels with — and the dataset's name is the link

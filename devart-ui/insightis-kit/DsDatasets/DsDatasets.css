@@ -39,3 +39,34 @@
 .ik-dsd-line.is-selected { background: var(--tbl-row-pressed); }
 /* the chevron's place on a row that has none (a shared connection in the rows layout): names line up */
 .ik-dsd-toggle-space { display: inline-block; flex: none; width: 1.25rem; height: 1.25rem; }
+
+/* ── the alternative concept: each row a card, the metrics list's recipe, the table's own column widths
+   (user, 2026-12-17: «зроби для датасета вигляд такий самий, як для метрик … щоб воно все було на картках») ── */
+.ik-dsd-cards { display: flex; flex-direction: column; gap: .5rem; }
+.ik-dsd-rowcard {
+  position: relative;
+  display: flex; align-items: center; gap: .75rem; min-width: 0;
+  padding: .625rem 1rem;
+  background: hsl(var(--surface-card)); border: 1px solid hsl(var(--stroke-border)); border-radius: .75rem;
+  box-shadow: var(--shadow-rest); cursor: pointer;
+  /* a card is not a table cell: without this the cells' text fell back to the page size and the metrics
+     link read twice its size (user, 2026-12-17: «метрики не мали стати такими величезними») */
+  font-size: .875rem; line-height: 1.25rem;
+  transition: box-shadow var(--motion-base), border-color var(--motion-base), background var(--motion-base);
+}
+.ik-dsd-rowcard:hover { box-shadow: var(--shadow-lift-hover); border-color: var(--card-lift-border); }
+.ik-dsd-rowcard.is-selected {
+  background: var(--tbl-row-pressed);
+  border-color: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-25), transparent);
+}
+.ik-dsd-rc-src { flex: none; width: 9rem; }
+.ik-dsd-rc-created { flex: none; width: 6rem; }
+.ik-dsd-rc-mx { flex: none; width: 10rem; min-width: 0; }
+.ik-dsd-rc-rows { flex: none; width: 8rem; }
+.ik-dsd-rc-last { flex: none; width: 10.5rem; }
+@media (max-width: 1100px) { .ik-dsd-rc-created, .ik-dsd-rc-rows { display: none; } }
+@media (max-width: 860px) { .ik-dsd-rc-mx { display: none; } }
+@media (max-width: 640px) {
+  .ik-dsd-rowcard { flex-wrap: wrap; }
+  .ik-dsd-rc-src, .ik-dsd-rc-last { width: auto; }
+}

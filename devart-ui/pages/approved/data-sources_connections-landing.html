@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=ec10e7d42e">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=ec10e7d42e">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=cd8eebdf3b">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=cd8eebdf3b">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=ec10e7d42e"></script>
-<script src="../../review-kit/review-kit.js?v=ec10e7d42e"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=cd8eebdf3b"></script>
+<script src="../../review-kit/review-kit.js?v=cd8eebdf3b"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -199,6 +199,9 @@
     var dsst = R.useState(function () { return new URLSearchParams(location.search).get('dsstart') === '1'; }), dsStart = dsst[0], setDsStart = dsst[1];    /* Create Dataset first; ?dsstart=1 — a workspace's Create Dataset lands on it */
     var dsp = R.useState(null), dsPanel = dsp[0], setDsPanel = dsp[1];        /* the dataset whose details are open */
     var dsdel = R.useState(null), dsDel = dsdel[0], setDsDel = dsdel[1];
+    /* deleting a table: its own metrics go with it, or stay and say their table is gone (user, 2026-12-17:
+       «має бути галочка "видалити всі метрики, які до цього належать, саме свої"») */
+    var dsdm = R.useState(true), dsDelMx = dsdm[0], setDsDelMx = dsdm[1];
     /* every connection's datasets start unfolded, as the Datasets tab's groups (user, 2026-12-08: «чому частина розгорнуті а частина ні?») — the state keeps the folded ones */
     var dsx = R.useState({}), dsShut = dsx[0], setDsShut = dsx[1];
     /* the loads go to the app's one tray (IK.loads → IK.LoadsTray in IK.AppShell): it stays from page to page until they are in */
@@ -296,10 +299,18 @@
       if (d.runNow) IK.loads.addDataset(d.id, d.connection);
     }
     function deleteDataset() {
-      var d = dsDel; setDsDel(null); setDsPanel(null);
+      var d = dsDel, names = (d.metrics || []).slice(), drop = dsDelMx;
+      setDsDel(null); setDsPanel(null);
       setDatasets(function (l) { return l.filter(function (x) { return x.id !== d.id; }); });
       IK.loads.removeDataset(d.id);
-      D.toast.success('Dataset deleted', { description: d.id + ' and its loaded data are removed' });
+      /* the metrics on it: deleted with it, or kept and marked — the mark asks for another table */
+      if (names.length) setMetricStore(function (l) {
+        return drop ? l.filter(function (m) { return m.shared || names.indexOf(m.name) < 0; })
+          : l.map(function (m) { return !m.shared && names.indexOf(m.name) >= 0 ? Object.assign({}, m, { orphan: true }) : m; });
+      });
+      D.toast.success('Dataset deleted', { description: d.id + ' and its loaded data are removed'
+        + (names.length ? (drop ? ' \u00b7 ' + names.length + (names.length === 1 ? ' metric deleted' : ' metrics deleted')
+          : ' \u00b7 ' + names.length + (names.length === 1 ? ' metric needs' : ' metrics need') + ' another table') : '') });
     }
     /* which tab a dataset's panel opens on — not dsTab, which is the page's own My datasets tab */
     var dpt = R.useState(undefined), dsPanelTab = dpt[0], setDsPanelTab = dpt[1];
@@ -471,12 +482,14 @@
     /* each tab with its count, as Metrics' Library / My metrics (user, 2026-12-08: «в чому сенс, що на метриках є в
        табах каунтери, а на коннекшенах немає?») — DevartUI TabsTrigger count, its Counter */
     var tabConns = hasConn ? ownRows : [];
-    var tabDsN = tabConns.reduce(function (n, c) { return n + datasetsOf(c).length; }, 0);
+    var tabDsN = tabConns.reduce(function (n, c) { return n + datasetsOf(c).length; }, 0)
+      + (dsG.flat && IK.dsSharedPool ? IK.dsSharedPool().length : 0);
+    var dsTabName = dsG.flat ? 'Datasets' : 'My datasets';
     function plural(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
     /* with datasets as accordions inside the connections, the tab is named and counted by its datasets (user, 2026-12-08:
        «якщо акордеон то називай датасетами») */
     var connTrigger = h(D.TabsTrigger, dsL.rows
-      ? { value: 'connections', disabled: connTabDisabled && !catPage, count: tabDsN || undefined, countLabel: plural(tabDsN, 'dataset'), children: 'My datasets' }
+      ? { value: 'connections', disabled: connTabDisabled && !catPage, count: tabDsN || undefined, countLabel: plural(tabDsN, 'dataset'), children: dsTabName }
       : { value: 'connections', disabled: connTabDisabled && !catPage, count: tabConns.length || undefined,
           countLabel: plural(tabConns.length, 'connection'), children: 'Connections' });   /* no "My" (user, 2026-12-08: «забери май») */
     /* Edit dataset — the builder full screen, or in the page as Create Dataset is (Dataset form: In page; user, 2026-12-08:
@@ -569,7 +582,7 @@
           /* nothing connected and nothing shared: no tabs to choose between, the way in alone (user, 2026-12-09: «в порожній нема сенсу в табах») */
           connTabDisabled && !loading ? emptyConnect() : h(D.Tabs, { value: curTab, onValueChange: switchTab, className: 'flex flex-col gap-4' },
             h(D.TabsList, { className: 'mb-0 flex w-full' },
-              dsTab ? h(D.TabsTrigger, { value: 'datasets', count: tabDsN || undefined, countLabel: plural(tabDsN, 'dataset'), children: 'My datasets' }) : null,
+              dsTab ? h(D.TabsTrigger, { value: 'datasets', count: tabDsN || undefined, countLabel: plural(tabDsN, 'dataset'), children: dsTabName }) : null,
               catPage ? null : h(D.TabsTrigger, { value: 'catalog', count: CONNECTORS.length, countLabel: plural(CONNECTORS.length, 'data source') + ' in the catalog', children: 'Catalog' }),
               /* nothing connected: no Connections tab at all, not a greyed one (user, 2026-12-08: «забери вкладку Connections, якщо там порожньо») */
               list.length === 0 && !inList && !catPage ? null : connTrigger,
@@ -834,9 +847,11 @@
         open: !!dsDel, variant: 'destructive', cancelLabel: 'Cancel', confirmLabel: 'Delete',
         title: dsDel ? 'Delete ' + dsDel.id + '?' : '',
         description: dsDel ? ((dsDel.metrics || []).length
-          ? 'This can’t be undone. ' + dsDel.metrics.length + (dsDel.metrics.length === 1 ? ' metric uses' : ' metrics use') + ' it and will have no data.'
+          ? 'This can’t be undone. ' + dsDel.metrics.length + (dsDel.metrics.length === 1 ? ' metric reads' : ' metrics read') + ' it.'
           : 'This can’t be undone. The loaded data is removed from Insightis.') : '',
-        onOpenChange: function (o) { if (!o) setDsDel(null); }, onConfirm: deleteDataset
+        bodySlot: dsDel && (dsDel.metrics || []).length ? h(D.Checkbox, { checked: dsDelMx, onCheckedChange: function (v) { setDsDelMx(!!v); },
+          label: 'Delete the ' + dsDel.metrics.length + (dsDel.metrics.length === 1 ? ' metric on it' : ' metrics on it') + ' \u2014 your own' }) : undefined,
+        onOpenChange: function (o) { if (!o) { setDsDel(null); setDsDelMx(true); } }, onConfirm: deleteDataset
       }) : null,
       h(IK.DsEditConnectionDialog, {
         open: !!editConn, label: editConn && (editConn.label || editConn.name), desc: editConn && (editConn.desc || ''),
