@@ -333,6 +333,59 @@
   var LAST = ['Koval', 'Bondar', 'Shevchuk', 'Tkachenko', 'Kravets', 'Melnyk', 'Moroz', 'Savchenko', 'Rudenko', 'Lysenko', 'Marchenko'];
   var DOCS = ['Pipeline review', 'Churn by cohort', 'Board deck notes', 'Pricing test results', 'Quarterly forecast', 'Win-loss interviews',
     'Campaign results', 'Support SLA report', 'Renewals list', 'Territory plan'];
+  /* the connections a Many world adds to an opened workspace: a real connector, the name a team would give it,
+     and the tables it brings — what the Datasets tab lists under it (c.ds, read by the page when the person's own
+     store has nothing for that connection) */
+  /* each a source the person does not already have: a second connection of the same source would land its
+     metrics under the wrong head on the Metrics tab (they group by source) */
+  var MANY_CONNS = [
+    ['Redshift', 'EU replica', ['orders_eu', 'customers_eu', 'refunds_eu', 'shipments']],
+    ['Snowflake', 'Warehouse — finance', ['gl_entries', 'invoices', 'budget_lines']],
+    ['BigQuery', 'Product events', ['events_daily', 'sessions', 'funnels', 'retention', 'feature_use']],
+    ['Pipedrive', 'Partner pipeline', ['partner_accounts', 'partner_deals', 'partner_leads']],
+    ['Zendesk', 'Support desk', ['tickets_all', 'satisfaction', 'agents']],
+    ['Jira', 'Delivery board', ['issues', 'sprints', 'releases']],
+    ['Shopify', 'Online store', ['store_orders', 'products', 'customers', 'discounts']],
+    ['Google Ads', 'Search campaigns', ['ad_spend', 'keywords', 'ad_groups']],
+    ['Mailchimp', 'Newsletters', ['campaigns_sent', 'audience', 'clicks']],
+    ['Intercom', 'In-app messages', ['conversations', 'contacts_ic']],
+    ['QuickBooks', 'Books — EU entity', ['qb_invoices_eu', 'qb_expenses_eu']],
+    ['Amplitude', 'Product analytics', ['amp_events', 'amp_cohorts', 'amp_funnels']],
+    ['Notion', 'Team wiki', ['pages', 'tasks']],
+    ['Airtable', 'Campaign tracker', ['campaign_rows', 'assets']],
+    ['Asana', 'Marketing plan', ['asana_tasks', 'asana_projects']],
+    ['Google Analytics', 'Site — EMEA', ['ga_sessions_emea', 'ga_pages_emea', 'ga_sources']],
+    ['Slack', 'Team channels', ['messages', 'channels']],
+    ['Amazon S3', 'Exports bucket', ['exports_csv', 'archives']],
+    ['MySQL', 'Legacy billing', ['subscriptions_old', 'payments_old', 'plans_old']],
+    ['WooCommerce', 'Store billing', ['store_charges', 'store_payouts', 'store_disputes']],
+    ['Marketo', 'Partner marketing', ['partner_contacts', 'partner_emails']],
+    ['Zoom', 'Webinars', ['webinars', 'attendees']]
+  ];
+  /* shared: a workspace of someone else's — there a connection carries the metric definitions it brings, not a
+     count (IK.wsMetricRows reads them), as the seeded invited workspaces do */
+  function manyConns(key, shared) {
+    return MANY_CONNS.map(function (c, i) {
+      var label = c[1], tables = c[2];
+      var defs = tables.slice(0, i % 3).map(function (t) {
+        return { name: t.replace(/_/g, ' ').replace(/^./, function (m) { return m.toUpperCase(); }) + ' count',
+          alias: '@' + t + '_count', desc: 'Rows in ' + t + ' in the period' };
+      });
+      return { id: 'many-' + key + i, name: c[0], label: label,
+        desc: 'Added when the team grew — ' + tables.length + (tables.length === 1 ? ' table' : ' tables'),
+        metrics: shared ? defs : (i % 4), lastSync: NOW - (i + 1) * 2 * 3600e3, status: i === 5 ? 'error' : 'active',
+        error: i === 5 ? 'The token expired — reauthorize the connection' : undefined,
+        /* its tables, in the shape a dataset row needs */
+        ds: tables.map(function (t, j) {
+          var loading = i === 2 && j === 1;
+          return { id: t, connection: label, connector: c[0], origin: t.replace(/_/g, ' ').replace(/^./, function (m) { return m.toUpperCase(); }),
+            rows: 1200 + i * 830 + j * 117, cols: 5 + ((i + j) % 9), mode: j % 3 === 0 ? 'manual' : 'auto',
+            status: i === 5 ? 'disconnected' : loading ? 'loading' : 'ready', pct: loading ? 48 : undefined,
+            last: i === 5 ? 'Never' : (j + 1) * 3 + ' hours ago', lastAt: NOW - ((j + 1) * 3) * 3600e3,
+            rate: '12h', hist: '12m', metrics: [] };
+        }) };
+    });
+  }
   function many(list, me) {
     var ppl = [], inv = [], docs = [], i;
     for (i = 0; i < 32; i++) {
@@ -346,8 +399,13 @@
                   kind: i % 3 ? 'uploaded' : 'artifact', size: (120 + i * 37) + ' KB', date: NOW - (i + 9) * DAY });
     }
     var out = list.map(function (w) {
-      if (w.id === 'sales') return Object.assign({}, w, { members: w.members.concat(ppl), invites: w.invites.concat(inv), files: w.files.concat(docs) });
-      if (w.id === 'marketing') return Object.assign({}, w, { files: w.files.concat(docs.map(function (d) { return Object.assign({}, d, { id: 'm' + d.id }); })) });
+      /* Connections and Datasets past one page too — the switch said Many and those two tabs stayed as they were
+         (user, 2026-12-17: «Many в воркспейсі»). Each extra connection brings its own tables, so the Datasets tab
+         grows with it; a Member's workspace gets the ones its owner shared. */
+      if (w.id === 'sales') return Object.assign({}, w, { members: w.members.concat(ppl), invites: w.invites.concat(inv),
+        files: w.files.concat(docs), connections: w.connections.concat(manyConns('s')) });
+      if (w.id === 'marketing') return Object.assign({}, w, { files: w.files.concat(docs.map(function (d) { return Object.assign({}, d, { id: 'm' + d.id }); })),
+        connections: w.connections.concat(manyConns('m', true)) });
       return w;
     });
     var owners = [person('olena', 'olena.petrenko@northwind.io'), person('mark', 'mark.shevchenko@northwind.io')];

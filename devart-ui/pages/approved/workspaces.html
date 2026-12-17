@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=9117e59fdb">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=9117e59fdb">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b848201236">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b848201236">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=9117e59fdb"></script>
-<script src="../../review-kit/review-kit.js?v=9117e59fdb"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=b848201236"></script>
+<script src="../../review-kit/review-kit.js?v=b848201236"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -275,6 +275,17 @@
     /* what is typed in each list's search (Datasets, Connections) — one tab's search does not narrow another */
     var dsqs = R.useState(''), dsQ = dsqs[0], setDsQ = dsqs[1];
     var cqs = R.useState(''), cQ = cqs[0], setCQ = cqs[1];
+    /* 20 at a time + Load more, as Files and the Workspaces list — a workspace can hold far more connections
+       than fit one screen (user, 2026-12-17: «Many в воркспейсі»); a new search starts from the first page */
+    var PAGE = 20;
+    var cp = R.useState(PAGE), cShown = cp[0], setCShown = cp[1];
+    var dp = R.useState(PAGE), dsShown = dp[0], setDsShown = dp[1];
+    R.useEffect(function () { setCShown(PAGE); }, [cQ]);
+    R.useEffect(function () { setDsShown(PAGE); }, [dsQ]);
+    function paged(list, shown, setShown) {
+      return { page: list.slice(0, shown), more: h(IK.LoadMore, { left: list.length - Math.min(shown, list.length),
+        onClick: function () { setShown(shown + PAGE); } }) };
+    }
     var pa = IK.useWsPanelActions(ws, { free: free, seeMetrics: function () { return cur === 'metrics' ? null : function () { setTab('metrics'); }; } });
     IK.wsMarks = { popover: true, renewal: function (by) {
       return IK.wsRenewal(ws, ws.list.filter(function (x) { return x.role === 'member' && x.owner.name === by; }).map(function (x) { return x.id; }));
@@ -359,7 +370,7 @@
     var conns = w.connections.map(function (c) {
       var n = Array.isArray(c.metrics) ? c.metrics.length : c.metrics;
       /* its own check time, as Data Sources shows it (user, 2026-10-19: 'чому ласт чек різний') */
-      return { id: c.id, name: c.name, label: c.label, desc: c.desc, metrics: n, lastSync: c.lastSync, status: c.status, error: c.error, busy: c.busy, by: w.owner.name, wsName: w.name, locked: !owner && free, muted: !owner && blocked };
+      return { id: c.id, ds: c.ds, name: c.name, label: c.label, desc: c.desc, metrics: n, lastSync: c.lastSync, status: c.status, error: c.error, busy: c.busy, by: w.owner.name, wsName: w.name, locked: !owner && free, muted: !owner && blocked };
     });
     /* the tables of a connection this workspace has: its pick (IK.wsPickIds — all, all but, or the named
        ones). A table the owner deleted is simply not there any more. */
@@ -369,13 +380,22 @@
     var dsPool = owner ? wdsData : (IK.DS_SHARED_DATASETS || []);
     function wsDatasetsOf(c) {
       var all = dsPool.filter(function (d) { return d.connection === wsKey(c); });
+      /* a connection that came with its own tables (the Many world's): they are the list, since the person's own
+         store knows nothing about it */
+      if (!all.length && c.ds && c.ds.length) all = c.ds;
       var ids = IK.wsPickIds(w, wsKey(c), all.map(function (d) { return d.id; }));
       return all.filter(function (d) { return ids.indexOf(d.id) !== -1; });
+    }
+    /* a table that came with its connection (the Many world's): the lists show it, so the panel must find it too */
+    function wsDsById(id) {
+      var out = null;
+      conns.forEach(function (c) { (c.ds || []).forEach(function (d) { if (!out && d.id === id) out = d; }); });
+      return out;
     }
     /* beside a connection's name, how much of it is here (IK.WsPickMark): the Owner is told the extent,
        a Member only what he has */
     function pickMark(c) {
-      var all = dsPool.filter(function (d) { return d.connection === wsKey(c); }).map(function (d) { return d.id; });
+      var all = (dsPool.filter(function (d) { return d.connection === wsKey(c); }).length ? dsPool.filter(function (d) { return d.connection === wsKey(c); }) : (c.ds || [])).map(function (d) { return d.id; });
       if (!dsOn || !all.length) return null;
       return h(IK.WsPickMark, { ws: w, conn: wsKey(c), datasets: all, member: !owner });
     }
@@ -436,7 +456,7 @@
             description: owner ? 'The tables of the connections you add show here' : 'The tables ' + w.owner.name + ' shares show here' })
         : h(IK.Fragment, null, wsSearch('datasets and connections', dsQ, setDsQ), !withDs.length ? wsNoMatch(dsQ, setDsQ)
         /* no Add Metric here: a metric is made on Metrics, on one's own connection (rule 23) */
-        : h(IK.DsDatasetGroups, { connections: groups, datasetsOf: function (c) {
+        : h(IK.Fragment, null, h(IK.DsDatasetGroups, { connections: groups.slice(0, dsShown), datasetsOf: function (c) {
               var list = wsDatasetsOf(c);
               /* the connection matched: all of its tables; only tables matched: those */
               return hit(dsQ, c.label || c.name) ? list : list.filter(function (d) { return hit(dsQ, d.id) || hit(dsQ, d.origin); });
@@ -444,7 +464,8 @@
             onOpen: function (d) { setPanel(null); setDsPanel(d.id); },
             onConnection: owner ? function (c) { setDsPanel(null); setPanel(c.id); } : undefined,
             /* the Owner's one action here; everything else about a dataset is done on Data Sources */
-            onRemoveHere: owner ? function (d) { dropDs(d); } : undefined })) };
+            onRemoveHere: owner ? function (d) { dropDs(d); } : undefined }),
+          h(IK.LoadMore, { left: groups.length - Math.min(dsShown, groups.length), onClick: function () { setDsShown(dsShown + PAGE); } }))) };
     }
     /* the Owner's rows: Data Sources' ⋮ and cells through the very handlers its panel gets, + Remove from Workspace
        (user, 2026-10-22: "⋮ і клітинки як на власних сторінках, Remove from Workspace лишається додатковою дією") */
@@ -485,9 +506,10 @@
           ? emptyState({ title: 'No connections yet', description: 'Add one so members can use it in their chats', action: addBtn })
           : (function () {
               var shown = conns.filter(function (c) { return hit(cQ, c.label || c.name) || hit(cQ, c.name); });
+              var pg = paged(shown, cShown, setCShown);
               return h(IK.Fragment, null, wsSearch('connections', cQ, setCQ), !shown.length ? wsNoMatch(cQ, setCQ)
-                : h(IK.WsConnections, Object.assign({ variant: 'workspace', connections: shown, label: 'Connections in ' + w.name,
-                    onOpen: function (c) { setPanel(c.id); }, selected: panel, pick: pickMark }, connActs())));
+                : h(IK.Fragment, null, h(IK.WsConnections, Object.assign({ variant: 'workspace', connections: pg.page, label: 'Connections in ' + w.name,
+                    onOpen: function (c) { setPanel(c.id); }, selected: panel, pick: pickMark }, connActs())), pg.more));
             })() },
         datasetsTab(),
         /* what its connections share with it — read-only, managed on Metrics (user, 2026-10-19: "де таба метрик?"); the
@@ -532,9 +554,10 @@
           ? emptyState({ title: 'No connections yet', description: w.owner.name + ' hasn’t added any yet' })
           : (function () {
               var shown = conns.filter(function (c) { return hit(cQ, c.label || c.name) || hit(cQ, c.name); });
+              var pg = paged(shown, cShown, setCShown);
               return h(IK.Fragment, null, wsSearch('connections', cQ, setCQ), !shown.length ? wsNoMatch(cQ, setCQ)
-                : h(IK.WsConnections, { variant: 'shared', noWs: true, connections: shown, label: 'Connections shared in ' + w.name,
-                    onOpen: function (c) { setPanel(c.id); }, selected: panel, pick: pickMark }));
+                : h(IK.Fragment, null, h(IK.WsConnections, { variant: 'shared', noWs: true, connections: pg.page, label: 'Connections shared in ' + w.name,
+                    onOpen: function (c) { setPanel(c.id); }, selected: panel, pick: pickMark }), pg.more));
             })() },
         datasetsTab(),
         /* there once the owner has added a connection (user, 2026-11-09) */
@@ -713,7 +736,7 @@
       /* a dataset opened here: the one Dataset details panel, read-only — a shared table is loaded,
          edited and deleted where it lives, by its owner (user, 2026-12-16). Open Data opens over it. */
       (function () {
-        var d = dsPanel && dsPool.filter(function (x) { return x.id === dsPanel; })[0];
+        var d = dsPanel && (dsPool.filter(function (x) { return x.id === dsPanel; })[0] || wsDsById(dsPanel));
         if (!d) return null;
         return h(IK.DatasetDetails, { dataset: d, onOpenChange: function (o) { if (!o) setDsPanel(null); },
           onConnection: owner ? function () { var c = w.connections.filter(function (x) { return (x.label || x.name) === d.connection; })[0]; if (c) { setDsPanel(null); setPanel(c.id); } } : undefined,
@@ -721,7 +744,7 @@
           /* the Owner's only action on it here, as on its row */
           onRemoveHere: owner ? function () { dropDs(d); } : undefined });
       })(),
-      dsData ? h(IK.DsDataView, { dataset: dsPool.filter(function (x) { return x.id === dsData; })[0],
+      dsData ? h(IK.DsDataView, { dataset: dsPool.filter(function (x) { return x.id === dsData; })[0] || wsDsById(dsData),
         onClose: function () { setDsData(null); }, onDetails: function () { setDsData(null); setDsPanel(dsData); } }) : null,
       pa.dialogs,
       owner ? h(IK.WsEditDialog, {
