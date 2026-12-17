@@ -72,10 +72,11 @@
          метрик - можливо окремою табою - деталі vs метрики») */
       /* the workspaces are their own tab, after Metrics (user, 2026-12-16: «Workspace додати окрему табою») */
       accessTab: true,
-      /* one list, not tabs: a dataset's details, its metrics and where it is read are three short blocks —
-         they stand one under another wherever the panel opens (user, 2026-12-17: «щоб там були не таби, а все
-         одним списком»), the docked one included */
-      sections: true,
+      /* the preview panel keeps its tabs — About · Metrics · Workspaces; only the panel DOCKED beside the open
+         data lays the three blocks out one under another, where so little width is left that tabs would split
+         three short blocks (user, 2026-12-17: «в preview details будуть таби на датасеті і метриках, а вже в
+         деталях, коли в нас ціла сторінка відкрита, то там вже нема сенсу таб») */
+      sections: !!o.docked,
       tab: o.tab,
       tabs: [{ value: 'about', label: 'About' },
         { value: 'metrics', label: 'Metrics', count: (d.metrics || []).length, countLabel: (d.metrics || []).length + ((d.metrics || []).length === 1 ? ' metric' : ' metrics'),
@@ -107,8 +108,12 @@
       return h(IK.MxAddMenu, { menu: true, source: d.connector, onLibrary: function () { o.onAddMetric(d, 'library'); }, onCustom: function () { o.onAddMetric(d, 'custom'); } },
         h(D.Button, { variant: variant, size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }, 'Add Metric'));
     } : null;
-    if (!names.length) return h(R.Fragment, null, del.dialog, h(D.StatusView, { surface: 'embedded', size: 'md', title: 'No metrics yet',
-      description: 'Add one from the library or make your own', actions: add ? add('primary') : undefined }));
+    /* docked, where the blocks stack: one quiet line and the button beside it, not a second illustration under
+       the first (user, 2026-12-17: «на details явно треба зменшити вагу цієї інформації») */
+    if (!names.length) return h(R.Fragment, null, del.dialog,
+      o.docked ? IK.dpQuietEmpty('No metrics read this dataset yet', add ? add('secondary') : null)
+        : h(D.StatusView, { surface: 'embedded', size: 'md', title: 'No metrics yet',
+          description: 'Add one from the library or make your own', actions: add ? add('primary') : undefined }));
     return h('div', { className: 'flex flex-col gap-3' }, del.dialog,
       /* primary, here and in the empty state — adding a metric is what this tab is for (user, 2026-12-15: «кнопка додавання
          метрик, що тут, що в Empty State, мала би бути primary»); at the list's right, not a tertiary link-button above it (user, 2026-12-15: «третинна кнопка … виглядає
@@ -130,12 +135,17 @@
             /* only a metric the store knows has a number to show — a name alone (one made here, not stored yet)
                has none, and mxrValueFor needs an id */
             var m = metricOf(n), v = m.id && IK.mxrValueFor ? IK.mxrValueFor(m) : null, val = (v && v.value) || m.value || null;
+            /* the number belongs to the metric, so it stands beside its name — at the card's far edge it read as
+               a column of its own and the card became a workspace card with another glyph (user, 2026-12-17:
+               «вигляд карток по workspaces і по метрикам не можна було уніфікувати … value там виглядає
+               відірваним») */
             return h('span', { className: 'flex min-w-0 flex-1 items-center gap-2' },
               h(IK.Icon, { name: 'onb-chart-pie', size: 16, className: 'flex-none text-ink-secondary' }),
               h('span', { className: 'flex min-w-0 flex-1 flex-col' },
-                h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, n),
-                m.alias ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, '@' + m.alias) : null),
-              val ? h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'flex-none tabular-nums' }, val) : null);
+                h('span', { className: 'flex min-w-0 items-baseline gap-2' },
+                  h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, n),
+                  val ? h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'flex-none tabular-nums' }, val) : null),
+                m.alias ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, '@' + m.alias) : null));
           })(),
           /* ⋮ Edit · Delete — the metric is changed or deleted from its dataset too (user, 2026-12-14: «додай 3 крапки, її можна
              буде едітати з датасету. Або видалити»); the metrics list's ⋮ (RowMenuButton) */
@@ -237,7 +247,7 @@
   };
   /* the details docked beside the data — the same panel the list opens, bare and headless */
   function dockPanel(p, d, onClose) {
-    return h(IK.DatasetDetails, { dataset: d, bare: true, noHead: true, className: 'ik-dp-dock',
+    return h(IK.DatasetDetails, { dataset: d, bare: true, noHead: true, docked: true, className: 'ik-dp-dock',
         onClose: onClose, onConnection: p.onConnection, onMetric: p.onMetric, onErrors: p.onErrors,
         /* a metric is made from here, where the data is in front of the person (user, 2026-12-16: «чому б одразу не дати
            можливість створити … метрику для цього датасету? В цьому ж і була суть створення цього датасету») */
@@ -251,7 +261,7 @@
   IK.DatasetDetails = function DatasetDetails(p) {
     var last = R.useRef(null);
     var o = Object.assign({}, p);
-    ['dataset', 'onOpenChange', 'inline', 'bare', 'noHead', 'style', 'className'].forEach(function (x) { delete o[x]; });
+    ['dataset', 'onOpenChange', 'inline', 'bare', 'noHead', 'style', 'className'].forEach(function (x) { delete o[x]; });   /* docked stays: it decides tabs vs sections */
     if (p.dataset) last.current = { it: p.dataset, o: o };
     if (!last.current) return null;
     var props = IK.datasetDetails(last.current.it, p.dataset ? o : last.current.o);

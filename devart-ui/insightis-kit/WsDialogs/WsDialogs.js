@@ -202,7 +202,12 @@
   /* the column of cards, 8px apart, scrolling inside the dialog when long — the search above it stays put. It is
      DevartUI's ModalBody: the bar in the dialog's own right padding, against its edge, the cards inset alike on both
      sides (§176) */
-  function pickList(rows, label) { return h(D.ModalBody, { className: 'gap-2', role: 'group', 'aria-label': label }, rows); }
+  /* p-px inside the scroller: a selected card's ring is 2px and the body clips at its own edge, so the first
+     one lost a side (user, 2026-12-17: «вирізається бордер від першого вибраної») */
+  function pickList(rows, label) {
+    return h(D.ModalBody, { className: 'gap-2', role: 'group', 'aria-label': label },
+      h('div', { className: 'flex flex-col gap-2 p-px' }, rows));
+  }
   function toggle(list, id, on) { return on ? list.concat([id]) : list.filter(function (x) { return x !== id; }); }
 
   /* ── Add connections (their metrics said in one line) ───────────────────────────────────────────────── */
@@ -214,7 +219,8 @@
     /* p.datasetsOf(c): its tables, to leave some out. Out of a connection added whole they are exceptions
        ({ not: [...] }), so tables made later still come (user, 2026-12-16: «усі, крім цієї») */
     var xs = R.useState({}), out = xs[0], setOut = xs[1];
-    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); setOut({}); } }, [p.open]);
+    var os = R.useState({}), opens = os[0], setOpens = os[1];
+    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); setOut({}); setOpens({}); } }, [p.open]);
     var w = p.ws || { connections: [] };
     var inWs = {}; w.connections.forEach(function (c) { inWs[c.id] = true; });
     var offer = (p.connections || []).filter(function (c) { return !inWs[c.id]; });
@@ -230,24 +236,49 @@
       p.onAdd(chosen, pick);
     }
     function next() { if (chosen.length) add(); }
-    /* under a chosen connection: its tables, all ticked — unticking one makes it an exception */
-    function dsChoice(c) {
-      var list = p.datasetsOf ? p.datasetsOf(c) : [];
-      if (picks.indexOf(c.id) < 0 || !list.length) return null;
+    /* a tree, not a card with checkboxes tucked inside it (user, 2026-12-17: «зроби як акордіонну ієрархію, як
+       дерево, а не як плашки, в яких там щось додається»): the connection on its row, its tables indented under
+       it, every checkbox in the same leading column. Open follows the pick until the person opens one themself. */
+    function setOpen(id, v) { setOpens(function (o) { var n = Object.assign({}, o); n[id] = v; return n; }); }
+    function tableRows(c, list, on) {
       var off = out[c.id] || [];
       return h('div', { key: c.id + '-ds', role: 'group', 'aria-label': 'Tables of ' + (c.label || c.name) + ' to share',
-        className: 'flex flex-col gap-2 pb-2 pl-11 pt-1' },
-        h(D.Typography, { element: 'p', textStyle: 'body12', textColor: 'secondary', className: 'm-0' },
-          off.length ? 'Tables that go with it — ' + (list.length - off.length) + ' of ' + list.length
-            : 'Tables that go with it, later ones too'),
+        className: 'flex flex-col gap-1 pb-1 ps-10' },
         list.map(function (d) {
-          return h(D.Checkbox, { key: d.id, label: d.id, checked: off.indexOf(d.id) < 0, 'data-bridge-size': 'sm',
-            onCheckedChange: function (v) { setOut(function (o) { var n = Object.assign({}, o); n[c.id] = v === true ? off.filter(function (x) { return x !== d.id; }) : off.concat([d.id]); return n; }); } });
-        }));
+          var kept = off.indexOf(d.id) < 0;
+          return h('label', { key: d.id, className: IK.cx('flex items-center gap-2 rounded-md px-2 py-1', on ? 'cursor-pointer hover:bg-state-hover' : 'cursor-default') },
+            h(D.Checkbox, { checked: kept, disabled: !on, 'data-bridge-size': 'sm', 'aria-label': d.id,
+              onCheckedChange: function (v) { setOut(function (o) { var n = Object.assign({}, o); n[c.id] = v === true ? off.filter(function (x) { return x !== d.id; }) : off.concat([d.id]); return n; }); } }),
+            h(D.Typography, { element: 'span', textStyle: 'body14', textColor: on && kept ? 'primary' : 'secondary', className: 'min-w-0 truncate' }, d.id));
+        }),
+        /* what the ticks mean, at the end of the branch — later tables come with the connection too */
+        h(D.Typography, { element: 'p', textStyle: 'body12', textColor: 'secondary', className: 'm-0 px-2 pt-0.5' },
+          off.length ? (list.length - off.length) + ' of ' + list.length + ' tables, later ones too' : 'Every table, later ones too'));
     }
+    function connRow(c) {
+      var list = p.datasetsOf ? p.datasetsOf(c) : [];
+      var on = picks.indexOf(c.id) >= 0;
+      var open = opens[c.id] === undefined ? on : !!opens[c.id];
+      function tick(v) { setPicks(toggle(picks, c.id, v === true)); if (v === true && opens[c.id] === undefined) setOpen(c.id, true); }
+      return h('div', { key: c.id, className: 'flex flex-col' },
+        h('div', { className: 'flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-state-hover' },
+          /* the branch's chevron, as a connection unfolds into its datasets on Data Sources (IK.DsDatasetToggle) */
+          list.length ? h(IK.DsDatasetToggle, { open: open, name: c.label || c.name, onToggle: function () { setOpen(c.id, !open); } })
+            : h('span', { className: 'size-6 flex-none', 'aria-hidden': 'true' }),
+          h('label', { className: 'flex min-w-0 flex-1 cursor-pointer items-center gap-2' },
+            h(D.Checkbox, { checked: on, 'aria-label': c.label || c.name, onCheckedChange: tick }),
+            h('span', { className: 'flex min-w-0 flex-col' },
+              h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, c.label || c.name),
+              h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, sub(c))))),
+        open && list.length ? tableRows(c, list, on) : null);
+    }
+    /* what comes with it, in numbers: its tables and its metrics (user, 2026-12-17: «інформацію про те, що
+       кількість датасетів і кількість метрик») */
     function sub(c) {
       var also = p.where ? p.where(c.id) : [];
-      return [c.name, c.metrics ? plural(c.metrics, 'metric', 'metrics') : null, also.length ? 'Shared in ' + IK.wsJoin(also) : null].filter(Boolean).join(' · ');
+      var ds = p.datasetsOf ? (p.datasetsOf(c) || []).length : 0;
+      return [c.name, ds ? plural(ds, 'dataset', 'datasets') : null, c.metrics ? plural(c.metrics, 'metric', 'metrics') : null,
+        also.length ? 'Shared in ' + IK.wsJoin(also) : null].filter(Boolean).join(' · ');
     }
     var shown = offer.filter(function (c) { return matches(q, [c.label, c.name]); });
 
@@ -255,10 +286,7 @@
       offer.length ? search(q, setQ, 'Search connections…') : null,
       !offer.length ? nothing('Nothing left to add', 'Every connection you have is already in this workspace', toPage('Create Connection', 'connections', CATALOG))
         : !shown.length ? nothing('No connection matches “' + q.trim() + '”', 'Try a different term, or connect a new data source', toPage('Create Connection', 'connections', CATALOG))
-        : pickList(shown.reduce(function (a, c) {
-            return a.concat([h(D.ChoiceCard, { key: c.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(c.id) >= 0, title: c.label, description: sub(c),
-              onSelect: function (on) { setPicks(toggle(picks, c.id, on)); } }), dsChoice(c)]);
-          }, []).filter(Boolean), 'Your connections'),
+        : pickList(h('div', { role: 'tree', 'aria-label': 'Your connections', className: 'flex flex-col' }, shown.map(connRow)), 'Your connections'),
       /* their metrics go with them — said here, not in a second step (user, 2026-10-20) */
       metrics > 0 ? h('div', { className: 'flex items-start gap-2' },
         h(IK.Icon, { name: 'info', size: 14, className: 'mt-0.5 flex-none text-ink-secondary' }),

@@ -67,29 +67,39 @@
 
   /* Metrics in place of Description (user, 2026-10-19 — it says what the connection brings; the
      description stays in the details panel) */
+  /* Actions holds one ⋮ and nothing else, so it takes what that needs — a share of the table left a gap as wide
+     as a column (user, 2026-12-17: «вона зараз непропорційна для екшенів, виділена забагато місця»). It supersedes
+     the 8% of the locked widths in legacy-html/page-changes/data-sources_connections-landing.md. */
+  var ACT_W = '88px';
+  /* the name has no width: with layout fixed it takes whatever the sized columns leave, so the slack goes to the
+     longest text instead of standing empty between the last check and the ⋮ */
   var COLS = [
-    { label: 'Connection name', w: '26%' },
-    { label: 'Data Source', w: '22%' },
-    { label: 'Metrics', w: '18%' },
-    { label: 'Last check', w: '26%' },
-    { label: 'Actions', w: '8%', end: true }
+    { label: 'Connection name' },
+    { label: 'Data Source', w: '18%' },
+    { label: 'Metrics', w: '14%' },
+    { label: 'Last check', w: '17%' },
+    { label: 'Actions', w: ACT_W, end: true }
   ];
   /* shared workspaces: the Owner's list on a workspace page, and a Member's Shared list */
   var VARIANT_COLS = {
-    /* the widths of the list above (COLS) — the same table */
+    /* the widths of the list above (COLS) — the same table. 'scope' is how much of the connection this
+       workspace has: All or Partial, its own column beside the datasets it counts (user, 2026-12-17:
+       «Всі чи не всі датасети розмісти … в окремій колонці. Типу all чи partial»); it is dropped where the
+       page gives no pick, as the datasets count is where it gives no datasetsOf. */
     workspace: [
-      { key: 'name', label: 'Connection name', w: '26%' },
-      { key: 'source', label: 'Data Source', w: '22%' },
-      { key: 'metrics', label: 'Metrics', w: '18%' },
-      { key: 'check', label: 'Last check', w: '26%' },
-      { key: 'menu', label: 'Actions', w: '8%', end: true }
+      { key: 'name', label: 'Connection name' },
+      { key: 'source', label: 'Data Source', w: '16%' },
+      { key: 'metrics', label: 'Metrics', w: '13%' },
+      { key: 'scope', label: 'Shared', w: '10%' },
+      { key: 'check', label: 'Last check', w: '17%' },
+      { key: 'menu', label: 'Actions', w: ACT_W, end: true }
     ],
     shared: [
-      { key: 'name', label: 'Connection name', w: '26%' },
-      { key: 'source', label: 'Data Source', w: '18%' },
-      { key: 'by', label: 'Workspace', w: '22%' },
-      { key: 'metrics', label: 'Metrics', w: '14%' },
-      { key: 'check', label: 'Last check', w: '20%' }
+      { key: 'name', label: 'Connection name' },
+      { key: 'source', label: 'Data Source', w: '16%' },
+      { key: 'by', label: 'Workspace', w: '18%' },
+      { key: 'metrics', label: 'Metrics', w: '13%' },
+      { key: 'check', label: 'Last check', w: '17%' }
     ]
   };
   /* a workspace's connection carries no check time of its own in the sample: an hour and a half ago */
@@ -123,7 +133,9 @@
   }
   function VariantTable(p) {
     var hd = p.handlers;
-    var cols = VARIANT_COLS[p.variant].filter(function (c) { return !(p.noWs && c.key === 'by'); });
+    var cols = VARIANT_COLS[p.variant].filter(function (c) {
+      return !(p.noWs && c.key === 'by') && !(c.key === 'scope' && !p.pick);
+    });
     return h(D.Table, { layout: 'fixed', 'aria-label': p['aria-label'] || 'Connections', wrapperClassName: 'ik-dscn-tbl' },
       h(D.TableHeader, null, h(D.TableRow, null, cols.map(function (c) {
         return h(D.TableHead, { key: c.key, style: { width: c.w }, className: c.end ? 'text-right' : null }, colLabel(c.label, p));
@@ -141,7 +153,7 @@
             sub ? h(IK.DsDatasetToggle, { open: sub.open, name: c.label || c.name, onToggle: sub.onToggle }) : null,
             h('span', { className: 'flex min-w-0' }, h(D.TruncatedTitleTooltip, { title: c.label || c.name, getTruncationTarget: function (t) { return t; } },
               h(D.TableRowName, { name: c.label || c.name }))),
-            subCount(sub), p.pick ? p.pick(c) : null,
+            subCount(sub),
             p.tag ? h(IK.SharedBadge, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName }) : p.ownerMark ? h(IK.WsSharedMark, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName }) : null,
             mark(c)));
           if (col.key === 'source') return h(D.TableCell, { key: 's' },
@@ -149,12 +161,13 @@
               h(IK.ConnectorMark, { connector: c.connector || c.name, size: 'xs', label: c.name + ' logo' }),
               h('span', { className: 'min-w-0 truncate text-ink-secondary' }, c.name)));
           if (col.key === 'by') return h(D.TableCell, { key: 'b' }, h(IK.WsNames, { names: c.wsNames || [c.wsName], links: c.links, className: 'text-sm text-ink-secondary' }));
+          if (col.key === 'scope') return h(D.TableCell, { key: 'p', className: 'whitespace-nowrap' }, p.pick(c));
           if (col.key === 'check') return h(D.TableCell, { key: 'c' }, status(c, lastCheck(c, hd)));
           if (col.key === 'metrics') return h(D.TableCell, { key: 'm', className: 'whitespace-nowrap' }, p.datasetsOf ? dsCell(c, p) :
             hd && hd.onAddMetric && !count(c) ? addMetricCell(c, hd, c.id || c.name)
               : (p.metricsHref && count(c) ? metricsLink(c, p.metricsHref(c), metricsText(count(c))) : h('span', { className: 'tabular-nums text-ink-secondary' }, metricsText(count(c)))));
           return h(D.TableActionsCell, { key: 'a', onClick: hd ? stop : undefined }, unusable(c) ? null
-            : hd ? h(IK.DsConnectionMenu, Object.assign({ name: c.id || c.name }, hd)) : p.menu ? p.menu(c) : null);
+            : hd ? h(IK.DsConnectionMenu, Object.assign({ name: c.id || c.name, source: c.connector || c.name }, hd)) : p.menu ? p.menu(c) : null);
         })), sub && sub.open ? sub.rows : null];
       })));
   }
@@ -178,7 +191,7 @@
           h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'tabular-nums' }, p.datasetsOf ? dsCell(c, p, 'text-xs') : metricsLink(c, p.metricsHref ? p.metricsHref(c) : null, metricsText(count(c)), 'text-xs')),
           p.tag ? h('div', null, h(IK.SharedBadge, { by: c.by || (c.shared && c.shared.by), ws: c.wsNames || (c.shared && c.shared.ws) || c.wsName })) : null,
           h('div', { className: 'mt-0.5' }, status(c, lastCheck(c, p.handlers)))),
-        unusable(c) ? null : p.handlers ? h('div', { className: 'ik-dscn-act', onClick: stop }, h(IK.DsConnectionMenu, Object.assign({ name: c.id || c.name, label: c.label || c.name }, p.handlers)))
+        unusable(c) ? null : p.handlers ? h('div', { className: 'ik-dscn-act', onClick: stop }, h(IK.DsConnectionMenu, Object.assign({ name: c.id || c.name, label: c.label || c.name, source: c.connector || c.name }, p.handlers)))
           : p.menu ? h('div', { className: 'ik-dscn-act' }, p.menu(c)) : null);
     }));
   }
@@ -188,18 +201,23 @@
     var name = p.name;
     function run(fn) { return function () { if (fn) fn(name); }; }
     /* DevartUI RowMenuButton, shown at rest (reveal: false) as the table and the cards show it */
-    /* in groups (user, 2026-10-20: "покращи ієрархію"): the connection itself — Edit · Test Connection · Add Metric —
-       then sharing, then Disconnect on its own */
+    /* in groups (user, 2026-10-20: "покращи ієрархію"): the connection itself — Edit · Test Connection — then what
+       it holds, Create Dataset, then its metrics under a divider, then sharing, then Disconnect on its own
+       (user, 2026-12-17: «create dataset винести наверх замість add metric from library, а add metric from
+       library пересунути на низ під divider»). p.source is the connector, so a source with no library metrics
+       offers no library item here either — the panel already hid it (user, 2026-12-17: «в деталях в нас create
+       metric є тільки, а в кебабі add metric from library … цієї кнопки не має бути в жодному зі станів») */
     return h(D.RowMenuButton, { reveal: false, defaultOpen: p.defaultOpen, className: p.triggerClassName },
         h(IK.Locked, { feature: 'connection-edit', locked: p.locked },
           h(D.DropdownMenuItem, { onSelect: run(p.onEdit) }, h(IK.Icon, { name: 'rename', size: 16 }), 'Edit')),
         h(IK.Locked, { feature: 'connection-test', locked: p.locked },
           h(D.DropdownMenuItem, { onSelect: run(p.onTest) }, h(IK.Icon, { name: 'test-conn', size: 16 }), 'Test Connection')),
-        p.onAddMetric ? h(IK.Locked, { feature: 'metrics', surface: 'modal' },
-          h(IK.Fragment, null, IK.mxAddItems(function () { p.onAddMetric(name, 'library'); }, function () { p.onAddMetric(name, 'custom'); }, true))) : null,
         /* concept (review switch "Create Dataset", 2026-12-06): only where the connector has tables to offer */
         p.onAddDataset && IK.dsCatalogOf && IK.dsCatalogOf(name).length
           ? h(IK.Locked, { feature: 'connections', locked: p.locked }, h(D.DropdownMenuItem, { onSelect: function () { p.onAddDataset(name, p.label || name); } }, h(IK.Icon, { name: 'dsd-dataset', size: 16 }), 'Create Dataset')) : null,
+        p.onAddMetric ? h(D.DropdownMenuSeparator, null) : null,
+        p.onAddMetric ? h(IK.Locked, { feature: 'metrics', surface: 'modal' },
+          h(IK.Fragment, null, IK.mxAddItems(function () { p.onAddMetric(name, 'library'); }, function () { p.onAddMetric(name, 'custom'); }, true, p.source, true))) : null,
         p.onAddToWorkspace ? h(D.DropdownMenuSeparator, null) : null,
         p.onAddToWorkspace ? h(IK.Locked, { feature: 'workspaces', locked: !!p.wsLocked, surface: 'modal', tip: 'Available on Pro' },
           h(D.DropdownMenuItem, { onSelect: run(p.onAddToWorkspace) }, h(IK.Icon, { name: 'ws-share', size: 16 }), 'Share via Workspace')) : null,
@@ -257,13 +275,13 @@
   ];
   /* Last check holds the pill AND the re-test icon beside it: 19% keeps '2 hours ago' whole at 1280px */
   var WS_OWNER_COLS = [
-    { label: 'Connection name', w: '18%' },
-    { label: 'Data Source', w: '15%' },
-    { label: 'Owner', w: '13%' },
-    { label: 'Workspaces', w: '16%' },
-    { label: 'Metrics', w: '11%' },
-    { label: 'Last check', w: '19%' },
-    { label: 'Actions', w: '8%', end: true }
+    { label: 'Connection name' },
+    { label: 'Data Source', w: '14%' },
+    { label: 'Owner', w: '12%' },
+    { label: 'Workspaces', w: '15%' },
+    { label: 'Metrics', w: '10%' },
+    { label: 'Last check', w: '10.5rem' },
+    { label: 'Actions', w: ACT_W, end: true }
   ];
   function TableView(p) {
     var oc = !!p.wsCol, own = oc && !!p.ownerCol;
@@ -310,7 +328,7 @@
               /* the re-test icon on one's own rows; not on a shared one (no menu either) nor on Free */
               onTest: sh || p.handlers.locked || !p.handlers.onTest ? undefined : function () { p.handlers.onTest(keyOf(c)); } }))),
           h(D.TableActionsCell, { onClick: stop }, sh || gone ? null :
-            h(IK.DsConnectionMenu, Object.assign({ name: keyOf(c), label: c.label || c.name }, p.handlers)))), sub && sub.open ? sub.rows : null];
+            h(IK.DsConnectionMenu, Object.assign({ name: keyOf(c), label: c.label || c.name, source: c.connector || c.name }, p.handlers)))), sub && sub.open ? sub.rows : null];
       })));
   }
 
@@ -346,7 +364,7 @@
               /* the re-test icon on one's own rows; not on a shared one (no menu either) nor on Free */
               onTest: sh || p.handlers.locked || !p.handlers.onTest ? undefined : function () { p.handlers.onTest(keyOf(c)); } })))),
         sh || c.removed ? null : h('div', { className: 'ik-dscn-act', onClick: stop },
-          h(IK.DsConnectionMenu, Object.assign({ name: keyOf(c), label: c.label || c.name }, p.handlers))),
+          h(IK.DsConnectionMenu, Object.assign({ name: keyOf(c), label: c.label || c.name, source: c.connector || c.name }, p.handlers))),
         /* its datasets: a line of the card's own, the card's full width (the row wraps), so each dataset's ⋮ stands
            under the card's without a pulled margin (user, 2026-12-08: «від'ємні відступи — це теж оверрайди») */
         sub && sub.open && sub.lines ? h('div', { className: 'ik-dscn-sub' }, sub.lines) : null);

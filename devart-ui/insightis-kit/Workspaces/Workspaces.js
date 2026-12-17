@@ -1221,11 +1221,27 @@
     if (k.all) return k.not.length === 1 ? 'All but ' + k.not[0] : 'All but ' + k.not.length + ' of ' + tot;
     return n + ' of ' + tot + ' datasets';
   };
+  /* all of it, part of it, or none — the one word a list's own column says (user, 2026-12-17: «Всі чи не всі
+     датасети розмісти … в окремій колонці. Типу all чи partial») */
+  IK.wsPickScope = function (w, conn, all) {
+    var k = IK.wsPick(w, conn), n = IK.wsPickIds(w, conn, all).length;
+    return !n ? 'none' : k.all && !k.not.length ? 'all' : 'partial';
+  };
   /* beside the connection's name, as quiet as the shared mark next to it: the word "connection"
-     promises the whole account, so wherever a shared one shows, this says how much of it is there */
+     promises the whole account, so wherever a shared one shows, this says how much of it is there.
+     short: the table column — "All" / "Partial", the whole sentence in Partial's tooltip */
   IK.WsPickMark = function WsPickMark(p) {
     var text = p.text || IK.wsPickText(p.ws, p.conn, p.datasets, p);
     var k = p.ws ? IK.wsPick(p.ws, p.conn) : { all: true, not: [] };
+    if (p.short) {
+      var sc = IK.wsPickScope(p.ws, p.conn, p.datasets);
+      if (sc === 'none') return h('span', { className: 'text-ink-inactive' }, '\u2014');
+      var word = h('span', { className: 'text-ink-secondary' }, sc === 'all' ? 'All' : 'Partial');
+      if (sc === 'all') return word;
+      var full = k.not.length === 1 ? 'Every table but ' + k.not[0]
+        : k.not.length > 1 ? 'Every table but ' + k.not.slice(0, -1).join(', ') + ' and ' + k.not[k.not.length - 1] : text;
+      return h(IK.Tip, { tip: full }, h('span', { tabIndex: 0, className: IK.cx('inline-flex rounded-sm', D.focusRing) }, word));
+    }
     /* the exceptions by name, where there are too many to spell on the row */
     var tip = !p.member && k.all && k.not.length > 1
       ? 'Every table but ' + k.not.slice(0, -1).join(', ') + ' and ' + k.not[k.not.length - 1] : null;

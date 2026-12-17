@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=d8fdbfc1d2">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=d8fdbfc1d2">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=7227e74169">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=7227e74169">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=d8fdbfc1d2"></script>
-<script src="../../review-kit/review-kit.js?v=d8fdbfc1d2"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=7227e74169"></script>
+<script src="../../review-kit/review-kit.js?v=7227e74169"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -386,12 +386,14 @@
       var ids = IK.wsPickIds(w, wsKey(c), all.map(function (d) { return d.id; }));
       return all.filter(function (d) { return ids.indexOf(d.id) !== -1; });
     }
-    /* beside a connection's name, how much of it is here (IK.WsPickMark): the Owner is told the extent,
+    /* the count in the Datasets column, and the panel's row, open the Datasets tab filtered to that connection */
+    function toDsTab(c) { setPanel(null); setDsQ(c.label || c.name); setTab('datasets'); }
+    /* in the list's own column, how much of it is here (IK.WsPickMark): the Owner is told the extent,
        a Member only what he has */
     function pickMark(c) {
       var all = dsPool.filter(function (d) { return d.connection === wsKey(c); }).map(function (d) { return d.id; });
       if (!dsOn || !all.length) return null;
-      return h(IK.WsPickMark, { ws: w, conn: wsKey(c), datasets: all, member: !owner });
+      return h(IK.WsPickMark, { ws: w, conn: wsKey(c), datasets: all, member: !owner, short: true });
     }
     /* one table out of the pick: out of a connection shared whole it becomes an exception, so later
        tables still come (user, 2026-12-16: «усі, крім цієї») */
@@ -503,7 +505,8 @@
               var pg = paged(shown, cShown, setCShown);
               return h(IK.Fragment, null, wsSearch('connections', cQ, setCQ), !shown.length ? wsNoMatch(cQ, setCQ)
                 : h(IK.Fragment, null, h(IK.WsConnections, Object.assign({ variant: 'workspace', connections: pg.page, label: 'Connections in ' + w.name,
-                    onOpen: function (c) { setPanel(c.id); }, selected: panel, pick: pickMark }, connActs())), pg.more));
+                    onOpen: function (c) { setPanel(c.id); }, selected: panel, pick: pickMark,
+                    datasetsOf: dsOn ? wsDatasetsOf : undefined, onDatasets: dsOn ? toDsTab : undefined }, connActs())), pg.more));
             })() },
         datasetsTab(),
         /* what its connections share with it — read-only, managed on Metrics (user, 2026-10-19: "де таба метрик?"); the
@@ -520,7 +523,7 @@
             : h(IK.WsMetrics, { rows: ownMx, owner: true, ws: ws, free: free, onOpenConnection: function (cid) { setPanel(cid); }, onCreate: function (c) { pa.createMetric(c || null, w); } })
           : emptyState({ title: 'No metrics yet', description: dsOn ? 'Add one of yours, or they come with the connections you add' : 'Metrics come with the connections you add',
               action: dsOn ? h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }),
-                onClick: function () { setDlg({ kind: 'metrics' }); } }, 'Add Metrics')) : addBtn }) },
+                onClick: function () { setDlg({ kind: 'metrics' }); } }, 'Add from My Metrics')) : addBtn }) },
         { value: 'files', label: 'Files', body: files.length
           ? h(IK.WsFiles, { files: files, owner: true, onOpen: openFile, previewId: filePrev && filePrev.id, shareLocked: free,
               /* Files' actions on one's own files, + Remove from Workspace */
@@ -551,7 +554,8 @@
               var pg = paged(shown, cShown, setCShown);
               return h(IK.Fragment, null, wsSearch('connections', cQ, setCQ), !shown.length ? wsNoMatch(cQ, setCQ)
                 : h(IK.Fragment, null, h(IK.WsConnections, { variant: 'shared', noWs: true, connections: pg.page, label: 'Connections shared in ' + w.name,
-                    onOpen: function (c) { setPanel(c.id); }, selected: panel, pick: pickMark }), pg.more));
+                    onOpen: function (c) { setPanel(c.id); }, selected: panel,
+                    datasetsOf: dsOn ? wsDatasetsOf : undefined, onDatasets: dsOn ? toDsTab : undefined }), pg.more));
             })() },
         datasetsTab(),
         /* there once the owner has added a connection (user, 2026-11-09) */
@@ -585,7 +589,9 @@
       files: ['Add Files', 'plus', shareFiles],
       /* as Metrics' title action: Create metric, in place — on the redesign the picker first, since a metric
          of one's own can be given from here too (user, 2026-12-16); Create Metric is in its footer */
-      metrics: dsOn ? ['Add Metrics', 'plus', function () { setDlg({ kind: 'metrics' }); }]
+      /* "Add Metrics" read as making one; this says it picks from the metrics the person has (user, 2026-12-17:
+         «більш очевидно, що це буде додавання метрики, а не створення нової метрики») */
+      metrics: dsOn ? ['Add from My Metrics', 'plus', function () { setDlg({ kind: 'metrics' }); }]
         : ['Create Metric', 'plus', function () { pa.createMetric(null, w); }],
       /* a table of one's own into the workspace — its connection comes along if it is not there yet */
       datasets: ['Add Datasets', 'plus', function () { setDlg({ kind: 'datasets' }); }]

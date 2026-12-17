@@ -645,10 +645,11 @@
   /* a source with no library metrics has nothing to add from the Library — that item is not offered (user, 2026-12-09:
      «не перекидає на бібліотеку»: it opened an unfiltered Library) */
   IK.mxHasLibrary = function (source) { return !source || IK.MXR_METRICS.some(function (m) { return m.source === source && !m.custom; }); };
-  IK.mxAddItems = function (onLibrary, onCustom, long, source) {
+  /* flat: no separator inside the fork — the host already puts the whole metric group under one */
+  IK.mxAddItems = function (onLibrary, onCustom, long, source, flat) {
     return [
       IK.mxHasLibrary(source) ? h(D.DropdownMenuItem, { key: 'lib', onSelect: onLibrary }, h(IK.Icon, { name: 'mx-compass', size: 16 }), long ? 'Add Metric from Library' : 'Add from Library') : null,
-      ].concat(IK.mxCreateItems(onCustom, source, true));
+      ].concat(IK.mxCreateItems(onCustom, source, !flat, long));
   };
   /* Create Metric is a choice of two (user, 2026-12-10: «є варіант створення метрики саме мануально … або створення метрики через
      чат. Перекидає на чат»): Manually — the editor, as before; In Chat — the new chat, its composer started for a metric,
@@ -663,11 +664,13 @@
   IK.mxCreateChatHref = function (source) {
     return IK.wsHref('approved/chat-landing.html', { ask: 'Create a metric' + (source ? ' on ' + source : '') + ': ', w: null, tab: null });
   };
-  IK.mxCreateItems = function (onManual, source, sep) {
+  /* long: a menu where nothing else says what is created — a connection's ⋮, where "Create in Chat" read as
+     a chat (user, 2026-12-17: «це ж теж про метрики, але там нема слова метрики») */
+  IK.mxCreateItems = function (onManual, source, sep, long) {
     return [sep ? h(D.DropdownMenuSeparator, { key: 'sep' }) : null,
       /* In Chat first — the main way; Manually after it, for full control (user, 2026-12-10: «створити в чаті є більш пріоритетною») */
-      h(D.DropdownMenuItem, { key: 'chat', onSelect: function () { location.assign(IK.mxCreateChatHref(source)); } }, h(IK.Icon, { name: 'sparkles', size: 16 }), 'Create in Chat'),
-      h(D.DropdownMenuItem, { key: 'new', onSelect: onManual }, h(IK.Icon, { name: 'rename', size: 16 }), 'Create Manually')];
+      h(D.DropdownMenuItem, { key: 'chat', onSelect: function () { location.assign(IK.mxCreateChatHref(source)); } }, h(IK.Icon, { name: 'sparkles', size: 16 }), long ? 'Create Metric in Chat' : 'Create in Chat'),
+      h(D.DropdownMenuItem, { key: 'new', onSelect: onManual }, h(IK.Icon, { name: 'rename', size: 16 }), long ? 'Create Metric Manually' : 'Create Manually')];
   };
   /* the Create Metric button itself opens the two (a chevron at its end, as Add Metric's). A button that opens a choice
      has no + in front: the chevron says it, the + would promise «made at once» (user, 2026-12-15); an icon-only button
@@ -1237,6 +1240,17 @@
         stale: r.failing ? 'Last refresh failed · from the load ' + IK.mxrWhen((r.tables.filter(function (t) { return t.state === 'failing'; })[0] || {}).dataset).toLowerCase() : undefined }) : null);
       /* verified: its mark beside the name, as in the list (user, 2026-12-08: «іконка верифікації тут біля назви мала просто бути») */
       if (opened.verified) props.after = h(R.Fragment, null, props.after || null, h(IK.MxVerifiedMark, { verified: opened.verified }));
+      /* the preview panel is tabbed, as a dataset's: About, then where it is read (user, 2026-12-17: «в preview
+         details будуть таби на датасеті і метриках») — DetailsPanel adds the Workspaces tab itself (accessTab) */
+      props.accessTab = true;
+      props.tabs = [{ value: 'about', label: 'About' }];
+      /* a metric reads a dataset, so that is the thing it travels with — and the dataset's name is the link
+         (user, 2026-12-17: «текст, що метрика шириться разом зі своїм датасетом. і лінк на датасет») */
+      var mxDs = (r.tables.filter(function (t) { return t.dataset; })[0] || {}).dataset;
+      if (props.access && mxDs) props.access.note = {
+        label: h(R.Fragment, null, 'Goes with its dataset, ', IK.dpLink(mxDs.id, function () { setDsPanel(mxDs); })),
+        text: 'Every workspace that reads ' + mxDs.id + ' sees this metric — ' + (opened.connection || opened.source) + ' carries the dataset there'
+      };
       props.footNotice = more.note;   /* over the actions, pinned with them */
       if (more.how) props.extra = h(R.Fragment, null, props.extra || null, more.how);   /* How this metric is counted, last */
       if (!opened.added && srcOn) props.foot = { end: h(IK.Locked, { feature: 'metrics', surface: 'modal', marker: 'none' },

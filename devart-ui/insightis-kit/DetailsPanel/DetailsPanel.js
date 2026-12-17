@@ -123,13 +123,33 @@
   /* the Workspaces tab's body — the Metrics tab's shape (user, 2026-12-16: «ми ж вже робили подібне на табі метрик з empty
      state і кнопкою посередині, яка потім переміщується доверху»): in none, an empty state with the share button in the
      middle; in one or more, that button moves up beside what the list is, and the list follows. */
+  /* stacked as sections, two full empty states one under another weighed more than the details above them
+     (user, 2026-12-17: «багато уваги до оцих емпті-стейтів … на details явно треба зменшити вагу цієї
+     інформації»): in a tab the illustration and the primary action, in a section one quiet line and the
+     action beside it. IK.dpQuietEmpty is the shape every section's empty uses. */
+  IK.dpQuietEmpty = function (text, action) {
+    return h('div', { className: 'flex flex-wrap items-center gap-x-3 gap-y-2' },
+      h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', className: 'm-0' }, text),
+      action || null);
+  };
   function AccessTab(p) {
     var a = p.access, items = (a.items && a.items.length ? a.items : a.names) || [];
     var note = a.note && typeof a.note !== 'string' ? a.note : null;
-    if (!items.length) return h(D.StatusView, { surface: 'embedded', size: 'md',
-      title: a.emptyTitle || 'Not shared yet',
-      description: a.empty || 'Share it with a workspace so your team can read it',
-      actions: a.action || undefined });
+    /* what travels with it — and the link to that thing — belongs here before anything is shared too: in none
+       it is the only place that says how sharing works (user, 2026-12-17: «куди ти опустив текст, що метрика
+       шириться разом зі своїм датасетом. і лінк на датасет») */
+    /* nothing shared yet: what travels with it IS the explanation, so it is the empty state's own description —
+       a line of its own over the illustration read as a stray sentence (user, 2026-12-17: «чому би не писати цей
+       описовий текст якраз в описі empty state, а не займати верхній рядок») */
+    var noteLine = note ? h('span', { className: 'inline-flex min-w-0 flex-wrap items-center justify-center gap-1' },
+      note.label, note.text ? IK.InfoHint({ text: note.text }) : null) : null;
+    if (!items.length) return h('div', { className: 'flex flex-col gap-3' },
+      a.notice || null,
+      p.quiet ? IK.dpQuietEmpty(noteLine || a.empty || 'Share it with a workspace so your team can read it', a.action || null)
+        : h(D.StatusView, { surface: 'embedded', size: 'md',
+          title: a.emptyTitle || 'Not shared yet',
+          description: noteLine || a.empty || 'Share it with a workspace so your team can read it',
+          actions: a.action || undefined }));
     return h('div', { className: 'flex flex-col gap-3' },
       a.notice || null,
       h('div', { className: 'flex flex-col gap-1' },
@@ -252,16 +272,16 @@
     var wsCount = ((p.access && (p.access.items || p.access.names)) || []).length;
     var tabs = asTab ? p.tabs.concat([{ value: 'workspaces', label: 'Workspaces', count: wsCount,
       countLabel: wsCount === 1 ? '1 workspace' : wsCount + ' workspaces',
-      content: h(AccessTab, { access: p.access }) }]) : p.tabs;
+      content: h(AccessTab, { access: p.access, quiet: !!p.sections }) }]) : p.tabs;
+    /* top: what the item is about at a glance (a metric's value and its months), then its description and its
+       preview — the first tab's own content, so the tab row stays right under the name as a dataset's does */
+    var lead = h(R.Fragment, null, p.top || null, h(About, { description: p.description }), p.preview || null);
     return h('div', { className: 'flex flex-col gap-5 py-5' },
       /* docked beside the data (noHead): the page's own head already carries the name, the source mark and the
          connection — the panel starts at its tabs (user, 2026-12-17: «хедер дублює верхню частину панелі …
          в details потрібно було тільки інформація, яка починається з tab») */
       p.noHead ? null : hero(p),
-      /* top: what the item is about at a glance, right under its name (a metric's value and its months) */
-      p.top || null,
-      h(About, { description: p.description }),
-      p.preview || null,
+      p.sections || !(tabs && tabs.length) ? lead : null,
       /* p.sections — the docked panel: so little is left beside the data that tabs would split three short
          blocks, so they stand one under another, each parted by a rule (user, 2026-12-17: «є сенс на датасеті
          просто секціями розбити about, секція для метрик і секція workspaces») */
@@ -269,7 +289,7 @@
         ? h(R.Fragment, null, own, tabs.slice(1).map(function (t) {
             return h('section', { key: t.value, className: 'flex flex-col gap-3 border-t border-stroke pt-5' }, t.content); }))
       /* keyed by the item: another one opens on its first tab */
-      : tabs && tabs.length ? h(Tabbed, { key: String(p.name) + (p.tab || ''), tabs: tabs, own: own, initial: p.tab }) : own);
+      : tabs && tabs.length ? h(Tabbed, { key: String(p.name) + (p.tab || ''), tabs: tabs, own: h(R.Fragment, null, lead, own), initial: p.tab }) : own);
   }
 
   function Head(p) {

@@ -25,7 +25,12 @@
   var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
 
   IK.DsDatasetStart = function DsDatasetStart(p) {
-    var all = (p.connections || []).filter(function (c) { return (!p.source || c.name === p.source) && IK.dsCatalogOf(c.name).length; });
+    /* with many connections the list ran past the window (user, 2026-12-17: «бракує пошуку в цьому попапі») —
+       the same search the pickers have, over the name the person gave it and its source */
+    var qs = R.useState(''), q = qs[0], setQ = qs[1];
+    var every = (p.connections || []).filter(function (c) { return (!p.source || c.name === p.source) && IK.dsCatalogOf(c.name).length; });
+    var needle = String(q || '').trim().toLowerCase();
+    var all = !needle ? every : every.filter(function (c) { return ((c.label || '') + ' ' + c.name).toLowerCase().indexOf(needle) >= 0; });
     var usable = all.filter(function (c) { return c.status !== 'error'; });
     var broken = all.filter(function (c) { return c.status === 'error'; });
     function keyOf(c) { return c.label || c.name; }
@@ -41,7 +46,7 @@
     }
     function connectNew() { p.onOpenChange(false); if (p.onConnect) p.onConnect(); }
     var st = R.useState(null), chosen = p.open ? st[0] : null, setChosen = st[1];
-    R.useEffect(function () { if (!p.open) setChosen(null); }, [p.open]);
+    R.useEffect(function () { if (!p.open) { setChosen(null); setQ(''); } }, [p.open]);
     /* with onForMetric the next window is the page's (a metric's library with Custom Dataset first — user, 2026-12-09) */
     /* no library metric reads this source: no metric step to offer — straight to the builder (user, 2026-12-10: «не питає про
        метрики, якщо метрик немає в цьому конекшені, щоб запропонувати») */
@@ -54,8 +59,10 @@
       purpose('metrics', 'For a Metric', 'Pick a metric — the datasets it reads are created and loaded for you', function () { var c = chosen; p.onOpenChange(false); p.onForMetric(c); }),
       purpose('dsd-dataset', 'Custom Dataset', 'Choose the tables and columns yourself, to ask about in chats', function () { var c = chosen; p.onOpenChange(false); p.onPick(c); })) : null;
 
+    var search = every.length > 5 ? h(D.SearchInput, { size: 'sm', variant: 'outline', value: q, placeholder: 'Search connections…',
+      'aria-label': 'Search connections', onValueChange: setQ, onClear: function () { setQ(''); } }) : null;
     var body = usable.length
-      ? h('div', { className: 'flex flex-col gap-3' },
+      ? h('div', { className: 'flex flex-col gap-3' }, search,
           /* py-1: the focused card's ring (2px + 2px offset) inside the scrolling body, not cut at its top */
           h('div', { className: 'flex flex-col gap-2 py-1', role: 'list', 'aria-label': 'Connections' },
             usable.map(function (c) {
@@ -70,7 +77,10 @@
                   c.lastSync ? h('span', { className: 'ms-auto flex flex-none font-normal' }, h(IK.DsLastCheck, { lastSync: c.lastSync, status: c.status === 'error' ? 'error' : 'active', error: c.error })) : null) }));
             })),
           broken.length ? h('div', { className: 'flex flex-col gap-2', role: 'list', 'aria-label': 'Connections to reauthorize' }, broken.map(brokenRow)) : null)
-      : broken.length ? h('div', { className: 'flex flex-col gap-2', role: 'list', 'aria-label': 'Connections to reauthorize' }, broken.map(brokenRow))
+      : broken.length ? h('div', { className: 'flex flex-col gap-3' }, search,
+          h('div', { className: 'flex flex-col gap-2', role: 'list', 'aria-label': 'Connections to reauthorize' }, broken.map(brokenRow)))
+      : needle ? h('div', { className: 'flex flex-col gap-3' }, search,
+          h(D.StatusView, { surface: 'embedded', size: 'md', title: 'No connection matches “' + q.trim() + '”', description: 'Try a different term' }))
       : h(D.StatusView, { surface: 'embedded', size: 'md', title: p.source ? 'No ' + p.source + ' connection to load from' : 'No connection to load from yet',
           description: 'Connect a source with tables — its data comes in as datasets' });
 

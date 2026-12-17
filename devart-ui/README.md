@@ -222,6 +222,45 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
     person's own and `IK.DS_MANY_SHARED_CONNECTIONS` to what Olena shares, and each world keeps its own
     store, so flipping the switch moves between worlds instead of mixing them.
 
+16. **The same thing reads the same in a preview panel, a docked panel and a page** (locked 2026-12-17).
+    A side **preview** panel is tabbed — a dataset's About · Metrics · Workspaces, a metric's About ·
+    Workspaces — and the tab row sits right under the name, so the value, the description and the rows all
+    live inside the first tab. A panel **docked beside the data**, where a page is already open, lays the
+    same blocks out one under another (`sections`), because tabs would split three short blocks across a
+    narrow column (user, 2026-12-17: «в preview details будуть таби на датасеті і метриках, а вже в
+    деталях, коли в нас ціла сторінка відкрита, то там вже нема сенсу таб»). Two stacked blocks never carry
+    two full empty states: in sections an empty block is one quiet line and its action (`IK.dpQuietEmpty`),
+    in a tab the illustration and the primary action.
+17. **An empty state explains itself in its own description** (locked 2026-12-17). What travels with the
+    thing — «Goes with its dataset, contacts», «Its connection goes with it, Production DB» — is the empty
+    state's description, with its link and its ⓘ inside it, never a sentence standing over the illustration
+    (user, 2026-12-17: «чому би не писати цей описовий текст якраз в описі empty state, а не займати
+    верхній рядок»). It shows in none as in many: that line is where a person learns how sharing works.
+18. **A button says what it does, not which step it skips** (locked 2026-12-17). Add Metrics → «Add from My
+    Metrics» (it picks from what the person has, it does not create), Skip → «Skip to Create Dataset» (it
+    names where it lands), «Create in Chat» → «Create Metric in Chat» wherever the menu around it does not
+    already say «metric» (a connection's ⋮). A menu's order follows the thing: the connection (Edit, Test),
+    then what it holds (Create Dataset), then its metrics under a divider.
+19. **An action is offered in every place or in none** (locked 2026-12-17). A connection's ⋮ and its details
+    panel carry the same metric actions, judged by the same test — a source with no library metrics offers
+    «Add Metric from Library» nowhere (user, 2026-12-17: «якщо … ми не можемо додати метрику from library …
+    цієї кнопки не має бути в жодному зі станів»). Pass the connector down (`source`) so every host can
+    judge it; never let one host guess.
+20. **A table's columns are sized by what they hold** (locked 2026-12-17). The Actions column holds one ⋮:
+    it is 88px (`ACT_W`), not a share of the table, and the column with the longest text (the name) carries
+    no width at all, so `layout: fixed` gives it the slack instead of leaving a gap between the last value
+    and the ⋮ (user, 2026-12-17: «вона зараз непропорційна для екшенів, виділена забагато місця»). This
+    supersedes the 8% in `legacy-html/page-changes/data-sources_connections-landing.md`.
+21. **Nested choices are a tree, not cards inside cards** (locked 2026-12-17). Where a pick carries its own
+    children — a connection and its tables in Add connections — the row is a tree item: the chevron, the
+    checkbox, the name with its counts («PostgreSQL · 2 datasets · 4 metrics»), and the children indented
+    under it with their checkboxes in the same leading column (user, 2026-12-17: «зроби як акордіонну
+    ієрархію, як дерево, а не як плашки, в яких там щось додається»). A scrolling list of choice cards gets
+    `p-px` inside the scroller, or the selected card's ring is clipped at its edge.
+22. **Every picker over five rows has a search** (locked 2026-12-17). Add connections, Add metrics, Add
+    datasets and «Where is your data?» all search by name and source, with a no-match state of their own
+    (user, 2026-12-17: «бракує пошуку в цьому попапі»).
+
 ## Verifying a page
 
 1. `node devart-ui/tools/check.mjs` — clean.

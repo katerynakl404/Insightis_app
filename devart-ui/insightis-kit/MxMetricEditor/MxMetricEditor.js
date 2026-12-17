@@ -136,7 +136,9 @@
           /* the footer's order: Cancel, then the way forward — Skip, primary, last (user, 2026-12-10: «скіп праймарі — чому кенсел на
              другому місці раптом») */
           h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { p.onOpenChange(false); } }, p.onBack ? 'Cancel' : 'Close'),
-          p.onSkip ? h(D.Button, { variant: 'primary', size: 'sm', onClick: p.onSkip }, 'Skip') : null)));
+          /* named for where it lands, not for the step it leaves (user, 2026-12-17: «недостатньо очевидно, що
+             пропустити цей крок приведе тебе одразу на створення датасету») */
+          p.onSkip ? h(D.Button, { variant: 'primary', size: 'sm', onClick: p.onSkip }, 'Skip to Create Dataset') : null)));
   };
 
   /* ── the editor ── */
