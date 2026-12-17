@@ -482,6 +482,34 @@
     /* a failed load always says when (user, 2026-12-09: «мала ж бути дата») */
     return h(IK.DsLoadPill, { state: 'failed', at: bad ? IK.dsLastAt(bad.dataset) : null, text: bad ? IK.dsLast(bad.dataset) : null, error: bad ? bad.dataset.error : undefined, tip: bad ? bad.table + ' failed to load. The values are from ' + IK.mxrWhen(bad.dataset) : undefined });
   }
+  /* the row's ⋮ — the card list uses the very same menu */
+  function metricMenu(p, m, r, fixOf, stop) {
+    return h(D.RowMenuButton, { reveal: false },
+            /* someone else's metric is still the person's to ask about and to keep at hand — the chat and the star,
+               and nothing that would change what the owner made (user, 2026-12-17: «до чужих метрик теж мав би бути
+               кебаб, тому що там є опція використати в чаті її і додати фейворит або забрати з фейворита») */
+            m.shared || p.readOnly ? [
+              h(D.DropdownMenuItem, { key: 'chat', asChild: true }, h('a', { href: IK.mxUseChatHref(m) }, h(IK.Icon, { name: 'add-chat', size: 16 }), 'Use in Chat')),
+              p.onFavorite ? h(D.DropdownMenuItem, { key: 'fav', onSelect: function () { p.onFavorite(m, !m.fav); } },
+                h(IK.Icon, { name: 'fav-star', size: 16 }), m.fav ? 'Remove from Favorites' : 'Add to Favorites') : null
+            ] : [
+            fixOf(m, r),
+            /* what a metric is for: asking it in a chat, by its alias (user, 2026-12-17: «куди пропала опція
+               використати метрику в чаті») */
+            h(D.DropdownMenuItem, { key: 'chat', asChild: true }, h('a', { href: IK.mxUseChatHref(m) }, h(IK.Icon, { name: 'add-chat', size: 16 }), 'Use in Chat')),
+            h(D.DropdownMenuSeparator, { key: 'chat-sep' }),
+            /* grouped, a separator between the groups (user, 2026-12-09: «якщо в меню більше 3 елементів підряд, то їх треба
+               розділяти»): change it · keep it · take it away */
+            h(D.DropdownMenuItem, { key: 'edit', onSelect: function () { p.onEdit(m); } }, h(IK.Icon, { name: 'rename', size: 16 }), 'Edit'),
+            h(D.DropdownMenuItem, { key: 'dup', onSelect: function () { p.onDuplicate(m); } }, h(IK.Icon, { name: 'duplicate', size: 16 }), 'Duplicate'),
+            h(D.DropdownMenuSeparator, { key: 'sep1' }),
+            h(D.DropdownMenuItem, { key: 'fav', onSelect: function () { p.onFavorite(m, !m.fav); } }, h(IK.Icon, { name: 'fav-star', size: 16 }), m.fav ? 'Remove from Favorites' : 'Add to Favorites'),
+            /* verify it, or take the mark off — no switch any more (user, 2026-12-09: «не верифіковані метрики має бути опція верифікувати, і навпаки») */
+            p.onVerify ? h(D.DropdownMenuItem, { key: 'ver', onSelect: function () { p.onVerify(m, !m.verified); } }, h(IK.Icon, { name: 'mxr-verified', size: 16 }), m.verified ? 'Remove Verification' : 'Verify Metric') : null,
+            h(D.DropdownMenuSeparator, { key: 'sep2' }),
+            h(D.DropdownMenuItem, { key: 'rm', variant: 'danger', onSelect: function () { p.onRemove(m); } }, h(IK.Icon, { name: 'delete', size: 16 }), m.custom ? 'Delete' : 'Remove')]);
+  }
+
   function MyGroup(p) {
     /* the fix, first in the row's ⋮ (above Edit, a separator after it): New Dataset for the table it lacks, Retry Load,
        or Reauthorize when its connection broke — the words Metric details' Table rows use */
@@ -505,8 +533,11 @@
       return null;
     }
     var name = p.title, rows = p.metrics, s = R.useState(true), open = s[0], setOpen = s[1];
+    /* one list, nothing to fold it against: no band (user, 2026-12-17: «тут теж не треба акордеон») */
+    var banded = !p.bare;
+    if (!banded) open = true;
     var small = D.useMaxWidth(640);   /* the phone layout (MxRedesign.css, max-width 639px) */
-    var head = h(D.TableRow, null,
+    var head = !banded ? null : h(D.TableRow, null,
       /* the group band: DevartUI's table-header fill, as the approved MxMetricsTable's GroupRow */
       h(D.TableCell, { colSpan: 6 /* + the Status column (user, 2026-12-10: «в тебе поломка» — the band stopped short) */, className: 'bg-table-header-bg' },
         /* DevartUI TableGroupTitle, as the Datasets group head: the connection's name links to its details (user,
@@ -546,6 +577,51 @@
          column under it sit differently (user, 2026-12-16: «чому в тебе знов все з'їхало?») */
       h(D.TableHead, { className: 'text-right' },
         p.readOnly || small ? h('span', { className: 'sr-only' }, 'Actions') : 'Actions'));
+    /* one list, every metric its own card (user, 2026-12-17: «окремі картки!») — the dataset panel's metric
+       card grown to a row: the glyph in its outlined square, the name 14px medium with its marks, the alias
+       under it, then the value and its trend, the verify badge, the load pill and the ⋮ */
+    if (!banded) return h('ul', { className: 'ik-mxr-cards m-0 flex list-none flex-col gap-2 p-0', 'aria-label': name },
+      rows.map(function (m) {
+        var r = IK.mxrReadiness(m, p.datasets, p.connections);
+        var lastOf = IK.mxrWhen(r.tables.map(function (t) { return t.dataset; }).filter(Boolean)[0]);
+        var d0 = r.tables.map(function (t) { return t.dataset; }).filter(Boolean)[0];
+        var at = r.ready && (IK.dsLastAt(d0) || (!d0 && m.lastAt));
+        var bad = r.failing && r.tables.filter(function (t) { return t.state === 'failing'; })[0];
+        return h('li', { key: m.id, className: 'min-w-0' },
+          h('div', { className: IK.cx('ik-mxr-card group/row', p.selected === m.id && 'is-selected'), 'data-interactive': '',
+            role: 'button', tabIndex: 0, onClick: function () { p.onOpen(m); },
+            onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.onOpen(m); } } },
+            h('span', { className: 'flex min-w-0 flex-1 flex-col gap-0.5' },
+              h('span', { className: 'flex min-w-0 items-center gap-1' },
+                h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'ik-mxr-name min-w-0' }, m.name),
+                /* its table is gone: the warning by the name, the panel says what to do (user, 2026-12-17) */
+                m.orphan ? h(IK.StatusMark, { name: m.name, problems: [{ kind: 'warning', text: 'The dataset it read was deleted — point it at another one' }] }) : null,
+                m.shared ? h('span', { className: 'inline-flex flex-none', onClick: stop },
+                  h(IK.WsSharedMark, { name: m.name, by: m.shared.by, ws: m.shared.ws, muted: !!m.muted, noun: 'metrics' })) : null,
+                m.verified ? h('span', { className: 'ik-mxr-vmark inline-flex' }, h(IK.MxVerifiedMark, { verified: m.verified })) : null,
+                h('span', { className: 'inline-flex flex-none', onClick: stop },
+                  h(IK.FavoriteToggle, { pressed: !!m.fav, reveal: true, label: m.name, className: '-my-1', onPressedChange: function (on) { p.onFavorite(m, on); } }))),
+              m.desc ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, m.desc) : null,
+              statusOf(r, m.name) ? h('span', { className: 'ik-mxr-phone mt-1 text-xs' }, statusCell(r, m.name)) : null),
+            h('span', { className: 'ik-mxr-card-alias' }, m.alias ? h('span', { className: 'ik-mxr-alias inline-flex min-w-0 max-w-full items-center gap-1', onClick: stop },
+              h('span', { className: 'min-w-0 truncate text-xs text-ink-secondary', title: '@' + m.alias }, '@' + m.alias),
+              h(D.CopyButton, { value: '@' + m.alias, copyLabel: 'Copy Alias', copiedLabel: 'Alias copied', 'aria-label': 'Copy alias @' + m.alias,
+                className: '-my-1 flex-none ik-mxr-alias-copy opacity-0 focus-visible:opacity-100 [@media(hover:none)]:opacity-100' })) : null),
+            h('span', { className: 'ik-mxr-card-val' }, h(IK.MxLoadAnim, { loading: loadingOf(r), kind: 'cell', points: (m.trend || []).slice(-12) },
+              r.ready && m.value && m.value !== '—'
+                ? h('span', { className: 'flex items-center justify-end gap-3' },
+                    h('span', { className: 'tabular-nums text-sm text-ink-primary' }, m.value),
+                    h(D.Sparkline, { points: (m.trend || []).slice(-12), width: 96, height: 24, variant: 'brand', area: true, label: m.name + ' over the last 12 months', className: 'ik-mxr-spark' }))
+                : h('span', { className: 'flex items-center justify-end gap-3' },
+                    h('span', { className: 'text-sm text-ink-secondary', 'aria-label': 'No data' }, '\u2014'),
+                    h('span', { className: 'ik-mxr-spark w-24 flex-none', 'aria-hidden': 'true' })))),
+            h('span', { className: 'ik-mxr-card-badge' }, h(IK.MxVerifyBadge, { verified: m.verified, name: m.name, onVerify: p.onVerify ? function () { p.onVerify(m, true); } : null })),
+            h('span', { className: 'ik-mxr-card-last text-sm' },
+              at ? h(IK.DsLoadPill, { at: at, state: bad ? 'failed' : null, error: bad ? (bad.dataset.error || 'Last load failed') : undefined })
+                : statusOf(r, m.name) ? statusCell(r)
+                : h(IK.DsLoadPill, { state: loadingOf(r) ? (d0 && d0.status === 'queued' ? 'queued' : 'loading') : null, text: lastOf })),
+            h('span', { className: 'flex flex-none', onClick: stop }, metricMenu(p, m, r, fixOf, stop))));
+      }));
     return h(D.Table, { layout: 'fixed', className: 'ik-mxr-my', 'aria-label': name + ' metrics' },
       h('colgroup', null, h('col', { className: 'ik-mxr-c-name' }), h('col', { className: 'ik-mxr-c-alias ik-mxr-c-opt' }), h('col', { className: 'ik-mxr-c-val' }), h('col', { className: 'ik-mxr-c-ver ik-mxr-c-opt' }), h('col', { className: 'ik-mxr-c-last ik-mxr-c-opt' }),
         h('col', { className: 'ik-mxr-c-act' })),
@@ -560,11 +636,13 @@
             h('div', { className: 'flex min-w-0 flex-1 flex-col gap-0.5' },
               h('span', { className: 'flex min-w-0 items-center gap-1' }, /* the marks close to the name (user, 2026-12-09: «задалеко») */
                 h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'ik-mxr-name min-w-0' }, m.name),
-                /* no shared mark on a metric: what is shared is the dataset or the connection, and the group's head
-                   already says who shared it — a mark on every row would say it twenty times (user, 2026-12-16: «в чому
-                   сенс показувати на метриці, що вона поширена, якщо шериться весь датасет або весь коннекшн?») */
+                /* one list, so each shared row says it itself (user, 2026-12-17) — superseding the 2026-12-16
+                   rule that the group's head said it: «в чому сенс показувати на метриці, що вона поширена,
+                   якщо шериться весь датасет або весь коннекшн?» */
                 /* a narrow table wraps the name to a 2nd line, never cuts it first (user, 2026-12-09: «при респонсиві») */
                 /* the status has its own column; a phone folds it away, so the mark by the name is the phone's */
+                m.shared ? h('span', { className: 'inline-flex flex-none', onClick: stop },
+                  h(IK.WsSharedMark, { name: m.name, by: m.shared.by, ws: m.shared.ws, muted: !!m.muted, noun: 'metrics' })) : null,
                 m.verified ? h('span', { className: 'ik-mxr-vmark inline-flex' }, h(IK.MxVerifiedMark, { verified: m.verified })) : null,
                 /* the star: on — always shown; off — on the row's hover (IK.FavoriteToggle reveal), and in the ⋮ (user,
                    2026-12-09: «незрозуміло, як зафейворити») */
@@ -609,30 +687,7 @@
             return statusOf(r, m.name) ? statusCell(r)
               : h(IK.DsLoadPill, { state: loadingOf(r) ? (d0 && d0.status === 'queued' ? 'queued' : 'loading') : null, text: lastOf });
           })()),
-          h(D.TableActionsCell, { reveal: !small /* a phone: ⋮ at rest, nothing to hover with */, onClick: stop }, h(D.RowMenuButton, { reveal: false },
-            /* someone else's metric is still the person's to ask about and to keep at hand — the chat and the star,
-               and nothing that would change what the owner made (user, 2026-12-17: «до чужих метрик теж мав би бути
-               кебаб, тому що там є опція використати в чаті її і додати фейворит або забрати з фейворита») */
-            m.shared || p.readOnly ? [
-              h(D.DropdownMenuItem, { key: 'chat', asChild: true }, h('a', { href: IK.mxUseChatHref(m) }, h(IK.Icon, { name: 'add-chat', size: 16 }), 'Use in Chat')),
-              p.onFavorite ? h(D.DropdownMenuItem, { key: 'fav', onSelect: function () { p.onFavorite(m, !m.fav); } },
-                h(IK.Icon, { name: 'fav-star', size: 16 }), m.fav ? 'Remove from Favorites' : 'Add to Favorites') : null
-            ] : [
-            fixOf(m, r),
-            /* what a metric is for: asking it in a chat, by its alias (user, 2026-12-17: «куди пропала опція
-               використати метрику в чаті») */
-            h(D.DropdownMenuItem, { key: 'chat', asChild: true }, h('a', { href: IK.mxUseChatHref(m) }, h(IK.Icon, { name: 'add-chat', size: 16 }), 'Use in Chat')),
-            h(D.DropdownMenuSeparator, { key: 'chat-sep' }),
-            /* grouped, a separator between the groups (user, 2026-12-09: «якщо в меню більше 3 елементів підряд, то їх треба
-               розділяти»): change it · keep it · take it away */
-            h(D.DropdownMenuItem, { key: 'edit', onSelect: function () { p.onEdit(m); } }, h(IK.Icon, { name: 'rename', size: 16 }), 'Edit'),
-            h(D.DropdownMenuItem, { key: 'dup', onSelect: function () { p.onDuplicate(m); } }, h(IK.Icon, { name: 'duplicate', size: 16 }), 'Duplicate'),
-            h(D.DropdownMenuSeparator, { key: 'sep1' }),
-            h(D.DropdownMenuItem, { key: 'fav', onSelect: function () { p.onFavorite(m, !m.fav); } }, h(IK.Icon, { name: 'fav-star', size: 16 }), m.fav ? 'Remove from Favorites' : 'Add to Favorites'),
-            /* verify it, or take the mark off — no switch any more (user, 2026-12-09: «не верифіковані метрики має бути опція верифікувати, і навпаки») */
-            p.onVerify ? h(D.DropdownMenuItem, { key: 'ver', onSelect: function () { p.onVerify(m, !m.verified); } }, h(IK.Icon, { name: 'mxr-verified', size: 16 }), m.verified ? 'Remove Verification' : 'Verify Metric') : null,
-            h(D.DropdownMenuSeparator, { key: 'sep2' }),
-            h(D.DropdownMenuItem, { key: 'rm', variant: 'danger', onSelect: function () { p.onRemove(m); } }, h(IK.Icon, { name: 'delete', size: 16 }), m.custom ? 'Delete' : 'Remove')])));
+          h(D.TableActionsCell, { reveal: !small /* a phone: ⋮ at rest, nothing to hover with */, onClick: stop }, metricMenu(p, m, r, fixOf, stop)));
       }) : []));
   }
 
@@ -1045,31 +1100,11 @@
     var allMine = mine.concat(sharedMx);
     var del = IK.useMxDeleteConfirm();
     function connectionOf(m) { return m.shared ? m.connection : IK.ownConnectionOf(m, conns, datasets); }
-    var groups = [];
-    var order = sourcesOf(mine).concat(sourcesOf(metrics));   /* the sources in My metrics' order — both tabs */
-    mine.forEach(function (m) {
-      var key = m.source;
-      var g = groups.filter(function (x) { return x.key === key; })[0];
-      if (!g) { g = { key: key, connector: m.source, sub: null, metrics: [] }; groups.push(g); }
-      g.metrics.push(m);
-    });
-    groups.sort(function (a, b) { return order.indexOf(a.connector) - order.indexOf(b.connector); });
-    /* what others shared: one group, whoever shared it — its head says who, as the shared datasets' does */
-    sharedMx.forEach(function (m) {
-      var g = groups.filter(function (x) { return x.key === 'shared'; })[0];
-      if (!g) { g = { key: 'shared', title: 'Shared with me', connector: m.source, sub: null, shared: true, metrics: [],
-        by: m.shared && m.shared.by, ws: (m.shared && m.shared.ws) || null, muted: !!(m.shared && m.shared.muted) }; groups.push(g); }
-      g.metrics.push(m);
-    });
-    /* several people sharing: the head names them all, not the first one */
-    (function () {
-      var g = groups.filter(function (x) { return x.key === 'shared'; })[0];
-      if (!g) return;
-      var by = [];
-      g.metrics.forEach(function (m) { var n = m.shared && m.shared.by; if (n && by.indexOf(n) < 0) by.push(n); });
-      g.by = by.length > 2 ? by.length + ' people' : by.join(' and ');
-      g.connector = null;
-    })();
+    var order = sourcesOf(mine).concat(sourcesOf(metrics));   /* the Library groups by source, in My metrics' order */
+    /* one list, never grouped — one's own metrics and the ones shared with the person together, each
+       shared row carrying its mark (user, 2026-12-17: «в метриках ми взагалі не групуємо. Там просто має
+       бути суцільний список», «біля метрики можна ставити значок поширено») */
+    var groups = allMine.length ? [{ key: 'mine', title: 'My metrics', connector: null, sub: null, bare: true, metrics: allMine }] : [];
     /* the page's Create Metric: each press bumps createTick — the picker first, as the mockup */
     R.useEffect(function () { if (!p.createTick) return; toLibrary(null); }, [p.createTick]);
     /* the page's menu: Create Metric */
@@ -1272,8 +1307,11 @@
            має бути кольору лінка … для чого ти змінив там розмір тексту? Там же ж він наслідується») */
         label: h(R.Fragment, null, 'Goes with its dataset, ',
           h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); setDsPanel(mxDs); } }, mxDs.id)),
-        text: 'Every workspace that reads ' + mxDs.id + ' sees this metric — ' + (opened.connection || opened.source) + ' carries the dataset there'
       };
+      /* sharing the metric itself — the dialog warns that its table goes too (user, 2026-12-17: «метрику
+         можна шерити напряму, але під час шерінгу ми попереджаємо, що датасет буде поширений разом з нею») */
+      if (props.access && p.onShareMetric && !opened.shared) props.access.action = h(D.Button, { variant: 'secondary', size: 'sm', type: 'button',
+        leftSlot: h(IK.Icon, { name: 'ws-layers', size: 14 }), onClick: function () { p.onShareMetric(opened, mxDs); } }, 'Share via Workspace');
       props.footNotice = more.note;   /* over the actions, pinned with them */
       if (more.how) props.extra = h(R.Fragment, null, props.extra || null, more.how);   /* How this metric is counted, last */
       if (!opened.added && srcOn) props.foot = { end: h(IK.Locked, { feature: 'metrics', surface: 'modal', marker: 'none' },
@@ -1350,7 +1388,7 @@
              «забагато розтяжку»): ~6.6px a character at 12px, + Copy (28) + the cell's sides (32), from 7.5rem to 15rem */
           : h('div', { className: 'flex flex-col gap-4', style: { '--mxr-alias-w': Math.min(240, Math.max(120, Math.ceil(allMine.reduce(function (n, m) { return Math.max(n, (m.alias || '').length + 1); }, 0) * 6.6) + 60)) + 'px' } }, pageGroups.map(function (g) {
             /* the head is a source, or "Shared with me" — never a connection to open (user, 2026-12-17) */
-            return h(MyGroup, { key: g.key, title: g.title || g.key, by: g.by, ws: g.ws, muted: !!g.muted, connector: g.connector, sub: g.sub, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
+            return h(MyGroup, { key: g.key, title: g.title || g.key, by: g.by, ws: g.ws, muted: !!g.muted, connector: g.connector, sub: g.sub, bare: !!g.bare, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
               onOpen: function (m) { setOpen(m.id); }, onFavorite: function (m, on) { patch(m.id, { fav: on }); },
               onEdit: function (m) { setEditor({ metric: m }); },
               onDuplicate: duplicate,

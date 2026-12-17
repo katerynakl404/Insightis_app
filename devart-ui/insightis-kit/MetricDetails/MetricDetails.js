@@ -35,7 +35,7 @@
       h(IK.Locked, { feature: 'metrics', marker: 'none' },
         h('span', { className: 'inline-flex items-center' }, h(D.Switch, { size: 'sm', checked: !!m.active, 'aria-label': m.name + ' — toggle active', onCheckedChange: o.onActive }))),
       h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary' }, m.active ? 'Active' : 'Inactive'));
-    var names = m.wsNames || [], conn = m.connector || m.provider;
+    var names = m.wsNames || [];
     var own = kind === 'custom' || kind === 'builtin';
     return {
       title: 'Metric details', control: control,
@@ -62,29 +62,22 @@
          own, where Connection details can open: the connection's name is a link \u2014 the secondary LinkButton, the row's
          ink with a rule on hover, not the highlight (user, 2026-11-30: "\u043b\u0456\u043d\u043a\u043e\u043c \u0437 \u043f\u0456\u0434\u043a\u0440\u0435\u0441\u043b\u0435\u043d\u043d\u044f\u043c \u043d\u0430 \u0445\u043e\u0432\u0435\u0440"); the
          connector type after it stays text, nothing to open */
-      rows: [{ label: 'Linked to', value: !m.connector ? m.provider
-        /* a shared one opens too: its connection's read-only details (user, 2026-12-17: «чому не залінкований
-           connection, який можна відкрити») */
-        : o.onOpenConnection
-        /* the link keeps the link's own ink — inside a primary Typography it inherited that ink instead, so the
-           connection read darker than the Dataset link right under it (user, 2026-12-17: «що за проблема вічно з
-           кольором шрифта? … всі одного кольору, особливо коли це в межах одної деталі») */
-        ? h('span', { className: 'min-w-0 break-words' },
-            IK.dpLink(m.connector, function () { o.onOpenConnection(); }),
-            h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'primary' }, ' \u00b7 ' + m.provider))
-        : m.connector + ' \u00b7 ' + m.provider }],
+      /* a metric names its source and nothing of a connection — a shared one has none the person knows, and
+         one's own travels by its table, not by a connection (user, 2026-12-17: «з усіх метрик і поширених і
+         своїх забери інформацію про connection») */
+      rows: [{ label: 'Source', value: m.provider }],
       access: kind === 'readonly' ? (names.length ? { names: names, links: m.links } : null)
         /* Link: no "Not shared yet" — the note and its link say it (user, 2026-10-22: "забери текст нот шерд") */
         /* always on one's own metric, in none as in many: the section is where a person learns that a metric
            travels with its connection — hiding it until something is shared left the question unanswered
            (user, 2026-12-16: «чого нема досі секції про шерінги в метриках … була секція про те, що ти можеш
            пошерити разом з сетом») */
+        /* sharing a metric sends the table it reads with it — the dialog says so; nothing here about a
+           connection (user, 2026-12-17) */
         : own ? { names: names, links: m.links, empty: names.length ? false : 'In no workspace yet',
-            note: o.onOpenConnection && conn
-              ? { label: h(IK.Fragment, null, 'Goes with its connection, ', h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); o.onOpenConnection(); } }, conn)),
-                  text: 'Every workspace ' + conn + ' is in sees this metric — open the connection to share it or take it out of a workspace' }
-              : { label: 'Goes with its connection' + (conn ? ', ' + conn : ''), text: 'Every workspace ' + (conn || 'its connection') + ' is in sees this metric — share or remove the connection to change that' },
-            action: o.onShare && !o.onOpenConnection ? shareBtn('Share ' + (conn || 'Connection'), o.shareLocked, o.onShare) : null } : null,
+            note: { label: 'The table it reads goes with it' + (m.tableName ? ', ' + m.tableName : '') },
+            action: o.onShare ? shareBtn('Share via Workspace', o.shareLocked, o.onShare) : null,
+            onRemove: o.onRemoveFromWorkspace } : null,
       /* what a metric is for: asking it in a chat by its alias — the same action its row's ⋮ carries, so the panel
          is not the one place without it (user, 2026-12-17: «досі не зроблено функціонал використати метрику в
          чаті») */

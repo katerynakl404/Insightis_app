@@ -40,8 +40,8 @@
         : o.onAddToWorkspace || (o.wsNames && o.wsNames.length)
           ? { names: o.wsNames || [], links: o.links,
               onRemove: o.onRemoveFromWorkspace ? function (it) { o.onRemoveFromWorkspace(it, d); } : undefined,
-              note: { label: 'This table only, and the metrics you choose to send with it',
-                text: 'Members read it and use those metrics in their chats. A metric you write later stays yours until you share it.' },
+              /* one line, one type (user, 2026-12-17: «в емпті станах текст не більше двох рядків») */
+              note: { label: 'Members read this table and the metrics you send with it' },
               /* docked, the blocks are banners of one weight: the share is secondary there, primary in the panel */
               action: o.onAddToWorkspace ? shareBtn('Share via Workspace', o.wsLocked, function () { o.onAddToWorkspace(d); }, o.docked ? 'secondary' : 'primary') : null }
           : null,

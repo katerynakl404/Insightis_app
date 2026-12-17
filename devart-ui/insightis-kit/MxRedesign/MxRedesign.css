@@ -68,3 +68,31 @@
 
 /* no series yet: the empty state holds a chart's height */
 .ik-mxr-nochart { display: flex; align-items: center; justify-content: center; padding: 1rem 0; }   /* compact: a line of state, not a chart's height (2026-12-15) */
+
+/* ── My metrics as separate cards (user, 2026-12-17: «окремі картки!», «мала виглядати кожен рядок як
+   картка — в тому ж наборі данних») — the Files table's card recipe, the row's own columns kept so the
+   values stay one under another ── */
+.ik-mxr-cards { display: flex; flex-direction: column; gap: .5rem; }
+.ik-mxr-card {
+  position: relative;
+  display: flex; align-items: center; gap: .75rem; min-width: 0;
+  padding: .625rem 1rem;
+  background: hsl(var(--surface-card)); border: 1px solid hsl(var(--stroke-border)); border-radius: .75rem;
+  box-shadow: var(--shadow-rest); cursor: pointer;
+  transition: box-shadow var(--motion-base), border-color var(--motion-base), background var(--motion-base);
+}
+.ik-mxr-card:hover { box-shadow: var(--shadow-lift-hover); border-color: var(--card-lift-border); }
+.ik-mxr-card.is-selected {
+  background: var(--tbl-row-pressed);
+  border-color: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-25), transparent);
+}
+/* the same widths the table gives those columns, so cards read as rows */
+.ik-mxr-card-alias { flex: none; width: var(--mxr-alias-w, 10rem); min-width: 0; }
+.ik-mxr-card-val { flex: none; width: 11rem; text-align: right; }
+.ik-mxr-card-badge { flex: none; width: 7rem; }
+.ik-mxr-card-last { flex: none; width: 8.5rem; }
+@media (max-width: 860px) { .ik-mxr-card-badge { display: none; } }
+@media (max-width: 640px) {
+  .ik-mxr-card { flex-wrap: wrap; }
+  .ik-mxr-card-val, .ik-mxr-card-last { width: auto; }
+}

@@ -150,9 +150,8 @@
     /* in none, the whole thing is said in the description: no ⓘ to open, since the empty state has the room
        for both lines (user, 2026-12-17: «абсолютно нелогічна підказка, плюс зайва іконка … Поки він порожній») */
     function noteBlock(centered) {
-      return note ? h('span', { className: IK.cx('flex min-w-0 flex-col gap-1', centered && 'items-center text-center') },
-        h('span', { className: 'min-w-0' }, note.label),
-        note.text ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0' }, note.text) : null) : null;
+      return note ? h('span', { className: IK.cx('flex min-w-0', centered && 'justify-center text-center') },
+        h('span', { className: 'min-w-0' }, note.label)) : null;
     }
     var noteLine = noteBlock(true);
     if (!items.length) return h('div', { className: 'flex flex-col gap-3' },

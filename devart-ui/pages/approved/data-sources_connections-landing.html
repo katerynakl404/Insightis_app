@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=561b0f5d17">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=561b0f5d17">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=ec10e7d42e">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=ec10e7d42e">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=561b0f5d17"></script>
-<script src="../../review-kit/review-kit.js?v=561b0f5d17"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=ec10e7d42e"></script>
+<script src="../../review-kit/review-kit.js?v=ec10e7d42e"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -600,14 +600,9 @@
                 var q = qOf();
                 return srcPass(d.connector) && (!q || ((d.id || '') + ' ' + (d.origin || '') + ' ' + (d.connector || '') + ' ' + (d.by || '')).toLowerCase().indexOf(q) !== -1);
               }) : [];
-              var sharers = []; shownShared.forEach(function (d) { var by = d.by || (d.shared && d.shared.by); if (by && sharers.indexOf(by) < 0) sharers.push(by); });
-              var sharedProps = { datasets: shownShared, selected: dsPanel,
-                onOpen: function (d) { setPanel(null); setDsPanel(d.id); }, onMetric: dsHandlers.onMetric, onMetrics: dsHandlers.onMetrics };
-              /* One list: every row names its source; Grouped: a band per source, the rows without it */
-              var sharedList = !shownShared.length ? null
-                : dsG.flat ? h(IK.DsDatasetList, Object.assign({ title: 'Shared with me',
-                    by: sharers.length > 2 ? sharers.length + ' people' : sharers.join(' and ') }, sharedProps))
-                : h(IK.DsDatasetsBySource, sharedProps);
+              var sharedList = !shownShared.length || dsG.flat ? null
+                : h(IK.DsDatasetList, { title: 'Shared with me', datasets: shownShared, selected: dsPanel, noSource: true,
+                    onOpen: function (d) { setPanel(null); setDsPanel(d.id); }, onMetric: dsHandlers.onMetric, onMetrics: dsHandlers.onMetrics });
               /* loading: the groups ghost (IK.DsDatasetsSkeleton) — what is there is not known yet, so no empty state
                  and no Owner filter, whose counts come with the data */
               if (loading) return h(IK.Fragment, null, searchBox('datasets'), h(IK.DsDatasetGroups, { loading: true }));
@@ -621,12 +616,15 @@
               return h(IK.Fragment, null, searchBox('datasets'), filters,
                 !shown.length && !shownShared.length ? noMatch()
                   : h(IK.Fragment, null,
-                      shown.length ? (dsG.flat
-                        /* One list: one's own tables together, each naming its source — no connection groups */
-                        ? h(IK.DsDatasetList, Object.assign({ title: 'My datasets', selected: dsPanel,
-                            datasets: shown.reduce(function (a2, c) { return a2.concat(datasetsOfQ(c)); }, []) }, dsHandlers))
-                        : h(IK.Fragment, null, h(IK.DsDatasetGroups, Object.assign({ connections: dpage.page, datasetsOf: datasetsOfQ, selected: dsPanel,
-                            onConnection: function (c) { setDsPanel(null); setPanel(keyC(c)); } }, dsHandlers)), dpage.more)) : null,
+                      /* One list: one's own and the shared ones together, no split and no groups — a shared
+                         row is marked beside its name (user, 2026-12-17: «одним списком … біля пошарених,
+                         біля тайтлу мала з'явитись іконка») */
+                      dsG.flat
+                        ? h(IK.DsDatasetList, Object.assign({ selected: dsPanel,
+                            datasets: shown.reduce(function (a2, c) { return a2.concat(datasetsOfQ(c)); }, []).concat(shownShared) }, dsHandlers,
+                            { onOpen: function (d) { setPanel(null); setDsPanel(d.id); } }))
+                        : shown.length ? h(IK.Fragment, null, h(IK.DsDatasetGroups, Object.assign({ connections: dpage.page, datasetsOf: datasetsOfQ, selected: dsPanel,
+                            onConnection: function (c) { setDsPanel(null); setPanel(keyC(c)); } }, dsHandlers)), dpage.more) : null,
                       sharedList));
             })()) : null,
 

@@ -297,6 +297,10 @@
       h(D.ModalContent, { size: 'md' }, head('Add metrics', 'Share metrics with ' + w.name + ' — with the tables they read'), body, foot));
   };
 
+  function fileDesc(f) { return [String(f.type || '').toUpperCase(), f.size].filter(Boolean).join(' \u00b7 '); }
+  /* Artifact / Uploaded, the Files table's own badge */
+  function originBadge(f) { return h(IK.DsOriginBadge, { origin: f.kind }); }
+
   IK.WsShareFilesDialog = function WsShareFilesDialog(p) {
     var ps = R.useState([]), picks = ps[0], setPicks = ps[1];
     var qs = R.useState(''), q = qs[0], setQ = qs[1];
