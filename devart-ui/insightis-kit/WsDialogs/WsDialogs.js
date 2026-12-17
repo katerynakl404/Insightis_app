@@ -214,8 +214,8 @@
   IK.WsAddDatasetsDialog = function WsAddDatasetsDialog(p) {
     var ps = R.useState([]), picks = ps[0], setPicks = ps[1];
     var qs = R.useState(''), q = qs[0], setQ = qs[1];
-    var wm = R.useState(true), withMx = wm[0], setWithMx = wm[1];   /* the metrics on them come too, unless unticked */
-    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); setWithMx(true); } }, [p.open]);
+    var wm = R.useState(false), withMx = wm[0], setWithMx = wm[1];   /* the metrics on them go only if asked */
+    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); setWithMx(false); } }, [p.open]);
     var w = p.ws || { name: '' };
     var inWs = p.inWs || [];
     var offer = (p.datasets || []).filter(function (d) { return inWs.indexOf(d.id) < 0 && d.status !== 'disconnected'; });
@@ -249,10 +249,10 @@
     var nMx = chosen.reduce(function (n, d) { return n + ((d.metrics || []).length ? d.metrics.length : 0); }, 0);
     var opt = nMx ? h('div', { className: 'flex items-center gap-2 border-t border-stroke px-6 pt-3' },
       h(D.Checkbox, { checked: withMx, onCheckedChange: setWithMx, labelPosition: 'left',
-        label: nMx === 1 ? 'Share the 1 metric on it' : 'Share the ' + nMx + ' metrics on them' }),
-      h(IK.Tip, { tip: 'A metric you write later stays yours until you share it' },
+        label: nMx === 1 ? 'Also share the 1 metric on it' : 'Also share the ' + nMx + ' metrics on them' }),
+      h(IK.Tip, { tip: 'Metrics are shared on their own — a table does not take them along' },
         h('span', { className: 'inline-flex flex-none text-ink-secondary', tabIndex: 0, role: 'note',
-          'aria-label': 'A metric you write later stays yours until you share it' }, h(IK.Icon, { name: 'info', size: 14 })))) : null;
+          'aria-label': 'Metrics are shared on their own — a table does not take them along' }, h(IK.Icon, { name: 'info', size: 14 })))) : null;
     var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen, nMx ? withMx : false); } },
       chosen.length > 1 ? 'Add ' + chosen.length + ' Datasets' : 'Add Dataset'));
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
@@ -430,10 +430,11 @@
   IK.WsAddToWorkspacesDialog = function WsAddToWorkspacesDialog(p) {
     /* p.dataset — one table on its own: a connection is never shared, so nothing else of it travels
        (user, 2026-12-17). p.tables: every table id of that source, to read the workspace's pick with.
-       The metrics already on it come along when the box is ticked; p.onAdd(ids, out, withMetrics). */
+       The metrics on it are their authors', not the table's: they go only if the box is ticked, and it
+       starts off; p.onAdd(ids, out, withMetrics). */
     if (p.dataset !== undefined) {
       var d = p.dataset || {}, nMx = (d.metrics || []).length;
-      var mx = R.useState(true), withMx = mx[0], setWithMx = mx[1];
+      var mx = R.useState(false), withMx = mx[0], setWithMx = mx[1];
       return h(AddToWorkspaces, { open: p.open, onOpenChange: p.onOpenChange, workspaces: p.workspaces, taken: p.taken, onCreate: p.onCreate, createLocked: p.createLocked,
         title: 'Share ' + (d.id || 'the dataset'),
         has: function (w) { return IK.wsPickIds(w, d.connection, p.tables || [d.id]).indexOf(d.id) >= 0
@@ -441,8 +442,8 @@
         sub: wsSub,
         subtitle: 'Members read this data in their chats. Nothing else of ' + (d.connector || 'its source') + ' goes with it',
         option: nMx ? { checked: withMx, onChange: setWithMx,
-          label: 'Share the ' + plural(nMx, 'metric', 'metrics') + ' on it',
-          hint: 'A metric you write later stays yours until you share it' } : null,
+          label: 'Also share the ' + plural(nMx, 'metric', 'metrics') + ' on it',
+          hint: 'Metrics are shared on their own — this table does not take them along' } : null,
         onAdd: function (added) { p.onAdd(added, [], nMx ? withMx : false); } });
     }
     /* p.metric — one metric, shared on its own: the table it reads goes with it, since there is nothing

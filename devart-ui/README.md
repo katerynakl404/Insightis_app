@@ -264,8 +264,11 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
 23. **A connection is never shared; data is** (locked 2026-12-17). A workspace holds datasets, metrics
     and files — never a connection, and no copy anywhere may say otherwise. A shared dataset shows its
     **source**, not the connection it came from; metrics are never grouped by connection and never name one.
-    A dataset travels with the metrics on it that the Owner ticks in the share dialog; one written later stays
-    its author's until they send it too — the metric editor says so, with the switch that does it. A metric can
+    **A dataset does not own the metrics on it**, so sharing it never takes them along by itself (user,
+    2026-12-17: «датасет не володар метрик, тому він за собою їх автоматом не тягне»): the share dialog's
+    «Also share the N metrics on it» starts **unticked**, in both directions (Share a dataset, Add datasets).
+    A metric written later stays its author's until they send it too — the metric editor says so, with the
+    switch that does it. A metric shared on its own does carry its dataset: there is nothing to read it without. A metric can
     be shared on its own, and its dataset goes with it. Anyone may write their own metric on a dataset shared
     with them; it stays theirs. In the product's words it is **data** or a **dataset**, never «a table»
     (user, 2026-12-17: «не тейбл, дані»).
