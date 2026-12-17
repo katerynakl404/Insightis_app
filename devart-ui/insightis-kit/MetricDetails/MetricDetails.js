@@ -75,7 +75,7 @@
         /* sharing a metric sends the table it reads with it — the dialog says so; nothing here about a
            connection (user, 2026-12-17) */
         : own ? { names: names, links: m.links, empty: names.length ? false : 'In no workspace yet',
-            note: { label: 'The table it reads goes with it' + (m.tableName ? ', ' + m.tableName : '') },
+            note: { label: 'The data it reads goes with it' + (m.tableName ? ', ' + m.tableName : '') },
             action: o.onShare ? shareBtn('Share via Workspace', o.shareLocked, o.onShare) : null,
             onRemove: o.onRemoveFromWorkspace } : null,
       /* what a metric is for: asking it in a chat by its alias — the same action its row's ⋮ carries, so the panel

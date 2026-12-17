@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=14ec58cc90">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=14ec58cc90">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1aa0ca8da5">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1aa0ca8da5">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=14ec58cc90"></script>
-<script src="../../review-kit/review-kit.js?v=14ec58cc90"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=1aa0ca8da5"></script>
+<script src="../../review-kit/review-kit.js?v=1aa0ca8da5"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -310,7 +310,7 @@
       });
       D.toast.success('Dataset deleted', { description: d.id + ' and its loaded data are removed'
         + (names.length ? (drop ? ' \u00b7 ' + names.length + (names.length === 1 ? ' metric deleted' : ' metrics deleted')
-          : ' \u00b7 ' + names.length + (names.length === 1 ? ' metric needs' : ' metrics need') + ' another table') : '') });
+          : ' \u00b7 ' + names.length + (names.length === 1 ? ' metric needs' : ' metrics need') + ' another dataset') : '') });
     }
     /* which tab a dataset's panel opens on — not dsTab, which is the page's own My datasets tab */
     var dpt = R.useState(undefined), dsPanelTab = dpt[0], setDsPanelTab = dpt[1];

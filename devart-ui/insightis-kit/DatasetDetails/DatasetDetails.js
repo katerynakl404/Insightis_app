@@ -41,7 +41,7 @@
           ? { names: o.wsNames || [], links: o.links,
               onRemove: o.onRemoveFromWorkspace ? function (it) { o.onRemoveFromWorkspace(it, d); } : undefined,
               /* one line, one type (user, 2026-12-17: «в емпті станах текст не більше двох рядків») */
-              note: { label: 'Members read this table and the metrics you send with it' },
+              note: { label: 'Members read this data and the metrics you send with it' },
               /* docked, the blocks are banners of one weight: the share is secondary there, primary in the panel */
               action: o.onAddToWorkspace ? shareBtn('Share via Workspace', o.wsLocked, function () { o.onAddToWorkspace(d); }, o.docked ? 'secondary' : 'primary') : null }
           : null,
@@ -152,7 +152,7 @@
           (function () {
             /* only a metric the store knows has a number to show — a name alone (one made here, not stored yet)
                has none, and mxrValueFor needs an id */
-            var m = metricOf(n), v = m.id && IK.mxrValueFor ? IK.mxrValueFor(m) : null, val = (v && v.value) || m.value || null;
+            var m = metricOf(n);
             /* the number belongs to the metric, so it stands beside its name — at the card's far edge it read as
                a column of its own and the card became a workspace card with another glyph (user, 2026-12-17:
                «вигляд карток по workspaces і по метрикам не можна було уніфікувати … value там виглядає
@@ -165,10 +165,9 @@
                 h(IK.Icon, { name: 'onb-chart-pie', size: 16 })),
               h('span', { className: 'flex min-w-0 flex-1 flex-col' },
                 h('span', { className: 'flex min-w-0 items-center gap-2' },
-                  /* the same type as the workspace card beside it — 14px medium (user, 2026-12-17: «чому в
-                     метриках інша типографія, ніж в таких самих картках на workspace?») */
-                  h('span', { className: 'min-w-0 truncate text-sm font-medium text-ink-primary' }, n),
-                  val ? h('span', { className: 'flex-none tabular-nums text-sm text-ink-primary' }, val) : null),
+                  /* the one card title, as every card in the product (user, 2026-12-17: «всі картки однакові») */
+                  h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary', className: 'min-w-0 truncate' }, n),
+                  null),
                 /* one @ — a shared metric's alias is stored with it already */
                 m.alias ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' },
                   '@' + String(m.alias).replace(/^@/, '')) : null));

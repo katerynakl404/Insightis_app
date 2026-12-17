@@ -389,9 +389,11 @@
         /* what else travels, decided here: the metrics already written on this table (user, 2026-12-17:
            «коли шариш датасет, просто додай галочку "Пошарити метрики в ньому"»). One written later
            stays with its author until they share it. */
-        p.option ? h('div', { className: 'flex flex-col gap-1 border-t border-stroke px-6 pt-3' },
-          h(D.Checkbox, { checked: !!p.option.checked, onCheckedChange: p.option.onChange, label: p.option.label }),
-          p.option.hint ? h(D.Typography, { element: 'p', textStyle: 'body12', textColor: 'secondary', className: 'm-0 ps-6' }, p.option.hint) : null) : null,
+        p.option ? h('div', { className: 'flex items-center gap-2 border-t border-stroke px-6 pt-3' },
+          h(D.Checkbox, { checked: !!p.option.checked, onCheckedChange: p.option.onChange, labelPosition: 'left', label: p.option.label }),
+          p.option.hint ? h(IK.Tip, { tip: p.option.hint },
+            h('span', { className: 'inline-flex flex-none text-ink-secondary', tabIndex: 0, role: 'note', 'aria-label': p.option.hint },
+              h(IK.Icon, { name: 'info', size: 14 }))) : null) : null,
         h(D.ModalFooter, null,
           p.onCreate ? h(IK.Locked, { feature: 'workspaces', locked: !!p.createLocked, surface: 'modal', tip: 'Available on Pro' },
             h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', className: 'me-auto', leftSlot: h(IK.Icon, { name: 'plus' }),
@@ -431,7 +433,7 @@
         has: function (w) { return IK.wsPickIds(w, d.connection, p.tables || [d.id]).indexOf(d.id) >= 0
           && w.connections.some(function (x) { return (x.label || x.name) === d.connection; }); },
         sub: wsSub,
-        subtitle: 'Members read this table in their chats. Nothing else of ' + (d.connector || 'its source') + ' goes with it',
+        subtitle: 'Members read this data in their chats. Nothing else of ' + (d.connector || 'its source') + ' goes with it',
         option: nMx ? { checked: withMx, onChange: setWithMx,
           label: 'Share the ' + plural(nMx, 'metric', 'metrics') + ' on it',
           hint: 'A metric you write later stays yours until you share it' } : null,
@@ -444,7 +446,7 @@
       title: 'Share ' + (m.name || 'the metric'),
       has: function (w) { return (w.metrics || []).some(function (x) { return (x.id || x) === (m.id || m.name); }); },
       sub: wsSub,
-      subtitle: (tb.length === 1 ? 'The table it reads, ' + tb[0] + ', goes with it' : tb.length ? 'The ' + tb.length + ' tables it reads go with it' : 'What it reads goes with it')
+      subtitle: (tb.length === 1 ? 'The data it reads, ' + tb[0] + ', goes with it' : tb.length ? 'The ' + tb.length + ' datasets it reads go with it' : 'What it reads goes with it')
         + ' — members read it, they cannot edit it',
       onAdd: function (added) { p.onAdd(added, []); } });
   };

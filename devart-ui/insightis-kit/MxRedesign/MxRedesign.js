@@ -1299,7 +1299,7 @@
          details будуть таби на датасеті і метриках») — DetailsPanel adds the Workspaces tab itself (accessTab) */
       if (opened.orphan) props.notice = h(D.Alert, { variant: 'warning', size: 'sm',
         title: 'The dataset it read was deleted',
-        description: 'Point it at another table — until then it has no values.',
+        description: 'Point it at another dataset — until then it has no values.',
         actions: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: function () { setEditor({ metric: opened }); } }, 'Edit Metric') });
       props.accessTab = true;
       props.tabs = [{ value: 'about', label: 'About' }];
