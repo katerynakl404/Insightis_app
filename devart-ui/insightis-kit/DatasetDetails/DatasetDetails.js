@@ -63,9 +63,11 @@
                 link('View errors (' + d.errors.length + ')', function () { o.onErrors(d); }))
             : h(IK.DsDatasetStatus, { d: d }),
           action: o.onRefresh && d.status !== 'disconnected' ? { icon: 'dsd-refresh', label: 'Refresh Now', busy: d.status === 'loading', onClick: function () { o.onRefresh(d); } } : null },
-        /* the connection: a secondary LinkButton, as Metric details' Linked to; docked beside the data, the
-           page's head already carries it (user, 2026-12-17: «виглядає так, що connection також дублюється») */
-        o.noLastLoad ? null : { label: 'Connection', value: o.onConnection && d.status !== 'disconnected' ? IK.dpLink(d.connection, function () { o.onConnection(d.connection); }) : d.connection },
+        /* the connection: a secondary LinkButton, as Metric details' Linked to. Docked it comes back, half a
+           line wide beside Created — the head names it but does not lead anywhere, and the three lone rows
+           left half the panel empty (user, 2026-12-17: «можна якось більш раціонально використати цей спейс,
+           можливо повернути інформацію про connection назад в деталі») */
+        { label: 'Connection', half: !!o.docked, value: o.onConnection && d.status !== 'disconnected' ? IK.dpLink(d.connection, function () { o.onConnection(d.connection); }) : d.connection },
         /* two short values share a line (half): Size · Created, Load data for · Refresh rate */
         /* the longest values decide the panel's length (user, 2026-12-08: «оптимізуй … дуже довгим»): rows and columns one
            line, Created one word with its why in the hint, the earlier failures on the Last load line itself */
@@ -273,7 +275,7 @@
         /* the strip over the table says when it last loaded and refreshes it: not a second time here */
         noLastLoad: true, onRefresh: undefined,
         wsNames: p.wsNames, shared: p.shared, links: p.links, free: p.free,
-        onAddToWorkspace: p.onShare, wsLocked: p.wsLocked });
+        onAddToWorkspace: p.onShare, onRemoveFromWorkspace: p.onRemoveFromWorkspace, wsLocked: p.wsLocked });
   }
 
   IK.DatasetDetails = function DatasetDetails(p) {

@@ -476,6 +476,16 @@
   /* the chat's @-list: the person's own metrics that are on — the same names, aliases and sources as on Metrics — then
      those shared with them from workspaces, named as everywhere else (a Blocked workspace's left out); each shared one
      carries { shared: { by, ws, links } } for IK.ChatPrompt. Used by every chat (user, 2026-10-28) */
+  /* IK.wsWhereDataset(list, d, all) — the workspaces that read this table: those holding its connection whose
+     pick keeps it (all: every dataset of the world it belongs to). One implementation for every page. */
+  IK.wsWhereDataset = function (list, d, all) {
+    if (!d) return [];
+    var every = (all || []).filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
+    return (list || []).filter(function (w) {
+      if (!w.connections.some(function (c) { return (c.label || c.name) === d.connection; })) return false;
+      return IK.wsPickIds(w, d.connection, every).indexOf(d.id) >= 0;
+    }).map(function (w) { return w.name; });
+  };
   IK.wsChatMetrics = function (list) {
     var own = IK.MY_LIB_METRICS.filter(function (m) { return m[3]; }).map(function (m) { return { name: m[0], alias: m[1].slice(1), source: m[2], desc: m[4] }; })
       .concat(IK.wsMyMetricRows().filter(function (r) { return r.kind === 'metric' && r.active; }).map(function (r) {

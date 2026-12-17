@@ -226,6 +226,10 @@
     var offer = (p.connections || []).filter(function (c) { return !inWs[c.id]; });
     var chosen = offer.filter(function (c) { return picks.indexOf(c.id) >= 0; });
     var metrics = chosen.reduce(function (s, c) { return s + (c.metrics || 0); }, 0);
+    var tables = !p.datasetsOf ? 0 : chosen.reduce(function (s, c) {
+      var list = p.datasetsOf(c) || [], off = out[c.id] || [];
+      return s + list.filter(function (d) { return off.indexOf(d.id) < 0; }).length;
+    }, 0);
     function close() { p.onOpenChange(false); }
     function add() {
       var pick = {};
@@ -242,31 +246,51 @@
     function setOpen(id, v) { setOpens(function (o) { var n = Object.assign({}, o); n[id] = v; return n; }); }
     function tableRows(c, list, on) {
       var off = out[c.id] || [];
+      /* every tick is live: ticking one table takes the connection in with that table alone, unticking the last
+         one takes the connection back out — nothing is shown ticked that cannot be unticked (user, 2026-12-17:
+         «чому не можна відімкнути чекбокси? щоб перестати шерити якийсь connection, якийсь датасет») */
+      function tickTable(d, v) {
+        var kept = list.filter(function (x) { return x.id !== d.id && (on ? off.indexOf(x.id) < 0 : false); }).map(function (x) { return x.id; });
+        if (v === true) kept = kept.concat([d.id]);
+        var offNext = list.filter(function (x) { return kept.indexOf(x.id) < 0; }).map(function (x) { return x.id; });
+        setOut(function (o) { var n = Object.assign({}, o); n[c.id] = offNext; return n; });
+        setPicks(toggle(picks, c.id, kept.length > 0));
+      }
       return h('div', { key: c.id + '-ds', role: 'group', 'aria-label': 'Tables of ' + (c.label || c.name) + ' to share',
         className: 'flex flex-col gap-1 pb-1 ps-10' },
         list.map(function (d) {
-          var kept = off.indexOf(d.id) < 0;
-          return h('label', { key: d.id, className: IK.cx('flex items-center gap-2 rounded-md px-2 py-1', on ? 'cursor-pointer hover:bg-state-hover' : 'cursor-default') },
-            h(D.Checkbox, { checked: kept, disabled: !on, 'data-bridge-size': 'sm', 'aria-label': d.id,
-              onCheckedChange: function (v) { setOut(function (o) { var n = Object.assign({}, o); n[c.id] = v === true ? off.filter(function (x) { return x !== d.id; }) : off.concat([d.id]); return n; }); } }),
-            h(D.Typography, { element: 'span', textStyle: 'body14', textColor: on && kept ? 'primary' : 'secondary', className: 'min-w-0 truncate' }, d.id));
+          var kept = on && off.indexOf(d.id) < 0;
+          return h('label', { key: d.id, className: 'flex cursor-pointer items-center gap-2 rounded-md px-2 py-1 hover:bg-state-hover' },
+            h(D.Checkbox, { checked: kept, 'data-bridge-size': 'sm', 'aria-label': d.id,
+              onCheckedChange: function (v) { tickTable(d, v === true); } }),
+            h(D.Typography, { element: 'span', textStyle: 'body14', textColor: kept ? 'primary' : 'secondary', className: 'min-w-0 truncate' }, d.id));
         }),
-        /* what the ticks mean, at the end of the branch — later tables come with the connection too */
-        h(D.Typography, { element: 'p', textStyle: 'body12', textColor: 'secondary', className: 'm-0 px-2 pt-0.5' },
-          off.length ? (list.length - off.length) + ' of ' + list.length + ' tables, later ones too' : 'Every table, later ones too'));
+        /* nothing else in the branch: what the pick carries is said once, in the alert at the foot (user,
+           2026-12-17: «чому інформація про every table? це взагалі зайве … замість цього треба проапдейтити
+           оцей нижній alert») */);
     }
     function connRow(c) {
       var list = p.datasetsOf ? p.datasetsOf(c) : [];
       var on = picks.indexOf(c.id) >= 0;
       var open = opens[c.id] === undefined ? on : !!opens[c.id];
-      function tick(v) { setPicks(toggle(picks, c.id, v === true)); if (v === true && opens[c.id] === undefined) setOpen(c.id, true); }
+      var off = out[c.id] || [];
+      /* all of it, part of it, or none — the box says which (user, 2026-12-17) */
+      var state = !on ? false : off.length && off.length < list.length ? 'indeterminate' : off.length ? false : true;
+      function tick(v) {
+        setPicks(toggle(picks, c.id, v === true));
+        setOut(function (o) { var n = Object.assign({}, o); n[c.id] = []; return n; });   /* the whole connection, or none of it */
+        if (v === true && opens[c.id] === undefined) setOpen(c.id, true);
+      }
       return h('div', { key: c.id, className: 'flex flex-col' },
-        h('div', { className: 'flex items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-state-hover' },
+        /* two lines in the row, so the chevron and the box line up with the FIRST one, not with the pair
+           (user, 2026-12-17: «тут невірне вирівнювання, ми ж вирівнюємо з першим рядком чекбокс») */
+        h('div', { className: 'flex items-start gap-2 rounded-lg px-2 py-1.5 hover:bg-state-hover' },
           /* the branch's chevron, as a connection unfolds into its datasets on Data Sources (IK.DsDatasetToggle) */
           list.length ? h(IK.DsDatasetToggle, { open: open, name: c.label || c.name, onToggle: function () { setOpen(c.id, !open); } })
-            : h('span', { className: 'size-6 flex-none', 'aria-hidden': 'true' }),
-          h('label', { className: 'flex min-w-0 flex-1 cursor-pointer items-center gap-2' },
-            h(D.Checkbox, { checked: on, 'aria-label': c.label || c.name, onCheckedChange: tick }),
+            : h('span', { className: 'size-5 flex-none', 'aria-hidden': 'true' }),
+          h('label', { className: 'flex min-w-0 flex-1 cursor-pointer items-start gap-2' },
+            h('span', { className: 'flex h-5 flex-none items-center' },
+              h(D.Checkbox, { checked: state, 'aria-label': c.label || c.name, onCheckedChange: tick })),
             h('span', { className: 'flex min-w-0 flex-col' },
               h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 truncate' }, c.label || c.name),
               h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, sub(c))))),
@@ -276,8 +300,9 @@
        кількість датасетів і кількість метрик») */
     function sub(c) {
       var also = p.where ? p.where(c.id) : [];
-      var ds = p.datasetsOf ? (p.datasetsOf(c) || []).length : 0;
-      return [c.name, ds ? plural(ds, 'dataset', 'datasets') : null, c.metrics ? plural(c.metrics, 'metric', 'metrics') : null,
+      /* no count of the tables: the chevron shows them (user, 2026-12-17: «не прописуй кількість датасетів,
+         якщо вони сховані, тобто їх можна розгорнути і показати») */
+      return [c.name, c.metrics ? plural(c.metrics, 'metric', 'metrics') : null,
         also.length ? 'Shared in ' + IK.wsJoin(also) : null].filter(Boolean).join(' · ');
     }
     var shown = offer.filter(function (c) { return matches(q, [c.label, c.name]); });
@@ -287,11 +312,15 @@
       !offer.length ? nothing('Nothing left to add', 'Every connection you have is already in this workspace', toPage('Create Connection', 'connections', CATALOG))
         : !shown.length ? nothing('No connection matches “' + q.trim() + '”', 'Try a different term, or connect a new data source', toPage('Create Connection', 'connections', CATALOG))
         : pickList(h('div', { role: 'tree', 'aria-label': 'Your connections', className: 'flex flex-col' }, shown.map(connRow)), 'Your connections'),
-      /* their metrics go with them — said here, not in a second step (user, 2026-10-20) */
-      metrics > 0 ? h('div', { className: 'flex items-start gap-2' },
-        h(IK.Icon, { name: 'info', size: 14, className: 'mt-0.5 flex-none text-ink-secondary' }),
-        h(D.Typography, { element: 'p', textStyle: 'body12', textColor: 'secondary', className: 'm-0' },
-          'Their ' + plural(metrics, 'metric', 'metrics') + ' go with them — members can use them in their chats, but can’t edit them')) : null);
+      /* what the pick carries, as an alert and not a line of small print: the tables and the metrics that go
+         with it now, and the ones made later (user, 2026-12-17: «зробити його як alert, а не як просто текст
+         припису … писати інформацію і про метрики, і про датасети, які будуть зашарені автоматично потім при
+         створенні») */
+      chosen.length ? h(IK.Alert, { variant: 'info', size: 'sm',
+        title: 'What goes with ' + (chosen.length === 1 ? 'it' : 'them') + ': ' + [tables ? plural(tables, 'table', 'tables') : null,
+          metrics ? plural(metrics, 'metric', 'metrics') : null].filter(Boolean).join(' and '),
+        description: 'Members read them and use the metrics in their chats, but can’t edit them. Tables and metrics added to '
+          + (chosen.length === 1 ? 'this connection' : 'these connections') + ' later are shared the same way.' }) : null);
     var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: next }, addLabel(chosen.length)));
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
       h(D.ModalContent, { size: 'md' },

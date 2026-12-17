@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=a43b0784cd">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=a43b0784cd">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=8145eae16a">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=8145eae16a">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=a43b0784cd"></script>
-<script src="../../review-kit/review-kit.js?v=a43b0784cd"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=8145eae16a"></script>
+<script src="../../review-kit/review-kit.js?v=8145eae16a"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -571,6 +571,18 @@
     }
     /* the connection's Share dialog (from its details, opened over a metric's), as on Data Sources */
     var shs = R.useState(null), shareFor = shs[0], setShareFor = shs[1];
+    /* a table on its way into a workspace, and where each table is already read — the data and the panels
+       opened from Metrics carry the same workspace side as Data Sources (user, 2026-12-17: «куди ділись
+       воркспейси … неможливо зараз поділитися цим датасетом в воркспейсі») */
+    var awd = R.useState(null), addWsDs = awd[0], setAddWsDs = awd[1];
+    function dsWsNames(d) { return wsOn ? IK.wsWhereDataset(ws.list, d, mxDatasets) : []; }
+    function dsWsLinks(d) {
+      var names = dsWsNames(d);
+      return IK.wsLinks(ws.list.filter(function (w) { return names.indexOf(w.name) >= 0; }));
+    }
+    function dsWsConn(label) {
+      return (IK.WS_CONNECTIONS || []).filter(function (c) { return (c.label || c.name) === label; })[0] || null;
+    }
     /* Remove from Workspace asks first, as everywhere (IK.useWsRemoveConfirm) */
     var rm = IK.useWsRemoveConfirm();
     /* a metric is not added to or taken out of a workspace by itself: in Metric Details the connection's name in "Goes with
@@ -941,7 +953,14 @@
               find: new URLSearchParams(location.search).get('mxfind') || undefined, edit: new URLSearchParams(location.search).get('mxedit') || undefined,
               libraryTable: new URLSearchParams(location.search).get('mxtable') || undefined, librarySource: new URLSearchParams(location.search).get('mxnew') ? undefined : new URLSearchParams(location.search).get('mxsource') || undefined, connections: mxConns, builder: mxbQ[0], builderAs: mxfQ[0], columnsAs: mxcQ[0], editorAs: mxfQ[0] === 'page' ? 'page' : 'overlay', onHead: setMxHead, onView: setMxView,
               datasets: mxShown, createTick: mxCreate, customTick: mxCustom, customSource: new URLSearchParams(location.search).get('mxnew') ? new URLSearchParams(location.search).get('mxsource') || undefined : undefined, onSaveDataset: mxSaveDataset, connectionPanel: mxConnPanel,
-              onDatasets: setMxDatasets, onLoads: function (ids) { ids.forEach(function (id) { IK.loads.addDataset(id); }); } }))
+              onDatasets: setMxDatasets, onLoads: function (ids) { ids.forEach(function (id) { IK.loads.addDataset(id); }); },
+              dsWs: wsOn ? { names: dsWsNames, links: dsWsLinks, locked: free,
+                onShare: function (d) { setAddWsDs(d.id); },
+                onRemove: function (it, d) {
+                  var cc = dsWsConn(d.connection);
+                  rm.ask({ kind: 'dataset', name: d.id, metrics: (d.metrics || []).length, wsName: it.name,
+                    run: function () { if (it.id && cc) ws.removeConnection(it.id, cc.id); } });
+                } } : undefined }))
           /* loading: the library is the toolbar's ghosts over collapsed group bands — the product
              swaps the whole filled state for it, notices included */
           : loading && showList ? h(IK.MxMetricsSkeleton) : showList ? filledView : empty)),
@@ -1011,6 +1030,26 @@
         onOpenChange: function (o) { if (!o) setDiscC(null); },
         onConfirm: function () { var c = discC; setDiscC(null); connRemove(c); }
       }) : null,
+      wsOn ? h(IK.WsAddToWorkspacesDialog, (function () {
+        var d = addWsDs ? mxDatasets.filter(function (x) { return x.id === addWsDs; })[0] : null;
+        var mine = d ? dsWsConn(d.connection) : null;
+        var tables = d ? mxDatasets.filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; }) : [];
+        return {
+          open: !!addWsDs, onOpenChange: function (o) { if (!o) setAddWsDs(null); }, dataset: d, tables: tables,
+          workspaces: ws.owned, createLocked: free,
+          taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, x) { return ws.create(n, x); },
+          onAdd: function (ids, out) {
+            /* the metrics that read this table come with it */
+            var on = (IK.MXR_METRICS || []).filter(function (x) {
+              return x.added && (x.tables || []).length && (x.tables || []).every(function (tb) { return tb === d.id; });
+            }).map(function (x) { return { name: x.name, alias: x.alias, desc: x.desc, custom: !!x.custom, active: x.active !== false }; });
+            (out || []).forEach(function (id) { ws.dropFromPick(id, d.connection, tables, d.id); });
+            ids.forEach(function (id) { ws.shareDatasets(id, d.connection, [d.id], mine, on); });
+            setAddWsDs(null);
+            IK.wsToast.added(ws, ids, { kind: 'dataset', name: d.id });
+          }
+        };
+      })()) : null,
       wsOn ? h(IK.WsAddToWorkspacesDialog, {
         open: !!shareFor, onOpenChange: function (o) { if (!o) setShareFor(null); }, connection: shareFor, workspaces: ws.owned, createLocked: free,
         taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, d) { return ws.create(n, d); },
