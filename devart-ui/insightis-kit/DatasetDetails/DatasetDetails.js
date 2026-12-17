@@ -125,6 +125,9 @@
     /* docked, where the blocks stack: one quiet line and the button beside it, not a second illustration under
        the first (user, 2026-12-17: «на details явно треба зменшити вагу цієї інформації») */
     if (!names.length) return h(R.Fragment, null, del.dialog,
+      /* the block keeps its heading when it is empty too, or it reads as the tail of the one above (user,
+         2026-12-17: «без заголовків конкретних воно наче злиплось») */
+      o.docked ? h(D.Typography, { element: 'h3', textStyle: 'title14', textColor: 'primary', className: 'm-0 min-w-0' }, 'Metrics') : null,
       o.docked ? IK.dpQuietEmpty('No metrics read this dataset yet', add ? add('secondary') : null)
         : h(D.StatusView, { surface: 'embedded', size: 'md', title: 'No metrics yet',
           description: 'Add one from the library or make your own', actions: add ? add('primary') : undefined }));
@@ -221,8 +224,10 @@
             'aria-label': o.detailsOn ? 'Hide the details' : 'Show the details', onClick: function () { onDetails(d); } },
             h(IK.Icon, { name: 'panel-right' })))
       : h(D.Button, { key: 'd', variant: 'secondary', size: 'sm', onClick: function () { onDetails(d); } }, 'Details');
+    /* Edit is the screen's own action, as it is in the panel's footer — primary (user, 2026-12-17: «це primary
+       кнопка») */
     var edit = !o.onEdit || d.status === 'loading' || d.status === 'disconnected' ? null
-      : h(D.Button, { key: 'e', variant: 'secondary', size: 'sm', leftSlot: h(IK.Icon, { name: 'rename', size: 16 }),
+      : h(D.Button, { key: 'e', variant: 'primary', size: 'sm', leftSlot: h(IK.Icon, { name: 'rename', size: 16 }),
           onClick: function () { o.onEdit(d); } }, 'Edit');
     var right = [edit, det].filter(Boolean);
     return { title: d.id, onBack: onBack, backLabel: backLabel || 'Back to the datasets', fixedHead: true,

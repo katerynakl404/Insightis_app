@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=8145eae16a">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=8145eae16a">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1b80ac508c">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1b80ac508c">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=8145eae16a"></script>
-<script src="../../review-kit/review-kit.js?v=8145eae16a"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=1b80ac508c"></script>
+<script src="../../review-kit/review-kit.js?v=1b80ac508c"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -809,8 +809,9 @@
       dsOn && !dsInline ? h(IK.DsDataView, { dataset: dsView ? dsById(dsView) : null,
         onClose: function () { setDsView(null); }, onDetails: function (d) { setDsPanel(d.id); } /* over the data, as in page */,
         /* Edit beside the details switch, as the in-page head has it (user, 2026-12-17: «досі не додав кнопку
-           Edit, яка мала бути біля іконки експанду колапсу») */
-        onEdit: function (d) { setDsView(null); setDsEdit(d.id); },
+           Edit, яка мала бути біля іконки експанду колапсу»); the data stays open under the editor, so saving
+           comes back to it (user, 2026-12-17: «після сейву … ми повертаємось на попередню сторінку») */
+        onEdit: function (d) { setDsEdit(d.id); },
         /* Refresh over the table, beside the last load it acts on — the full screen has it too */
         onRefresh: (dsById(dsView) || {}).shared ? undefined : dsHandlers.onRefresh,
         /* Share via Workspace beside Details: a table is shared from its preview and its details, as a

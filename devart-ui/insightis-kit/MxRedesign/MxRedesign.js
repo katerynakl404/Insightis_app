@@ -1287,12 +1287,17 @@
     }
     /* the data page's own fold, as Data Sources has it */
     var dk = R.useState(true), dsDock = dk[0], setDsDock = dk[1];
+    /* Edit opens the table's own editor HERE, over the data or the panel it was pressed in, and saving closes
+       it back onto that screen — it used to carry the person off to Data Sources and leave them there (user,
+       2026-12-17: «після сейву метрики, дата-сорсу і так далі ми повертаємось на попередню сторінку») */
+    var dse = R.useState(null), dsEditId = dse[0], setDsEdit = dse[1];
+    var dsEditDs = dsEditId ? datasets.filter(function (x) { return x.id === dsEditId; })[0] || null : null;
     var eh = R.useState(null), editorHead = eh[0], setEditorHead = eh[1];
     R.useEffect(function () {
       if (!p.onHead) return;
       p.onHead(buildPage ? IK.datasetPageHead(build, function () { setBuild(null); })
         : viewPage ? IK.dsDataHead(viewDs, function () { setDataView(null); }, function () { setDsDock(!dsDock); }, 'Back to metrics',
-            { onEdit: function (d) { dsGo({ dsof: d.connection }); }, detailsOn: dsDock, wsLocked: dsws.locked,
+            { onEdit: function (d) { setDsEdit(d.id); }, detailsOn: dsDock, wsLocked: dsws.locked,
               onShare: dsws.onShare && viewDs && !viewDs.shared ? dsws.onShare : undefined }) : editorHead);
     }, [buildPage, build && build.label, viewPage, viewDs && viewDs.id, editorHead, dsDock]);
     var hideList = asPage || buildPage || viewPage;
@@ -1381,6 +1386,21 @@
       h(IK.DsDatasetStart, { open: !!pick, source: pick ? pick.source : undefined, connections: conns,
         onOpenChange: function (o) { if (!o) setPick(null); }, onConnect: function () {},
         onPick: function (c) { var t = pick.table; setPick(null); setBuild({ name: c.name, label: c.label || c.name, table: t, conn: c }); } }),
+      /* editing a table: the same builder Data Sources opens, over this page */
+      h(IK.DatasetBuilder, { open: !!dsEditDs, dataset: dsEditDs, free: !!p.free,
+        connector: dsEditDs ? dsEditDs.connector : '', connection: dsEditDs ? dsEditDs.connection : '',
+        wsNames: dsWsOf(dsEditDs), shared: !!(dsEditDs && dsEditDs.shared),
+        onClose: function () { setDsEdit(null); },
+        onConnection: function (label) { setDsEdit(null); setConnPanel({ key: label, metrics: countFor(label) }); },
+        onSaveEdit: function (x, rate) {
+          setDsEdit(null);
+          /* back where Edit was pressed: the table's own panel, as Data Sources does it — carrying what was
+             just saved, so it does not show the old rate for a beat */
+          setDsPanel(Object.assign({}, x, { rate: rate }));
+          if (rate === x.rate) { D.toast.info('No changes'); return; }
+          if (p.onDatasets) p.onDatasets(function (l) { return l.map(function (y) { return y.id === x.id && y.connection === x.connection ? Object.assign({}, y, { rate: rate }) : y; }); });
+          D.toast.success('Changes saved', { description: x.id + ' refreshes ' + IK.dsRateLabel(rate).toLowerCase() });
+        } }),
       h(IK.DatasetCreate, { target: buildPage ? null : build, variant: p.builder || 'list', columnsAs: p.columnsAs, connections: conns, datasets: datasets,
         onClose: function () { setBuild(null); },
         onSave: function (d) { setBuild(null); if (p.onSaveDataset) p.onSaveDataset(d); } }),
@@ -1394,7 +1414,7 @@
         /* the same acts as on Data Sources: Refresh Now loads it again, Open Data and its errors open here */
         onRefresh: retryLoad, onOpenData: function (d) { setDsPanel(null); setOpen(null); setDataView(d); }, onErrors: function (d) { setErrView(d); },
         onAddMetric: function (d, how) { setDsPanel(null); if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection }); else setPicker({ source: d.connector, connection: d.connection, table: d.id }); }, onDelete: function (d) { dsGo({ dsof: (d || dsPanel).connection }); },
-        onEdit: function (d) { dsGo({ dsof: (d || dsPanel).connection }); },
+        onEdit: function (d) { setDsPanel(null); setDsEdit((d || dsPanel).id); },
         /* a metric is edited and taken away from its dataset here too, as on Data Sources — an action is in
            every panel or in none (user, 2026-12-17: «чому метрику не можна видалити?») */
         onEditMetric: function (d, name) { var m = mxOf(name); setDsPanel(null); if (m) setEditor({ metric: m }); },
@@ -1406,7 +1426,7 @@
           onAddToWorkspace: undefined, onRemoveFromWorkspace: undefined } : null)),
       p.builderAs === 'page' ? null : h(IK.DsDataView, Object.assign({ dataset: viewDs, onClose: function () { setDataView(null); }, onDetails: viewDetails,
         /* the same acts the panel has, so the data opened from Metrics is not a poorer screen */
-        onEdit: function (d) { dsGo({ dsof: d.connection }); },
+        onEdit: function (d) { setDsEdit(d.id); },
         onMetric: function (name) { var m = mxOf(name); if (m) setOpen(m.id); },
         onConnection: function (label) { setConnPanel({ key: label, metrics: countFor(label) }); },
         onAddMetric: function (d, how) { if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection }); else setPicker({ source: d.connector, table: d.id }); },

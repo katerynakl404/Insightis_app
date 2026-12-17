@@ -149,6 +149,10 @@
       note.label, note.text ? IK.InfoHint({ text: note.text }) : null) : null;
     if (!items.length) return h('div', { className: 'flex flex-col gap-3' },
       a.notice || null,
+      /* docked, the blocks run one under another, so this one says whose it is: without its heading the banner
+         read as the tail of the metrics above it (user, 2026-12-17: «без заголовків конкретних воно наче
+         злиплось … вони наче частина метрик») */
+      p.quiet ? h(D.Typography, { element: 'h3', textStyle: 'title14', textColor: 'primary', className: 'm-0 min-w-0' }, a.emptyTitle || 'Workspaces') : null,
       p.quiet ? IK.dpQuietEmpty(noteLine || a.empty || 'Share it with a workspace so your team can read it', a.action || null)
         : h(D.StatusView, { surface: 'embedded', size: 'md',
           title: a.emptyTitle || 'Not shared yet',
