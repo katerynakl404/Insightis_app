@@ -101,7 +101,7 @@
     var del = IK.useMxDeleteConfirm();
     /* always Delete — the metric goes from the system, not just from a list (user, 2026-12-15: «чому remove? Це ж видалення
        повністю метрики з системи»); a built-in one can be added from the Library again */
-    var store = IK.useShared ? IK.useShared('metrics', function () { return (IK.MXR_METRICS || []).map(function (m) { return Object.assign({}, m); }); })[0] : [];
+    var store = IK.useShared ? IK.useShared('metrics', IK.mxSeedMetrics)[0] : [];
     function metricOf(n) { return store.filter(function (x) { return x.name === n && x.added; })[0] || { name: n, custom: true }; }
     var add = o.onAddMetric && d.status !== 'disconnected' ? function (variant) {
       return h(IK.MxAddMenu, { menu: true, source: d.connector, onLibrary: function () { o.onAddMetric(d, 'library'); }, onCustom: function () { o.onAddMetric(d, 'custom'); } },

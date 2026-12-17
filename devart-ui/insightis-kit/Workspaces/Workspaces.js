@@ -341,11 +341,10 @@
      the shared pool) — user, 2026-12-17: «Якщо вони є в workspaces, вони мали б бути і в дата-сервісах». */
   function manyConns(shared) {
     if (shared) return (IK.DS_MANY_SHARED_CONNECTIONS || []).map(function (c) { return Object.assign({}, c); });
-    return (IK.DS_MANY_CONNECTIONS || []).map(function (c) {
-      /* an own connection in a workspace counts the person's metrics, as the seeded ones do (IK.ownMetricCount) */
-      return { id: IK.wsConnId(c.label), name: c.name, label: c.label, desc: c.desc, lastSync: c.lastSync,
-        status: c.status, error: c.error, willFail: c.willFail, metrics: 0 };
-    });
+    /* the very objects IK.WS_CONNECTIONS holds, as myConn gives the seeded ones: their metric count is the
+       person's stored metrics, so a workspace's Connections tab and its Metrics tab say the same number */
+    var labels = (IK.DS_MANY_CONNECTIONS || []).map(function (c) { return c.label; });
+    return IK.WS_CONNECTIONS.filter(function (c) { return labels.indexOf(c.label) !== -1; });
   }
   function many(list, me) {
     var ppl = [], inv = [], docs = [], i;

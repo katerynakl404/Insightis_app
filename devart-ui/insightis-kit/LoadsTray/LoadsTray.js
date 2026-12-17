@@ -22,7 +22,7 @@
   var IK = window.InsightisKit, R = window.React, h = IK.h;
 
   var LOADS = function () { return { open: false, items: [] }; };
-  var MX_SEED = function () { return (IK.MXR_METRICS || []).map(function (m) { return Object.assign({}, m); }); };
+  var MX_SEED = function () { return IK.mxSeedMetrics(); };
   function loadsSet(fn) { IK.sharedWrite('loads', fn, LOADS); }
   function dsAll() { return IK.sharedRead('datasets', IK.dsSeedDatasets); }
   function dsOf(it, l) { return (l || dsAll()).filter(function (d) { return d.id === it.id && (!it.connection || d.connection === it.connection); })[0]; }

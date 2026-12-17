@@ -105,6 +105,15 @@
   /* a metric reads ONE dataset — never two (user, 2026-12-09: «це ж неможливий кейс, коли 2 датасета в одній метриці»): the
      library seed keeps the first table it named */
   IK.MXR_METRICS.forEach(function (m) { if (m.tables && m.tables.length > 1) m.tables = m.tables.slice(0, 1); });
+  /* a metric's 24-point trend, for data made elsewhere (the Many world's) */
+  IK.mxrTrend = T;
+  /* THE seed of the person's metrics — every page and panel that opens the 'metrics' store takes it from here, so
+     none of them seeds a different set (user, 2026-12-17). The Many world's come with it. */
+  IK.mxSeedMetrics = function () {
+    var base = IK.MXR_METRICS.map(function (m) { return Object.assign({}, m); });
+    if (!(IK.dsMany && IK.dsMany() && IK.dsManyMetrics)) return base;
+    return base.concat(IK.dsManyMetrics().map(function (m) { return Object.assign({}, m); }));
+  };
 
   function stop(e) { e.stopPropagation(); }
   function sourcesOf(list) { var out = []; list.forEach(function (m) { if (out.indexOf(m.source) === -1) out.push(m.source); }); return out; }
@@ -943,7 +952,7 @@
     return { value: v, trend: t };
   };
   IK.MxAddMetricWindow = function MxAddMetricWindow(p) {
-    var ms = IK.useShared('metrics', function () { return IK.MXR_METRICS.map(function (m) { return Object.assign({}, m); }); }), metrics = ms[0], setMetrics = ms[1];
+    var ms = IK.useShared('metrics', IK.mxSeedMetrics), metrics = ms[0], setMetrics = ms[1];
     var conns = p.connections || [], datasets = p.datasets || [];
     function add(m) {
       if (IK.mxAdding.hold(m.id, add, arguments)) return;   /* concept: the add's moment (IK.MxLoadAnim) */
@@ -970,7 +979,7 @@
   IK.MxRedesign = function MxRedesign(p) {
     var conns = p.connections || [], datasets = p.datasets || [];
     /* the metrics live in the concept's stored world (IK.useShared), so an added one stays after a move */
-    var ms = IK.useShared('metrics', function () { return IK.MXR_METRICS.map(function (m) { return Object.assign({}, m); }); }), setMetrics = ms[1];
+    var ms = IK.useShared('metrics', IK.mxSeedMetrics), setMetrics = ms[1];
     /* p.metrics: another person's, shown read-only (a member's workspace) — never the stored ones */
     var metrics = p.metrics || ms[0];
     var tb = R.useState(p.find ? 'mine' /* a dataset's or connection's 'N metrics' link lands on My metrics, searched (user, 2026-12-09: «метрики ж мали вести на свої відфільтровані») */ : 'library' /* Metrics opens on the Library (user, 2026-12-09: «першим відкриватися бібліотека, а не мої метрики»); a workspace (p.mineOnly) still forces My metrics below */), tab = tb[0], setTab = tb[1];
@@ -1130,6 +1139,12 @@
       .filter(function (o) { return o.count || fsrcV.indexOf(o.value) !== -1; });
     var favCount = facet('fav', function (m) { return !!m.fav; }), verCount = facet('ver', function (m) { return !!m.verified; });
     var shownGroups = groups.map(function (g) { return Object.assign({}, g, { metrics: g.metrics.filter(function (m) { return passes(m); }) }); }).filter(function (g) { return g.metrics.length; });
+    /* 20 groups at a time + Load more, as every other list of the app (Files, the workspaces, Data Sources):
+       with many connections My metrics is a long page (user, 2026-12-17). A new search starts from the first */
+    var MXPAGE = 20;
+    var mxp = R.useState(MXPAGE), mxShown = mxp[0], setMxShown = mxp[1];
+    R.useEffect(function () { setMxShown(MXPAGE); }, [find, ftype, fsrcV, fver, favOnly, fown]);
+    var pageGroups = shownGroups.slice(0, mxShown);
     var toolbar = h('div', { className: 'flex flex-col gap-4' },
       h(D.SearchInput, { size: 'md', value: find, placeholder: 'Search metrics…', 'aria-label': 'Search metrics', onValueChange: setFind, onClear: function () { setFind(''); } }),
       h('div', { className: 'flex flex-wrap items-center gap-2' },
@@ -1271,7 +1286,7 @@
               actions: findFiltered || words.length ? h(D.Button, { variant: 'secondary', size: 'sm', onClick: clearFind }, findFiltered ? 'Clear Filters' : 'Clear Search') : undefined }))   /* search alone too (user, 2026-12-09) */
           /* the Alias column as wide as the longest alias here, the same in every group's table — no fixed stretch (user, 2026-12-09:
              «забагато розтяжку»): ~6.6px a character at 12px, + Copy (28) + the cell's sides (32), from 7.5rem to 15rem */
-          : h('div', { className: 'flex flex-col gap-4', style: { '--mxr-alias-w': Math.min(240, Math.max(120, Math.ceil(allMine.reduce(function (n, m) { return Math.max(n, (m.alias || '').length + 1); }, 0) * 6.6) + 60)) + 'px' } }, shownGroups.map(function (g) {
+          : h('div', { className: 'flex flex-col gap-4', style: { '--mxr-alias-w': Math.min(240, Math.max(120, Math.ceil(allMine.reduce(function (n, m) { return Math.max(n, (m.alias || '').length + 1); }, 0) * 6.6) + 60)) + 'px' } }, pageGroups.map(function (g) {
             return h(MyGroup, { key: g.key, title: g.title || g.key, by: g.by, ws: g.ws, muted: !!g.muted,
               /* a shared group's head is a connection too: it opens the shared connection's own details (user,
                  2026-12-16: «чому connection не працює на клік? Він би мав відкривати прев'ю connection») */
@@ -1288,7 +1303,7 @@
               onAddFor: function () { setPicker({ source: g.connector, connection: g.key, menu: true }); },
               onCatalogFor: function () { toLibrary(g.connector); },
               addMenu: true, onCustomFor: function () { setEditor({ metric: null, source: g.connector, connection: g.key }); } });
-          })))
+          }).concat(h(IK.LoadMore, { key: 'more', left: shownGroups.length - pageGroups.length, onClick: function () { setMxShown(mxShown + MXPAGE); } }))))
           : p.mode === 'none' ? h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No metrics yet', description: 'Connect a data source — its built-in metrics come with it',
               actions: h(D.Button, { variant: 'primary', size: 'sm', onClick: function () { dsGo({}); } }, 'Connect a Data Source') })
           : h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No metrics added yet', description: p.readOnly ? 'Its owner has not added any yet' : 'Add them from the library, or make your own',

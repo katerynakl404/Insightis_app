@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=99e844ab0a">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=99e844ab0a">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=d8fdbfc1d2">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=d8fdbfc1d2">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=99e844ab0a"></script>
-<script src="../../review-kit/review-kit.js?v=99e844ab0a"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=d8fdbfc1d2"></script>
+<script src="../../review-kit/review-kit.js?v=d8fdbfc1d2"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -297,7 +297,7 @@
     var wdsData = IK.useDatasetsWithMetrics(IK.useShared('datasets', IK.dsSeedDatasets)[0]);
     /* the person's own metrics live where the Metrics page keeps them (IK.useShared('metrics')), so one added
        there can be given from here the moment it exists */
-    var mxAll = IK.useShared('metrics', function () { return (IK.MXR_METRICS || []).map(function (m) { return Object.assign({}, m); }); })[0];
+    var mxAll = IK.useShared('metrics', IK.mxSeedMetrics)[0];
     var wdp = R.useState(null), dsPanel = wdp[0], setDsPanel = wdp[1];
     var wdv = R.useState(null), dsData = wdv[0], setDsData = wdv[1];   /* Open Data over the panel */
     var w = ws.find(q.w);

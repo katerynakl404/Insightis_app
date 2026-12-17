@@ -281,6 +281,48 @@
   }
   IK.DS_MANY_DATASETS = manyRows(MANY_OWN, false);
   IK.DS_MANY_SHARED_DATASETS = manyRows(MANY_SHARED, true);
+  /* what those connections are there to measure: the person's own metrics, in the very store Metrics writes — a
+     Many world has more to count, not only more tables (user, 2026-12-17: «Так, додай»). Two connections bring
+     none (a bucket of exports, a wiki): a connection without a metric is a real state and stays visible.
+     [connection, name, alias, category, kind, table, value, trend, definition, added (false → in the library only)] */
+  var MANY_MX = [
+    ['EU replica', 'Orders — EU', 'orders_eu_count', 'Sales', 'Count', 'orders_eu', '8,420', 9, 'Orders placed in the EU entity in the period.', true],
+    ['EU replica', 'Refund rate — EU', 'refund_rate_eu', 'Finance', 'Percentage', 'refunds_eu', '1.2%', 3, 'Refunded amount, of everything charged in the EU entity.', true],
+    ['EU replica', 'Shipments sent', 'shipments_sent', 'Sales', 'Count', 'shipments', null, 6, 'Shipments that left the warehouse in the period.', false],
+    ['Warehouse — finance', 'Budget variance', 'budget_variance', 'Finance', 'Percentage', 'budget_lines', '-3.4%', 4, 'Spend against the budget for the period.', true],
+    ['Warehouse — finance', 'Invoices posted', 'invoices_posted', 'Finance', 'Count', 'invoices_wh', null, 7, 'Invoices posted to the ledger in the period.', false],
+    ['Product events', 'Daily active users', 'daily_active_users', 'Product', 'Count', 'events_daily', '24,118', 13, 'People who used the product on an average day.', true],
+    ['Product events', 'Feature adoption', 'feature_adoption', 'Product', 'Percentage', 'feature_use', '38%', 5, 'Active users who used the feature at least once.', true],
+    ['Product events', '30-day retention', 'retention_30d', 'Product', 'Percentage', 'retention', null, 8, 'People still active 30 days after signing up.', false],
+    ['Support desk', 'Tickets solved', 'tickets_solved', 'Support', 'Count', 'tickets_all', '1,204', 10, 'Tickets closed in the period.', true],
+    ['Support desk', 'Customer satisfaction', 'csat', 'Support', 'Percentage', 'satisfaction', '92%', 2, 'Positive answers, of every answer to the survey.', true],
+    ['Delivery board', 'Sprint velocity', 'sprint_velocity_own', 'Product', 'Count', 'sprints_own', '38', 6, 'Story points finished per sprint.', true],
+    ['Delivery board', 'Open issues', 'open_issues', 'Product', 'Count', 'issues_own', null, 9, 'Issues not yet closed.', false],
+    ['Online store', 'Store revenue', 'store_revenue', 'Finance', 'Value', 'store_orders', '$96.4K', 12, 'Paid orders in the store, net of refunds.', true],
+    ['Online store', 'Basket size', 'basket_size', 'Sales', 'Value', 'store_orders', null, 5, 'The mean amount of a paid order.', false],
+    ['Search campaigns', 'Ad spend', 'ad_spend_total', 'Marketing', 'Value', 'ad_spend', '$18.2K', 8, 'What the campaigns cost in the period.', true],
+    ['Search campaigns', 'Cost per lead', 'cost_per_lead', 'Marketing', 'Value', 'ad_spend', null, 4, 'Spend divided by the leads it brought.', false],
+    ['Newsletters', 'Click-through rate', 'newsletter_ctr', 'Marketing', 'Percentage', 'clicks', '3.1%', 3, 'Clicks as a share of delivered emails.', true],
+    ['Newsletters', 'Audience growth', 'audience_growth', 'Marketing', 'Percentage', 'audience', null, 5, 'Month-over-month change in subscribers.', false],
+    ['Legacy billing', 'Legacy MRR', 'legacy_mrr', 'Finance', 'Value', 'subscriptions_old', '$12.8K', 7, 'Monthly recurring revenue still on the old system.', true],
+    ['Product analytics', 'Funnel conversion', 'funnel_conversion', 'Product', 'Percentage', 'amp_funnels', '12.6%', 6, 'People who finished the funnel, of those who started it.', true],
+    ['Product analytics', 'Cohort retention', 'cohort_retention', 'Product', 'Percentage', 'amp_cohorts', null, 4, 'A cohort still active at the end of the period.', false],
+    ['In-app messages', 'Conversations started', 'conversations_started', 'Support', 'Count', 'conversations', '643', 11, 'Conversations people opened in the app.', true]
+  ];
+  /* verified by the person who owns that part of the data, as the seeded ones are */
+  var MANY_MX_VERIFIED = { tickets_solved: { by: 'Oksana Lysenko', at: 'Dec 11' }, store_revenue: { by: 'Andrii Melnyk', at: 'Dec 9' } };
+  var manyMx = null;
+  IK.dsManyMetrics = function () {
+    if (manyMx) return manyMx;
+    manyMx = MANY_MX.map(function (r) {
+      var conn = MANY_OWN.filter(function (c) { return c[1] === r[0]; })[0];
+      return { id: r[2], name: r[1], alias: r[2], source: conn ? conn[0] : r[0], connection: r[0], category: r[3], kind: r[4],
+        tables: [r[5]], added: r[9] !== false, active: r[9] !== false, value: r[6] || undefined,
+        trend: IK.mxrTrend ? IK.mxrTrend(r[7]) : undefined, desc: r[8],
+        fav: r[2] === 'daily_active_users' || undefined, verified: MANY_MX_VERIFIED[r[2]] || undefined };
+    });
+    return manyMx;
+  };
   /* every read of what others shared goes through here, so the Many world reaches Data Sources, Metrics and the
      workspaces alike */
   IK.dsSharedPool = function () {
@@ -339,7 +381,7 @@
      one Metrics changes) that read its table from its source — so a dataset's "N metrics" is always the list its link
      opens (user, 2026-12-07) */
   IK.useDatasetsWithMetrics = function (datasets) {
-    var mx = IK.useShared('metrics', function () { return (IK.MXR_METRICS || []).map(function (m) { return Object.assign({}, m); }); })[0];
+    var mx = IK.useShared('metrics', IK.mxSeedMetrics)[0];
     return datasets.map(function (d) {
       return Object.assign({}, d, { metrics: mx.filter(function (m) { return m.added && m.source === d.connector && m.tables.indexOf(d.id) !== -1; }).map(function (m) { return m.name; }) });
     });
@@ -375,7 +417,7 @@
     var d = (datasets || []).filter(function (x) { return (m.tables || []).indexOf(IK.mxrTableOf ? IK.mxrTableOf(x) : x.id) !== -1 && labels.indexOf(x.connection) !== -1; })[0];
     return d ? d.connection : labels[0] || m.source;
   };
-  function seedMetrics() { return (IK.MXR_METRICS || []).map(function (m) { return Object.assign({}, m); }); }
+  function seedMetrics() { return IK.mxSeedMetrics(); }
   IK.ownMetricsOf = function (label) {
     var mx = readShared('metrics', seedMetrics), ds = readShared('datasets', IK.dsSeedDatasets);
     var cs = IK.ownConnections();
