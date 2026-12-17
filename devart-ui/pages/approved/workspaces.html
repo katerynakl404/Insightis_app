@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=cd8eebdf3b">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=cd8eebdf3b">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=5582b86cdd">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=5582b86cdd">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=cd8eebdf3b"></script>
-<script src="../../review-kit/review-kit.js?v=cd8eebdf3b"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=5582b86cdd"></script>
+<script src="../../review-kit/review-kit.js?v=5582b86cdd"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -288,6 +288,7 @@
     /* the datasets live where Data Sources keeps them: a workspace shows the tables of its connections,
        never a copy of its own (user, 2026-12-16). The layout is the one switch Data Sources has. */
     var dsL = RK.useDatasetsLayout(), dsOn = dsL.on;
+    var dsG = RK.useDatasetGrouping();   /* the datasets concept, the same one Data Sources is reviewed in */
     var wdsData = IK.useDatasetsWithMetrics(IK.useShared('datasets', IK.dsSeedDatasets)[0]);
     /* the person's own metrics live where the Metrics page keeps them (IK.useShared('metrics')), so one added
        there can be given from here the moment it exists */
@@ -431,7 +432,8 @@
         : h(IK.Fragment, null, wsSearch('datasets', dsQ, setDsQ), !shownDs.length ? wsNoMatch(dsQ, setDsQ)
         /* no Add Metric here: a metric is made on Metrics (rule 23) */
         : h(IK.Fragment, null, h(IK.DsDatasetList, { datasets: shownDs.slice(0, dsShown),
-            by: owner ? undefined : w.owner.name, selected: dsPanel,
+            by: owner ? undefined : w.owner.name, selected: dsPanel, cards: dsG.cards,
+            onRefresh: owner ? function (d) { IK.loads.addDataset(d.id, d.connection); } : undefined,
             onMetric: function (x, how) { location.href = IK.dsAddMetricHref(x, how); },
             onOpen: function (d) { setDsPanel(d.id); },
             /* the Owner's one action here; everything else about a dataset is done on Data Sources */
@@ -592,6 +594,7 @@
       }),
       h(RK.ReviewBar, { title: 'Workspaces', status: ver.redesign ? 'wip' : 'approved', size: 'sm', autoHeight: true, plan: false,
         controls: [ver.control].concat(dsOn && dsL.control && (cur === 'connections' || cur === 'datasets') ? [dsL.control] : [])
+          .concat(dsOn && cur === 'datasets' ? [dsG.control] : [])
           .concat(RK.workspaceControls({ here: 'workspace', ws: ws, w: w, tab: cur })) }),
       h(IK.AppShell, { nav: 'workspaces', burger: false, scroll: false, workspaces: ws, trialDays: trial ? 3 : undefined },
         h('div', { className: 'pg-split' }, h(IK.ListPage, { title: w.name, truncate: true, actions: titleAction, backLabel: 'Back to workspaces', onBack: function () { RK.setWs({ w: null, tab: null }); } },

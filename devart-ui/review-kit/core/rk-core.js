@@ -107,7 +107,7 @@
        'flat'     no groups at all — one list, every row naming its source
      var dg = RK.useDatasetGrouping();  dg.flat · dg.grouped · dg.control */
   RK.useDatasetGrouping = function () {
-    var KEY = 'rk-dsgroup', norm = function (v) { return v === 'flat' || v === 'grouped' ? v : null; };
+    var KEY = 'rk-dsgroup', norm = function (v) { return v === 'flat' || v === 'cards' || v === 'grouped' ? v : null; };
     var q = norm(new URLSearchParams(location.search).get('dsgroup'));
     var s = R.useState(function () { try { return q || norm(sessionStorage.getItem(KEY)) || 'grouped'; } catch (e) { return q || 'grouped'; } });
     var v = s[0], set = s[1];
@@ -118,8 +118,10 @@
       if (next === 'grouped') u.searchParams.delete('dsgroup'); else u.searchParams.set('dsgroup', next);
       history.replaceState(null, '', u);
     }, []);
-    return { value: v, flat: v === 'flat', grouped: v === 'grouped', set: update,
+    /* three concepts (user, 2026-12-17): Grouped — one's own under their connection, the shared ones in one
+       list; Table — one table of them all, each row naming its source; Cards — the same one list as cards */
+    return { value: v, flat: v !== 'grouped', cards: v === 'cards', grouped: v === 'grouped', set: update,
       control: { label: 'Datasets', value: v, onChange: update,
-        options: [{ value: 'grouped', label: 'Table' }, { value: 'flat', label: 'Cards' }] } };
+        options: [{ value: 'grouped', label: 'Grouped' }, { value: 'flat', label: 'Table' }, { value: 'cards', label: 'Cards' }] } };
   };
 })();

@@ -50,6 +50,10 @@
        stays bare, as before — p.mark false */
     var mark = p.mark && (d.shared || d.by)
       ? h(IK.WsSharedMark, { name: d.id, by: d.by || (d.shared && d.shared.by), ws: d.wsNames, muted: !!d.muted, noun: 'datasets' }) : null;
+    if (p.card) return h('span', { className: 'flex min-w-0 flex-col' },
+      h('span', { className: 'flex min-w-0 items-center gap-2' },
+        h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary', className: 'min-w-0 truncate' }, d.id), mark),
+      same ? null : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, 'from ' + d.origin));
     return h(D.TableRowName, { name: d.id, second: same ? undefined : 'from ' + d.origin }, mark);
   };
   /* Rows — the mockup's column (user, 2026-12-08: «чому ти не забрав ці данні?»): the row count, its columns under it;
@@ -407,7 +411,7 @@
         h(D.TableCell, null, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd })),
         h(D.TableCell, { className: 'text-right' }, h(IK.DsDatasetSize, { d: d })),
         /* Last load — one cell (IK.DsDatasetStatus): the time as quiet text, the badge only when something is wrong */
-        h(D.TableCell, null, h(IK.DsDatasetStatus, { d: d, onRefresh: shared ? undefined : p.onRefresh })),
+        h(D.TableCell, null, h(IK.DsDatasetStatus, { d: d, onRefresh: shared || d.shared ? undefined : p.onRefresh })),
         acts ? h(D.TableActionsCell, { reveal: !phone, onClick: stop }, p.onRemoveHere
           /* in a workspace its one action: a visible button (the ⋮'s size, as a disconnected row's Delete) */
           ? h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove from Workspace', tooltip: true, onClick: function () { p.onRemoveHere(d); } }, h(IK.Icon, { name: 'ws-remove', size: 14 }))
@@ -424,20 +428,20 @@
     /* the alternative concept: every row a card of its own, the metrics list's recipe and the same data
        (user, 2026-12-17: «зроби для датасета вигляд такий самий, як для метрик, альтернативний. Щоб воно
        все було на картках») */
-    if (!banded) return h('ul', { className: 'ik-dsd-cards m-0 flex list-none flex-col gap-2 p-0', 'aria-label': 'Datasets' },
+    if (!banded && p.cards) return h('ul', { className: 'ik-dsd-cards m-0 flex list-none flex-col gap-2 p-0', 'aria-label': 'Datasets' },
       list.map(function (d) {
         return h('li', { key: d.id, className: 'min-w-0' },
           h('div', { className: IK.cx('ik-dsd-rowcard group/row', p.selected === d.id && 'is-selected'), 'data-interactive': '',
             role: 'button', tabIndex: 0, onClick: function () { if (p.onOpen) p.onOpen(d); },
             onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (p.onOpen) p.onOpen(d); } } },
-            h('span', { className: 'flex min-w-0 flex-1' }, h(IK.DsDatasetName, { d: d, mark: true })),
+            h('span', { className: 'flex min-w-0 flex-1' }, h(IK.DsDatasetName, { d: d, mark: true, card: true })),
             srcCol ? h('span', { className: 'ik-dsd-rc-src flex min-w-0 items-center gap-2' },
               h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }),
               h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'truncate' }, d.connector)) : null,
             h('span', { className: 'ik-dsd-rc-created' }, h(IK.DsDatasetCreated, { d: d })),
             h('span', { className: 'ik-dsd-rc-mx' }, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd })),
             h('span', { className: 'ik-dsd-rc-rows text-right' }, h(IK.DsDatasetSize, { d: d })),
-            h('span', { className: 'ik-dsd-rc-last' }, h(IK.DsDatasetStatus, { d: d, onRefresh: shared ? undefined : p.onRefresh })),
+            h('span', { className: 'ik-dsd-rc-last' }, h(IK.DsDatasetStatus, { d: d, onRefresh: shared || d.shared ? undefined : p.onRefresh })),
             acts ? h('span', { className: 'flex flex-none', onClick: stop }, p.onRemoveHere
               ? h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove from Workspace', tooltip: true, onClick: function () { p.onRemoveHere(d); } }, h(IK.Icon, { name: 'close', size: 14 }))
               : h(IK.DsDatasetMenu, { d: d, onEdit: p.onEdit, onRefresh: p.onRefresh, onDelete: p.onDelete, onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked })) : null));

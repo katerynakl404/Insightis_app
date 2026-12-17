@@ -59,7 +59,8 @@
           onCommit: function (t) { setRenaming(false); call(p.onRename, t); },
           onCancel: function () { setRenaming(false); }
         })
-      : h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'ik-chatrow-name' }, p.title);
+      /* the card title the metrics and datasets cards carry too (user, 2026-12-17: «всі картки однакові») */
+      : h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary', className: 'ik-chatrow-name' }, p.title);
 
     var menu = p.menu === false ? undefined : [
       h(D.DropdownMenuItem, { key: 'pin', onSelect: function () { call(p.onTogglePin); } },

@@ -170,10 +170,11 @@
       /* the dataset by its own name (d.id), as its row on Data Sources; the table only while there is none */
       var name = o.onDataset ? IK.dpLink(d.id, function () { o.onDataset(d); }) : d.id;
       /* the dataset it reads (user, 2026-12-08: «тейбл ?» — the link opens a dataset, not a table) */
-      return { label: 'Dataset', value: h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2 break-words' }, name, when),
-        /* the fix in words beside the pill — a bare glyph did not say what it does */
-        action: t.state === 'failing' && broken && o.onReauth ? { label: 'Reauthorize', onClick: function () { o.onReauth(cn); } }
-          : t.state === 'failing' && !broken && o.onRetry ? { label: 'Refresh Now', onClick: function () { o.onRetry(d); } } : null };
+      return { label: 'Dataset', value: h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2 break-words' }, name,
+        t.state === 'failing' && broken && o.onReauth
+          ? h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: 'failed', text: IK.dsLast(d),
+              error: (cn.error || d.error || 'Last load failed') + ' \u00b7 reauthorize ' + (cn.label || cn.name) + ' in Data Sources' })
+          : when) };
     /* who verified it and when, or nothing when no one has — read only: a metric is verified on save, in the editor's
        verify step (IK.MxVerifyStep), no switch here (user, 2026-12-09: «позабирай тогли верифікації»). Not verified opens the
        check, as the same badge does in the table (user, 2026-12-15: «не клікабельний з усіх місць … мав би поводитись однаково») */
@@ -593,7 +594,7 @@
             onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.onOpen(m); } } },
             h('span', { className: 'flex min-w-0 flex-1 flex-col gap-0.5' },
               h('span', { className: 'flex min-w-0 items-center gap-1' },
-                h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'ik-mxr-name min-w-0' }, m.name),
+                h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary', className: 'ik-mxr-name min-w-0 truncate' }, m.name),
                 /* its table is gone: the warning by the name, the panel says what to do (user, 2026-12-17) */
                 m.orphan ? h(IK.StatusMark, { name: m.name, problems: [{ kind: 'warning', text: 'The dataset it read was deleted — point it at another one' }] }) : null,
                 m.shared ? h('span', { className: 'inline-flex flex-none', onClick: stop },
