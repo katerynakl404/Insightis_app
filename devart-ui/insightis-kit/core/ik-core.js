@@ -39,9 +39,18 @@
      потім просто Create з плюсом … потім лише іконка, як на link.ai»). One ladder for every page's create. */
   IK.useCreateLabel = function (full, short) {
     var D = window.DevartUI;
+    /* 1100 down: the sidebar is open and the title row is tight, so the short name;
+       640 down there is no sidebar and the row holds the title and this button alone — the whole name
+       fits again, and the glyph on its own is kept for a screen too narrow even for that (user,
+       2026-12-18: «кнопку Create Add Metric, якщо вона спокійно там поміщалась») */
     var narrow = D.useMaxWidth ? D.useMaxWidth(1100) : false;
-    var tight = D.useMaxWidth ? D.useMaxWidth(840) : false;
-    return { text: tight ? null : narrow ? (short || full) : full, only: !!tight, label: full };
+    var phone = D.useMaxWidth ? D.useMaxWidth(640) : false;
+    var tiny = D.useMaxWidth ? D.useMaxWidth(360) : false;
+    /* on a phone the title is beside it: a name of up to 14 characters leaves it whole ("Create Dataset",
+       "Add Metric"), a longer one would break it mid-word ("Workspac/es" under "Create Workspace"), so that
+       one shortens */
+    var fits = !phone || String(full).length <= 14;
+    return { text: tiny ? null : (narrow && !phone) || !fits ? (short || full) : full, only: !!tiny, label: full };
   };
 
   /* cx('a', cond && 'b', ['c', null]) → "a b c" */

@@ -239,7 +239,7 @@
     var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen); } },
       IK.pickLabel('Share', chosen.length, 'Dataset')));
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
-      h(D.ModalContent, { size: 'md' }, head('Share datasets', 'Share data with ' + w.name), body, foot));
+      h(D.ModalContent, { size: 'md' }, head('Add datasets', 'Share data with ' + w.name), body, foot));
   };
 
   /* ── Add metrics — the Owner's own metrics this workspace does not have yet, under their connections.
@@ -274,7 +274,7 @@
     var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen); } },
       IK.pickLabel('Share', chosen.length, 'Metric')));
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
-      h(D.ModalContent, { size: 'md' }, head('Share metrics', 'Share metrics with ' + w.name + ' — with the tables they read'), body, foot));
+      h(D.ModalContent, { size: 'md' }, head('Add metrics', 'Share metrics with ' + w.name + ' — with the tables they read'), body, foot));
   };
 
   function fileDesc(f) { return [String(f.type || '').toUpperCase(), f.size].filter(Boolean).join(' \u00b7 '); }
@@ -293,7 +293,7 @@
     function close() { p.onOpenChange(false); }
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
       h(D.ModalContent, { size: 'md' },
-        head('Share files', 'Share files with ' + w.name),
+        head('Add files', 'Share files with ' + w.name),
         h('div', { className: 'flex min-h-0 flex-col gap-3' },
           offer.length ? search(q, setQ, 'Search files…') : null,
           !offer.length ? nothing('Nothing left to share', 'Every file you have is already shared here', toPage('Upload Files', 'ds-upload', FILES))

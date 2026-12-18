@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=f2a3fee103">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=f2a3fee103">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=adf23ecf00">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=adf23ecf00">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=f2a3fee103"></script>
-<script src="../../review-kit/review-kit.js?v=f2a3fee103"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=adf23ecf00"></script>
+<script src="../../review-kit/review-kit.js?v=adf23ecf00"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -430,9 +430,9 @@
       var shownDs = all.filter(function (d) { return hit(dsQ, d.id) || hit(dsQ, d.origin) || hit(dsQ, d.connector); });
       return { value: 'datasets', label: 'Datasets', body: !all.length
         ? emptyState({ title: 'No datasets yet',
-            description: owner ? 'Share a table and it shows here' : 'The tables ' + w.owner.name + ' shares show here',
+            description: owner ? 'Add a table and it shows here' : 'The tables ' + w.owner.name + ' shares show here',
             action: owner ? h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share' }),
-              onClick: function () { setDlg({ kind: 'datasets' }); } }, 'Share Datasets')) : undefined })
+              onClick: function () { setDlg({ kind: 'datasets' }); } }, 'Add Datasets')) : undefined })
         : h(IK.Fragment, null, wsSearch('datasets', dsQ, setDsQ), !shownDs.length ? wsNoMatch(dsQ, setDsQ)
         /* no Add Metric here: a metric is made on Metrics (rule 23) */
         : h(IK.Fragment, null, h(IK.DsDatasetList, { datasets: shownDs.slice(0, dsShown),
@@ -494,7 +494,7 @@
             : h(IK.WsMetrics, { rows: ownMx, owner: true, ws: ws, free: free, onOpenConnection: function (cid) { setPanel(cid); }, onCreate: function (c) { pa.createMetric(c || null, w); } })
           : emptyState({ title: 'No metrics yet', description: 'Add one of yours, or they come with the datasets you share',
               action: h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share' }),
-                onClick: function () { setDlg({ kind: 'metrics' }); } }, 'Share Metrics')) }) },
+                onClick: function () { setDlg({ kind: 'metrics' }); } }, 'Add Metrics')) }) },
         { value: 'files', label: 'Files', body: files.length
           ? h(IK.WsFiles, { files: files, owner: true, onOpen: openFile, previewId: filePrev && filePrev.id, shareLocked: free,
               /* Files' actions on one's own files, + Remove from Workspace */
@@ -507,7 +507,7 @@
                 else D.toast(ids.length > 1 ? 'Downloading ' + ids.length + ' files' : 'Download started');
               } })
           : emptyState({ title: 'No files yet', description: 'Add files here or from the Files page',
-              action: h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share' }), onClick: shareFiles }, 'Share Files')) }) },
+              action: h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share' }), onClick: shareFiles }, 'Add Files')) }) },
         { value: 'members', label: 'Members', body: h(IK.WsMembers, { ws: w, me: ws.me, onRemove: removeMember, onResend: resend, onRevoke: revoke,
             emptyAction: h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-users' }), onClick: function () { setDlg({ kind: 'invite' }); } }, 'Invite Members')) }) },
       ].filter(Boolean);
@@ -546,15 +546,16 @@
     var TAB_ACTION = {
       members: ['Invite Members', 'ws-users', function () { setDlg({ kind: 'invite' }); }],
       /* every Add takes the plus, as Add Connection (user, 2026-10-19: 'чому різні іконки') */
-      files: ['Share Files', 'ws-share', shareFiles],
+      files: ['Add Files', 'ws-share', shareFiles],
       /* as Metrics' title action: Create metric, in place — on the redesign the picker first, since a metric
          of one's own can be given from here too (user, 2026-12-16); Create Metric is in its footer */
-      /* "Add Metrics" read as making one; this says it picks from the metrics the person has (user, 2026-12-17:
+      /* named for the list it fills, as every tab action here (user, 2026-12-18) — the share glyph says what
+         it does with them; it picks from the metrics the person has, it does not make one (user, 2026-12-17:
          «більш очевидно, що це буде додавання метрики, а не створення нової метрики») */
-      metrics: dsOn ? ['Share Metrics', 'ws-share', function () { setDlg({ kind: 'metrics' }); }]
+      metrics: dsOn ? ['Add Metrics', 'ws-share', function () { setDlg({ kind: 'metrics' }); }]
         : ['Create Metric', 'plus', function () { pa.createMetric(null, w); }],
       /* a table of one's own into the workspace — its connection comes along if it is not there yet */
-      datasets: ['Share Datasets', 'ws-share', function () { setDlg({ kind: 'datasets' }); }]
+      datasets: ['Add Datasets', 'ws-share', function () { setDlg({ kind: 'datasets' }); }]
     };
     var ta = owner ? TAB_ACTION[cur] : null;
     var titleAction = ta ? h(IK.Locked, lockWs,

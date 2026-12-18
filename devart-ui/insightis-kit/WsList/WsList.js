@@ -84,13 +84,13 @@
      column that counted connections is gone (user, 2026-12-17: «забери з воркспейсів») */
   function dsCell(w, own, blocked, p) {
     var list = IK.wsDatasets(w), n = list.length;
-    if (!n) return own ? cellAction('Share Datasets', act(p, 'datasets', w, 'datasets'), blocked, 'ws-share') : none();
+    if (!n) return own ? cellAction('Add Datasets', act(p, 'datasets', w, 'datasets'), blocked, 'ws-share') : none();
     return disclosure(plural(n, 'dataset', 'datasets'), list.slice(0, 8).map(function (d) {
       return h(D.DropdownMenuItem, { key: d.id, onSelect: go(to(w, 'datasets')) },
         h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }),
         h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'min-w-0 flex-1 truncate' }, d.id),
         h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'shrink-0' }, d.connector));
-    }), own ? footItem('Share Datasets', 'ws-share', act(p, 'datasets', w, 'datasets'), blocked) : null);
+    }), own ? footItem('Add Datasets', 'ws-share', act(p, 'datasets', w, 'datasets'), blocked) : null);
   }
   function item(label, icon, onSelect, blocked, danger) {
     var it = h(D.DropdownMenuItem, { key: label, variant: danger ? 'danger' : undefined, onSelect: onSelect }, h(IK.Icon, { name: icon, size: 16 }), label);
@@ -202,7 +202,7 @@
               acts ? h(D.TableActionsCell, { reveal: !phone, onClick: stop }, own
                 ? h(D.RowMenuButton, { reveal: false },
                     item('Invite Members', 'ws-users', act(p, 'invite', w, 'members'), blocked),
-                    item('Share Datasets', 'ws-share', act(p, 'datasets', w, 'datasets'), blocked),
+                    item('Add Datasets', 'ws-share', act(p, 'datasets', w, 'datasets'), blocked),
                     /* no Add Files here (user, 2026-10-20: "додавання файлу забери") — the Files tab and Files' ⋮ add them */
                     h(D.DropdownMenuSeparator, null),
                     item('Edit', 'rename', function () { p.onEdit(w); }),
