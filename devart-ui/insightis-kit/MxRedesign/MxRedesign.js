@@ -813,7 +813,9 @@
         D.filterMenu({ searchable: true /* sources too can be many (user, 2026-12-09: «в сорсах так само») */, multiple: true, label: 'Data source', values: srcV, onValuesChange: function (v) { setSrc(v);
             /* a dataset none of the chosen sources has drops out of the Dataset filter */
             if (v.length) setTbl(tblV.filter(function (t) { return all.some(function (m) { return v.indexOf(m.source) !== -1 && m.tables.indexOf(t) !== -1; }); })); },
-          options: [{ value: 'all', label: 'All' }].concat(knownSrc.map(function (s) { return { value: s, label: s }; })) }),
+          /* each source with its own logo, as the Provider filter and the Datasets tab list them (user, 2026-12-18: «додай іконки») */
+          options: [{ value: 'all', label: 'All' }].concat(knownSrc.map(function (s) {
+            return { value: s, label: s, icon: h(IK.ConnectorMark, { connector: s, size: 'xs' }) }; })) }),
         D.filterMenu({ searchable: true, multiple: true, label: 'Dataset', values: tblV, onValuesChange: setTbl,
           options: [{ value: 'all', label: 'All' }].concat(tblOptions.map(function (t) { return { value: t, label: t }; })) })));
 
@@ -1092,7 +1094,8 @@
       .filter(function (o) { return o.count || o.value === ftype; }));
     var srcOpts = sourcesOf(allMine)
       .map(function (k) {
-        return { value: k, label: k, count: facet('src', function (m) { return keyOf(m) === k; }) }; })
+        return { value: k, label: k, count: facet('src', function (m) { return keyOf(m) === k; }),
+          icon: h(IK.ConnectorMark, { connector: k, size: 'xs' }) }; })
       .filter(function (o) { return o.count || fsrcV.indexOf(o.value) !== -1; });
     /* the datasets the person's metrics read, counted as the other filters are */
     var dsOpts = allMine.reduce(function (a, m) {
