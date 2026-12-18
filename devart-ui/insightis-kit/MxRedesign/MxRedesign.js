@@ -1060,10 +1060,11 @@
     var fv = R.useState('all'), fver = fv[0], setFver = fv[1];
     /* Favorites, as the approved Metrics has it (user, 2026-12-09: «забув додати фільтр favorites») */
     var ff = R.useState(false), favOnly = ff[0], setFavOnly = ff[1];
+    var fd = R.useState([]), fdsV = fd[0], setFdsV = fd[1];
     /* Owner, as the approved lists have it (IK.wsOwnerOptions): there only while something is shared */
     var fo = R.useState('any'), fown = sharedMx.length ? fo[0] : 'any', setFown = fo[1];
-    function clearFind() { setFind(''); setFtype('all'); setFsrc('all'); setFver('all'); setFavOnly(false); setFown('any'); }
-    var findFiltered = ftype !== 'all' || fsrcV.length > 0 || fver !== 'all' || favOnly || fown !== 'any';
+    function clearFind() { setFind(''); setFtype('all'); setFsrc('all'); setFdsV([]); setFver('all'); setFavOnly(false); setFown('any'); }
+    var findFiltered = ftype !== 'all' || fsrcV.length > 0 || fdsV.length > 0 || fver !== 'all' || favOnly || fown !== 'any';
     /* Delete: a custom metric is deleted; a built-in one only leaves My metrics — the Library keeps it, so it asks that */
     function askRemove(m, then) { del.ask(m, function () { patch(m.id, removed(m)); if (then) then(); }, { remove: !m.custom }); }
     /* the metric a dataset's panel names, by its name */
@@ -1078,7 +1079,9 @@
       var hay = (m.name + ' ' + m.alias + ' ' + m.source + ' ' + connectionOf(m) + ' ' + m.tables.join(' ') + ' ' + (m.desc || '')).toLowerCase();
       var own = m.custom || m.edited;
       return words.every(function (w) { return hay.indexOf(w) !== -1; }) && (skip === 'type' || ftype === 'all' || (ftype === 'custom') === !!own) &&
-        (skip === 'src' || !fsrcV.length || fsrcV.indexOf(keyOf(m)) !== -1) && (skip === 'ver' || fver === 'all' || (fver === 'verified') === !!m.verified) && (skip === 'fav' || !favOnly || !!m.fav) &&
+        (skip === 'src' || !fsrcV.length || fsrcV.indexOf(keyOf(m)) !== -1) &&
+        (skip === 'ds' || !fdsV.length || (m.tables || []).some(function (t) { return fdsV.indexOf(t) !== -1; })) &&
+        (skip === 'ver' || fver === 'all' || (fver === 'verified') === !!m.verified) && (skip === 'fav' || !favOnly || !!m.fav) &&
         (skip === 'own' || IK.wsOwnerPass(fown, m.shared ? m.shared.by : null));
     }
     /* the filter is by SOURCE however the list is grouped (user, 2026-12-09: «групування по конекшену метрик але фільтр по сорсам») */
@@ -1091,20 +1094,31 @@
       .map(function (k) {
         return { value: k, label: k, count: facet('src', function (m) { return keyOf(m) === k; }) }; })
       .filter(function (o) { return o.count || fsrcV.indexOf(o.value) !== -1; });
+    /* the datasets the person's metrics read, counted as the other filters are */
+    var dsOpts = allMine.reduce(function (a, m) {
+      (m.tables || []).forEach(function (t) { if (a.indexOf(t) === -1) a.push(t); }); return a; }, []).sort()
+      .map(function (t) {
+        return { value: t, label: t, count: facet('ds', function (m) { return (m.tables || []).indexOf(t) !== -1; }) }; })
+      .filter(function (o) { return o.count || fdsV.indexOf(o.value) !== -1; });
     var favCount = facet('fav', function (m) { return !!m.fav; }), verCount = facet('ver', function (m) { return !!m.verified; });
     var shownGroups = groups.map(function (g) { return Object.assign({}, g, { metrics: g.metrics.filter(function (m) { return passes(m); }) }); }).filter(function (g) { return g.metrics.length; });
     /* 20 groups at a time + Load more, as every other list of the app (Files, the workspaces, Data Sources):
        with many connections My metrics is a long page (user, 2026-12-17). A new search starts from the first */
     var MXPAGE = 20;
     var mxp = R.useState(MXPAGE), mxShown = mxp[0], setMxShown = mxp[1];
-    R.useEffect(function () { setMxShown(MXPAGE); }, [find, ftype, fsrcV, fver, favOnly, fown]);
+    R.useEffect(function () { setMxShown(MXPAGE); }, [find, ftype, fsrcV, fdsV, fver, favOnly, fown]);
     var pageGroups = shownGroups.slice(0, mxShown);
     var toolbar = h('div', { className: 'flex flex-col gap-4' },
       h(D.SearchInput, { size: 'md', value: find, placeholder: 'Search metrics…', 'aria-label': 'Search metrics', onValueChange: setFind, onClear: function () { setFind(''); } }),
       h('div', { className: 'flex flex-wrap items-center gap-2' },
         h(D.FilterMenu, { label: 'Type', value: ftype, onValueChange: function (v) { setFtype(v || 'all'); }, options: typeOpts }),
         D.filterMenu({ searchable: true /* sources too can be many (user, 2026-12-09: «в сорсах так само») */, multiple: true,
-          label: 'Data source', values: fsrcV, onValuesChange: setFsrcV, options: [{ value: 'all', label: 'All' }].concat(srcOpts) }),
+          label: 'Data source', values: fsrcV, onValuesChange: function (v) { setFsrcV(v);
+            /* a dataset none of the chosen sources has drops out of the Dataset filter, as the Library does it */
+            if (v.length) setFdsV(fdsV.filter(function (t) { return allMine.some(function (m) { return v.indexOf(keyOf(m)) !== -1 && (m.tables || []).indexOf(t) !== -1; }); })); },
+          options: [{ value: 'all', label: 'All' }].concat(srcOpts) }),
+        dsOpts.length ? D.filterMenu({ searchable: true, multiple: true, label: 'Dataset', values: fdsV, onValuesChange: setFdsV,
+          options: [{ value: 'all', label: 'All' }].concat(dsOpts) }) : null,
         /* Owner: Me · Shared with me, while something is shared (the approved lists' filter) */
         sharedMx.length ? h(D.FilterMenu, { label: 'Owner', value: fown, onValueChange: function (v) { setFown(v || 'any'); },
           options: IK.wsOwnerOptions({ me: facet('own', function (m) { return !m.shared; }), shared: facet('own', function (m) { return !!m.shared; }) }) }) : null,
