@@ -1,27 +1,7 @@
 /* Library as cards (the mockup's CardGrid): as many 16rem columns as fit; a card is DevartUI Card elevated (the
    clickable card), its foot pinned down so a row of cards (one height, the grid's) lines them up; no min-height — it left a hole once the eyebrow went. */
 .ik-mxr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1rem; }
-/* the tables' columns; a phone keeps the metric, its value and ⋮ (My metrics) or the metric and Add (Library) —
-   Last load and Kind fold away (visibility: collapse); what is not Current shows under the name */
-/* Last load and Actions are sized by what they hold, never a share: a "Needs data" badge with its 24px fix button,
-   and ⋮ (user, 2026-12-08: «кнопки не ріжем»); the name takes what is left */
-.ik-mxr-c-name { width: auto; } .ik-mxr-c-alias { width: var(--mxr-alias-w, 10rem); }   /* an alias whole, its Copy beside it (user, 2026-12-09: «розшир колонку для еліасів, щоб воно не обрізалось»); the longest few still cut, the full one on hover */ .ik-mxr-c-val { width: 13rem; }   /* number + 12 + the 96px trend + the cell's sides: a share cut the number at narrow widths */ .ik-mxr-c-last { width: 8.5rem; }   /* the widest pill (18 hours ago, 100px) + the cell's sides; no fix button there any more (user, 2026-12-09: «тут не могло бути вужче?») */ .ik-mxr-c-act { width: 5.5rem; }   /* "Actions" whole: 5.5rem (user, 2026-12-09: «чому троеточить») */
-.ik-mxr-phone { display: none; }
-/* tablet: Alias folds away before the name is squeezed — it is in Metric details; the chart stays (user, 2026-12-09: «дуже затиснуто», «куди дівся графік?») */
-@media (max-width: 1023px) {
-  .ik-mxr-c-alias { visibility: collapse; width: 0; }
-  .ik-mxr-my tr > :nth-child(2):not(:last-child) { visibility: hidden; overflow: hidden; padding-inline: 0; }
-}
-@media (max-width: 639px) {
-  .ik-mxr-c-opt { visibility: collapse; width: 0; }
-  .ik-mxr-c-name { width: auto; } .ik-mxr-c-val { width: 24%; } .ik-mxr-c-act { width: 3.5rem; }   /* ⋮ is 24px + the cell's 16px sides */
-  .ik-mxr-spark { display: none; }
-  /* a collapsed column keeps its cells: their content hides too (a badge would spill past the card) */
-  .ik-mxr-my tr > :nth-child(2):not(:last-child),
-  .ik-mxr-my tr > :nth-child(4):not(:last-child),
-  .ik-mxr-my tr > :nth-child(5):not(:last-child) { visibility: hidden; overflow: hidden; padding-inline: 0; }
-  .ik-mxr-phone { display: block; }
-}
+@media (max-width: 639px) { .ik-mxr-spark { display: none; } }
 
 /* My metrics: the alias's Copy shows on the alias's own hover, not the row's (user, 2026-12-09: «іконку копіювання показуй тільки на ховер аліаса») */
 /* Copy belongs to the alias, and comes up on the alias's own hover — the row's hover showed it on every row the
@@ -43,7 +23,6 @@
 /* Status (verified or not) sized by its badge; the mark by the name only where the column folds away (a phone) */
 /* min-width, not width: the phone rule above folds the column to 0, and a later width here won (Chrome then took the hidden
    136px off the table — My metrics half wide on a phone, user 2026-12-11) */
-@media (min-width: 640px) { .ik-mxr-c-ver { width: 8.5rem; } }
 @media (min-width: 640px) { .ik-mxr-vmark { display: none; } }
 
 /* the points table sits in a Card: its last row keeps no rule of its own — the card's edge is the one (user, 2026-12-10: «що за подвійний бордер в таблиці?») */
@@ -92,6 +71,10 @@
 .ik-mxr-card-val { flex: none; width: 11rem; text-align: right; }
 .ik-mxr-card-badge { flex: none; width: 7rem; }
 .ik-mxr-card-last { flex: none; width: 8.5rem; }
+/* tablet and narrower: the alias folds away before the name is squeezed — it is in Metric details
+   (user, 2026-12-09: «дуже затиснуто»). The rule sat on the table's column and stayed behind when the list
+   became cards: at 375 the 10rem alias cut the name to "Contac ts…" (user, 2026-12-18) */
+@media (max-width: 1023px) { .ik-mxr-card-alias { display: none; } }
 @media (max-width: 860px) { .ik-mxr-card-badge { display: none; } }
 @media (max-width: 640px) {
   .ik-mxr-card { flex-wrap: wrap; }
