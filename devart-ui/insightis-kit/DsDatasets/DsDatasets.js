@@ -50,11 +50,14 @@
        stays bare, as before — p.mark false */
     var mark = p.mark && (d.shared || d.by)
       ? h(IK.WsSharedMark, { name: d.id, by: d.by || (d.shared && d.shared.by), ws: d.wsNames, muted: !!d.muted, noun: 'datasets' }) : null;
-    if (p.card) return h('span', { className: 'flex min-w-0 flex-col' },
-      h('span', { className: 'flex min-w-0 items-center gap-2' },
-        h(IK.ItemTitle, null, d.id), mark),
-      same ? null : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, 'from ' + d.origin));
-    return h(D.TableRowName, { name: d.id, second: same ? undefined : 'from ' + d.origin }, mark);
+    var ic = p.icon && d.connector ? h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }) : null;
+    if (p.card) return h('span', { className: 'flex min-w-0 flex-1 items-center gap-2' }, ic,
+      h('span', { className: 'flex min-w-0 flex-col' },
+        h('span', { className: 'flex min-w-0 items-center gap-2' },
+          h(IK.ItemTitle, null, d.id), mark),
+        same ? null : h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, 'from ' + d.origin)));
+    var line = h(D.TableRowName, { name: d.id, second: same ? undefined : 'from ' + d.origin }, mark);
+    return ic ? h('span', { className: 'flex min-w-0 items-center gap-2' }, ic, line) : line;
   };
   /* Rows — the mockup's column (user, 2026-12-08: «чому ти не забрав ці данні?»): the row count, its columns under it;
      right-aligned, figures in tabular numbers */
@@ -398,12 +401,11 @@
     var body = !open ? [] : list.map(function (d) {
       return h(D.TableRow, { key: d.id, 'data-interactive': '', className: p.selected === d.id ? 'is-selected' : undefined,
         onClick: function () { if (p.onOpen) p.onOpen(d); } },
-        h(D.TableCell, null, h(IK.DsDatasetName, { d: d, mark: true })),
+        h(D.TableCell, null, h(IK.DsDatasetName, { d: d, mark: true, icon: srcCol })),
         /* flat: what it reads is its source, never its connection — a connection is not shared (user, 2026-12-17:
            «з поширених датасетів повністю забираємо коннекшени … лишаємо тільки source») */
-        srcCol ? h(D.TableCell, null, h('span', { className: 'flex min-w-0 items-center gap-2' },
-          h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }),
-          h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'truncate' }, d.connector))) : null,
+        srcCol ? h(D.TableCell, null,
+          h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'truncate' }, d.connector)) : null,
         h(D.TableCell, null, h(IK.DsDatasetCreated, { d: d })),
         /* Metrics before Rows (user, 2026-12-10: «поміняй місцями») */
         /* the cell is part of the row (its click opens the dataset); only its own button or link keeps the click (user,
@@ -434,9 +436,8 @@
           h('div', { className: IK.cx('ik-dsd-rowcard group/row', p.selected === d.id && 'is-selected'), 'data-interactive': '',
             role: 'button', tabIndex: 0, onClick: function () { if (p.onOpen) p.onOpen(d); },
             onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (p.onOpen) p.onOpen(d); } } },
-            h('span', { className: 'flex min-w-0 flex-1' }, h(IK.DsDatasetName, { d: d, mark: true, card: true })),
-            srcCol ? h('span', { className: 'ik-dsd-rc-src flex min-w-0 items-center gap-2' },
-              h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }),
+            h('span', { className: 'flex min-w-0 flex-1' }, h(IK.DsDatasetName, { d: d, mark: true, card: true, icon: srcCol })),
+            srcCol ? h('span', { className: 'ik-dsd-rc-src flex min-w-0 items-center' },
               h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'truncate' }, d.connector)) : null,
             h('span', { className: 'ik-dsd-rc-created' }, h(IK.DsDatasetCreated, { d: d })),
             h('span', { className: 'ik-dsd-rc-mx' }, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd })),
