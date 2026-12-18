@@ -404,10 +404,11 @@
         .map(function (r) { return r.connector + '|' + r.alias; });
     }
     function dropDs(d) {
-      var had = dsPool.filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
-      ws.dropFromPick(w.id, d.connection, had, d.id);
-      if (dsPanel === d.id) setDsPanel(null);
-      D.toast(d.id + ' is no longer in ' + w.name);
+      pa.askRemove({ kind: 'dataset', name: d.id, metrics: (d.metrics || []).length, wsName: w.name, run: function () {
+        var had = dsPool.filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; });
+        ws.dropFromPick(w.id, d.connection, had, d.id);
+        if (dsPanel === d.id) setDsPanel(null);
+      } });
     }
     function wsDsIds() { return conns.reduce(function (a, c) { return a.concat(wsDatasetsOf(c).map(function (d) { return d.id; })); }, []); }
     /* the datasets as Data Sources' own tab shows them, read here — they are changed where they live */
