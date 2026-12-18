@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis kit · Storybook</title>
 <link rel="stylesheet" href="../../ds-bundle/styles.css">
-<link rel="stylesheet" href="insightis-kit.css?v=53e4c7b1b0">
-<link rel="stylesheet" href="../review-kit/review-kit.css?v=53e4c7b1b0">
+<link rel="stylesheet" href="insightis-kit.css?v=4be74ff4b5">
+<link rel="stylesheet" href="../review-kit/review-kit.css?v=4be74ff4b5">
 <script src="../../ds-bundle/_vendor/react.js"></script>
 <script src="../../ds-bundle/_ds_bundle.js"></script>
-<script src="insightis-kit.js?v=53e4c7b1b0" data-stories></script>
-<script src="../review-kit/review-kit.js?v=53e4c7b1b0" data-stories></script>
+<script src="insightis-kit.js?v=4be74ff4b5" data-stories></script>
+<script src="../review-kit/review-kit.js?v=4be74ff4b5" data-stories></script>
+<!-- The shared core (core/ik-core.js) is not a <Name>/ folder, so build-index.mjs never lists its stories
+     in the loader above. They are loaded here, carrying whatever stamp the kit tag above carries. -->
+<script>
+  (function () {
+    var kit = document.querySelector('script[src*="insightis-kit.js"]');
+    var q = (kit.getAttribute('src').split('?')[1] || '');
+    document.write('<scr' + 'ipt src="core/core.stories.js' + (q ? '?' + q : '') + '"><\/scr' + 'ipt>');
+  })();
+</script>
 <style>
   /* storybook layout only */
   .pg-sb { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: calc(100svh - 3.5rem); }
@@ -27,6 +36,8 @@
   /* content-box: the story inside gets exactly a 375px viewport, the 1px frame sits outside it */
   .pg-sb-frame { display: block; box-sizing: content-box; width: 375px; border: 1px solid hsl(var(--stroke-border)); border-radius: var(--radius-lg); }
   .pg-sb-ov { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .5rem; }
+  /* the Core glyph reference — narrow tiles, as many per row as fit */
+  .pg-sb-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr)); gap: .5rem; }
   .pg-frame { padding: 1rem; min-height: 100svh; box-sizing: border-box; background: hsl(var(--surface-page)); }
   @media (max-width: 767px) { .pg-sb { grid-template-columns: 1fr; } .pg-sb-nav { position: static; max-height: none; border-right: 0; }
                               .pg-sb-main { padding: 1rem; } }
@@ -59,6 +70,8 @@
   var C = 'Components', P = 'Page elements';
   var GROUPS = {
     product: [
+      /* core/ik-core.js — what every component and every page is built on, so it comes first */
+      { section: C, title: 'Core', items: ['Core'] },
       { section: C, title: 'App shell', items: ['AppShell', 'AppSidebar', 'SidebarChats', 'AccountMenu', 'BalancePopover', 'ListPage', 'LoadMore'] },
       { section: C, title: 'Chat', items: ['Composer', 'ChatPrompt', 'ChatThread', 'ChatHeader', 'ChatToolCalls', 'AskUserPanel'] },
       { section: C, title: 'Connections', items: ['ConnectDialog', 'ConnectorMark'] },
@@ -169,7 +182,10 @@
     return byName[route] ? route : '';
   }
 
-  /* The component's own file: its header comment is the docs; what it calls says what it is made of. */
+  /* The component's own file: its header comment is the docs; what it calls says what it is made of.
+     Core is the one entry that is not a <Name>/<Name>.js — the kit's shared base. */
+  var SOURCE = { Core: 'core/ik-core.js' };
+  function srcPath(name) { return SOURCE[name] || name + '/' + name + '.js'; }
   var sources = {};
   function useSource(name) {
     var s = R.useState(sources[name] || null), src = s[0], set = s[1];
@@ -177,7 +193,7 @@
       if (sources[name]) { set(sources[name]); return; }
       set(null);
       var dead = false;
-      fetch(KITS[KIT].dir + name + '/' + name + '.js').then(function (r) { if (!r.ok) throw r; return r.text(); })
+      fetch(KITS[KIT].dir + srcPath(name)).then(function (r) { if (!r.ok) throw r; return r.text(); })
         .then(function (t) { sources[name] = { text: t }; if (!dead) set(sources[name]); })
         .catch(function () { sources[name] = { error: true }; if (!dead) set(sources[name]); });
       return function () { dead = true; };
@@ -358,9 +374,9 @@
         h(D.TabsContent, { value: 'docs' },
           !src ? h(D.Spinner, { size: 'sm', label: 'Loading' })
             : src.error ? h(D.StatusView, { size: 'sm', title: 'Docs need a server',
-                description: 'The header comment of ' + name + '/' + name + '.js is read over http — open the storybook from a local server or GitHub Pages' })
+                description: 'The header comment of ' + srcPath(name) + ' is read over http — open the storybook from a local server or GitHub Pages' })
             : a.doc ? h(D.CodeBlock, { code: a.doc, copyable: false }, a.doc)
-            : h(D.StatusView, { size: 'sm', title: 'No header comment', description: name + '/' + name + '.js starts without one' }))));
+            : h(D.StatusView, { size: 'sm', title: 'No header comment', description: srcPath(name) + ' starts without one' }))));
   }
 
   function App() {
