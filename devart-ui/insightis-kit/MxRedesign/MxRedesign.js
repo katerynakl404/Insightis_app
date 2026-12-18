@@ -170,12 +170,15 @@
       /* the dataset by its own name (d.id), as its row on Data Sources; the table only while there is none */
       var name = o.onDataset ? IK.dpLink(d.id, function () { o.onDataset(d); }) : d.id;
       /* the dataset it reads (user, 2026-12-08: «тейбл ?» — the link opens a dataset, not a table) */
-      return [{ label: 'Dataset', half: true, value: h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2 break-words' }, name,
-        t.state === 'failing' && broken && o.onReauth
-          ? h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: 'failed', text: IK.dsLast(d),
-              error: (cn.error || d.error || 'Last load failed') + ' \u00b7 reauthorize ' + (cn.label || cn.name) + ' in Data Sources' })
-          : h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: d.status === 'failed' ? 'failed' : undefined, text: IK.dsLast(d), error: d.error })) },
-        { label: 'Dataset owner', half: true, value: d.by || (d.shared && d.shared.by) || 'You' }];
+      var by = d.by || (d.shared && d.shared.by);
+      return [{ label: 'Dataset', half: true, value: h('span', { className: 'flex min-w-0 flex-col gap-0.5' },
+        h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2 break-words' }, name,
+          t.state === 'failing' && broken && o.onReauth
+            ? h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: 'failed', text: IK.dsLast(d),
+                error: (cn.error || d.error || 'Last load failed') + ' \u00b7 reauthorize ' + (cn.label || cn.name) + ' in Data Sources' })
+            : h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: d.status === 'failed' ? 'failed' : undefined, text: IK.dsLast(d), error: d.error })),
+        h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' },
+          by ? 'Shared with you by ' + by : 'Yours')) }];
     /* who verified it and when, or nothing when no one has — read only: a metric is verified on save, in the editor's
        verify step (IK.MxVerifyStep), no switch here (user, 2026-12-09: «позабирай тогли верифікації»). Not verified opens the
        check, as the same badge does in the table (user, 2026-12-15: «не клікабельний з усіх місць … мав би поводитись однаково») */
