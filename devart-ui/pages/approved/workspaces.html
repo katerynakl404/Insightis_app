@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=2437dfd047">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=2437dfd047">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=8d122c920d">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=8d122c920d">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=2437dfd047"></script>
-<script src="../../review-kit/review-kit.js?v=2437dfd047"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=8d122c920d"></script>
+<script src="../../review-kit/review-kit.js?v=8d122c920d"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -289,7 +289,6 @@
     /* the datasets live where Data Sources keeps them: a workspace shows the tables of its connections,
        never a copy of its own (user, 2026-12-16). The layout is the one switch Data Sources has. */
     var dsL = RK.useDatasetsLayout(), dsOn = dsL.on;
-    var dsG = RK.useDatasetGrouping();   /* the datasets concept, the same one Data Sources is reviewed in */
     var wdsData = IK.useDatasetsWithMetrics(IK.useShared('datasets', IK.dsSeedDatasets)[0]);
     /* the person's own metrics live where the Metrics page keeps them (IK.useShared('metrics')), so one added
        there can be given from here the moment it exists */
@@ -431,11 +430,13 @@
       var shownDs = all.filter(function (d) { return hit(dsQ, d.id) || hit(dsQ, d.origin) || hit(dsQ, d.connector); });
       return { value: 'datasets', label: 'Datasets', body: !all.length
         ? emptyState({ title: 'No datasets yet',
-            description: owner ? 'Share a table and it shows here' : 'The tables ' + w.owner.name + ' shares show here' })
+            description: owner ? 'Share a table and it shows here' : 'The tables ' + w.owner.name + ' shares show here',
+            action: owner ? h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share' }),
+              onClick: function () { setDlg({ kind: 'datasets' }); } }, 'Share Datasets')) : undefined })
         : h(IK.Fragment, null, wsSearch('datasets', dsQ, setDsQ), !shownDs.length ? wsNoMatch(dsQ, setDsQ)
         /* no Add Metric here: a metric is made on Metrics (rule 23) */
         : h(IK.Fragment, null, h(IK.DsDatasetList, { datasets: shownDs.slice(0, dsShown),
-            by: owner ? undefined : w.owner.name, selected: dsPanel, cards: dsG.cards,
+            by: owner ? undefined : w.owner.name, selected: dsPanel, cards: true,
             onRefresh: owner ? function (d) { IK.loads.addDataset(d.id, d.connection); } : undefined,
             onMetric: function (x, how) { location.href = IK.dsAddMetricHref(x, how); },
             onOpen: function (d) { setDsPanel(d.id); },
@@ -487,12 +488,12 @@
              (user, 2026-12-17: «метрики в workspace взагалі не оновилось. Вони ж мають виглядати так само, як
              вони виглядають зараз в табі Мої метрики»); Approved keeps IK.WsMetrics */
           ? ver.redesign
-            ? h(IK.MxRedesign, { cards: dsG.cards, mode: 'filled', mineOnly: true, datasets: wdsData, connections: conns,
+            ? h(IK.MxRedesign, { cards: true, mode: 'filled', mineOnly: true, datasets: wdsData, connections: conns,
                 onlyConnections: conns.map(function (c) { return c.label || c.name; }),
                 onSharedConnection: function (label) { var c = conns.filter(function (x) { return (x.label || x.name) === label; })[0]; if (c) setPanel(c.id); } })
             : h(IK.WsMetrics, { rows: ownMx, owner: true, ws: ws, free: free, onOpenConnection: function (cid) { setPanel(cid); }, onCreate: function (c) { pa.createMetric(c || null, w); } })
           : emptyState({ title: 'No metrics yet', description: 'Add one of yours, or they come with the datasets you share',
-              action: h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }),
+              action: h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share' }),
                 onClick: function () { setDlg({ kind: 'metrics' }); } }, 'Share Metrics')) }) },
         { value: 'files', label: 'Files', body: files.length
           ? h(IK.WsFiles, { files: files, owner: true, onOpen: openFile, previewId: filePrev && filePrev.id, shareLocked: free,
@@ -506,7 +507,7 @@
                 else D.toast(ids.length > 1 ? 'Downloading ' + ids.length + ' files' : 'Download started');
               } })
           : emptyState({ title: 'No files yet', description: 'Add files here or from the Files page',
-              action: h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }), onClick: shareFiles }, 'Share Files')) }) },
+              action: h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share' }), onClick: shareFiles }, 'Share Files')) }) },
         { value: 'members', label: 'Members', body: h(IK.WsMembers, { ws: w, me: ws.me, onRemove: removeMember, onResend: resend, onRevoke: revoke,
             emptyAction: h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-users' }), onClick: function () { setDlg({ kind: 'invite' }); } }, 'Invite Members')) }) },
       ].filter(Boolean);
@@ -521,7 +522,7 @@
         /* there once the owner has added a connection (user, 2026-11-09) */
         wsDsIds().length ? { value: 'metrics', label: 'Metrics', body: nMetrics
           ? ver.redesign
-            ? h(IK.MxRedesign, { cards: dsG.cards, mode: 'filled', mineOnly: true, readOnly: true, datasets: dsPool, connections: conns,
+            ? h(IK.MxRedesign, { cards: true, mode: 'filled', mineOnly: true, readOnly: true, datasets: dsPool, connections: conns,
                 metrics: IK.mxrFromShared(w.connections.map(function (c) { return Object.assign({}, c, { by: w.owner.name, wsName: w.name }); })) })
             : h(IK.WsMetrics, { ws: ws, rows: rows })
           : emptyState({ title: 'No metrics yet', description: 'Metrics come with the datasets shared here' }) } : null,
@@ -545,15 +546,15 @@
     var TAB_ACTION = {
       members: ['Invite Members', 'ws-users', function () { setDlg({ kind: 'invite' }); }],
       /* every Add takes the plus, as Add Connection (user, 2026-10-19: 'чому різні іконки') */
-      files: ['Share Files', 'plus', shareFiles],
+      files: ['Share Files', 'ws-share', shareFiles],
       /* as Metrics' title action: Create metric, in place — on the redesign the picker first, since a metric
          of one's own can be given from here too (user, 2026-12-16); Create Metric is in its footer */
       /* "Add Metrics" read as making one; this says it picks from the metrics the person has (user, 2026-12-17:
          «більш очевидно, що це буде додавання метрики, а не створення нової метрики») */
-      metrics: dsOn ? ['Share Metrics', 'plus', function () { setDlg({ kind: 'metrics' }); }]
+      metrics: dsOn ? ['Share Metrics', 'ws-share', function () { setDlg({ kind: 'metrics' }); }]
         : ['Create Metric', 'plus', function () { pa.createMetric(null, w); }],
       /* a table of one's own into the workspace — its connection comes along if it is not there yet */
-      datasets: ['Share Datasets', 'plus', function () { setDlg({ kind: 'datasets' }); }]
+      datasets: ['Share Datasets', 'ws-share', function () { setDlg({ kind: 'datasets' }); }]
     };
     var ta = owner ? TAB_ACTION[cur] : null;
     var titleAction = ta ? h(IK.Locked, lockWs,
@@ -597,7 +598,6 @@
       }),
       h(RK.ReviewBar, { title: 'Workspaces', status: ver.redesign ? 'wip' : 'approved', size: 'sm', autoHeight: true, plan: false,
         controls: [ver.control].concat(dsOn && dsL.control && (cur === 'connections' || cur === 'datasets') ? [dsL.control] : [])
-          .concat(cur === 'datasets' || cur === 'metrics' ? [dsG.control] : [])
           .concat(RK.workspaceControls({ here: 'workspace', ws: ws, w: w, tab: cur })) }),
       h(IK.AppShell, { nav: 'workspaces', burger: false, scroll: false, workspaces: ws, trialDays: trial ? 3 : undefined },
         h('div', { className: 'pg-split' }, h(IK.ListPage, { title: w.name, truncate: true, actions: titleAction, backLabel: 'Back to workspaces', onBack: function () { RK.setWs({ w: null, tab: null }); } },

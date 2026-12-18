@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=2437dfd047">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=2437dfd047">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=8d122c920d">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=8d122c920d">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=2437dfd047"></script>
-<script src="../../review-kit/review-kit.js?v=2437dfd047"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=8d122c920d"></script>
+<script src="../../review-kit/review-kit.js?v=8d122c920d"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -147,7 +147,6 @@
     var dsL = RK.useDatasetsLayout(), dsOn = dsL.on, dsTab = dsL.tab;
     /* two concepts of the Datasets tab, side by side behind a switch (user, 2026-12-17: «підготую два
        альтернативних концепти з датасетами») */
-    var dsG = RK.useDatasetGrouping();
     /* a dataset is never shared here: the datasets are the redesign, and the redesign has no workspaces (user,
        2026-12-10) — Share via Workspace, the form's Share with and a dataset's Access are parked with the rest of
        the workspace work, for a task of its own (_local/workspaces-on-redesign-2026-12-10/). */
@@ -487,8 +486,8 @@
        табах каунтери, а на коннекшенах немає?») — DevartUI TabsTrigger count, its Counter */
     var tabConns = hasConn ? ownRows : [];
     var tabDsN = tabConns.reduce(function (n, c) { return n + datasetsOf(c).length; }, 0)
-      + (dsG.flat && IK.dsSharedPool ? IK.dsSharedPool().length : 0);
-    var dsTabName = dsG.flat ? 'Datasets' : 'My datasets';
+      + (IK.dsSharedPool ? IK.dsSharedPool().length : 0);
+    var dsTabName = 'Datasets';
     function plural(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
     /* with datasets as accordions inside the connections, the tab is named and counted by its datasets (user, 2026-12-08:
        «якщо акордеон то називай датасетами») */
@@ -534,7 +533,6 @@
         { label: 'Page state', value: load[0], onChange: load[1],
           options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }] },
         /* the two dataset concepts, while the choice is open */
-        dsOn && tab === 'datasets' ? dsG.control : null,
         /* where the datasets are was settled: a tab of their own (no switch) */
       ].concat(RK.workspaceControls({ here: 'data-sources' }))) }); })(),
       /* every load is in the tray, a refresh too — the row's own pill says it in place, the tray says it wherever
@@ -617,32 +615,24 @@
                 var q = qOf();
                 return srcPass(d.connector) && (!q || ((d.id || '') + ' ' + (d.origin || '') + ' ' + (d.connector || '') + ' ' + (d.by || '')).toLowerCase().indexOf(q) !== -1);
               }) : [];
-              var sharedList = !shownShared.length || dsG.flat ? null
-                : h(IK.DsDatasetList, { title: 'Shared with me', datasets: shownShared, selected: dsPanel, noSource: true,
-                    onOpen: function (d) { setPanel(null); setDsPanel(d.id); }, onMetric: dsHandlers.onMetric, onMetrics: dsHandlers.onMetrics });
               /* loading: the groups ghost (IK.DsDatasetsSkeleton) — what is there is not known yet, so no empty state
                  and no Owner filter, whose counts come with the data */
-              if (loading) return h(IK.Fragment, null, searchBox('datasets'), h(IK.DsDatasetGroups, { loading: true }));
+              if (loading) return h(IK.Fragment, null, searchBox('datasets'), h(IK.DsDatasetList, { loading: true }));
               /* nothing connected: Create Dataset would open an empty list of connections (user, 2026-12-08), so the way in is
                  connecting a source — the Catalog, as Create Connection does */
               if (!all.length && !shownShared.length && !hasConn) return emptyConnect();
               if (!all.length && !shownShared.length) return h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No datasets yet',
                 description: 'A dataset is one table of a connection, loaded into Insightis',
                 actions: h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, { variant: 'primary', size: 'sm', leftSlot: h(IK.Icon, { name: 'plus' }) /* a create button leads with +, as Create Metric and the group head's Create Dataset (user, 2026-12-15: «в чому сенс … інша лідінг-іконка») */, onClick: function () { setDsStart(true); } }, 'Create Dataset')) });
-              var dpage = pageOf(shown, dShown, setDShown);
               return h(IK.Fragment, null, searchBox('datasets'), filters,
                 !shown.length && !shownShared.length ? noMatch()
                   : h(IK.Fragment, null,
                       /* One list: one's own and the shared ones together, no split and no groups — a shared
                          row is marked beside its name (user, 2026-12-17: «одним списком … біля пошарених,
                          біля тайтлу мала з'явитись іконка») */
-                      dsG.flat
-                        ? h(IK.DsDatasetList, Object.assign({ selected: dsPanel, cards: dsG.cards,
-                            datasets: shown.reduce(function (a2, c) { return a2.concat(datasetsOfQ(c)); }, []).concat(shownShared) }, dsHandlers,
-                            { onOpen: function (d) { setPanel(null); setDsPanel(d.id); } }))
-                        : shown.length ? h(IK.Fragment, null, h(IK.DsDatasetGroups, Object.assign({ connections: dpage.page, datasetsOf: datasetsOfQ, selected: dsPanel,
-                            onConnection: function (c) { setDsPanel(null); setPanel(keyC(c)); } }, dsHandlers)), dpage.more) : null,
-                      sharedList));
+                      h(IK.DsDatasetList, Object.assign({ selected: dsPanel, cards: true,
+                        datasets: shown.reduce(function (a2, c) { return a2.concat(datasetsOfQ(c)); }, []).concat(shownShared) }, dsHandlers,
+                        { onOpen: function (d) { setPanel(null); setDsPanel(d.id); } }))));
             })()) : null,
 
             /* ── Catalog ── (a page of its own with Catalog: Page) */

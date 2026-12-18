@@ -27,7 +27,7 @@
      whatever is in it already — no gear to manage it, its tab does that (user, 2026-10-21: "завжди + не треба
      налаштувань") — locked while Blocked */
   function tileAction(label, onClick, icon, locked) {
-    var add = icon === 'plus';
+    var add = icon === 'plus' || icon === 'ws-share';
     var btn = h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': label, onClick: onClick, className: '-my-1 -mr-1' /* the glyph as far from the right edge as from the top: 18 and 18 (user, 2026-12-09: «до права більше ніж до верху») */ }, h(IK.Icon, { name: icon }));
     /* locked, the + stays a + — an icon-only button that turned into a padlock no longer says what it does (user,
        2026-10-21: 'якщо іконка була - вона не мала змінитись на замок'); its tooltip and the upgrade popover say why */
@@ -54,7 +54,7 @@
     /* a tile's action: the Owner adds (+), always; a Member none — the tabs are right above (user, 2026-10-21: 'забери стрілки') */
     function act(tab, addLabel, onAdd) {
       if (!owner) return undefined;
-      return tileAction(addLabel, onAdd, 'plus', p.addLocked);
+      return tileAction(addLabel, onAdd, /^Share /.test(addLabel) ? 'ws-share' : 'plus', p.addLocked);
     }
     var tMembers = h(D.StatTile, { size: 'sm', label: 'Members', value: w.members.length, rightSlot: act('members', 'Invite Members', p.onInvite),
       /* no names and no 'Just you' — the count says it, the Members tab lists them; only what waits: invitations

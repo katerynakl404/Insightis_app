@@ -280,10 +280,15 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
     metrics table came to read heavier than the datasets table beside it (user, 2026-12-17: «зроби
     уніфікований компонент, який використовується для тайтлу»).
 
-25. **Every list of datasets or metrics has the table-or-cards switch** (locked 2026-12-17). The ReviewBar's
-    **Lists** control (`RK.useDatasetGrouping`) governs Data Sources, Metrics and a workspace's tabs alike:
-    Grouped · Table · Cards, with the cards carrying the same columns the table shows (user, 2026-12-17:
-    «всюди, де зустрічаються метрики і датасети, зроби перемикач — таблиця чи картки»).
+25. **Datasets and metrics are cards — everywhere, with no other shape** (locked 2026-12-18). Data Sources,
+    Metrics and a workspace's tabs all list them as cards carrying the columns the old table showed; the
+    Grouped · Table · Cards review switch and the grouping by connection it offered are gone (user,
+    2026-12-18: «картки лиши на метрики та датасети», after «ми ж відмовились від ідеї групувань по конекшену»).
+
+26. **Sharing wears the share glyph, never a plus** — every Share Datasets / Share Metrics / Share Files
+    action (menu row, tile action, cell link, empty state) carries `ws-share`; a plus says "make a new one",
+    which sharing is not (user, 2026-12-18: «чому не іконка share»). Every empty state of a tab the Owner
+    can fill carries that action — the Datasets tab included.
 
 ## Verifying a page
 
