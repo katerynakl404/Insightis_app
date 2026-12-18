@@ -106,7 +106,7 @@
         /* h-5: the name's own line box, so the row keeps its 46px whatever the ghost's thickness */
         h('span', { className: 'flex h-5 min-w-0 flex-1 items-center' },
           h(D.Skeleton, { className: 'h-4 w-52' })),
-        h(D.Skeleton, { className: 'h-4 w-14' }),
+        h('span', { className: 'ik-chatrow-time flex items-center' }, h(D.Skeleton, { className: 'h-4 w-14' })),
         h(D.Skeleton, { rounded: 'sm', className: 'size-4' })));
   };
 
