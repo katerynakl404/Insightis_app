@@ -1055,7 +1055,7 @@
   IK.wsUnavailableTip = function (p) {
     p = p || {};
     if (p.locked) return 'Your plan doesn’t include shared ' + (p.noun || 'items');
-    var lapsed = (p.by || 'Its owner') + '’s plan no longer includes Workspaces, so what was shared there cannot be read';
+    var lapsed = (p.by || 'Its owner') + '’s plan no longer includes Workspaces, so you can’t use this data in chats';
     return alsoMine(p) ? lapsed + '. ' + ownPlan(p) : lapsed;
   };
   /* IK.WsUnavailableMark({ by, locked, noun }) — the one sign of a shared row that can't be used, the same on
@@ -1178,7 +1178,7 @@
   IK.wsUnavailableReason = function (p) {
     p = p || {};
     if (p.locked) return 'Your plan doesn’t include shared ' + (p.noun || 'items');
-    return 'The owner’s plan no longer includes Workspaces';
+    return 'The owner’s plan no longer includes Workspaces, so you can’t use this data in chats';
   };
   /* both at once: Ask Owner to Renew is the action; one's own plan a quieter line under it, its link the way — a
      second button read odd (user, 2026-10-21: "виглядає дивно - потрібно було б просто дати це інфо меседжем менш
