@@ -1314,32 +1314,33 @@
      що якщо доступно, значить іконка шейру. Якщо недоступно, значить іконка ворнінгу»): the people glyph with
      its tooltip while it can be used; the amber warning with the Problem popover — who shared it, where, what
      is wrong, and Ask Owner to Renew — when the owner's plan lapsed. */
-  IK.WsSharedMark = function WsSharedMark(p) {
-    if (!p.muted && !p.locked) return h(IK.WsOwnerMark, p);
-    var ws = (Array.isArray(p.ws) ? p.ws : p.ws ? String(p.ws).split(/ · | and |, /) : []).filter(Boolean);
-    var by = p.by || 'Its owner';
-    /* it reads as one short story, not as two piles of labels (user, 2026-12-17: «зробив прям легкий для
-       сприйняття … чітко буде сказано, що така-то людина поширила в таких-то workspaces, але по такій-то
-       причині доступу нема. Можна зареквестити»): who shared it and where, then why it cannot be read,
-       then the way back under it */
-    var desc = by + (ws.length ? ' shared this with you in ' + IK.wsJoin(ws) : ' shared this with you');
-    /* the ask the page gives every mark (IK.wsMarks.renewal), so the popover always has its way back */
-    var opt = IK.wsMarks || {};
-    var renewal = p.renewal || (opt.renewal ? opt.renewal(by) : null);
-    return h(IK.WsUnavailableMark, { name: p.name, by: p.by, noun: p.noun, feature: p.feature, renewal: renewal,
-      locked: !p.muted && !!p.locked, descLabel: 'Shared with you', description: desc, withAction: true });
-  };
   IK.wsTipList = function (ws) { return (Array.isArray(ws) ? ws : ws ? String(ws).split(/ · | and |, /) : []).filter(Boolean); };
   IK.wsSharedTip = function (p) {
     p = p || {};
     var ws = IK.wsTipList(p.ws), by = p.by || '';
     if (!by && !ws.length) return 'Shared with you';
-    return h('span', { className: 'flex flex-col gap-1' },
-      by ? h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, by)) : h('span', null, 'Shared with you'),
-      ws.map(function (n) { return h(IK.WsLine, { key: n, name: n, tone: p.tone }); }),
-      p.pick ? h('span', { className: 'opacity-80' }, p.pick) : null);
+    return by ? by + (ws.length ? ' shared this with you in ' + IK.wsJoin(ws) : ' shared this with you')
+      : 'Shared with you in ' + IK.wsJoin(ws);
+  };
+  IK.WsSharedMark = function WsSharedMark(p) {
+    var ws = IK.wsTipList(p.ws), by = p.by || 'Its owner';
+    var bad = !!(p.muted || p.locked);
+    /* who shared it and where, in one sentence — and, when it cannot be used, the problem under it
+       with the way back (user, 2026-12-18) */
+    var desc = by + (ws.length ? ' shared this with you in ' + IK.wsJoin(ws) : ' shared this with you');
+    var opt = IK.wsMarks || {};
+    var renewal = p.renewal || (opt.renewal ? opt.renewal(by) : null);
+    return h(IK.StatusMark, {
+      name: p.name, description: desc, descLabel: 'Shared with you',
+      icon: 'ws-users', inert: p.inert, defaultOpen: p.defaultOpen,
+      problems: bad ? [{ kind: 'warning', text: IK.wsUnavailableReason(p) }] : [],
+      action: bad ? IK.wsUnavailableAction(Object.assign({ size: 'sm' }, p, { renewal: renewal })) : null
+    });
   };
   IK.WsOwnerMark = function WsOwnerMark(p) {
+    return h(IK.WsSharedMark, Object.assign({}, p, { muted: false, locked: false }));
+  };
+  IK.WsOwnerMarkTip = function WsOwnerMarkTip(p) {
     var by = p.by || '';
     var ws = (Array.isArray(p.ws) ? p.ws : p.ws ? String(p.ws).split(/ · | and |, /) : []).filter(Boolean);
     /* who, then each workspace on its own line with the workspace glyph, centred on its first line \u2014 the same list the

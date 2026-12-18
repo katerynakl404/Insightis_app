@@ -151,6 +151,9 @@
      Version's Provider filter when it knows the connection */
   IK.connMetricsHref = function (c) { return c ? (IK.wsMetricsHref && IK.wsMetricsHref(c)) || IK.mxMetricsHref(c.label || c.name) : null; };
   /* Metrics' library narrowed to this dataset: its ready metrics, and Create Metric on it */
+  /* the dataset's own editor, wherever the window was opened from (user, 2026-12-18: «вікно датасету,
+     неважливо з якого місця відкривається, завжди однакове») */
+  IK.dsEditHref = function (d) { return IK.wsHref('approved/data-sources_connections-landing.html', { dstab: 'datasets', dsedit: d.id, w: null, tab: null }); };
   IK.dsAddMetricHref = function (d, how) { return IK.wsHref('approved/metrics-landing.html', how === 'custom' ? { mxnew: 1, mxsource: d.connector || '', mxds: d.id, w: null, tab: null } : { mxtable: d.id, mxsource: d.connector || '', w: null, tab: null }); };
   IK.DsDatasetMetrics = function DsDatasetMetrics(p) {
     var m = p.d.metrics || [];
@@ -444,7 +447,7 @@
             h('span', { className: 'ik-dsd-rc-rows text-right' }, h(IK.DsDatasetSize, { d: d })),
             h('span', { className: 'ik-dsd-rc-last' }, h(IK.DsDatasetStatus, { d: d, onRefresh: shared || d.shared ? undefined : p.onRefresh })),
             acts ? h('span', { className: 'flex flex-none', onClick: stop }, p.onRemoveHere
-              ? h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove from Workspace', tooltip: true, onClick: function () { p.onRemoveHere(d); } }, h(IK.Icon, { name: 'close', size: 14 }))
+              ? h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove from Workspace', tooltip: true, onClick: function () { p.onRemoveHere(d); } }, h(IK.Icon, { name: 'ws-remove', size: 14 }))
               : h(IK.DsDatasetMenu, { d: d, onEdit: p.onEdit, onRefresh: p.onRefresh, onDelete: p.onDelete, onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked })) : null));
       }));
     /* the widths are classes: on a phone Created, Rows and Metrics fold away (visibility: collapse) — the details panel has them */

@@ -134,6 +134,13 @@
     return IK.h(D.Alert, g ? Object.assign({}, p, { icon: IK.h(IK.Icon, { name: g }) }) : p);
   };
 
+  IK.DialogEmpty = function DialogEmpty(p) {
+    var D = window.DevartUI;
+    p = p || {};
+    return IK.h(D.StatusView, { size: 'sm', surface: 'embedded', tone: 'transparent', withIconHalo: false, role: 'status',
+      icon: IK.h(D.EmptyStateIllustration), title: p.title, description: p.description, actions: p.actions || undefined, className: p.className });
+  };
+
   IK.MetricMark = function MetricMark(p) {
     p = p || {};
     var D = window.DevartUI, size = p.size || 'md';

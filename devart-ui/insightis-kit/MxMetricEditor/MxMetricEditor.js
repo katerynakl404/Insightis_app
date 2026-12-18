@@ -417,10 +417,12 @@
        створюєш метрику, в тебе зверху має бути alert, що датасет цей поширено в певних workspaces.
        якщо хочеш поширити, то включи … тогл») */
     var dsWsNames = (p.wsNamesOf && ds ? p.wsNamesOf(ds) : (ds && ds.wsNames) || []) || [];
-    var shareNotice = !existing && dsWsNames.length ? h(IK.Alert, { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }),
+    var sharePropsBase = !existing && dsWsNames.length ? { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }),
       title: ds.id + ' is shared in ' + (dsWsNames.length === 1 ? dsWsNames[0] : dsWsNames.length + ' workspaces'),
       description: 'This metric stays yours unless you send it there too',
-      actions: h(D.Switch, { checked: !!shareOn, onCheckedChange: setShareOn, label: 'Share it there' }) }) : null;
+      actions: h(D.Switch, { checked: !!shareOn, onCheckedChange: setShareOn, label: 'Share it there' }) } : null;
+    var shareNotice = sharePropsBase ? h(IK.Alert, sharePropsBase) : null;
+    var shareBand = sharePropsBase ? h(IK.AlertBand, sharePropsBase) : null;
 
     /* ── About ── */
     var GEN_BTN = h(IK.Tip, { tip: ds ? undefined : 'Choose a dataset first' }, h('span', { className: 'inline-flex', tabIndex: ds ? undefined : 0 },
@@ -479,7 +481,7 @@
         actions: fsCommit },
         h('div', { className: 'flex min-h-0 min-w-0 flex-1 flex-col' },
           /* full screen: the notice is a band flush under the head, edge to edge — DevartUI Alert bleed, no frame or padding around it (user, 2026-12-09: «alert приблизно під хедером, а не оце зайвий якийсь простір навколо нього») */
-          shareNotice, ownNotice ? h(IK.AlertBand, { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' }) : null,
+          shareBand, ownNotice ? h(IK.AlertBand, { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' }) : null,
           vstep.stage(h('div', { className: 'ik-mxe-body' },
             h('main', { className: 'ik-dsb-main' }, preview),
             h('aside', { className: 'ik-mxe-side' }, data, PART, about)), verifyCtx),

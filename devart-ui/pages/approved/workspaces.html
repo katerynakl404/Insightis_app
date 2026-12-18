@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b341982387">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b341982387">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=3018c7f11d">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=3018c7f11d">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=b341982387"></script>
-<script src="../../review-kit/review-kit.js?v=b341982387"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=3018c7f11d"></script>
+<script src="../../review-kit/review-kit.js?v=3018c7f11d"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -295,6 +295,7 @@
        there can be given from here the moment it exists */
     var mxAll = IK.useShared('metrics', IK.mxSeedMetrics)[0];
     var wdp = R.useState(null), dsPanel = wdp[0], setDsPanel = wdp[1];
+    var wda = R.useState(null), addWsDs = wda[0], setAddWsDs = wda[1];   /* share this dataset with another workspace */
     var wdv = R.useState(null), dsData = wdv[0], setDsData = wdv[1];   /* Open Data over the panel */
     var w = ws.find(q.w);
     var owner = !!w && w.role === 'owner', blocked = !!w && w.status === 'blocked';
@@ -689,14 +690,43 @@
         var d = dsPanel && dsPool.filter(function (x) { return x.id === dsPanel; })[0];
         if (!d) return null;
         return h(IK.DatasetDetails, { dataset: d, onOpenChange: function (o) { if (!o) setDsPanel(null); },
+          onEdit: owner && !d.shared ? function (x) { location.href = IK.dsEditHref(x); } : undefined,
+          onAddToWorkspace: owner && !d.shared ? function (x) { setAddWsDs(x.id); } : undefined, wsLocked: free,
           onConnection: owner ? function () { var c = w.connections.filter(function (x) { return (x.label || x.name) === d.connection; })[0]; if (c) { setDsPanel(null); setPanel(c.id); } } : undefined,
           onOpenData: function () { setDsData(d.id); },
           onAddMetric: function (x, how) { location.href = IK.dsAddMetricHref(x, how); },
           wsNames: IK.wsNamesOfDataset ? IK.wsNamesOfDataset(ws.list, d) : [w.name],
           onRemoveFromWorkspace: owner ? function () { dropDs(d); } : undefined });
       })(),
-      dsData ? h(IK.DsDataView, { dataset: dsPool.filter(function (x) { return x.id === dsData; })[0],
-        onClose: function () { setDsData(null); }, onDetails: function () { setDsData(null); setDsPanel(dsData); } }) : null,
+      dsData ? (function () {
+        var d = dsPool.filter(function (x) { return x.id === dsData; })[0];
+        var own = owner && d && !d.shared;
+        return h(IK.DsDataView, { dataset: d,
+          onClose: function () { setDsData(null); }, onDetails: function () { setDsData(null); setDsPanel(dsData); },
+          onEdit: own ? function (x) { location.href = IK.dsEditHref(x); } : undefined,
+          onShare: own ? function (x) { setAddWsDs(x.id); } : undefined, wsLocked: free,
+          onRemoveFromWorkspace: own ? function () { dropDs(d); } : undefined,
+          onAddMetric: function (x, how) { location.href = IK.dsAddMetricHref(x, how); },
+          onMetric: function (name) { location.href = IK.mxMetricsHref(name); },
+          wsNames: d && IK.wsNamesOfDataset ? IK.wsNamesOfDataset(ws.list, d) : [w.name],
+          shared: !!(d && d.shared), free: free });
+      })() : null,
+      h(IK.WsAddToWorkspacesDialog, (function () {
+        var d = addWsDs ? dsPool.filter(function (x) { return x.id === addWsDs; })[0] : null;
+        var mine = d ? (IK.WS_CONNECTIONS || []).filter(function (c) { return (c.label || c.name) === d.connection; })[0] || null : null;
+        var tables = d ? dsPool.filter(function (x) { return x.connection === d.connection; }).map(function (x) { return x.id; }) : [];
+        return {
+          open: !!addWsDs, onOpenChange: function (o) { if (!o) setAddWsDs(null); }, dataset: d, tables: tables,
+          workspaces: ws.owned, createLocked: free,
+          taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, x) { return ws.create(n, x); },
+          onAdd: function (ids, out) {
+            (out || []).forEach(function (id) { ws.dropFromPick(id, d.connection, tables, d.id); });
+            ids.forEach(function (id) { ws.shareDatasets(id, d.connection, [d.id], mine, []); });
+            setAddWsDs(null);
+            IK.wsToast.added(ws, ids, { kind: 'dataset', name: d.id });
+          }
+        };
+      })()),
       pa.dialogs,
       owner ? h(IK.WsEditDialog, {
         open: !!dlg && dlg.kind === 'edit', onOpenChange: function (o) { if (!o) close(); }, name: w.name, desc: w.desc,

@@ -166,8 +166,6 @@
          «чому раптом іконка датасету? що вона означає? що це за бейдж?») */
       if (!d) return { label: 'Dataset', half: true, value: 'None yet', muted: true,
         action: r.connected && o.onNew ? { icon: 'plus', label: 'Create Dataset', onClick: function () { o.onNew(m.source, t.table); } } : null };
-      var when = h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: t.state === 'waiting' ? (d.status === 'queued' ? 'queued' : 'loading') : t.state === 'failing' ? 'failed' : IK.dsLoadState(d),
-            error: broken ? (cn.error || d.error) : d.error, text: IK.dsLast(d) });
       /* the dataset by its own name (d.id), as its row on Data Sources; the table only while there is none */
       var name = o.onDataset ? IK.dpLink(d.id, function () { o.onDataset(d); }) : d.id;
       /* the dataset it reads (user, 2026-12-08: «тейбл ?» — the link opens a dataset, not a table) */
@@ -175,7 +173,7 @@
         t.state === 'failing' && broken && o.onReauth
           ? h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: 'failed', text: IK.dsLast(d),
               error: (cn.error || d.error || 'Last load failed') + ' \u00b7 reauthorize ' + (cn.label || cn.name) + ' in Data Sources' })
-          : when) },
+          : null) },
         { label: 'Dataset owner', half: true, value: d.by || (d.shared && d.shared.by) || 'You' }];
     /* who verified it and when, or nothing when no one has — read only: a metric is verified on save, in the editor's
        verify step (IK.MxVerifyStep), no switch here (user, 2026-12-09: «позабирай тогли верифікації»). Not verified opens the
@@ -496,7 +494,7 @@
               /* a copy of it is the person's own, theirs to change — the original stays the owner's
                  (user, 2026-12-18: «хіба чужу метрику не можна здублювати до себе?») */
               p.onDuplicate ? h(D.DropdownMenuItem, { key: 'dup', onSelect: function () { p.onDuplicate(m); } },
-                h(IK.Icon, { name: 'duplicate', size: 16 }), 'Duplicate to My Metrics') : null,
+                h(IK.Icon, { name: 'duplicate', size: 16 }), 'Duplicate') : null,
               p.onFavorite ? h(D.DropdownMenuItem, { key: 'fav', onSelect: function () { p.onFavorite(m, !m.fav); } },
                 h(IK.Icon, { name: 'fav-star', size: 16 }), m.fav ? 'Remove from Favorites' : 'Add to Favorites') : null
             ] : [
@@ -1306,6 +1304,8 @@
         onNew: function (source, table) { newDataset(r, source, table); } });
       /* Linked to is one name: it pairs with Kind-like short rows (half) */
       props.rows = (props.rows || []).map(function (x) { return x && x.label === 'Linked to' ? Object.assign({ half: true }, x) : x; }).concat(more.rows);
+      var src = props.rows.filter(function (x) { return x && x.label === 'Data source'; });
+      props.rows = props.rows.filter(function (x) { return !(x && x.label === 'Data source'); }).concat(src);
       /* the value and its months first, as the mockup's details (no chart without a number: only once it has a value) */
       /* while its first load runs, the load's magic moment holds the value's place (concept, IK.MxLoadAnim) */
       if (opened.added && (r.ready && opened.value && opened.value !== '—' || loadingOf(r) && IK.mxLoadAnim.get() !== 'off')) props.top = h(IK.MxLoadAnim, { key: opened.id, kind: 'details', loading: loadingOf(r) }, r.ready ? h(IK.MxValue, { key: opened.id, metric: opened, muted: r.failing,

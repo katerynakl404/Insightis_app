@@ -89,7 +89,7 @@
               h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary' }, 'Duplicate'),
               h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Your own copy with a custom formula')) }
         : (useChat || o.onDuplicate) ? { specific: (useChat || []).concat(o.onDuplicate
-            ? [act('Duplicate to My Metrics', 'duplicate', { feature: 'metrics', locked: free, onClick: o.onDuplicate })] : []) } : null,
+            ? [act('Duplicate', 'duplicate', { feature: 'metrics', locked: free, variant: 'secondary', onClick: o.onDuplicate })] : []) } : null,
       /* not connected yet: why and Connect, pinned at the bottom (the product's own block) */
       foot: kind === 'library' ? { block: h('div', { className: 'ik-mx-connect flex flex-col gap-3' },
         h('div', { className: 'flex items-start gap-2.5' },

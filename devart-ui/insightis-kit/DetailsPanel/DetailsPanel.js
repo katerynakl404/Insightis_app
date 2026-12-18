@@ -134,7 +134,7 @@
   IK.dpQuietEmpty = function (text, action) {
     /* no frame of its own: the section's heading already says what it is, and a box around one quiet line
        read as clutter (user, 2026-12-17: «зайві оці бокси. Без боксів воно виглядатиме чистіше») */
-    return h('div', { className: 'flex flex-wrap items-center justify-between gap-x-3 gap-y-2' },
+    return h('div', { className: 'flex flex-col items-start gap-2' },
       h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', className: 'm-0 min-w-0' }, text),
       action ? h('span', { className: 'flex flex-none' }, action) : null);
   };
@@ -414,7 +414,7 @@
         actions: !n ? null : n === 1 ? actIcon(general.length ? general[0] : Object.assign({ variant: 'destructiveTertiary' }, danger[0])) : chevronMenu(general, danger),
         foot: specific.length ? {
           start: gone.length ? h(IK.Fragment, null, gone.map(function (a) { return actBtn('destructiveOutline', a); })) : (acts.note || null),
-          end: mine.length ? h(IK.Fragment, null, mine.map(function (a) { return actBtn(acts.mainVariant || 'primary', a, a.short); })) : null } : null
+          end: mine.length ? h(IK.Fragment, null, mine.map(function (a) { return actBtn(a.variant || acts.mainVariant || 'primary', a, a.short); })) : null } : null
       };
     }
     /* kebab — a file: the main one (Download) its icon, the rest in a ⋮ — Add to Chat, then the destructive one after a

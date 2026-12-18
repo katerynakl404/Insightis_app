@@ -186,8 +186,7 @@
   /* the LinkAI picker's empty state: StatusView, transparent, the illustration, and the way to
      what is missing as a secondary action */
   function nothing(title, description, action) {
-    return h(D.StatusView, { size: 'sm', surface: 'embedded', tone: 'transparent', withIconHalo: false, icon: h(D.EmptyStateIllustration),
-      title: title, description: description, actions: action || undefined });
+    return h(IK.DialogEmpty, { title: title, description: description, actions: action });
   }
   function toPage(label, icon, rel) {
     return h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: icon }),

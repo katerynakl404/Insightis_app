@@ -272,8 +272,7 @@
               onActivate: function (on) { setActive(on ? c.name : null); }
             });
           }) : h('div', { className: 'col-span-full' },
-            h(D.StatusView, {
-              size: 'lg', surface: 'embedded', withIconHalo: false, icon: h(D.EmptyStateIllustration),
+            h(IK.DialogEmpty, {
               title: 'No matches found',
               description: 'No data sources match your search or filters — try a different term or clear them'
             })),
