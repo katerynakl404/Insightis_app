@@ -343,7 +343,6 @@
      датасета вигляд такий самий, як для метрик … щоб воно все було на картках»). The only layout since 2026-12-18.
        h(IK.DsDatasetList, { datasets, by — who shares them, selected, onOpen, onRefresh, … }) */
   IK.DsDatasetList = function DsDatasetList(p) {
-    if (p.loading) return h(IK.DsDatasetsSkeleton, null);
     var list = p.datasets || [];
     var srcCol = !p.noSource;   /* rows of mixed sources: the mark by the name says which (no Source column) */
     /* shared with the person: its datasets are its owner's — read here, changed there */
@@ -368,57 +367,4 @@
         })));
   };
 
-  /* ── Skeleton ──────────────────────────────────────────────────────────────────────────
-     The groups while the datasets load. Geometry is the loaded table's — the same colgroup,
-     the same cells, the real column heads — so Loaded ↔ Skeleton shifts nothing. The ⋮ is
-     revealed on hover, so its cell stays empty, as in the connections' and files' skeletons. */
-  IK.DS_DATASETS_SKELETON = { groups: 3, rows: 3 };   /* enough to fill the page: fewer and the scrollbar leaves, and the table jumps 9px wider */
-  function dbar(w, ht, round) {
-    return h(D.Skeleton, { rounded: round || 'sm', className: 'block', style: { width: w, height: ht } });
-  }
-  /* a bar on its text's line: the ghost keeps the font's height (14px bar on a 20px line), so a
-     cell measures what the loaded one measures — the Rows cell's two lines set the row at 57px */
-  function dline(cls, bar) { return h('div', { className: 'flex items-center ' + cls }, bar); }
-  IK.DsDatasetsSkeleton = function DsDatasetsSkeleton(p) {
-    var gn = (p && p.groups) || IK.DS_DATASETS_SKELETON.groups;
-    var rn = (p && p.rows) || IK.DS_DATASETS_SKELETON.rows;
-    var cards = [];
-    for (var i = 0; i < gn; i++) {
-      var body = [];
-      for (var j = 0; j < rn; j++) {
-        body.push(h(D.TableRow, { key: j },
-          /* Dataset — TableRowName: the name, and under it the table it comes from */
-          h(D.TableCell, null, h('div', { className: 'flex flex-col' },
-            dline('h-5', dbar('60%', '.875rem')), dline('h-4', dbar('40%', '.75rem')))),
-          /* Created — a Badge sm (Auto · Manual) */
-          h(D.TableCell, null, dline('h-5', dbar('3.5rem', '1.25rem', 'full'))),
-          /* Metrics — the count link or Add Metric, both xs buttons */
-          h(D.TableCell, null, dline('h-7', dbar('5rem', '1rem'))),
-          /* Rows — the figure, and the columns under it */
-          h(D.TableCell, null, h('div', { className: 'flex flex-col items-end' },
-            dline('h-5', dbar('3rem', '.875rem')), dline('h-4', dbar('4.5rem', '.75rem')))),
-          /* Last load — the load pill */
-          h(D.TableCell, null, dline('h-6', dbar('7rem', '1.25rem', 'full'))),
-          h(D.TableCell, { 'aria-hidden': 'true' })));
-      }
-      cards.push(h(D.Table, { key: i, layout: 'fixed', className: 'ik-dsd-card' },
-        h('colgroup', null, h('col', { className: 'ik-dsd-c-name' }), h('col', { className: 'ik-dsd-c-made ik-dsd-c-opt' }),
-          h('col', { className: 'ik-dsd-c-met ik-dsd-c-opt' }), h('col', { className: 'ik-dsd-c-cols ik-dsd-c-opt' }),
-          h('col', { className: 'ik-dsd-c-last' }), h('col', { className: 'ik-dsd-c-act' })),
-        h(D.TableHeader, null,
-          /* the band: the chevron, the connector's mark, its name, its count — the head's buttons
-             are not drawn, so h-7 holds the line they set */
-          h(D.TableRow, null, h(D.TableCell, { colSpan: 6, className: 'bg-table-header-bg' },
-            h('div', { className: 'flex h-7 items-center gap-2' },
-              dbar('.75rem', '.75rem'),
-              h(D.Skeleton, { rounded: 'md', className: 'size-6 flex-none' }),
-              dbar('11rem', '1rem'),
-              dbar('4.5rem', '1rem')))),
-          h(D.TableRow, null, h(D.TableHead, null, 'Dataset'), h(D.TableHead, null, 'Created'), h(D.TableHead, null, 'Metrics'),
-            h(D.TableHead, { className: 'text-right' }, 'Rows'), h(D.TableHead, null, 'Last load'),
-            h(D.TableHead, { className: 'text-right' }, 'Actions'))),
-        h(D.TableBody, null, body)));
-    }
-    return h('div', { className: IK.cx('flex flex-col gap-4', p && p.className), 'aria-hidden': 'true' }, cards);
-  };
 })();

@@ -53,7 +53,4 @@
           rows: IK.dsDatasetRows(c, of(c), { onAdd: function () {}, onOpen: function () {} }) };
       } });
   } });
-  IK.story('DsDatasets', { title: 'Skeleton — the list while the datasets load (IK.DsDatasetsSkeleton, what IK.DsDatasetList { loading } renders): the band, the real column heads, ghost rows; the ⋮ shows on hover, so its cell stays empty', render: function () {
-    return h(IK.DsDatasetsSkeleton, null);
-  } });
 })();

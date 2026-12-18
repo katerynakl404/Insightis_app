@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=f2a3fee103">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=f2a3fee103">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=adf23ecf00">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=adf23ecf00">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=f2a3fee103"></script>
-<script src="../../review-kit/review-kit.js?v=f2a3fee103"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=adf23ecf00"></script>
+<script src="../../review-kit/review-kit.js?v=adf23ecf00"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -623,9 +623,11 @@
                 var q = qOf();
                 return srcPass(d.connector) && (!q || ((d.id || '') + ' ' + (d.origin || '') + ' ' + (d.connector || '') + ' ' + (d.by || '')).toLowerCase().indexOf(q) !== -1);
               }) : [];
-              /* loading: the groups ghost (IK.DsDatasetsSkeleton) — what is there is not known yet, so no empty state
-                 and no Owner filter, whose counts come with the data */
-              if (loading) return h(IK.Fragment, null, searchBox('datasets'), h(IK.DsDatasetList, { loading: true }));
+              /* loading: only the search box — what is there is not known yet, so no empty state and no Owner filter,
+                 whose counts come with the data. The ghost that used to fill this drew the old grouped TABLE while the
+                 list is cards, so it went (user, 2026-12-18: «забери помилкові скелетони»); the card ghost belongs to
+                 the redesign's skeleton pass */
+              if (loading) return searchBox('datasets');
               /* nothing connected: Create Dataset would open an empty list of connections (user, 2026-12-08), so the way in is
                  connecting a source — the Catalog, as Create Connection does */
               if (!all.length && !shownShared.length && !hasConn) return emptyConnect();
