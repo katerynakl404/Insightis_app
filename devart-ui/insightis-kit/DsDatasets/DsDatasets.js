@@ -434,7 +434,7 @@
     /* the alternative concept: every row a card of its own, the metrics list's recipe and the same data
        (user, 2026-12-17: «зроби для датасета вигляд такий самий, як для метрик, альтернативний. Щоб воно
        все було на картках») */
-    if (!banded && p.cards) return h('ul', { className: 'ik-dsd-cards m-0 flex list-none flex-col gap-2 p-0', 'aria-label': 'Datasets' },
+    if (!banded && p.cards) return h('ul', { className: 'ik-dsd-cards m-0 flex list-none flex-col gap-1.5 p-0', 'aria-label': 'Datasets' },
       list.map(function (d) {
         return h('li', { key: d.id, className: 'min-w-0' },
           h('div', { className: IK.cx('ik-dsd-rowcard group/row', p.selected === d.id && 'is-selected'), 'data-interactive': '',
@@ -446,7 +446,7 @@
             h('span', { className: 'ik-dsd-rc-mx' }, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd })),
             h('span', { className: 'ik-dsd-rc-rows text-right' }, h(IK.DsDatasetSize, { d: d })),
             h('span', { className: 'ik-dsd-rc-last' }, h(IK.DsDatasetStatus, { d: d, onRefresh: shared || d.shared ? undefined : p.onRefresh })),
-            acts ? h('span', { className: 'flex flex-none', onClick: stop }, p.onRemoveHere
+            acts ? h('span', { className: IK.cx('flex flex-none', IK.REVEAL), onClick: stop }, p.onRemoveHere
               ? h(IK.RowRemove, { onClick: function () { p.onRemoveHere(d); } })
               : h(IK.DsDatasetMenu, { d: d, onEdit: p.onEdit, onRefresh: p.onRefresh, onDelete: p.onDelete, onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked })) : null));
       }));

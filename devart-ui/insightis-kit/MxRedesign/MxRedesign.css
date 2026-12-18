@@ -72,7 +72,7 @@
 /* ── My metrics as separate cards (user, 2026-12-17: «окремі картки!», «мала виглядати кожен рядок як
    картка — в тому ж наборі данних») — the Files table's card recipe, the row's own columns kept so the
    values stay one under another ── */
-.ik-mxr-cards { display: flex; flex-direction: column; gap: .5rem; }
+.ik-mxr-cards { display: flex; flex-direction: column; gap: .375rem; }
 .ik-mxr-card {
   position: relative;
   display: flex; align-items: center; gap: .75rem; min-width: 0;

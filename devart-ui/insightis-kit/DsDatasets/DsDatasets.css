@@ -42,7 +42,7 @@
 
 /* ── the alternative concept: each row a card, the metrics list's recipe, the table's own column widths
    (user, 2026-12-17: «зроби для датасета вигляд такий самий, як для метрик … щоб воно все було на картках») ── */
-.ik-dsd-cards { display: flex; flex-direction: column; gap: .5rem; }
+.ik-dsd-cards { display: flex; flex-direction: column; gap: .375rem; }
 .ik-dsd-rowcard {
   position: relative;
   display: flex; align-items: center; gap: .75rem; min-width: 0;

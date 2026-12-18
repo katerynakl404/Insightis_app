@@ -586,7 +586,7 @@
     /* one list, every metric its own card (user, 2026-12-17: «окремі картки!») — the dataset panel's metric
        card grown to a row: the glyph in its outlined square, the name 14px medium with its marks, the alias
        under it, then the value and its trend, the verify badge, the load pill and the ⋮ */
-    if (!banded && p.cards) return h('ul', { className: 'ik-mxr-cards m-0 flex list-none flex-col gap-2 p-0', 'aria-label': name },
+    if (!banded && p.cards) return h('ul', { className: 'ik-mxr-cards m-0 flex list-none flex-col gap-1.5 p-0', 'aria-label': name },
       rows.map(function (m) {
         var r = IK.mxrReadiness(m, p.datasets, p.connections);
         var lastOf = IK.mxrWhen(r.tables.map(function (t) { return t.dataset; }).filter(Boolean)[0]);
@@ -626,7 +626,7 @@
               at ? h(IK.DsLoadPill, { at: at, state: bad ? 'failed' : null, error: bad ? (bad.dataset.error || 'Last load failed') : undefined })
                 : statusOf(r, m.name) ? statusCell(r)
                 : h(IK.DsLoadPill, { state: loadingOf(r) ? (d0 && d0.status === 'queued' ? 'queued' : 'loading') : null, text: lastOf })),
-            h('span', { className: 'flex flex-none', onClick: stop }, metricMenu(p, m, r, fixOf, stop))));
+            h('span', { className: IK.cx('flex flex-none', IK.REVEAL), onClick: stop }, metricMenu(p, m, r, fixOf, stop))));
       }));
     return h(D.Table, { layout: 'fixed', className: 'ik-mxr-my', 'aria-label': name + ' metrics' },
       h('colgroup', null, h('col', { className: 'ik-mxr-c-name' }), h('col', { className: 'ik-mxr-c-alias ik-mxr-c-opt' }), h('col', { className: 'ik-mxr-c-val' }), h('col', { className: 'ik-mxr-c-ver ik-mxr-c-opt' }), h('col', { className: 'ik-mxr-c-last ik-mxr-c-opt' }),
