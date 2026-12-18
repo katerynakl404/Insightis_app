@@ -150,7 +150,7 @@
     var table = h(D.Table, { layout: 'fixed', 'aria-label': 'Workspaces' },
       h(D.TableHeader, null, h(D.TableRow, null,
         acts ? h(D.TableHead, { width: 'control' },
-          h(D.Checkbox, { 'aria-label': p.onLeave ? 'Select all workspaces' : 'Select all your workspaces', checked: allMine ? true : someMine ? 'indeterminate' : false, disabled: !mine.length,
+          h(IK.Checkbox, { 'aria-label': p.onLeave ? 'Select all workspaces' : 'Select all your workspaces', checked: allMine ? true : someMine ? 'indeterminate' : false, disabled: !mine.length,
             onCheckedChange: function (v) { p.onSelect(v === true ? mine.map(function (w) { return w.id; }) : []); } })) : null,
         /* fixed layout in proportion to what each column holds (as Data Sources' My Connections sets its
            COLS): the name the widest, a count the narrowest, the cell actions ("+ Add Connection") whole at 1280px, the ⋮ its own small column */
@@ -177,12 +177,12 @@
               /* the whole row opens the workspace — a click on a control in it (a link, a button, a menu) does its own thing */
               onClick: function (e) { if (!e.target.closest('a, button, [role="img"], [role="menu"], [role="menuitem"], [role="checkbox"]')) location.assign(href); }
             },
-              acts ? h(D.TableCell, { onClick: stop }, own || p.onLeave ? h(D.Checkbox, { 'aria-label': 'Select ' + w.name, checked: on,
+              acts ? h(D.TableCell, { onClick: stop }, own || p.onLeave ? h(IK.Checkbox, { 'aria-label': 'Select ' + w.name, checked: on,
                 onCheckedChange: function (v) { p.onSelect(v === true ? sel.concat([w.id]) : sel.filter(function (x) { return x !== w.id; })); } })
                 /* an invited workspace can't be picked (only its Owner deletes it): its checkbox is there,
                    disabled, and says why — the column stays whole */
                 : h(IK.Tip, { tip: 'Only the owner can delete it', wrap: true },
-                    h(D.Checkbox, { 'aria-label': w.name + ' — only ' + w.owner.name + ' can delete it', checked: false, disabled: true }))) : null,
+                    h(IK.Checkbox, { 'aria-label': w.name + ' — only ' + w.owner.name + ' can delete it', checked: false, disabled: true }))) : null,
               h(D.TableCell, { className: 'max-w-0' },
                 h('div', { className: 'flex min-w-0 flex-col gap-0.5' },
                   h('div', { className: 'flex min-w-0 items-center gap-2' },

@@ -52,6 +52,7 @@
     { id: 'new_customers', name: 'New customers', alias: 'new_customers', source: 'Stripe', category: 'Finance', kind: 'Count', tables: ['customers'], added: false, desc: 'Customers created in the period.' },
     { id: 'win_rate', name: 'Win rate', alias: 'win_rate', source: 'Salesforce', category: 'Sales', kind: 'Percentage', tables: ['opportunities'], added: true, active: true, value: '27%', trend: T(7), desc: 'Won opportunities, of all closed.' },
     { id: 'sales_cycle', name: 'Sales cycle length', alias: 'sales_cycle', source: 'Salesforce', category: 'Sales', kind: 'Value', tables: ['deals_archive'], added: true, active: true, custom: true, orphan: true, value: '—', desc: 'Days from first touch to a closed deal.' },
+    { id: 'repeat_buyers', name: 'Repeat buyers', alias: 'repeat_buyers', source: 'HubSpot', category: 'Marketing', kind: 'Count', tables: ['campaign_contacts'], added: true, active: true, custom: true, orphan: true, orphanBy: 'Olena Petrenko', value: '—', desc: 'Contacts that bought more than once.' },
     { id: 'accounts_by_industry', name: 'Accounts by industry', alias: 'accounts_by_industry', source: 'Salesforce', category: 'Sales', kind: 'Breakdown', tables: ['accounts'], added: false, desc: 'Accounts split by their industry.' },
     { id: 'cpc', name: 'Cost per click', alias: 'cpc', source: 'Google Ads', category: 'Marketing', kind: 'Value', tables: ['campaigns_report'], added: false, desc: 'Spend divided by clicks.' },
     { id: 'conversions', name: 'Conversions', alias: 'conversions', source: 'Google Ads', category: 'Marketing', kind: 'Count', tables: ['campaigns_report'], added: false, desc: 'Conversions Google attributes to your ads.' }
@@ -173,7 +174,7 @@
         t.state === 'failing' && broken && o.onReauth
           ? h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: 'failed', text: IK.dsLast(d),
               error: (cn.error || d.error || 'Last load failed') + ' \u00b7 reauthorize ' + (cn.label || cn.name) + ' in Data Sources' })
-          : null) },
+          : h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: d.status === 'failed' ? 'failed' : undefined, text: IK.dsLast(d), error: d.error })) },
         { label: 'Dataset owner', half: true, value: d.by || (d.shared && d.shared.by) || 'You' }];
     /* who verified it and when, or nothing when no one has — read only: a metric is verified on save, in the editor's
        verify step (IK.MxVerifyStep), no switch here (user, 2026-12-09: «позабирай тогли верифікації»). Not verified opens the
@@ -600,7 +601,7 @@
               h('span', { className: 'flex min-w-0 items-center gap-1' },
                 h(IK.ItemTitle, { className: 'ik-mxr-name' }, m.name),
                 /* its table is gone: the warning by the name, the panel says what to do (user, 2026-12-17) */
-                m.orphan ? h(IK.StatusMark, { name: m.name, problems: [{ kind: 'warning', text: 'The dataset it read was deleted — point it at another one' }] }) : null,
+                m.orphan ? h(IK.StatusMark, { name: m.name, problems: [{ kind: 'warning', text: IK.mxOrphanText(m) }] }) : null,
                 m.shared ? h('span', { className: 'inline-flex flex-none', onClick: stop },
                   h(IK.WsSharedMark, { name: m.name, by: m.shared.by, ws: m.shared.ws, muted: !!m.muted, noun: 'metrics' })) : null,
                 m.verified ? h('span', { className: 'ik-mxr-vmark inline-flex' }, h(IK.MxVerifiedMark, { verified: m.verified })) : null,
@@ -608,10 +609,10 @@
                   h(IK.FavoriteToggle, { pressed: !!m.fav, reveal: true, label: m.name, className: '-my-1', onPressedChange: function (on) { p.onFavorite(m, on); } }))),
               m.desc ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, m.desc) : null,
               statusOf(r, m.name) ? h('span', { className: 'ik-mxr-phone mt-1 text-xs' }, statusCell(r, m.name)) : null),
-            h('span', { className: 'ik-mxr-card-alias' }, m.alias ? h('span', { className: 'ik-mxr-alias inline-flex min-w-0 max-w-full items-center gap-1', onClick: stop },
-              h('span', { className: 'min-w-0 truncate text-xs text-ink-secondary', title: '@' + m.alias }, '@' + m.alias),
-              h(D.CopyButton, { value: '@' + m.alias, copyLabel: 'Copy Alias', copiedLabel: 'Alias copied', 'aria-label': 'Copy alias @' + m.alias,
-                className: '-my-1 flex-none ik-mxr-alias-copy opacity-0 focus-visible:opacity-100 [@media(hover:none)]:opacity-100' })) : null),
+            h('span', { className: 'ik-mxr-card-alias' }, h('span', { className: 'ik-mxr-alias inline-flex min-w-0 max-w-full items-center gap-1', onClick: stop },
+              h('span', { className: 'min-w-0 truncate text-xs text-ink-secondary', title: '@' + IK.mxAlias(m) }, '@' + IK.mxAlias(m)),
+              h(D.CopyButton, { value: '@' + IK.mxAlias(m), copyLabel: 'Copy Alias', copiedLabel: 'Alias copied', 'aria-label': 'Copy alias @' + IK.mxAlias(m),
+                className: '-my-1 flex-none ik-mxr-alias-copy opacity-0 focus-visible:opacity-100 [@media(hover:none)]:opacity-100' }))),
             h('span', { className: 'ik-mxr-card-val' }, h(IK.MxLoadAnim, { loading: loadingOf(r), kind: 'cell', points: (m.trend || []).slice(-12) },
               r.ready && m.value && m.value !== '—'
                 ? h('span', { className: 'flex items-center justify-end gap-3' },
@@ -641,9 +642,7 @@
             h('div', { className: 'flex min-w-0 flex-1 flex-col gap-0.5' },
               h('span', { className: 'flex min-w-0 items-center gap-1' }, /* the marks close to the name (user, 2026-12-09: «задалеко») */
                 h(IK.ItemTitle, { className: 'ik-mxr-name' }, m.name),
-                m.orphan ? h(IK.StatusMark, { name: m.name, problems: [{ kind: 'warning',
-                  text: m.shared ? 'The dataset it read was deleted — ask its owner to point it at another one'
-                    : 'The dataset it read was deleted — point it at another one' }] }) : null,
+                m.orphan ? h(IK.StatusMark, { name: m.name, problems: [{ kind: 'warning', text: IK.mxOrphanText(m) }] }) : null,
                 /* one list, so each shared row says it itself (user, 2026-12-17) — superseding the 2026-12-16
                    rule that the group's head said it: «в чому сенс показувати на метриці, що вона поширена,
                    якщо шериться весь датасет або весь коннекшн?» */
@@ -662,10 +661,10 @@
               statusOf(r, m.name) ? h('span', { className: 'ik-mxr-phone mt-1 text-xs' }, statusCell(r, m.name)) : null))),
           /* the alias in a column of its own, as chats write it; Copy shows on the alias's own hover (user, 2026-12-09: «іконку копіювання показуй тільки на ховер аліаса»; before, on the row's: «еліас
              винести в окрему колонку. Іконку копіювання, щоб вона з'являлась тільки при ховері») */
-          h(D.TableCell, null, m.alias ? h('span', { className: 'ik-mxr-alias inline-flex min-w-0 max-w-full items-center gap-1', onClick: stop },
-            h('span', { className: 'min-w-0 truncate text-xs text-ink-secondary', title: '@' + m.alias }, '@' + m.alias),
-            h(D.CopyButton, { value: '@' + m.alias, copyLabel: 'Copy Alias', copiedLabel: 'Alias copied', 'aria-label': 'Copy alias @' + m.alias,
-              className: '-my-1 flex-none ik-mxr-alias-copy opacity-0 focus-visible:opacity-100 [@media(hover:none)]:opacity-100' })) : null),
+          h(D.TableCell, null, h('span', { className: 'ik-mxr-alias inline-flex min-w-0 max-w-full items-center gap-1', onClick: stop },
+            h('span', { className: 'min-w-0 truncate text-xs text-ink-secondary', title: '@' + IK.mxAlias(m) }, '@' + IK.mxAlias(m)),
+            h(D.CopyButton, { value: '@' + IK.mxAlias(m), copyLabel: 'Copy Alias', copiedLabel: 'Alias copied', 'aria-label': 'Copy alias @' + IK.mxAlias(m),
+              className: '-my-1 flex-none ik-mxr-alias-copy opacity-0 focus-visible:opacity-100 [@media(hover:none)]:opacity-100' }))),
           h(D.TableCell, null, h(IK.MxLoadAnim, { loading: loadingOf(r), kind: 'cell', points: (m.trend || []).slice(-12) },   /* the load's magic moment (concept, IK.MxLoadAnim) */
             r.ready && m.value && m.value !== '—'   /* a number or nothing: no trend without one (user, 2026-12-08: «як може бути графік без цифри») */
             /* figures right-aligned, as a table's numbers (user, 2026-12-08: «value хіба не мало вирівнюватись по праву
@@ -1315,7 +1314,11 @@
       if (opened.verified) props.after = h(R.Fragment, null, props.after || null, h(IK.MxVerifiedMark, { verified: opened.verified }));
       /* the preview panel is tabbed, as a dataset's: About, then where it is read (user, 2026-12-17: «в preview
          details будуть таби на датасеті і метриках») — DetailsPanel adds the Workspaces tab itself (accessTab) */
-      if (opened.orphan) props.notice = opened.shared
+      if (opened.orphan && !opened.shared && opened.orphanBy) props.notice = h(D.Alert, { variant: 'warning', size: 'sm',
+        title: opened.orphanBy + ' deleted the dataset it read',
+        description: 'The metric is still yours. Point it at another dataset — until then it has no values.',
+        actions: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: function () { setEditor({ metric: opened }); } }, 'Edit Metric') });
+      else if (opened.orphan) props.notice = opened.shared
         ? h(D.Alert, { variant: 'warning', size: 'sm',
             title: 'The dataset it reads was deleted',
             description: 'Only ' + ((opened.shared && opened.shared.by) || 'its owner') + ' can point it at another one — until then it has no values.',

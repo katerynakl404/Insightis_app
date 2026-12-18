@@ -11,7 +11,7 @@
 
   IK.AuthTerms = function AuthTerms(p) {
     return h(IK.AuthCard.Row, null,
-      h(D.Checkbox, {
+      h(IK.Checkbox, {
         name: 'terms', defaultChecked: p.defaultChecked, checked: p.checked, onCheckedChange: p.onCheckedChange,
         labelPosition: 'left',   /* box first, then the words — DevartUI's default puts the box after */
         label: h(IK.Fragment, null, 'I accept ',

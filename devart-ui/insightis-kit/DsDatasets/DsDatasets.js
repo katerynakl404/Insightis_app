@@ -329,7 +329,7 @@
           onClick: o.onOpen ? function () { o.onOpen(d); } : undefined }, datasetCells(d, o),
         /* in a workspace (o.onRemoveHere): Remove from Workspace in the Actions column, as the Datasets tab's rows */
         o.onRemoveHere && rest > 0 ? [rest > 1 ? h(D.TableCell, { key: 'a', colSpan: rest - 1 }) : null,
-          h(D.TableActionsCell, { key: 'x', onClick: stop }, h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove from Workspace', tooltip: true, onClick: function () { o.onRemoveHere(d); } }, h(IK.Icon, { name: 'ws-remove', size: 14 })))]
+          h(D.TableActionsCell, { key: 'x', reveal: true, onClick: stop }, h(IK.RowRemove, { onClick: function () { o.onRemoveHere(d); } }))]
         : rest > 0 ? h(D.TableCell, { key: 'a', colSpan: rest }) : null);
     });
 
@@ -420,7 +420,7 @@
         h(D.TableCell, null, h(IK.DsDatasetStatus, { d: d, onRefresh: shared || d.shared ? undefined : p.onRefresh })),
         acts ? h(D.TableActionsCell, { reveal: !phone, onClick: stop }, p.onRemoveHere
           /* in a workspace its one action: a visible button (the ⋮'s size, as a disconnected row's Delete) */
-          ? h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove from Workspace', tooltip: true, onClick: function () { p.onRemoveHere(d); } }, h(IK.Icon, { name: 'ws-remove', size: 14 }))
+          ? h(IK.RowRemove, { onClick: function () { p.onRemoveHere(d); } })
           : h(IK.DsDatasetMenu, { d: d, onEdit: p.onEdit, onRefresh: p.onRefresh, onDelete: p.onDelete, onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked })) : h(D.TableCell, { 'aria-hidden': 'true' }));
     });
     /* the strip fills its row: the cell gives it no inset of its own */
@@ -447,7 +447,7 @@
             h('span', { className: 'ik-dsd-rc-rows text-right' }, h(IK.DsDatasetSize, { d: d })),
             h('span', { className: 'ik-dsd-rc-last' }, h(IK.DsDatasetStatus, { d: d, onRefresh: shared || d.shared ? undefined : p.onRefresh })),
             acts ? h('span', { className: 'flex flex-none', onClick: stop }, p.onRemoveHere
-              ? h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove from Workspace', tooltip: true, onClick: function () { p.onRemoveHere(d); } }, h(IK.Icon, { name: 'ws-remove', size: 14 }))
+              ? h(IK.RowRemove, { onClick: function () { p.onRemoveHere(d); } })
               : h(IK.DsDatasetMenu, { d: d, onEdit: p.onEdit, onRefresh: p.onRefresh, onDelete: p.onDelete, onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked })) : null));
       }));
     /* the widths are classes: on a phone Created, Rows and Metrics fold away (visibility: collapse) — the details panel has them */

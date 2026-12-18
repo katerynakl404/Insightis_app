@@ -149,7 +149,7 @@
         h(D.TableRow, null,
           /* fixed layout: the checkbox column takes DevartUI's control width (its 1px auto-fit would collapse) */
           sel ? h(D.TableHead, fixed ? { width: 'control' } : { className: 'ik-dsft-cbcol' },
-            h(D.Checkbox, { checked: p.allState || false, onCheckedChange: function () { if (p.onToggleAll) p.onToggleAll(); }, 'aria-label': 'Select all files' })) : null,
+            h(IK.Checkbox, { checked: p.allState || false, onCheckedChange: function () { if (p.onToggleAll) p.onToggleAll(); }, 'aria-label': 'Select all files' })) : null,
           /* Name takes what the others leave, so no spare width is spread onto the checkbox column (as the
              Workspaces list: the control column stays 48px) */
           h(D.TableHead, null, 'Name'),
@@ -173,8 +173,8 @@
               /* a shared file can't be picked (only its owner deletes or shares it): its checkbox is there,
                  disabled, and says why — the column stays whole, as the Workspaces list (user, 2026-10-19) */
               ? h(IK.Tip, { tip: 'Only ' + (f.by || (f.shared && f.shared.by) || 'its owner') + ' can delete or share it', wrap: true },
-                  h(D.Checkbox, { 'aria-label': f.name + ' — only ' + (f.by || (f.shared && f.shared.by) || 'its owner') + ' can delete or share it', checked: false, disabled: true })) :
-              h(D.Checkbox, { checked: !!f.selected, onCheckedChange: function () { if (p.onToggle) p.onToggle(f.id); }, 'aria-label': 'Select ' + f.name })) : null,
+                  h(IK.Checkbox, { 'aria-label': f.name + ' — only ' + (f.by || (f.shared && f.shared.by) || 'its owner') + ' can delete or share it', checked: false, disabled: true })) :
+              h(IK.Checkbox, { checked: !!f.selected, onCheckedChange: function () { if (p.onToggle) p.onToggle(f.id); }, 'aria-label': 'Select ' + f.name })) : null,
             h(D.TableCell, null,
               h('div', { className: 'flex min-w-0 items-center gap-2.5' },
                 h(IK.DsFileMark, { type: f.type }),
@@ -206,7 +206,7 @@
         onClick: function (e) { if (!fromControl(e) && p.onOpen) p.onOpen(f.id); }
       },
         p.selectable !== false && !f.shared ? h('span', { className: 'ik-dsft-cb', onClick: stop },
-          h(D.Checkbox, { checked: !!f.selected, onCheckedChange: function () { if (p.onToggle) p.onToggle(f.id); }, 'aria-label': 'Select ' + f.name })) : null,
+          h(IK.Checkbox, { checked: !!f.selected, onCheckedChange: function () { if (p.onToggle) p.onToggle(f.id); }, 'aria-label': 'Select ' + f.name })) : null,
         h('div', { className: 'flex min-w-0 items-center gap-2.5' },
           h(IK.DsFileMark, { type: f.type }),
           /* the name (with the owner glyph and Unavailable, as in the table), the date, and the workspaces — where

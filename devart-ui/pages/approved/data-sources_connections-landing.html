@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=eecf6bcb8d">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=eecf6bcb8d">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=63cc355a8f">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=63cc355a8f">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=eecf6bcb8d"></script>
-<script src="../../review-kit/review-kit.js?v=eecf6bcb8d"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=63cc355a8f"></script>
+<script src="../../review-kit/review-kit.js?v=63cc355a8f"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -846,11 +846,16 @@
       dsOn ? h(D.ConfirmationDialog, {
         open: !!dsDel, variant: 'destructive', cancelLabel: 'Cancel', confirmLabel: 'Delete',
         title: dsDel ? 'Delete ' + dsDel.id + '?' : '',
-        description: dsDel ? ((dsDel.metrics || []).length
-          ? 'This can’t be undone. ' + dsDel.metrics.length + (dsDel.metrics.length === 1 ? ' metric reads' : ' metrics read') + ' it.'
-          : 'This can’t be undone. The loaded data is removed from Insightis.') : '',
-        bodySlot: dsDel && (dsDel.metrics || []).length ? h(D.Checkbox, { checked: dsDelMx, onCheckedChange: function (v) { setDsDelMx(!!v); },
-          label: 'Delete the ' + dsDel.metrics.length + (dsDel.metrics.length === 1 ? ' metric on it' : ' metrics on it') + ' \u2014 your own' }) : undefined,
+        description: dsDel ? ('This can’t be undone. The loaded data is removed from Insightis.'
+          + (wsOfDs(dsDel).length ? ' Metrics other members wrote on it stay with them.' : '')) : '',
+        bodySlot: dsDel && (dsDel.metrics || []).length ? h('div', { className: 'flex flex-col gap-1.5' },
+          h(IK.Checkbox, { checked: dsDelMx, onCheckedChange: function (v) { setDsDelMx(!!v); },
+            label: dsDel.metrics.length === 1 ? 'Delete my metric that reads it' : 'Delete my ' + dsDel.metrics.length + ' metrics that read it' }),
+          h(IK.CountList, { count: dsDel.metrics.length, one: 'metric', many: 'metrics',
+            items: dsDel.metrics.map(function (x) { return x && x.name ? x.name : String(x); }) }),
+          dsDelMx ? null : h(D.Typography, { element: 'p', textStyle: 'body13', textColor: 'secondary', className: 'm-0' },
+            dsDel.metrics.length === 1 ? 'It stays, and reads nothing until you point it at another dataset'
+              : 'They stay, and read nothing until you point them at another dataset')) : undefined,
         onOpenChange: function (o) { if (!o) { setDsDel(null); setDsDelMx(true); } }, onConfirm: deleteDataset
       }) : null,
       h(IK.DsEditConnectionDialog, {

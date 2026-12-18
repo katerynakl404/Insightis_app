@@ -134,6 +134,51 @@
     return IK.h(D.Alert, g ? Object.assign({}, p, { icon: IK.h(IK.Icon, { name: g }) }) : p);
   };
 
+  IK.CountList = function CountList(p) {
+    var D = window.DevartUI, R = window.React;
+    var st = R.useState(false), open = st[0], setOpen = st[1];
+    var items = p.items || [], n = p.count == null ? items.length : p.count;
+    if (!items.length) return null;
+    return IK.h('div', { className: 'flex flex-col gap-1.5' },
+      IK.h(D.LinkButton, { href: '#', 'aria-expanded': open ? 'true' : 'false',
+        onClick: function (e) { e.preventDefault(); setOpen(!open); },
+        rightSlot: IK.h(IK.Icon, { name: open ? 'chevron-up' : 'chevron-down', size: 14 }) },
+        n + ' ' + (n === 1 ? (p.one || 'item') : (p.many || 'items'))),
+      open ? IK.h('ul', { className: 'm-0 flex list-none flex-col gap-1 p-0' }, items.map(function (x, i) {
+        return IK.h('li', { key: i, className: 'min-w-0 truncate text-sm text-ink-body' }, x);
+      })) : null);
+  };
+
+  IK.REVEAL = 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 max-md:opacity-100 [@media(hover:none)]:opacity-100';
+
+  IK.RowRemove = function RowRemove(p) {
+    p = p || {};
+    var D = window.DevartUI;
+    return IK.h(IK.Tip, { tip: p.tip || 'Remove from Workspace' },
+      IK.h(D.IconButton, { variant: 'destructiveTertiary', size: p.size || '2xs', type: 'button',
+        'aria-label': p.label || p.tip || 'Remove from Workspace',
+        className: IK.cx('shrink-0', p.always ? null : IK.REVEAL, p.className),
+        onClick: function (e) { e.stopPropagation(); p.onClick(e); }, onKeyDown: function (e) { e.stopPropagation(); } },
+        IK.h(IK.Icon, { name: p.icon || 'ws-remove', size: p.glyph || 14 })));
+  };
+
+  IK.mxAlias = function (m) {
+    m = m || {};
+    var a = m.alias || m.name || '';
+    return String(a).replace(/^@/, '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  };
+
+  IK.mxOrphanText = function (m) {
+    m = m || {};
+    if (m.shared) return 'The dataset it read was deleted — ask its owner to point it at another one';
+    if (m.orphanBy) return m.orphanBy + ' deleted the dataset it read — point it at another one';
+    return 'The dataset it read was deleted — point it at another one';
+  };
+
+  IK.Checkbox = function Checkbox(p) {
+    return IK.h(window.DevartUI.Checkbox, Object.assign({ labelPosition: 'left' }, p));
+  };
+
   IK.DialogEmpty = function DialogEmpty(p) {
     var D = window.DevartUI;
     p = p || {};

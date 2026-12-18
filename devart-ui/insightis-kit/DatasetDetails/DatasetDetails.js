@@ -17,8 +17,9 @@
 
   IK.datasetDetails = function (d, o) {
     o = o || {};
-    var link = function (text, fn) { return h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); fn(); } }, text); };
-    var notice = d.status === 'failed' ? h(IK.Alert, { variant: 'error', size: 'sm', title: 'Last load failed', description: d.error })
+    var notice = d.status === 'failed' ? h(IK.Alert, { variant: 'error', size: 'sm', title: 'Last load failed', description: d.error,
+        actions: (d.errors || []).length && o.onErrors ? h(D.Button, { variant: 'secondary', size: 'sm', type: 'button',
+          onClick: function () { o.onErrors(d); } }, 'View Errors (' + d.errors.length + ')') : undefined })
       : d.status === 'stale' ? h(IK.Alert, { variant: 'warning', size: 'sm', title: 'The source changed', description: d.note })
       : d.status === 'disconnected' ? h(IK.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed', description: 'Its datasets keep their last data and do not update' })
       : null;
@@ -51,11 +52,7 @@
         /* docked beside the data (o.noLastLoad): the strip over the table says when it last loaded and carries
            Refresh — the panel does not say it twice (user, 2026-12-17: «ця інформація також дублюється … логічніше
            було б тоді поставити кнопку рефреш над таблицею, а в панелі з деталями забрати цю інформацію») */
-        o.noLastLoad ? null : { label: 'Last load', value: (d.errors || []).length && o.onErrors
-            ? h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2' }, h(IK.DsDatasetStatus, { d: d }),
-                /* what failed before this one, where the badge says it failed (user, 2026-12-16: «ближче до бейджа») */
-                link('View errors (' + d.errors.length + ')', function () { o.onErrors(d); }))
-            : h(IK.DsDatasetStatus, { d: d }),
+        o.noLastLoad ? null : { label: 'Last load', value: h(IK.DsDatasetStatus, { d: d }),
           action: o.onRefresh && d.status !== 'disconnected' ? { icon: 'dsd-refresh', label: 'Refresh Now', busy: d.status === 'loading', onClick: function () { o.onRefresh(d); } } : null },
         /* the connection: a secondary LinkButton, as Metric details' Linked to. Docked it comes back, half a
            line wide beside Created — the head names it but does not lead anywhere, and the three lone rows
@@ -169,8 +166,8 @@
                   h(IK.ItemTitle, null, n),
                   null),
                 /* one @ — a shared metric's alias is stored with it already */
-                m.alias ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' },
-                  '@' + String(m.alias).replace(/^@/, '')) : null));
+                h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' },
+                  '@' + IK.mxAlias(m))));
           })(),
           /* a table shared with the person: its metrics are its owner's — nothing to edit or delete here, the
              mark says whose they are (user, 2026-12-17: «поширені метрик в поширеному датасеті ти не можеш

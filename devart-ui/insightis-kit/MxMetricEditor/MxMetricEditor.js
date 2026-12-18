@@ -394,7 +394,7 @@
           })(),
           h('div', { className: 'flex flex-col gap-2' }, dims(cols).map(function (c) {
             return h('label', { key: c.n, className: 'flex items-center gap-2 text-sm text-ink-body' },
-              h(D.Checkbox, { checked: dr.dimOff.indexOf(c.n) === -1, onCheckedChange: function (v) {
+              h(IK.Checkbox, { checked: dr.dimOff.indexOf(c.n) === -1, onCheckedChange: function (v) {
                 patch({ dimOff: v === true ? dr.dimOff.filter(function (n) { return n !== c.n; }) : dr.dimOff.concat([c.n]) }); } }),
               h(IK.DataTypeMark, { type: 'text' }), c.n);
           })))

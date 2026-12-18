@@ -226,7 +226,7 @@
     function role(c) { return h(D.TableCell, { className: 'text-sm text-ink-secondary' }, ROLE_NAMES[IK.dsRoleOf(c)] || ''); }
     return h(D.Table, { layout: 'fixed', 'aria-label': 'Columns of ' + t.src },
       h(D.TableHeader, null, h(D.TableRow, null,
-        h(D.TableHead, { width: 'control' }, h(D.Checkbox, { 'aria-label': 'Select all columns', disabled: !total,
+        h(D.TableHead, { width: 'control' }, h(IK.Checkbox, { 'aria-label': 'Select all columns', disabled: !total,
           checked: chosen === total && total > 0 ? true : chosen ? 'indeterminate' : false,
           onCheckedChange: function () { if (chosen === total) p.onClear(); else p.onSelectAll(); } })),
         h(D.TableHead, null, 'Column'), h(D.TableHead, { className: 'w-28' }, 'Role'))),
@@ -235,7 +235,7 @@
           var on = selected.indexOf(c.n) !== -1;
           return h(D.TableRow, { key: c.n, 'data-interactive': '', 'data-state': on ? 'selected' : undefined, onClick: function () { p.onToggle(c.n, !on); } },
             h(D.TableCell, { width: 'control', onClick: function (e) { e.stopPropagation(); } },
-              h(D.Checkbox, { checked: on, 'aria-label': 'Include ' + c.n, onCheckedChange: function (v) { p.onToggle(c.n, v === true); } })),
+              h(IK.Checkbox, { checked: on, 'aria-label': 'Include ' + c.n, onCheckedChange: function (v) { p.onToggle(c.n, v === true); } })),
             nameCell(c), role(c));
         }) : h(D.TableRow, null, h(D.TableCell, { colSpan: 3, className: 'text-sm text-ink-secondary' }, 'No columns match'))));
   }
@@ -358,7 +358,7 @@
           after: h(RolePill, { column: c }),
           actions: locked ? h(IK.Tip, { tip: 'Always included: the dataset loads by it' },
               h('span', { className: 'inline-flex size-4 items-center justify-center text-ink-inactive', role: 'img', 'aria-label': c.n + ' is always included' }, h(IK.Icon, { name: 'lock', size: 14 })))
-            : h(D.Checkbox, {
+            : h(IK.Checkbox, {
             checked: checked, 'aria-label': 'Include ' + c.n + ' of ' + t.src,
             onCheckedChange: function (v) { ch.toggle(t, c.n, v === true); }
           })
@@ -465,7 +465,7 @@
           /* in full: locked to Never, as the mockup's refreshRule (and the edit form) */
           : strategy.kind === 'full' ? h(D.StatusLine, { variant: 'neutral' }, 'Loaded in full each time: ' + strategy.reason.toLowerCase() + ' — it refreshes when you ask') : null,
           p.edit ? null : h('label', { className: 'flex items-start gap-2 text-sm text-ink-primary' },
-            h(D.Checkbox, { checked: p.runNow, onCheckedChange: function (v) { p.setRunNow(v === true); }, 'data-bridge-size': 'sm', className: 'mt-0.5' /* 16px beside the 14px label: centred on its 20px line */ }),
+            h(IK.Checkbox, { checked: p.runNow, onCheckedChange: function (v) { p.setRunNow(v === true); }, 'data-bridge-size': 'sm', className: 'mt-0.5' /* 16px beside the 14px label: centred on its 20px line */ }),
             'Start the first load after saving')),
         dc ? h(Section, { title: 'Load data for' },
           h('span', { className: 'text-sm text-ink-primary' },
@@ -578,7 +578,7 @@
               options: IK.DS_RATES.map(function (r) { return { id: r[0], label: r[1] }; }) }),
             strat && strat.kind === 'full' ? h(D.StatusLine, { variant: 'neutral' }, 'Loaded in full each time: ' + strat.reason.toLowerCase() + ' — it refreshes when you ask') : null,
             h('label', { className: 'flex items-start gap-2 text-sm text-ink-primary' },
-              h(D.Checkbox, { checked: runNow, onCheckedChange: function (v) { setRunNowByHand(v === true); }, 'data-bridge-size': 'sm', className: 'mt-0.5' }), 'Start the first load after saving')) : null,
+              h(IK.Checkbox, { checked: runNow, onCheckedChange: function (v) { setRunNowByHand(v === true); }, 'data-bridge-size': 'sm', className: 'mt-0.5' }), 'Start the first load after saving')) : null,
           ]),
         t ? band([h(ColumnList, { key: t.id, table: t, sel: ch.sel, look: p.columnsAs, miss: missCols, onToggle: function (n, v) { ch.toggle(t, n, v); }, onSelectAll: function () { ch.selectAll(t); }, onClear: function () { ch.clear(t); } })]) : null,
         null);
@@ -614,7 +614,7 @@
         options: IK.DS_RATES.map(function (r) { return { id: r[0], label: r[1] }; }) }),
       strat && strat.kind === 'full' ? h(D.StatusLine, { variant: 'neutral' }, 'Loaded in full each time: ' + strat.reason.toLowerCase() + ' — it refreshes when you ask') : null,
       h('label', { className: 'flex items-start gap-2 text-sm text-ink-primary' },
-        h(D.Checkbox, { checked: runNow, onCheckedChange: function (v) { setRunNowByHand(v === true); }, 'data-bridge-size': 'sm', className: 'mt-0.5' }),
+        h(IK.Checkbox, { checked: runNow, onCheckedChange: function (v) { setRunNowByHand(v === true); }, 'data-bridge-size': 'sm', className: 'mt-0.5' }),
         'Start the first load after saving'));
     var body = p.variant === 'tree'
       ? h(TreeChooser, { choices: ch, connector: p.connector, taken: taken, failure: p.failure, when: whenNode })

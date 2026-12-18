@@ -24,7 +24,7 @@
 
   /* no group-focus-within: a click leaves the focus in the row, and the glyph stayed up with no pointer over it (user,
      2026-12-09: «постійно на не-ховарабл елементі зависає іконка»); keyboard focus still shows it (focus-visible) */
-  var REVEAL = 'opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 max-md:opacity-100 [@media(hover:none)]:opacity-100';
+  var REVEAL = IK.REVEAL;
 
   IK.FavoriteToggle = function FavoriteToggle(p) {
     var on = !!p.pressed, what = p.label ? p.label + ' ' : '';
