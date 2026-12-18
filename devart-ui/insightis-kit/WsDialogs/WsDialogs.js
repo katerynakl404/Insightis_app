@@ -265,11 +265,10 @@
         : pickList(shown.map(function (m) {
             var tb = m.tables || [];
             return h(D.ChoiceCard, { key: m.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(m.id) >= 0,
-              title: h('span', { className: 'flex w-full min-w-0 items-center gap-2' },
-                h(IK.ConnectorMark, { connector: m.source, size: 'xs' }),
-                h('span', { className: 'truncate' }, m.name)),
+              title: m.name,
               /* what it reads, because that is what the workspace gains with it */
-              description: [m.custom ? 'Custom' : null, tb.length ? 'reads ' + tb.join(' · ') : m.desc || null].filter(Boolean).join(' · '),
+              description: [m.custom ? 'Custom' : null, m.source,
+                tb.length ? 'reads ' + tb.join(' · ') : m.desc || null].filter(Boolean).join(' · '),
               onSelect: function (on) { setPicks(toggle(picks, m.id, on)); } });
           }), 'Your metrics'));
     var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen); } },
