@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Chat landing</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=3590e07b82">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=3590e07b82">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=2437dfd047">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=2437dfd047">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=3590e07b82"></script>
-<script src="../../review-kit/review-kit.js?v=3590e07b82"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=2437dfd047"></script>
+<script src="../../review-kit/review-kit.js?v=2437dfd047"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -67,17 +67,15 @@
     var touring = mode === 'chat', onb = mode === 'chat' || mode === 'done';
     var ob = IK.onboarding.get();
     var src = onb && oq.path === 'conn' ? IK.onbSource(oq.source) : null;
-    var conns = onb ? (src ? [{ logo: src.name, name: (ob.source && ob.source.id === src.id && ob.source.label) || src.name, on: true }] : []) : undefined;
+    var conns = onb ? (src ? IK.composerDatasets().filter(function (d) { return d.logo === src.name; }) : []) : undefined;
     /* shared workspaces (on): own + shared from every workspace, with who · which workspace; what the
        plan can't use or a Blocked workspace holds is not offered (it just isn't in the list) */
     if (!onb && wsOn && IK.getPlan() !== 'free') {
-      /* one row per connection, whatever number of workspaces bring it; its usable workspaces under it */
-      var sharedConns = IK.wsSharedConnections(ws.list).map(function (c) {
-        var open = c.wsIds.filter(function (id) { var w = ws.find(id); return w && w.status !== 'blocked'; });
-        if (!open.length) return null;
-        return { logo: c.name, name: c.label, on: true, by: c.by, wsName: open.map(function (id) { return ws.find(id).name; }).join(' · '), withBy: wsq.owner };
-      }).filter(Boolean);
-      if (sharedConns.length) conns = IK.composerConnections().concat(sharedConns);
+      /* one row per dataset, whatever number of workspaces bring it; its usable workspaces under it */
+      var sharedDs = IK.wsSharedDatasets(ws.list).map(function (d) {
+        return Object.assign({}, d, { withBy: wsq.owner });
+      });
+      if (sharedDs.length) conns = IK.composerDatasets().concat(sharedDs);
     }
     /* no invitation banner anywhere (user, 2026-10-20: "банер запрошення ніде не треба") — the invitation is the email */
     var files = onb ? (oq.path === 'files' ? (ob.files && ob.files.length ? ob.files : ['sales_pipeline_q3_2026.xlsx']) : []) : undefined;

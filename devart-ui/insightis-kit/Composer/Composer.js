@@ -4,15 +4,19 @@
 
      [file chip]                       one attached file (name + size + ✕), above the prompt
      prompt                            'text' → a <textarea>; 'rich' → IK.ChatPrompt (@-mentions)
-     [📎] [⧉ Connections ˅] [🧠 Insightis Light (Medium) ˅]                 [➤ Send]
+     [📎] [⛁ Datasets ˅]                                               [➤ Send]
 
    Attach   IconButton (tertiary sm) → DropdownMenu: Choose File (accent row) · Recent files.
             Tooltip "Attach file", hidden while the menu is open. One file only: once a file is
             attached the button goes aria-disabled and tips "Only one file allowed".
-   Conns    the connections the chat may use: logo · name · Switch (the row toggles, the menu
-            stays open) · Manage Connections. Free: the trigger is locked (padlock replaces its
-            glyph, reads disabled, hover/click → the connections upgrade popover, never opens).
-   Model    Insightis Light / Medium / Pro (check on the chosen one) · Thinking (Switch + info
+   Datasets the datasets the chat may read: source mark · name · its connection · Switch (the row
+            toggles, the menu stays open) · Manage Datasets. Over five of them the menu carries a
+            search field above the list (user, 2026-12-18). The same component serves connections
+            (kind: 'connections'), which the chat no longer shows. Free: the trigger is locked
+            (padlock replaces its glyph, reads disabled, hover/click → the connections upgrade
+            popover, never opens).
+   Model    ARCHIVED — built and storied, never in the chat (user, 2026-12-18: «вибір моделі
+            заархівуй»); pass modelPicker to bring it back. Insightis Light / Medium / Pro (check on the chosen one) · Thinking (Switch + info
             tip) · Effort (StepSlider Low/Medium/High). Thinking gates Effort: off → the Effort
             row is disabled IN PLACE and tips "Turn on Thinking to set effort"; the trigger
             reads "Insightis Light (Medium)" and drops the level when thinking is off.
@@ -90,6 +94,13 @@
   /* the connections the composer offers are the person's own, the ones Data Sources keeps — a chat cannot read a
      connection that is nowhere else in the product (user, 2026-12-17: «Так не може бути, що якісь дата-сервіси
      живуть тільки в …»). A failing one is off; the list below is only the fallback, for a page with no store. */
+  IK.composerDatasets = function () {
+    var all = (IK.sharedRead && IK.dsSeedDatasets ? IK.sharedRead('datasets', IK.dsSeedDatasets)
+      : IK.dsSeedDatasets ? IK.dsSeedDatasets() : []) || [];
+    if (!all.length) return IK.COMPOSER_CONNECTIONS;
+    return all.filter(function (d) { return d.status !== 'disconnected'; })
+      .map(function (d) { return { logo: d.connector, name: d.id, sub: d.connection, on: d.status === 'ready' }; });
+  };
   IK.composerConnections = function () {
     var own = IK.ownConnections ? IK.ownConnections() : [];
     if (!own.length) return IK.COMPOSER_CONNECTIONS;
@@ -148,9 +159,13 @@
       var sc = scrollRef.current, menu = menuRef.current, trig = triggerRef.current;
       if (!sc || !menu || !trig) return;
       sc.style.maxHeight = 'none';
-      var avail = trig.getBoundingClientRect().top - 56;
-      var chrome = menu.offsetHeight - sc.offsetHeight;
-      sc.style.maxHeight = Math.max(112, Math.min(avail - chrome, 320)) + 'px';
+      /* the room the menu itself is given, as the overlay measured it — the trigger's distance from
+         the top is only the fallback; scrollHeight, since the menu is already capped to that room */
+      var cs = window.getComputedStyle(menu);
+      var avail = parseFloat(cs.getPropertyValue('--radix-dropdown-menu-content-available-height'))
+        || (trig.getBoundingClientRect().top - 56);
+      var chrome = menu.scrollHeight - sc.offsetHeight;
+      sc.style.maxHeight = Math.max(112, Math.min(avail - chrome - 8, 320)) + 'px';
     }, deps);
   }
 
@@ -214,6 +229,7 @@
       });
       list = phase === 'scroll' ? h('div', { ref: scRef, className: 'ik-cmp-scroll' }, rows) : rows;
     }
+    var scrolling = phase === 'scroll';
     var btn = h(D.IconButton, {
       ref: trigRef, variant: 'tertiary', size: 'sm', type: 'button', 'data-tour': 'cmp-attach',
       'aria-label': 'Attach file', 'aria-disabled': disabled ? 'true' : undefined,
@@ -224,7 +240,7 @@
         h(D.TooltipTrigger, { asChild: true },
           disabled ? btn : h(D.DropdownMenuTrigger, { asChild: true }, btn)),
         h(D.TooltipContent, { side: 'top' }, disabled ? 'Only one file allowed' : 'Attach file')),
-      h(D.DropdownMenuContent, { ref: menuRef, side: 'top', align: 'start', sideOffset: 8, className: 'w-64', onOpenAutoFocus: p.defaultOpen ? function (e) { e.preventDefault(); } : undefined },
+      h(D.DropdownMenuContent, { ref: menuRef, side: 'top', align: 'start', sideOffset: 8, className: IK.cx('w-64', scrolling && 'ik-cmp-menu-fit'), onOpenAutoFocus: p.defaultOpen ? function (e) { e.preventDefault(); } : undefined },
         h(D.DropdownMenuItem, { variant: 'accent', onSelect: function () { pick('data-upload.csv'); } },
           h(IK.Icon, { name: 'cmp-upload' }), 'Choose File'),
         h(D.DropdownMenuSeparator, null),
@@ -240,9 +256,10 @@
       onSelect: function (e) { e.preventDefault(); if (!p.locked) p.onToggle(c.name); }
     },
       h(IK.ConnectorMark, { connector: c.logo, size: 'xs', label: c.logo + ' logo' }),
-      c.by ? h('span', { className: 'flex min-w-0 flex-1 flex-col' },
+      c.by || c.sub ? h('span', { className: 'flex min-w-0 flex-1 flex-col' },
           h('span', { className: 'ik-cmp-name min-w-0 truncate font-medium text-ink-primary' }, c.name),
-          h(IK.WsSharedBy, { ws: c.wsName, by: c.by, withBy: !!c.withBy }))
+          c.by ? h(IK.WsSharedBy, { ws: c.wsName, by: c.by, withBy: !!c.withBy })
+            : h('span', { className: 'min-w-0 truncate text-xs text-ink-secondary' }, c.sub))
         : h('span', { className: 'ik-cmp-name min-w-0 flex-1 truncate font-medium text-ink-primary' }, c.name),
       h(D.Switch, { size: 'sm', checked: !p.locked && !!p.on, tabIndex: -1, 'aria-label': 'Use ' + c.name + ' in this chat', className: 'ms-auto', onClick: function (e) { e.preventDefault(); } }));
     if (!p.locked) return item;
@@ -252,7 +269,12 @@
   IK.ComposerConnections = function ComposerConnections(p) {
     var plan = p.plan || IK.usePlan()[0];
     var free = plan === 'free';
-    var conns = p.connections || IK.composerConnections();
+    var all = p.connections || (p.kind === 'datasets' ? IK.composerDatasets() : IK.composerConnections());
+    var qs = R.useState(''), q = qs[0], setQ = qs[1];
+    var searchable = all.length > 5;
+    var conns = !searchable || !q.trim() ? all : all.filter(function (c) {
+      return (c.name + ' ' + (c.sub || '') + ' ' + (c.logo || '')).toLowerCase().indexOf(q.trim().toLowerCase()) >= 0;
+    });
     var o = R.useState(!!p.defaultOpen), open = o[0], setOpen = o[1];
     var st = R.useState(function () {
       var m = {}; conns.forEach(function (c) { m[c.name] = c.on; }); return m;
@@ -263,6 +285,7 @@
     function toggle(name) { setOn(function (prev) { var n = Object.assign({}, prev); n[name] = !prev[name]; return n; }); }
 
     /* shared connections join the list: all of it, scrolling when long */
+    var ds = p.kind === 'datasets';
     var withShared = conns.some(function (c) { return c.by; });
     var list, scrolling = phase === 'scroll' || (phase === 'filled' && withShared);
     if (phase === 'loading') list = Skels({ row: SkelConnRow });
@@ -274,16 +297,24 @@
             description: 'Ask about live data from your tools, not just uploaded files',
             actions: h(IK.Locked, { feature: 'connections', locked: true, clickOnly: true, marker: 'none' },
               h(D.Button, { variant: 'primary', size: 'sm', type: 'button' }, 'Upgrade to Unlock')) })
-        : h(MenuEmpty, { icon: 'connections', title: 'No connections yet', description: 'Connect a source to use it in this chat' });
+        : h(MenuEmpty, { icon: 'connections', title: ds ? 'No datasets yet' : 'No connections yet',
+            description: ds ? 'Create one to use it in this chat' : 'Connect a source to use it in this chat' });
     } else {
-      var rows = (scrolling ? conns : conns.slice(0, 3)).map(function (c) {
+      var rows = (scrolling || searchable ? conns : conns.slice(0, 3)).map(function (c) {
         return h(ConnRow, { key: c.name + (c.wsName || ''), conn: c, on: on[c.name], locked: free, onToggle: toggle });
       });
-      list = scrolling ? h('div', { ref: scRef, className: 'ik-cmp-scroll' }, rows) : rows;
+      if (searchable && !conns.length) list = h(MenuEmpty, { icon: 'connections', title: 'Nothing matches “' + q.trim() + '”', description: 'Try a different term' });
+      else list = scrolling || searchable ? h('div', { ref: scRef, className: 'ik-cmp-scroll' }, rows) : rows;
     }
+    /* the field above the list, not in it: it stays put while the rows scroll */
+    var field = searchable && phase !== 'loading' ? h('div', { className: 'px-2 pb-1 pt-1' },
+      h(D.SearchInput, { size: 'sm', value: q, placeholder: ds ? 'Search datasets…' : 'Search connections…',
+        'aria-label': ds ? 'Search datasets' : 'Search connections',
+        onValueChange: setQ, onClear: function () { setQ(''); },
+        onKeyDown: function (e) { e.stopPropagation(); }, onClick: function (e) { e.stopPropagation(); } })) : null;
 
     function trigger(extra) {
-      return h(Trigger, Object.assign({ ref: trigRef, icon: 'connections', label: 'Connections', 'data-tour': 'cmp-connections' }, extra));
+      return h(Trigger, Object.assign({ ref: trigRef, icon: ds ? 'nav-data-sources' : 'connections', label: ds ? 'Datasets' : 'Connections', 'data-tour': 'cmp-connections' }, extra));
     }
     var trig = free
       ? h(IK.Locked, { feature: 'connections', locked: true, menuTrigger: true, look: 'disabled', side: 'top' }, function (lock) {
@@ -294,12 +325,13 @@
 
     return h(D.DropdownMenu, { open: open && !free, onOpenChange: function (v) { if (!free || !v) setOpen(v); }, modal: false },
       trig,
-      h(D.DropdownMenuContent, { ref: menuRef, side: 'top', align: 'start', sideOffset: 8, className: 'w-64', onOpenAutoFocus: p.defaultOpen ? function (e) { e.preventDefault(); } : undefined },
+      h(D.DropdownMenuContent, { ref: menuRef, side: 'top', align: 'start', sideOffset: 8, className: IK.cx('w-64', (scrolling || searchable) && 'ik-cmp-menu-fit'), onOpenAutoFocus: p.defaultOpen ? function (e) { e.preventDefault(); } : undefined },
+        field,
         list,
-        h(D.DropdownMenuSeparator, { className: scrolling ? undefined : 'ik-cmp-conn-sep' }),
+        h(D.DropdownMenuSeparator, { className: scrolling || searchable ? undefined : 'ik-cmp-conn-sep' }),
         h(D.DropdownMenuItem, { variant: 'accent', asChild: true },
-          h('a', { href: IK.pageHref ? IK.pageHref('approved/data-sources_connections-landing.html') : '#' },
-            h('span', { className: 'ik-cmp-lead' }, h(IK.Icon, { name: 'cmp-gear' })), 'Manage Connections'))));
+          h('a', { href: IK.pageHref ? IK.pageHref('approved/data-sources_connections-landing.html' + (ds ? '?dstab=datasets' : '')) : '#' },
+            h('span', { className: 'ik-cmp-lead' }, h(IK.Icon, { name: 'cmp-gear' })), ds ? 'Manage Datasets' : 'Manage Connections'))));
   };
 
   /* ── Model ────────────────────────────────────────────────────────────────────────────── */
@@ -481,11 +513,13 @@
       h('div', { className: 'ik-cmp-foot' },
         h('div', { className: 'ik-cmp-tools' },
           h(IK.ComposerAttach, { popState: p.popState, disabled: !!file, onPick: pickFile, files: p.files }),
-          h(IK.ComposerConnections, { popState: p.popState, plan: plan, connections: p.connections }),
-          h(IK.ComposerModel, {
+          h(IK.ComposerConnections, { kind: 'datasets', popState: p.popState, plan: plan, connections: p.connections }),
+          /* IK.ComposerModel is archived: the picker is built and storied, but the chat does not
+             carry it (user, 2026-12-18: «вибір моделі заархівуй») */
+          p.modelPicker ? h(IK.ComposerModel, {
             plan: plan, icon: p.modelIcon, model: model, thinking: thinking, effort: effort,
             onModel: setModel, onThinking: setThinking, onEffort: setEffort
-          })),
+          }) : null),
         h(IK.ComposerSend, {
           ready: ready, idle: p.sendIdle, collapse: p.sendLabelCollapse !== false,
           href: p.sendHref, onClick: p.onSend,

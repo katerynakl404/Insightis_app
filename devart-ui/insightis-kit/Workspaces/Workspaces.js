@@ -1607,6 +1607,22 @@
                status: c.status || 'active', lastSync: c.lastSync || NOW - (i + 1) * 95 * 60e3, locked: !!o.locked };
     });
   };
+  /* the datasets shared with me through every workspace I am a member of — the composer's list
+     (user, 2026-12-18: «конекшени заміни на датасети»); one row per dataset, its workspaces joined */
+  IK.wsSharedDatasets = function (list) {
+    var out = [], at = {};
+    (list || []).forEach(function (w) {
+      if (w.role !== 'member' || w.status === 'blocked') return;
+      IK.wsDatasets(w).forEach(function (d) {
+        var k = w.owner.email + '/' + d.id, r = at[k];
+        if (r) { r.wsNames.push(w.name); r.wsName = IK.wsJoin(r.wsNames); r.wsIds.push(w.id); return; }
+        r = { id: k, did: d.id, name: d.id, logo: d.connector, sub: d.connection, on: true,
+              by: w.owner.name, wsNames: [w.name], wsIds: [w.id], wsName: w.name };
+        at[k] = r; out.push(r);
+      });
+    });
+    return out;
+  };
   IK.wsSharedFiles = function (list, o) {
     o = o || {};
     return merged(list, 'files', function (w, f) {

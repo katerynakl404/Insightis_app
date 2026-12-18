@@ -53,6 +53,9 @@
 .ik-cmp-conn-row { padding-top: .25rem; padding-bottom: .25rem; }
 .ik-cmp-conn-sep { margin-top: .375rem; }
 .ik-cmp-lead { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; }
+/* the menu holds one scroller — its own rows' — so a long list never shows two tracks
+   (user, 2026-12-18: «два скроли не має бути») */
+.ik-cmp-menu-fit { overflow: hidden; }
 .ik-cmp-scroll { max-height: min(16rem, 40vh); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: hsl(var(--stroke-border)) transparent; }
 
 /* Skeleton rows — the loaded rows' rail and height, so loading → loaded never resizes. */

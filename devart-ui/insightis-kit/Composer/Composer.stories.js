@@ -55,17 +55,21 @@
   IK.story('Composer', { title: 'Attach — disabled (a file is attached)', description: 'Hover: "Only one file allowed".',
     render: function () { return h(Tools, null, h(IK.ComposerAttach, { disabled: true })); } });
 
-  /* ── Connections ── */
+  /* ── Datasets ── */
   ['filled', 'loading', 'empty', 'scroll'].forEach(function (st) {
-    IK.story('Composer', { title: 'Connections menu — ' + st,
-      description: st === 'filled' ? 'A row toggles its Switch; the menu stays open. Manage Connections is the footer.' : null,
-      render: function () { return h(Tools, null, h(IK.ComposerConnections, { plan: 'paid', popState: st, defaultOpen: true })); } });
+    IK.story('Composer', { title: 'Datasets menu — ' + st,
+      description: st === 'filled' ? 'A row toggles its Switch; the menu stays open. Manage Datasets is the footer.' : null,
+      render: function () { return h(Tools, null, h(IK.ComposerConnections, { kind: 'datasets', plan: 'paid', popState: st, defaultOpen: true })); } });
   });
-  IK.story('Composer', { title: 'Connections — Free trigger (locked)', description: 'Hover after 300 ms or click: the connections upgrade popover.',
-    render: function () { return h(Tools, null, h(IK.ComposerConnections, { plan: 'free' })); } });
+  IK.story('Composer', { title: 'Datasets menu — search (over five)', description: 'More than five datasets: a search field sits above the list and stays put while the rows scroll.',
+    render: function () { return h(Tools, null, h(IK.ComposerConnections, { kind: 'datasets', plan: 'paid', popState: 'scroll', defaultOpen: true })); } });
+  IK.story('Composer', { title: 'Datasets — Free trigger (locked)', description: 'Hover after 300 ms or click: the connections upgrade popover.',
+    render: function () { return h(Tools, null, h(IK.ComposerConnections, { kind: 'datasets', plan: 'free' })); } });
+  IK.story('Composer', { title: 'Connections menu (not in the chat)', description: 'The same menu over connections — the composer no longer carries it; kept for the pages that still list connections.',
+    render: function () { return h(Tools, null, h(IK.ComposerConnections, { plan: 'paid', popState: 'filled', defaultOpen: true })); } });
 
-  /* ── Model ── */
-  IK.story('Composer', { title: 'Model menu', description: 'Light checked · Thinking on · Effort Medium. The trigger reads "Insightis Light (Medium)".',
+  /* ── Model (archived — not in the chat) ── */
+  IK.story('Composer', { title: 'Model menu — archived', description: 'Archived 2026-12-18: the chat no longer shows the picker (pass modelPicker to bring it back). Light checked · Thinking on · Effort Medium.',
     render: function () { return h(Tools, null, h(ModelDemo, { plan: 'paid', open: true })); } });
   IK.story('Composer', { title: 'Model menu — Thinking off', description: 'Effort disabled in place (Text/Inactive), tip "Turn on Thinking to set effort"; the trigger drops the level.',
     render: function () { return h(Tools, null, h(ModelDemo, { plan: 'paid', open: true, thinking: false })); } });
