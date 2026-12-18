@@ -197,12 +197,12 @@
     var files = p.files || [];
     /* The original's card form hides every cell but name / type / actions, so the empty row's one
        spanning cell disappears and a blank card is all that is left on a phone — reproduced. */
-    if (p.empty) return h('div', { className: 'ik-dsft-cards' }, h('div', { className: 'ik-dsft-card', 'aria-hidden': 'true' }));
+    if (p.empty) return h('div', { className: 'ik-dsft-cards' }, h('div', { className: 'ik-listcard ik-dsft-card', 'aria-hidden': 'true' }));
     return h('div', { className: IK.cx('ik-dsft-cards', p.editing && 'is-editing'), role: 'list' }, files.map(function (f) {
       var preview = f.id === p.previewId;
       return h('div', {
         key: f.id, role: 'listitem', 'data-id': f.id,
-        className: IK.cx('ik-dsft-card', f.selected && 'is-selected', preview && 'is-preview'),
+        className: IK.cx('ik-listcard ik-dsft-card', f.selected && 'is-selected', preview && 'is-preview'),
         onClick: function (e) { if (!fromControl(e) && p.onOpen) p.onOpen(f.id); }
       },
         p.selectable !== false && !f.shared ? h('span', { className: 'ik-dsft-cb', onClick: stop },
@@ -241,7 +241,7 @@
     var cbx = ghost('1.125rem', '1.125rem');
     var list = phone
       ? h('div', { className: 'ik-dsft-cards' }, SKEL.map(function (r, i) {
-          return h('div', { key: i, className: 'ik-dsft-card' },
+          return h('div', { key: i, className: 'ik-listcard ik-dsft-card' },
             h('div', { className: 'flex items-center gap-2.5' }, h('span'), ghost(r[0], '.875rem')),
             ghost(r[1], '1.125rem', null, 'full'),
             ghost('1.25rem', '1.25rem'));

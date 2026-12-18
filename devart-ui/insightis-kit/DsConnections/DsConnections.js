@@ -174,7 +174,7 @@
   function VariantCards(p) {
     return h('div', { className: 'ik-dscn-list', role: 'list' }, p.connections.map(function (c) {
       var sub = p.sub && !c.shared ? p.sub(c) : null;
-      return h('div', { key: c.id || c.name, role: 'listitem', 'data-name': c.name, className: 'ik-dscn-row',
+      return h('div', { key: c.id || c.name, role: 'listitem', 'data-name': c.name, className: 'ik-listcard ik-dscn-row',
           onClick: p.onOpen ? function (e) { if (!fromMenu(e) && !(e.target.closest && e.target.closest('button'))) p.onOpen(c); } : undefined },
         h('div', { className: 'flex min-w-0 flex-1 flex-col gap-1' },
           h('div', { className: 'flex min-w-0 items-center gap-1 overflow-hidden whitespace-nowrap' },
@@ -339,7 +339,7 @@
       var sub = p.sub && !sh ? p.sub(c) : null;
       return h('div', {
         key: k + '|' + (c.label || ''), role: 'listitem', 'data-name': c.name,
-        className: IK.cx('ik-dscn-row', p.selected === k && 'is-selected', p.leaving === keyOf(c) && 'ik-dscn-leaving'),
+        className: IK.cx('ik-listcard ik-dscn-row', p.selected === k && 'is-selected', p.leaving === keyOf(c) && 'ik-dscn-leaving'),
         onClick: function (e) { if (!fromMenu(e) && p.onOpen) p.onOpen(k); }
       },
         h('div', { className: 'flex min-w-0 flex-1 flex-col gap-1' },

@@ -543,7 +543,7 @@
         var at = r.ready && (IK.dsLastAt(d0) || (!d0 && m.lastAt));
         var bad = r.failing && r.tables.filter(function (t) { return t.state === 'failing'; })[0];
         return h('li', { key: m.id, className: 'min-w-0' },
-          h('div', { className: IK.cx('ik-mxr-card group/row', p.selected === m.id && 'is-selected'), 'data-interactive': '',
+          h('div', { className: IK.cx('ik-listcard ik-mxr-card group/row', p.selected === m.id && 'is-selected'), 'data-interactive': '',
             role: 'button', tabIndex: 0, onClick: function () { p.onOpen(m); },
             onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); p.onOpen(m); } } },
             h('span', { className: 'flex min-w-0 flex-1 flex-col gap-0.5' },

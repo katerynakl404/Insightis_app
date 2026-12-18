@@ -322,4 +322,19 @@
       }));
     }
   });
+
+  IK.story('Core', {
+    title: 'List card — one surface for every list that is not a table',
+    description: 'The ground a list row sits on when it is a card: the Datasets list, My metrics, Members, and the Connections and Files lists on a phone. .ik-listcard carries the card, its rest shadow, the lift on hover and the pressed tint of the open one; each list adds its own layout on top (its padding, its columns). .ik-listcard-list is the plain stack.',
+    wide: true,
+    render: function () {
+      var rows = [['Rest', ''], ['Open (is-selected)', 'is-selected']];
+      return h('ul', { className: 'ik-listcard-list' }, rows.map(function (r) {
+        return h('li', { key: r[0], className: IK.cx('ik-listcard flex items-center gap-3 px-4 py-2.5 text-sm', r[1]) },
+          h(D.Avatar, { size: 'xs', className: 'shrink-0' }, h(D.AvatarFallback, { rounded: 'full', className: 'text-xs font-semibold' }, 'K')),
+          h('span', { className: 'min-w-0 flex-1 truncate font-medium text-ink-primary' }, r[0]),
+          h(D.Badge, { variant: 'success', size: 'sm', rounded: 'full' }, 'Active'));
+      }));
+    }
+  });
 })();

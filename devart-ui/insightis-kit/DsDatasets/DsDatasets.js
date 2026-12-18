@@ -353,7 +353,7 @@
       h('ul', { className: 'ik-dsd-cards m-0 flex list-none flex-col gap-1.5 p-0', 'aria-label': 'Datasets' },
         list.map(function (d) {
           return h('li', { key: d.id, className: 'min-w-0' },
-            h('div', { className: IK.cx('ik-dsd-rowcard group/row', p.selected === d.id && 'is-selected'), 'data-interactive': '',
+            h('div', { className: IK.cx('ik-listcard ik-dsd-rowcard group/row', p.selected === d.id && 'is-selected'), 'data-interactive': '',
               role: 'button', tabIndex: 0, onClick: function () { if (p.onOpen) p.onOpen(d); },
               onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (p.onOpen) p.onOpen(d); } } },
               h('span', { className: 'flex min-w-0 flex-1' }, h(IK.DsDatasetName, { d: d, mark: true, card: true, icon: srcCol })),

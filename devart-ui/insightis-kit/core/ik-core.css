@@ -67,21 +67,24 @@ body {
 }
 
 /* ── A list card ───────────────────────────────────────────────────────────────
-   The row a list draws when it is not a table: the Datasets list, My metrics, the
-   Connections list on a phone, the Members list on a phone — all the same shape, and
-   until now each wrote it again (.ik-dsd-card, .ik-mxr-card, .ik-dscn-row). One recipe
-   here: the card's rest shadow and its lift on hover (the Chats Library recipe), the
-   pressed tint when it is the open one. A list of them is .ik-listcard-list.
-   The three private copies are migrating to it; new lists take this one. */
+   The surface a list draws when its rows are cards and not table rows: the Datasets
+   list, My metrics, Members, and the Connections and Files lists on a phone. Four
+   files wrote the same block before (user, 2026-12-18: «перевести зараз»), so it lives
+   here once — the card's ground, its rest shadow and the lift on hover, the pressed
+   tint of the open one. What stays with each list is its own layout: how the row is
+   laid out, its padding, its type, and whatever else that list does (the Files card's
+   press, the Connections card's 1px rise).
+   .ik-listcard-list is the plain stack for a list that wants no layout of its own. */
 .ik-listcard-list { display: flex; flex-direction: column; gap: .375rem; margin: 0; padding: 0; list-style: none; }
 .ik-listcard {
   position: relative;
-  display: flex; align-items: center; gap: .75rem; min-width: 0;
-  padding: .625rem 1rem;
-  background: hsl(var(--surface-card)); border: 1px solid hsl(var(--stroke-border)); border-radius: .75rem;
+  background: hsl(var(--surface-card));
+  border: 1px solid hsl(var(--stroke-border));
+  border-radius: .75rem;
   box-shadow: var(--shadow-rest);
-  font-size: .875rem; line-height: 1.25rem;
-  transition: box-shadow var(--motion-base), border-color var(--motion-base), background var(--motion-base);
+  cursor: pointer;
+  transition: box-shadow var(--motion-base), border-color var(--motion-base), background var(--motion-base),
+    transform var(--motion-base);
 }
 @media (hover: hover) {
   .ik-listcard:hover { box-shadow: var(--shadow-lift-hover); border-color: var(--card-lift-border); }
