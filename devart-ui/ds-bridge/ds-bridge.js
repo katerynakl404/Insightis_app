@@ -180,10 +180,10 @@
           i === 0 && !o.icon && !(o.children && o.children.length) ? h(D.DropdownMenuSeparator, null) : null);
       }) : shown.map(function (o) { return item(o, false); });
       /* multiple: Clear under the choices once any is on (user, 2026-12-09: «в мультиселекті мала бути опція клеар») — the menu stays open */
-      var clearRow = p.multiple && p.onClear ? [h(D.DropdownMenuSeparator, { key: 'clear-sep' }),
+      var clearRow = p.multiple && p.onClear ? [
         /* how many are on, Clear at the row's end (user, 2026-12-09: «можна показувати скільки вибрано і кнопку клеар») */
         /* a plain row, not a menu item — only Clear is a button (user, 2026-12-09: «не мав бути весь футер клікабельним, тут тільки clear – це кнопка») */
-        h('div', { key: 'clear', className: 'flex items-center justify-between gap-3 py-1 pl-2 pr-1 text-sm' },
+        h('div', { key: 'clear', className: 'ik-bridge-fm-foot flex items-center justify-between gap-3 text-sm' },
           h('span', { className: 'min-w-0 truncate text-ink-secondary', role: 'status' }, p.count + ' selected'),
           h(D.Button, { variant: 'primaryTertiary', size: 'xs', 'aria-label': 'Clear selection', onClick: function (e) { e.preventDefault(); p.onClear(); } }, svg(X, 'size-3.5'), 'Clear'))] : null;   /* the pill's own ✕ before the word (user, 2026-12-09: «бракує іконки») */   /* the pill's own ✕ before the word (user, 2026-12-09: «бракує іконки») */
       if (!p.searchable) return [rows, clearRow];
@@ -220,7 +220,7 @@
                 onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); clear(); } } }, svg(X, 'size-3.5')),
               chevron) : chevron },
             h('span', { className: 'min-w-0 truncate' }, p.label + ': ' + (text || '')))),
-        h(D.DropdownMenuContent, { align: p.align || 'start', className: tree ? 'max-h-80 overflow-y-auto w-72' : p.searchable ? 'max-h-80 overflow-y-auto ik-bridge-fm-w' : 'max-h-80 overflow-y-auto' },
+        h(D.DropdownMenuContent, { align: p.align || 'start', className: cx('ik-bridge-fm-max', tree ? 'w-72' : p.searchable ? 'ik-bridge-fm-w' : null) },
           h(Options, { options: p.options, base: base, tree: tree, searchable: !!p.searchable, multiple: !!p.multiple, isOn: isOn, onPick: pick, onClear: isSet ? clear : null, count: vals.length, searchPlaceholder: p.searchPlaceholder || 'Search…' })));
     }
     return function filterMenu(p) {

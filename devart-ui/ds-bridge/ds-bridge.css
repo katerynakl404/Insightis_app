@@ -37,6 +37,9 @@
    menu's edges and its 4px given back as padding; a flat list gets a width of its own (FilterMenuOptions there) */
 /* room round the field: 8px from the menu's edges, a rule under it and 4px before the first row (user, 2026-12-09: «пошук точно мав мати кращі падінги») */
 .ik-bridge-fm-search { position: sticky; top: -.25rem; z-index: 10; margin: -.25rem -.25rem .25rem; padding: .5rem; border-bottom: 1px solid hsl(var(--stroke-border)); background: hsl(var(--surface-card)); }
+.ik-bridge-fm-foot { position: sticky; bottom: -.25rem; z-index: 10; margin: .25rem -.25rem -.25rem; padding: .25rem .375rem .25rem 1rem;
+  border-top: 1px solid hsl(var(--stroke-border)); background: hsl(var(--surface-card)); }
+.ik-bridge-fm-max { max-height: min(20rem, var(--radix-dropdown-menu-content-available-height)); overflow-y: auto; }
 .ik-bridge-fm-w { width: 16rem; }
 /* D.filterMenu multiple: the row's checkbox mark — DevartUI Checkbox's box (16px, its border and checked fill), a mark not a control */
 .ik-bridge-fm-box { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1rem; height: 1rem; border-radius: var(--radius-sm, .125rem);
