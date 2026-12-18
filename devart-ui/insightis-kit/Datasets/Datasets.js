@@ -103,8 +103,6 @@
     var s = SOURCE_OF[connector] || madeFor(connector);
     return s ? CATALOG.filter(function (t) { return t.source === s; }) : [];
   };
-  /* the sources a dataset can come from here, in the order the picker shows them */
-  IK.DS_SOURCES = Object.keys(SOURCE_OF);
   IK.dsTable = function (id) { return CATALOG.filter(function (t) { return t.id === id; })[0] || null; };
 
   IK.dsIsLocked = function (c) { return c.k === 'key' || c.k === 'change'; };

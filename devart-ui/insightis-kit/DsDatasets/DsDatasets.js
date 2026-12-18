@@ -1,13 +1,14 @@
 /* DsDatasets — a connection's datasets on My Connections (concept, 2026-12-06: "одна вкладка на дата-сорси і датасети").
-   A dataset is one table of one connection, loaded into Insightis (IK.Datasets has the data). Two layouts, the page's
-   review switch "Datasets":
+   A dataset is one table of one connection, loaded into Insightis (IK.Datasets has the data).
 
-     rows    the Connections table as it is (IK.DsConnections), a connection's row unfolding into its datasets as
-             DevartUI nested rows (TableRow nested) — IK.dsDatasetRows builds them for DsConnections' `sub`
-     cards   one card per connection (IK.DsDatasetGroups): the connection's head (chevron · mark · name · connector ·
-             count · Create Dataset · ⋮) as the first row of a DevartUI Table, its datasets under it
+     IK.DsDatasetList   the Datasets tab's list — one card a dataset, the metrics list's recipe and the table's own
+             columns (name · Created · Metrics · Rows · Last load · ⋮). Cards are the only layout since 2026-12-18
+             (user: датасети і метрики показуються лише картками); the review switch and the grouped-by-connection
+             layout are gone with it
+     IK.dsDatasetRows   a connection's row in the Connections table (IK.DsConnections) unfolding into its datasets as
+             DevartUI nested rows (TableRow nested) — built for DsConnections' `sub`
 
-   Shared by both:
+   Shared by them:
      IK.DsDatasetName({ d })      the id, "from <table>"; loading: the id with a ProgressBar under it (Files' upload row)
      IK.DsDatasetCreated({ d })   Auto / Manual — a Badge (secondary sm)
      IK.DsDatasetStatus({ d })    the Last load cell, plain text (no badges — locked): the time in the connections' Last
@@ -19,7 +20,7 @@
    RowMenuButton, DropdownMenu, LinkButton, IconButton, Button); IK.ConnectorMark. No hand-built rows or cards.                          */
 (function () {
   'use strict';
-  var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
+  var IK = window.InsightisKit, D = window.DevartUI, h = IK.h;
 
   IK.defineIcons({
     /* a dataset — lucide database: the dataset's own mark. not on a Create BUTTON any more — every Create button leads with +; inside a popup (a menu's items, a dialog) the object's
@@ -214,46 +215,26 @@
         h(IK.Icon, { name: 'delete', size: 16 }), 'Delete'));
   };
 
-  /* what is wrong with a connection — removed, or its check failed — said once under it, in both layouts: a DevartUI
+  /* what is wrong with a connection — removed, or its check failed — said once under its rows: a DevartUI
      Alert (sm), the way back in its actions (user, 2026-12-08: «може треба було просто алерт дати з кнопкою під
      плашкою»); the words are Dataset details' own notice. o: { onReauth(c), onReconnect(c) } */
   function connNotice(c, o) {
     if (c.removed) return h(IK.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed',
       description: 'Its datasets keep their last data and do not update',
       actions: o.onReconnect ? h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { o.onReconnect(c); } }, 'Reconnect') : undefined });
-    /* o.bleed: a strip across the group card, edge to edge, one line (DevartUI Alert bleed — as a file preview's
-       "Preview truncated"; user, 2026-12-08: «чому не впритик від краю до краю … міг бути в одну строку») */
     /* error, as the red Last check beside it says (user, 2026-12-09: «алерт не вірно виглядає» — a warning under an error pill) */
-    if (c.status === 'error') return h(o.bleed ? IK.AlertBand : IK.Alert, { variant: 'error', size: 'sm',
+    if (c.status === 'error') return h(IK.Alert, { variant: 'error', size: 'sm',
       icon: h(IK.Icon, { name: 'ds-err' }) /* DevartUI Alert draws a glyph only when given one: the error pill's */,
-      title: o.bleed ? undefined : 'Last check failed',
-      description: o.bleed ? 'Last check failed' + (c.error ? ': ' + c.error : '') + '. Its datasets do not update until it is reauthorized'
-        : c.error ? c.error + '. Its datasets do not update until it is reauthorized' : 'Its datasets do not update until it is reauthorized',
-      actions: o.onReauth ? h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { o.onReauth(c); } }, 'Reauthorize') : undefined,
-      /* the strip's one line level with Reauthorize's label: the glyph and the words 8px down to the 32px button's centre,
-         the button at the top — a wrapped line keeps the glyph on its first line (user, 2026-12-08: «вирівняй текст з кнопкою») —
-         through Alert's own part props, in this call only */
-      iconClassName: o.bleed && o.onReauth ? 'mt-2' : undefined, descriptionClassName: o.bleed && o.onReauth ? 'mt-2' : undefined,
-      actionsClassName: o.bleed && o.onReauth ? 'self-start' : undefined,
-      /* the strip's glyph under the group head's chevron glyph: 20px in, not Alert's 12 (user, 2026-12-09: «чому не вирівняно») */
-      className: o.bleed ? 'pl-5' : undefined });
+      title: 'Last check failed',
+      description: c.error ? c.error + '. Its datasets do not update until it is reauthorized' : 'Its datasets do not update until it is reauthorized',
+      actions: o.onReauth ? h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { o.onReauth(c); } }, 'Reauthorize') : undefined });
     return null;
   }
   /* Create Dataset (+, as Add Metric): loading a table is part of connecting a source — a Starter feature, locked on Free as
      Create Connection is; a connection whose check failed cannot be read, so it waits, with why in its tooltip */
-  /* in a group head it is xs as My metrics' Add Metric there — the head is the button's height, no pulled margin (user,
-     2026-12-08: «від'ємні відступи — це теж оверрайди») */
-  function addDatasetBtn(c, onAdd, cls, inHead, phone) {
-    /* on a phone the head keeps one line: the + alone, as the approved Metrics' group head (MxMetricsTable AddMetric:
-       secondary xs IconButton) — the name truncates before it (user, 2026-12-11: «взяти їх принцип з кнопкою в правому куті») */
-    if (inHead && phone) return h(IK.Locked, { feature: 'connections', surface: 'modal', marker: 'none' },
-      h(D.IconButton, { variant: 'secondary', size: 'xs', type: 'button', 'aria-label': c.status === 'error' ? 'Create Dataset — reauthorize the connection first' : 'Create Dataset', tooltip: true,
-        disabled: c.status === 'error', onClick: function (e) { stop(e); onAdd(c.name, c.label || c.name); } }, h(IK.Icon, { name: 'plus', size: 12 })));
-    /* in a group head: the tertiary xs button with its +, flush end (user, 2026-12-09: «зроби такі кнопки тертіарі»), as My metrics' Add Metric in the same place (user, 2026-12-09:
-       «чому додати метрику секондарі кнопка а додати сет тертіарі хоча і то і то стоїть в одному місці»); under the rows: the
-       quiet primaryTertiary, flush with the names */
-    var props = inHead ? { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: 'end', className: cls, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }
-      : { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, className: cls, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) };   /* + here too: one create glyph (user, 2026-12-15) */
+  function addDatasetBtn(c, onAdd, cls) {
+    /* under the rows: the quiet primaryTertiary, flush with the names */
+    var props = { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, className: cls, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) };   /* + here too: one create glyph (user, 2026-12-15) */
     return h(IK.Locked, { feature: 'connections', surface: 'modal', marker: 'none' }, c.status === 'error'
       ? h(IK.Tip, { tip: 'Reauthorize the connection first' }, h('span', { className: cls }, h(D.Button, Object.assign({}, props, { className: undefined, disabled: true }), 'Create Dataset')))
       : h(D.Button, Object.assign({}, props, { onClick: function (e) { stop(e); onAdd(c.name, c.label || c.name); } }), 'Create Dataset'));
@@ -357,119 +338,34 @@
       h(IK.Icon, { name: 'dsd-chev', size: 12 }));
   };
 
-  /* cards — one card per connection: the DevartUI Table's own frame is the card, as on Metrics (IK.MxMetricsTable):
-     its first row is the connection's head (the chevron folds the datasets under it), its column heads, then the
-     datasets — as My metrics' group cards */
-  function Group(p) {
-    /* flat: the band is a title, not a connection — the tables shared with the person and a workspace's own
-       (a connection is never shared, so there is nothing to group them under; user, 2026-12-17). Each row then
-       carries its Source, and a shared one who shares it. */
-    var flat = !!p.flat, srcCol = flat && !p.noSource;   /* rows of mixed sources: the mark by the name says which (no Source column) */
-    var c = p.c, list = flat ? (p.datasets || []) : IK.dsUnderConn(p.c, p.datasets), s = R.useState(true), open = s[0] && list.length > 0, setOpen = s[1];
-    /* one list and nothing to fold it against: no band at all, the table alone (user, 2026-12-17: «взагалі
-       не треба акордеон!») */
-    var banded = !flat || !!p.title;
-    if (!banded) open = true;
-    /* nothing to hover with on a phone: the ⋮ at rest there, as the approved lists (WsList, WsMembers) */
-    var phone = D.useMaxWidth(768);
-    /* shared with the person: its datasets are its owner's — read here, changed there */
-    var shared = flat ? !!p.by : !!(c.shared || c.by), name = flat ? p.title : (c.label || c.name);
-    var canAdd = !flat && !shared && !c.removed && p.onAdd && IK.dsCatalogOf(c.name).length;
-    /* no row action to offer (shared, or a list that only reads — a workspace's tab): no ⋮ and no Actions column */
-    var acts = !!p.onRemoveHere || (!shared && !!(p.onEdit || p.onRefresh || p.onDelete || p.onAddToWorkspace));
-    var span = 6;   /* in a workspace the Owner's Remove */
-    /* the groups are stacked tables: each keeps the Actions column's room even with nothing in it, so a shared group's
-       columns line up with the person's own (user, 2026-12-10: «що це за зміщення») — no header word, no cell content */
-    var head = !banded ? null : h(D.TableRow, null,
-      /* the group band: DevartUI's table-header fill, as the approved MxMetricsTable's GroupRow */
-      h(D.TableCell, { colSpan: span, className: 'bg-table-header-bg' },
-        /* DevartUI TableGroupTitle: the connection's name links to its details (user, 2026-12-08), its count is the
-           tabs' Counter (count / countLabel — «різні каунтери»); on a phone the actions wrap under the name. Nothing to
-           show under it (one shared with none of its datasets here): no toggle, no count — no "No datasets yet" */
-        h(D.TableGroupTitle, { name: flat ? name : (c.label && c.label !== c.name ? c.name + ' · ' + c.label : name),   /* Source · Connection, as Metrics' groups (user, 2026-12-09) */
-          toggle: list.length ? h(IK.DsDatasetToggle, { open: open, name: name, onToggle: function () { setOpen(!open); } }) : undefined,
-          icon: flat ? (p.mark ? h(IK.ConnectorMark, { connector: p.mark, size: 'xs' }) : null) : h(IK.ConnectorMark, { connector: c.name, size: 'xs' }),
-          className: phone ? 'flex-nowrap' : undefined,   /* one line on a phone: the name truncates, the + stays in the corner */
-          onNameClick: !flat && p.onConnection && !shared && !c.removed ? function () { p.onConnection(c); } : undefined,
-          count: list.length || undefined, countLabel: list.length === 1 ? '1 dataset' : list.length + ' datasets',
-          actions: h(R.Fragment, null,
-            /* its owner's plan lapsed: the warning every other list carries */
-            shared && !flat && c.muted ? h(IK.WsSharedMark, { name: c.label || c.name, by: (c.shared && c.shared.by) || c.by,
-              ws: c.wsNames || (c.shared && c.shared.ws), muted: true, noun: 'datasets' }) : null,
-            canAdd ? addDatasetBtn(c, p.onAdd, null, !shared && !c.removed && p.menu ? true : 'end', phone) : null,
-            !shared && !c.removed && p.menu ? p.menu(c) : null) })));
-    /* what is wrong with the connection, said once under its head (connNotice — the rows layout's too); a shared one's
-       check is its owner's to fix */
-    var notice = flat || (shared && !c.removed) ? null : connNotice(c, Object.assign({}, p, { bleed: true }));
-    /* a connection always has datasets: they are made when it connects (Auto), so there is no empty group
-       (user, 2026-12-08: «не може такого бути») */
-    var body = !open ? [] : list.map(function (d) {
-      return h(D.TableRow, { key: d.id, 'data-interactive': '', className: p.selected === d.id ? 'is-selected' : undefined,
-        onClick: function () { if (p.onOpen) p.onOpen(d); } },
-        h(D.TableCell, null, h(IK.DsDatasetName, { d: d, mark: true, icon: srcCol })),
-        /* flat: what it reads is its source, never its connection — a connection is not shared (user, 2026-12-17:
-           «з поширених датасетів повністю забираємо коннекшени … лишаємо тільки source»); the mark by the
-           name is where it is said (user, 2026-12-18) */
-        h(D.TableCell, null, h(IK.DsDatasetCreated, { d: d })),
-        /* Metrics before Rows (user, 2026-12-10: «поміняй місцями») */
-        /* the cell is part of the row (its click opens the dataset); only its own button or link keeps the click (user,
-           2026-12-15: «клік на весь рядок, окрім місць, де є інші екшени, мав би відкривати панель датасета») */
-        h(D.TableCell, null, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd })),
-        h(D.TableCell, { className: 'text-right' }, h(IK.DsDatasetSize, { d: d })),
-        /* Last load — one cell (IK.DsDatasetStatus): the time as quiet text, the badge only when something is wrong */
-        h(D.TableCell, null, h(IK.DsDatasetStatus, { d: d, onRefresh: shared || d.shared ? undefined : p.onRefresh })),
-        acts ? h(D.TableActionsCell, { reveal: !phone, onClick: stop }, p.onRemoveHere
-          /* in a workspace its one action: a visible button (the ⋮'s size, as a disconnected row's Delete) */
-          ? h(IK.RowRemove, { onClick: function () { p.onRemoveHere(d); } })
-          : h(IK.DsDatasetMenu, { d: d, onEdit: p.onEdit, onRefresh: p.onRefresh, onDelete: p.onDelete, onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked })) : h(D.TableCell, { 'aria-hidden': 'true' }));
-    });
-    /* the strip fills its row: the cell gives it no inset of its own */
-    /* the notice is about the connection: right under its band, above the column heads */
-    var noticeRow = (open || !list.length) && notice ? h(D.TableRow, { className: 'hover:bg-transparent' }, h(D.TableCell, { colSpan: span, className: 'p-0' }, h('div', { className: 'whitespace-normal' }, notice))) : null;   /* the cell keeps the table's nowrap: the strip wraps on a narrow screen */
-    /* the column heads under the band, as My metrics' (user, 2026-12-08: «чому на метриках є а на датасеті ні») */
-    var cols = open ? h(D.TableRow, null, h(D.TableHead, null, 'Dataset'),
-      h(D.TableHead, null, 'Created'), h(D.TableHead, null, 'Metrics'),
-      h(D.TableHead, { className: 'text-right' }, 'Rows'), h(D.TableHead, null, 'Last load'),
-      acts ? h(D.TableHead, { className: 'text-right' }, phone ? h('span', { className: 'sr-only' }, 'Actions') : 'Actions') : h(D.TableHead, { 'aria-hidden': 'true' })) : null;
-    /* the alternative concept: every row a card of its own, the metrics list's recipe and the same data
-       (user, 2026-12-17: «зроби для датасета вигляд такий самий, як для метрик, альтернативний. Щоб воно
-       все було на картках») */
-    if (!banded && p.cards) return h('ul', { className: 'ik-dsd-cards m-0 flex list-none flex-col gap-1.5 p-0', 'aria-label': 'Datasets' },
-      list.map(function (d) {
-        return h('li', { key: d.id, className: 'min-w-0' },
-          h('div', { className: IK.cx('ik-dsd-rowcard group/row', p.selected === d.id && 'is-selected'), 'data-interactive': '',
-            role: 'button', tabIndex: 0, onClick: function () { if (p.onOpen) p.onOpen(d); },
-            onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (p.onOpen) p.onOpen(d); } } },
-            h('span', { className: 'flex min-w-0 flex-1' }, h(IK.DsDatasetName, { d: d, mark: true, card: true, icon: srcCol })),
-
-            h('span', { className: 'ik-dsd-rc-created' }, h(IK.DsDatasetCreated, { d: d })),
-            h('span', { className: 'ik-dsd-rc-mx' }, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd })),
-            h('span', { className: 'ik-dsd-rc-rows text-right' }, h(IK.DsDatasetSize, { d: d })),
-            h('span', { className: 'ik-dsd-rc-last' }, h(IK.DsDatasetStatus, { d: d, onRefresh: shared || d.shared ? undefined : p.onRefresh })),
-            acts ? h('span', { className: IK.cx('flex flex-none', IK.REVEAL), onClick: stop }, p.onRemoveHere
-              ? h(IK.RowRemove, { onClick: function () { p.onRemoveHere(d); } })
-              : h(IK.DsDatasetMenu, { d: d, onEdit: p.onEdit, onRefresh: p.onRefresh, onDelete: p.onDelete, onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked })) : null));
-      }));
-    /* the widths are classes: on a phone Created, Rows and Metrics fold away (visibility: collapse) — the details panel has them */
-    return h(D.Table, { layout: 'fixed', className: 'ik-dsd-card', 'aria-label': flat ? name : 'Datasets of ' + name },
-      h('colgroup', null, h('col', { className: 'ik-dsd-c-name' }),
-        h('col', { className: 'ik-dsd-c-made ik-dsd-c-opt' }), h('col', { className: 'ik-dsd-c-met ik-dsd-c-opt' }),
-        h('col', { className: 'ik-dsd-c-cols ik-dsd-c-opt' }), h('col', { className: 'ik-dsd-c-last' }), h('col', { className: 'ik-dsd-c-act' })),
-      h(D.TableHeader, null, head, noticeRow, cols), h(D.TableBody, null, body));
-  }
-
-  /* one band over tables of several connections (or none of one's own): what others shared, and a
-     workspace's own tab. h(IK.DsDatasetList, { title, datasets, by — who shares them, said on the band, …Group's props }) */
+  /* the Datasets tab's list — one's own datasets and the ones shared with the person together, no groups and no band:
+     every row a card of its own, the metrics list's recipe and the table's own columns (user, 2026-12-17: «зроби для
+     датасета вигляд такий самий, як для метрик … щоб воно все було на картках»). The only layout since 2026-12-18.
+       h(IK.DsDatasetList, { datasets, by — who shares them, selected, onOpen, onRefresh, … }) */
   IK.DsDatasetList = function DsDatasetList(p) {
     if (p.loading) return h(IK.DsDatasetsSkeleton, null);
-    return h('div', { className: 'flex flex-col gap-4' }, h(Group, Object.assign({ flat: true, c: {} }, p)));
-  };
-  IK.DsDatasetGroups = function DsDatasetGroups(p) {
-    /* the list loads as one: every group ghosts together (IK.DsDatasetsSkeleton) */
-    if (p.loading) return h(IK.DsDatasetsSkeleton, null);
-    return h('div', { className: 'flex flex-col gap-4' }, p.connections.map(function (c) {
-      return h(Group, Object.assign({ key: c.label || c.name, c: c, datasets: p.datasetsOf(c) }, p));
-    }));
+    var list = p.datasets || [];
+    var srcCol = !p.noSource;   /* rows of mixed sources: the mark by the name says which (no Source column) */
+    /* shared with the person: its datasets are its owner's — read here, changed there */
+    var shared = !!p.by;
+    /* no row action to offer (shared, or a list that only reads — a workspace's tab): no ⋮ */
+    var acts = !!p.onRemoveHere || (!shared && !!(p.onEdit || p.onRefresh || p.onDelete || p.onAddToWorkspace));
+    return h('div', { className: 'flex flex-col gap-4' },
+      h('ul', { className: 'ik-dsd-cards m-0 flex list-none flex-col gap-1.5 p-0', 'aria-label': 'Datasets' },
+        list.map(function (d) {
+          return h('li', { key: d.id, className: 'min-w-0' },
+            h('div', { className: IK.cx('ik-dsd-rowcard group/row', p.selected === d.id && 'is-selected'), 'data-interactive': '',
+              role: 'button', tabIndex: 0, onClick: function () { if (p.onOpen) p.onOpen(d); },
+              onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (p.onOpen) p.onOpen(d); } } },
+              h('span', { className: 'flex min-w-0 flex-1' }, h(IK.DsDatasetName, { d: d, mark: true, card: true, icon: srcCol })),
+              h('span', { className: 'ik-dsd-rc-created' }, h(IK.DsDatasetCreated, { d: d })),
+              h('span', { className: 'ik-dsd-rc-mx' }, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd })),
+              h('span', { className: 'ik-dsd-rc-rows text-right' }, h(IK.DsDatasetSize, { d: d })),
+              h('span', { className: 'ik-dsd-rc-last' }, h(IK.DsDatasetStatus, { d: d, onRefresh: shared || d.shared ? undefined : p.onRefresh })),
+              acts ? h('span', { className: IK.cx('flex flex-none', IK.REVEAL), onClick: stop }, p.onRemoveHere
+                ? h(IK.RowRemove, { onClick: function () { p.onRemoveHere(d); } })
+                : h(IK.DsDatasetMenu, { d: d, onEdit: p.onEdit, onRefresh: p.onRefresh, onDelete: p.onDelete, onAddToWorkspace: p.onAddToWorkspace, wsLocked: p.wsLocked })) : null));
+        })));
   };
 
   /* ── Skeleton ──────────────────────────────────────────────────────────────────────────

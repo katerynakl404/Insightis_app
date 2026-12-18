@@ -1,11 +1,8 @@
 (function () {
   var IK = window.InsightisKit, D = window.DevartUI, h = IK.h;
   function data() { return IK.DS_SEED_DATASETS.map(function (d) { return Object.assign({}, d); }); }
-  IK.story('MxRedesign', { title: 'Filled — My metrics, one list of them all (value + sparkline, No data, Out of date), the Library a tab away', render: function () {
+  IK.story('MxRedesign', { title: 'Filled — My metrics, one list of them all, each metric a card (value + sparkline, No data, Out of date); the Library a tab away', wide: true, render: function () {
     return h(IK.MxRedesign, { mode: 'filled', connections: IK.DS_DEMO_CONNECTIONS, datasets: data() });
-  } });
-  IK.story('MxRedesign', { title: 'The same list as cards — the ReviewBar’s Lists switch; one card a metric, the columns the table shows', wide: true, render: function () {
-    return h(IK.MxRedesign, { cards: true, mode: 'filled', connections: IK.DS_DEMO_CONNECTIONS, datasets: data() });
   } });
   IK.story('MxRedesign', { title: 'First load — the tables are loading for the first time: Loading, no values yet', render: function () {
     return h(IK.MxRedesign, { mode: 'filled', connections: IK.DS_DEMO_CONNECTIONS, datasets: data().map(function (d) { return d.connector === 'HubSpot' ? Object.assign({}, d, { status: 'loading', last: 'Never', pct: 14 }) : d; }) });

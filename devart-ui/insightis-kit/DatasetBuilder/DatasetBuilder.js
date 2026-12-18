@@ -245,7 +245,6 @@
   function fieldError(text) {
     return h(D.Typography, { element: 'p', variant: 'span', weight: 'medium', textColor: 'destructive', role: 'alert', className: 'm-0 text-xs' }, text);
   }
-  IK.fieldError = fieldError;   /* one field error for a control DevartUI draws none for (the metric editor's Autocompletes too) */
   function ColumnList(p) {
     var t = p.table, q = R.useState(''), query = q[0], setQuery = q[1];
     var selected = selectedCols(p.sel, t).map(function (c) { return c.n; });

@@ -1338,20 +1338,6 @@
   IK.WsOwnerMark = function WsOwnerMark(p) {
     return h(IK.WsSharedMark, Object.assign({}, p, { muted: false, locked: false }));
   };
-  IK.WsOwnerMarkTip = function WsOwnerMarkTip(p) {
-    var by = p.by || '';
-    var ws = (Array.isArray(p.ws) ? p.ws : p.ws ? String(p.ws).split(/ · | and |, /) : []).filter(Boolean);
-    /* who, then each workspace on its own line with the workspace glyph, centred on its first line \u2014 the same list the
-       chat's token card shows (user, 2026-10-28: '\u0442\u0438 \u043f\u043e-\u0440\u0456\u0437\u043d\u043e\u043c\u0443 \u043f\u0435\u0440\u0435\u043b\u0456\u0447\u0443\u0454\u0448 \u0432\u043e\u0440\u043a\u0441\u043f\u0435\u0439\u0441\u0438, \u0431\u0440\u0430\u043a\u0443\u0454 \u0456\u043a\u043e\u043d\u043a\u0438 \u0432\u043e\u0440\u043a\u0441\u043f\u0435\u0439\u0441\u0456\u0432',
-       '\u0446\u0435\u043d\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f \u0456\u043a\u043e\u043d\u043a\u0438 \u043c\u0430\u043b\u043e \u0431\u0443\u0442\u0438 \u043f\u043e \u0432\u0435\u0440\u0445\u043d\u044c\u043e\u043c\u0443 \u0440\u044f\u0434\u043a\u0443'); a long name wraps, nothing is cut */
-    var tip = IK.wsSharedTip(p);
-    return h(IK.Tip, { tip: tip, wrap: true },
-      /* the people glyph after the name (Drive's and Dropbox's shared mark), secondary ink — seen at a glance,
-         quieter than an avatar (user, 2026-10-19: the initial bubble read wrong; the filter alone hid it) */
-      /* inert: inside a row that takes the keys itself (the chat's @-list) — the tooltip on hover, no tab stop */
-      h('span', { tabIndex: p.inert ? undefined : 0, role: 'img', className: IK.cx('inline-flex shrink-0 rounded-sm text-ink-secondary', !p.inert && D.focusRing), 'aria-label': 'Shared by ' + by + (ws.length ? ' in ' + ws.join(', ') : '') },
-        h(IK.Icon, { name: 'ws-users', size: 14 })));
-  };
   /* the filters are DevartUI FilterMenu pills — "Type: All ▾", "Owner: Anyone ▾", "Provider: Main CRM ✕ ▾" — each choice
      with its count, ✕ to undo one (user, 2026-10-20: "фільтри мають легко скидатись"); several set → IK.WsClearFilters
      after them. IK.wsOwnerOptions(counts) — the Owner filter's choices: Anyone · Me · Shared with me (no list of people) */

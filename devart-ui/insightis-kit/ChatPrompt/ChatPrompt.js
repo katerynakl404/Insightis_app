@@ -77,7 +77,7 @@
   }
 
   /* which aliases the person has starred, read from the metrics the pages share */
-  IK.chatFavAliases = function () {
+  function chatFavAliases() {
     var out = {};
     try {
       (IK.sharedRead && IK.mxSeedMetrics ? IK.sharedRead('metrics', IK.mxSeedMetrics) : []).forEach(function (m) {
@@ -85,7 +85,7 @@
       });
     } catch (e) { /* no store on this page */ }
     return out;
-  };
+  }
   function Row(p) {
     var m = p.metric;
     var row = h('div', {
@@ -118,7 +118,7 @@
     /* the favourites a person marked on Metrics come with them into the chat: starred here, and offered first
        (user, 2026-12-17: «в чаті ж в першу чергу мала би підсвічуватися … метрика з фейворитом, з іконкою
        фейворита … ти не протягнув цю функціональність ніде») */
-    var favs = IK.chatFavAliases();
+    var favs = chatFavAliases();
     metrics = metrics.map(function (m) { return !m.fav && favs[m.alias] ? Object.assign({}, m, { fav: true }) : m; });
     var plan = p.plan || IK.usePlan()[0];
     var free = plan === 'free';

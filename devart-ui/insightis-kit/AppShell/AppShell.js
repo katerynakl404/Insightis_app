@@ -43,7 +43,6 @@
 
   var me = document.currentScript;
   var ROOT = me && me.src ? new URL('../../pages/', me.src).href : '../pages/';
-  IK.PAGES_ROOT = ROOT;
   IK.pageHref = function (rel) {
     if (!rel) return ROOT;
     try { return new URL(rel, ROOT).href; } catch (e) { return ROOT + rel; }

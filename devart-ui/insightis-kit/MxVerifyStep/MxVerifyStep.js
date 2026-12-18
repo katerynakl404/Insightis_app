@@ -135,13 +135,6 @@
             p.onEdit ? h(D.Button, { variant: 'secondary', size: 'sm', leftSlot: h(IK.Icon, { name: 'rename' }), onClick: p.onEdit }, 'Edit') : null) : null))));
   }
   IK.MxHowCounted = HowCounted;   /* Metric details too: one block wherever a metric says how it is counted */
-  /* one line on what the numbers are: the measure, where from, over what — the check's subtitle */
-  function readsLine(c) {
-    c = c || {};
-    var what = !c.measure || c.measure === 'Number of rows' ? 'Number of rows' : c.measure;
-    return what + (c.dataset ? ' in ' + c.dataset : '') + ', ' + (c.date ? 'by ' + c.date : 'by load time') + (c.dims && c.dims.length ? ' · split by ' + c.dims.length + (c.dims.length === 1 ? ' field' : ' fields') : '');
-  }
-  IK.mxVerifyReadsLine = readsLine;
   function Check(p) {
     var c = p.ctx || {}, m = p.metric;
     /* no grid of the rows it reads: raw rows say nothing about whether the number is right — the Table view holds the

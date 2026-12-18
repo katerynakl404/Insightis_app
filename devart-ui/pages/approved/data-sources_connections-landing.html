@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=53e4c7b1b0">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=53e4c7b1b0">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=4be74ff4b5">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=4be74ff4b5">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=53e4c7b1b0"></script>
-<script src="../../review-kit/review-kit.js?v=53e4c7b1b0"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=4be74ff4b5"></script>
+<script src="../../review-kit/review-kit.js?v=4be74ff4b5"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -630,7 +630,7 @@
                       /* One list: one's own and the shared ones together, no split and no groups — a shared
                          row is marked beside its name (user, 2026-12-17: «одним списком … біля пошарених,
                          біля тайтлу мала з'явитись іконка») */
-                      h(IK.DsDatasetList, Object.assign({ selected: dsPanel, cards: true,
+                      h(IK.DsDatasetList, Object.assign({ selected: dsPanel,
                         datasets: shown.reduce(function (a2, c) { return a2.concat(datasetsOfQ(c)); }, []).concat(shownShared) }, dsHandlers,
                         { onOpen: function (d) { setPanel(null); setDsPanel(d.id); } }))));
             })()) : null,

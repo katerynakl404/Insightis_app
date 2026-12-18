@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=53e4c7b1b0">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=53e4c7b1b0">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=4be74ff4b5">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=4be74ff4b5">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=53e4c7b1b0"></script>
-<script src="../../review-kit/review-kit.js?v=53e4c7b1b0"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=4be74ff4b5"></script>
+<script src="../../review-kit/review-kit.js?v=4be74ff4b5"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -436,7 +436,7 @@
         : h(IK.Fragment, null, wsSearch('datasets', dsQ, setDsQ), !shownDs.length ? wsNoMatch(dsQ, setDsQ)
         /* no Add Metric here: a metric is made on Metrics (rule 23) */
         : h(IK.Fragment, null, h(IK.DsDatasetList, { datasets: shownDs.slice(0, dsShown),
-            by: owner ? undefined : w.owner.name, selected: dsPanel, cards: true,
+            by: owner ? undefined : w.owner.name, selected: dsPanel,
             onRefresh: owner ? function (d) { IK.loads.addDataset(d.id, d.connection); } : undefined,
             onMetric: function (x, how) { location.href = IK.dsAddMetricHref(x, how); },
             onOpen: function (d) { setDsPanel(d.id); },
@@ -488,7 +488,7 @@
              (user, 2026-12-17: «метрики в workspace взагалі не оновилось. Вони ж мають виглядати так само, як
              вони виглядають зараз в табі Мої метрики»); Approved keeps IK.WsMetrics */
           ? ver.redesign
-            ? h(IK.MxRedesign, { cards: true, mode: 'filled', mineOnly: true, datasets: wdsData, connections: conns,
+            ? h(IK.MxRedesign, { mode: 'filled', mineOnly: true, datasets: wdsData, connections: conns,
                 onlyConnections: conns.map(function (c) { return c.label || c.name; }),
                 onSharedConnection: function (label) { var c = conns.filter(function (x) { return (x.label || x.name) === label; })[0]; if (c) setPanel(c.id); } })
             : h(IK.WsMetrics, { rows: ownMx, owner: true, ws: ws, free: free, onOpenConnection: function (cid) { setPanel(cid); }, onCreate: function (c) { pa.createMetric(c || null, w); } })
@@ -522,7 +522,7 @@
         /* there once the owner has added a connection (user, 2026-11-09) */
         wsDsIds().length ? { value: 'metrics', label: 'Metrics', body: nMetrics
           ? ver.redesign
-            ? h(IK.MxRedesign, { cards: true, mode: 'filled', mineOnly: true, readOnly: true, datasets: dsPool, connections: conns,
+            ? h(IK.MxRedesign, { mode: 'filled', mineOnly: true, readOnly: true, datasets: dsPool, connections: conns,
                 metrics: IK.mxrFromShared(w.connections.map(function (c) { return Object.assign({}, c, { by: w.owner.name, wsName: w.name }); })) })
             : h(IK.WsMetrics, { ws: ws, rows: rows })
           : emptyState({ title: 'No metrics yet', description: 'Metrics come with the datasets shared here' }) } : null,

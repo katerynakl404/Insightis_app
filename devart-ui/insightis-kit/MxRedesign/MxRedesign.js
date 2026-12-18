@@ -6,10 +6,11 @@
    once every table it reads is loaded — "Data needed" in its details says which is missing, loading or failing, and
    New Dataset opens the builder (IK.DatasetBuilder) on that table.
 
-     My metrics  the metrics the person has, grouped by SOURCE (the locked rule 11 of Metrics: a built-in metric is
-                 only ever on its source — the mockup grouped by connection): Active switch · name and "Uses <tables>" ·
-                 the value with its sparkline (DevartUI Sparkline) or "No data" · Last load (the time, or the badge when something is wrong) · ⋮ (Edit · Duplicate ·
-                 Delete). The group's table is a DevartUI Table whose frame is the card (the Metrics / datasets recipe).
+     My metrics  one list of the metrics the person has — their own and the ones shared with them together, never
+                 grouped (user, 2026-12-17). Every metric is a card of its own: name and its marks · the alias ·
+                 the value with its sparkline (DevartUI Sparkline) or "No data" · the verify badge · Last load (the
+                 time, or the pill when something is wrong) · ⋮ (Edit · Duplicate · Delete). Cards are the only
+                 layout since 2026-12-18 — the grouped table went with the review switch.
      Library     every built-in metric, by source: search, the categories as chips (FilterChips), each card its kind,
                  Add / Added — or "Not connected" where the source is not
      Details     the kit's Metric details (IK.metricDetails on IK.DetailsPanel) with "Data needed" after it (`extra`)
@@ -20,8 +21,9 @@
    DevartUI Sparkline. Adding a metric whose source is connected makes the datasets it needs (Auto) and starts their loads.
 
      h(IK.MxRedesign, { mode: 'filled' | 'none', connections: [{ name, label }], datasets, builder: 'list' | 'tree',
-       // My metrics are grouped by connection, and Add Metric is a menu — both settled, so neither is a prop any
-       // more (user, 2026-12-16: «оці сегмент-контролі виглядають взагалі зайвими, і треба почистити код»)
+       // My metrics are one list of cards, and Add Metric is a menu — both settled, so neither is a prop any
+       // more (user, 2026-12-16: «оці сегмент-контролі виглядають взагалі зайвими, і треба почистити код»;
+       // 2026-12-18: the Lists switch and its `cards` prop went the same way)
        library: 'cards' | 'table',        // the Library as the mockup's grid of cards (default) or tables by source
        shared: IK.mxrSharedOf(ws.list),   // what others shared: read-only groups, one per connection, the Owner filter
        createTick: n, onSaveDataset(d), onDatasets(fn) — the page's setter (Auto datasets, metric links), onLoads(ids) — its tray,
@@ -232,7 +234,6 @@
      the metric's own words (prefix, unit, precision — IK.mxrScale against the current point). ── */
   /* the value is today's, so the last point is the current month and the change is against last month — in December "vs Nov" (user, 2026-12-09: «чому з жовтня?» — a full-month rule read as a stale comparison) */
   function monthBack(back) { var t = new Date(); return new Date(t.getFullYear(), t.getMonth() - back, 1); }
-  function monthName(d) { return d.toLocaleString('en-US', { month: 'short' }); }
   /* a rate of churn or refunds is better down */
   var LOWER_IS_BETTER = ['churn_rate', 'refunds_issued', 'refund_rate', 'failed_payments', 'tickets_opened', 'cpc', 'cost_per_conversion'];
   /* the value scaled by r, said as the value is ('$1.24M' · 0.9 → '$1.12M', '4.2%' → '3.8%', '1,284' → '1,156') */
@@ -250,18 +251,6 @@
     if (t.length < 2) return null;
     var v = D.percentChange(t[0], t[t.length - 1]);
     return v == null ? null : { value: v, goodWhen: LOWER_IS_BETTER.indexOf(m.id) === -1 ? 'up' : 'down', from: monthBack(t.length - 1), ratio: t[0] / t[t.length - 1] };
-  };
-  IK.MxDelta = function MxDelta(p) {
-    var d = IK.mxrDeltaOf(p.metric, p.months);
-    if (!d) return null;
-    var thisYear = d.from.getFullYear() === new Date().getFullYear();
-    /* the exact start on hover: the date the period begins and the value then → now (user, 2026-12-09: «сінс якого числа
-       можна на ховер») — DevartUI Badge's own tooltip, through DeltaBadge */
-    var start = d.from.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    var tip = h('span', { className: 'flex flex-col gap-0.5 py-0.5' },
-      h('span', { className: 'font-semibold' }, start + ' – today'),
-      p.metric.value ? h('span', { className: 'tabular-nums' }, IK.mxrScale(p.metric.value, d.ratio) + ' → ' + p.metric.value) : null);
-    return h(D.DeltaBadge, { value: d.value, goodWhen: d.goodWhen, muted: p.muted, tooltip: tip }, 'since ' + monthName(d.from) + (thisYear ? '' : ' ' + d.from.getFullYear()));
   };
   /* the periods (user, 2026-12-09: «графік ми показуємо за 3 місяці, за місяць і за тиждень») */
   /* shortest to longest, 3M at the right end and the default (user, 2026-12-10: «3 місяці – це найдовший період, тож він мав розташовуватись з правого боку») */
@@ -541,55 +530,12 @@
       if (gap) return item('dsd-dataset', 'Create Dataset', function () { p.onFix('new', { r: r, source: m.source, table: gap.table }); });
       return null;
     }
-    var name = p.title, rows = p.metrics, s = R.useState(true), open = s[0], setOpen = s[1];
-    /* one list, nothing to fold it against: no band (user, 2026-12-17: «тут теж не треба акордеон») */
-    var banded = !p.bare;
-    if (!banded) open = true;
-    var small = D.useMaxWidth(640);   /* the phone layout (MxRedesign.css, max-width 639px) */
-    var head = !banded ? null : h(D.TableRow, null,
-      /* the group band: DevartUI's table-header fill, as the approved MxMetricsTable's GroupRow */
-      h(D.TableCell, { colSpan: 6 /* + the Status column (user, 2026-12-10: «в тебе поломка» — the band stopped short) */, className: 'bg-table-header-bg' },
-        /* DevartUI TableGroupTitle, as the Datasets group head: the connection's name links to its details (user,
-           2026-12-08: «чому знов не лінк і не праймарі текст???»), its count the tabs' Counter; the source is said by its
-           mark — no connector name after the connection's (user, 2026-12-07) */
-        h(D.TableGroupTitle, { name: p.sub ? p.sub + ' · ' + name : name,   /* Source · Connection (user, 2026-12-09: «пиши зв'язку сорс.конекшн») */
-          toggle: h(IK.DsDatasetToggle, { open: open, name: name, noun: 'metrics', onToggle: function () { setOpen(!open); } }),
-          /* the shared group holds several sources: no one mark for its head */
-          icon: p.connector ? h(IK.ConnectorMark, { connector: p.connector, size: 'xs' }) : null,
-          className: small ? 'flex-nowrap' : undefined,   /* one line on a phone, as Datasets' head */
-          /* a source group (Group by: Source) has no details of its own: its name folds the group, as the chevron (user, 2026-12-09: «чому не клікабельний?») */
-          onNameClick: p.onConnection ? function () { p.onConnection(name); }
-            : p.onSharedConnection ? function () { p.onSharedConnection(); } : function () { setOpen(!open); },
-          count: rows.length, countLabel: rows.length === 1 ? '1 metric' : rows.length + ' metrics',
-          /* a shared group says so at its head, always — who shared it, and the warning when their workspace is
-             Blocked (user, 2026-12-17: «зверху мала бути інформація про шерінг, якщо це поширений якийсь
-             коннекшн»); before, only a Blocked one was marked */
-          /* said in words, as the datasets' group head says it — the glyph belongs on a row, a head has the
-             room to name the person (user, 2026-12-17: «так, як в тебе було текстом прописано, що shared by і
-             людину, було краще»); the warning beside it only when that workspace is Blocked */
-          actions: p.by ? h('span', { className: 'flex items-center gap-2' },
-            h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Shared by ' + p.by),
-            p.muted ? h(IK.WsSharedMark, { name: p.title, by: p.by, ws: p.ws, muted: true, noun: 'metrics' }) : null)
-            : p.readOnly ? undefined : h(IK.Locked, { feature: 'metrics', surface: 'modal', marker: 'none' }, h(IK.MxAddMenu, { menu: p.addMenu, onLibrary: p.onAddFor, onCatalog: p.onCatalogFor, onCustom: p.onCustomFor },
-            /* flush end: the label's last letter on the Actions column's end edge (user, 2026-12-08: «бракує вирівнювання по тексту») */
-            /* tertiary, as Create Dataset in the same place (user, 2026-12-09: «зроби такі кнопки тертіарі») */
-            /* on a phone the + alone in the corner, as the approved Metrics' group head (user, 2026-12-11) */
-            small ? h(D.IconButton, { variant: 'secondary', size: 'xs', type: 'button', 'aria-label': 'Add Metric', tooltip: true }, h(IK.Icon, { name: 'plus', size: 12 }))
-              : h(D.Button, { variant: 'primaryTertiary', size: 'xs', flush: 'end', leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) }, 'Add Metric'))) })));
-    /* the column heads under each group's band, inside its card (user, 2026-12-08: «де в тебе дівся хедер», as the
-       mockup's MyMetrics) — the old no-thead rule was about ONE header floating above separate cards; here each card
-       carries its own, as the Connections table's (Actions included) */
-    var cols = h(D.TableRow, null, h(D.TableHead, null, 'Metric'), h(D.TableHead, null, 'Alias'), h(D.TableHead, { className: 'text-right' }, 'Value'),
-      h(D.TableHead, null, 'Status'), h(D.TableHead, null, 'Last load'),
-      /* a phone: the column is the ⋮ alone, its head for the screen reader only (as WsList's). A read-only group keeps
-         the column, empty and unnamed: the groups are tables stacked on one another, and one column short made every
-         column under it sit differently (user, 2026-12-16: «чому в тебе знов все з'їхало?») */
-      h(D.TableHead, { className: 'text-right' },
-        p.readOnly || small ? h('span', { className: 'sr-only' }, 'Actions') : 'Actions'));
+    var name = p.title, rows = p.metrics;
     /* one list, every metric its own card (user, 2026-12-17: «окремі картки!») — the dataset panel's metric
        card grown to a row: the glyph in its outlined square, the name 14px medium with its marks, the alias
-       under it, then the value and its trend, the verify badge, the load pill and the ⋮ */
-    if (!banded && p.cards) return h('ul', { className: 'ik-mxr-cards m-0 flex list-none flex-col gap-1.5 p-0', 'aria-label': name },
+       under it, then the value and its trend, the verify badge, the load pill and the ⋮. The only layout since
+       2026-12-18 (user: метрики показуються лише картками) — the grouped table and its band are gone with it */
+    return h('ul', { className: 'ik-mxr-cards m-0 flex list-none flex-col gap-1.5 p-0', 'aria-label': name },
       rows.map(function (m) {
         var r = IK.mxrReadiness(m, p.datasets, p.connections);
         var lastOf = IK.mxrWhen(r.tables.map(function (t) { return t.dataset; }).filter(Boolean)[0]);
@@ -631,74 +577,6 @@
                 : h(IK.DsLoadPill, { state: loadingOf(r) ? (d0 && d0.status === 'queued' ? 'queued' : 'loading') : null, text: lastOf })),
             h('span', { className: IK.cx('flex flex-none', IK.REVEAL), onClick: stop }, metricMenu(p, m, r, fixOf, stop))));
       }));
-    return h(D.Table, { layout: 'fixed', className: 'ik-mxr-my', 'aria-label': name + ' metrics' },
-      h('colgroup', null, h('col', { className: 'ik-mxr-c-name' }), h('col', { className: 'ik-mxr-c-alias ik-mxr-c-opt' }), h('col', { className: 'ik-mxr-c-val' }), h('col', { className: 'ik-mxr-c-ver ik-mxr-c-opt' }), h('col', { className: 'ik-mxr-c-last ik-mxr-c-opt' }),
-        h('col', { className: 'ik-mxr-c-act' })),
-      h(D.TableHeader, null, head, open ? cols : null),
-      h(D.TableBody, null, open ? rows.map(function (m) {
-        var r = IK.mxrReadiness(m, p.datasets, p.connections);
-        var lastOf = IK.mxrWhen(r.tables.map(function (t) { return t.dataset; }).filter(Boolean)[0]);
-        return h(D.TableRow, { key: m.id, 'data-interactive': '', className: IK.cx('group/row', p.selected === m.id && 'is-selected'), onClick: function () { p.onOpen(m); } },
-          /* no switch: there are no inactive metrics any more (user, 2026-12-09: «позабирати тогли», «взагалі більше не буде
-             неактивних метрик»); the name, its mark and the star on one line, the definition under it */
-          h(D.TableCell, null, h('div', { className: 'flex min-w-0 items-center gap-3' },
-            h('div', { className: 'flex min-w-0 flex-1 flex-col gap-0.5' },
-              h('span', { className: 'flex min-w-0 items-center gap-1' }, /* the marks close to the name (user, 2026-12-09: «задалеко») */
-                h(IK.ItemTitle, { className: 'ik-mxr-name' }, m.name),
-                m.orphan ? h(IK.StatusMark, { name: m.name, problems: [{ kind: 'warning', text: IK.mxOrphanText(m) }] }) : null,
-                /* one list, so each shared row says it itself (user, 2026-12-17) — superseding the 2026-12-16
-                   rule that the group's head said it: «в чому сенс показувати на метриці, що вона поширена,
-                   якщо шериться весь датасет або весь коннекшн?» */
-                /* a narrow table wraps the name to a 2nd line, never cuts it first (user, 2026-12-09: «при респонсиві») */
-                /* the status has its own column; a phone folds it away, so the mark by the name is the phone's */
-                m.shared ? h('span', { className: 'inline-flex flex-none', onClick: stop },
-                  h(IK.WsSharedMark, { name: m.name, by: m.shared.by, ws: m.shared.ws, muted: !!m.muted, noun: 'metrics' })) : null,
-                m.verified ? h('span', { className: 'ik-mxr-vmark inline-flex' }, h(IK.MxVerifiedMark, { verified: m.verified })) : null,
-                /* the star: on — always shown; off — on the row's hover (IK.FavoriteToggle reveal), and in the ⋮ (user,
-                   2026-12-09: «незрозуміло, як зафейворити») */
-                /* a shared one too: the star is the person's own shortcut, not a change to someone else's metric
-                   (user, 2026-12-16: «чому поширену метрику не можна зафейворити?») */
-                h('span', { className: 'inline-flex flex-none', onClick: stop }, h(IK.FavoriteToggle, { pressed: !!m.fav, reveal: true, label: m.name, className: '-my-1', onPressedChange: function (on) { p.onFavorite(m, on); } }))),
-              m.desc ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0 truncate' }, m.desc) : null,
-              /* a phone folds Last load away: its status goes under the name, the same mark · word · fix */
-              statusOf(r, m.name) ? h('span', { className: 'ik-mxr-phone mt-1 text-xs' }, statusCell(r, m.name)) : null))),
-          /* the alias in a column of its own, as chats write it; Copy shows on the alias's own hover (user, 2026-12-09: «іконку копіювання показуй тільки на ховер аліаса»; before, on the row's: «еліас
-             винести в окрему колонку. Іконку копіювання, щоб вона з'являлась тільки при ховері») */
-          h(D.TableCell, null, h('span', { className: 'ik-mxr-alias inline-flex min-w-0 max-w-full items-center gap-1', onClick: stop },
-            h('span', { className: 'min-w-0 truncate text-xs text-ink-secondary', title: '@' + IK.mxAlias(m) }, '@' + IK.mxAlias(m)),
-            h(D.CopyButton, { value: '@' + IK.mxAlias(m), copyLabel: 'Copy Alias', copiedLabel: 'Alias copied', 'aria-label': 'Copy alias @' + IK.mxAlias(m),
-              className: '-my-1 flex-none ik-mxr-alias-copy opacity-0 focus-visible:opacity-100 [@media(hover:none)]:opacity-100' }))),
-          h(D.TableCell, null, h(IK.MxLoadAnim, { loading: loadingOf(r), kind: 'cell', points: (m.trend || []).slice(-12) },   /* the load's magic moment (concept, IK.MxLoadAnim) */
-            r.ready && m.value && m.value !== '—'   /* a number or nothing: no trend without one (user, 2026-12-08: «як може бути графік без цифри») */
-            /* figures right-aligned, as a table's numbers (user, 2026-12-08: «value хіба не мало вирівнюватись по праву
-               сторону?»): the number right against its trend, the trend at the cell's end — one gap on every row, the
-               numbers and the lines each a column (user, 2026-12-08: «що за величезний геп» — a 64px box held it apart);
-               no value, no trend */
-            /* the number, then the trend at the cell's end; a row with no trend keeps the trend's 96px empty, so the numbers
-               stay one column and the lines another (user, 2026-12-09: the trend first «все одно дивно … поміняти місця» —
-               the lines then followed each number's width) */
-            ? h('span', { className: 'flex items-center justify-end gap-3' },
-                h('span', { className: 'tabular-nums text-sm text-ink-primary' }, m.value),
-                /* DevartUI Sparkline brand — the brand line and its wash, as the chart in details draws it, no end dot (user, 2026-12-09: «забрати точку»; «якщо графік брендовий тут, то чому … не брендовим і на MyMetrics»; was current with the dot, 2026-12-08:
-                   «графік … можна краще візуалізувати, хоча б кінцеву точку») */
-                h(D.Sparkline, { points: (m.trend || []).slice(-12), width: 96, height: 24, variant: 'brand', area: true, label: m.name + ' over the last 12 months', className: 'ik-mxr-spark' }))
-            /* no value: the dash in the numbers' column, the trend's room kept empty */
-            : h('span', { className: 'flex items-center justify-end gap-3' },
-                h('span', { className: 'text-sm text-ink-secondary', 'aria-label': 'No data' }, '—'),
-                h('span', { className: 'ik-mxr-spark w-24 flex-none', 'aria-hidden': 'true' })))),
-          h(D.TableCell, null, h(IK.MxVerifyBadge, { verified: m.verified, name: m.name, onVerify: p.onVerify ? function () { p.onVerify(m, true); } : null })),
-          /* Last load: the time (or Loading…) as quiet text; something wrong: its mark and word (statusCell) */
-          /* Last load: the Datasets tab's pill (IK.DsLastCheck, noun load) — its time, red when the load failed; no data
-             yet: the words (user, 2026-12-08: «чому досі не беджи??») */
-          h(D.TableCell, { className: 'text-sm' }, (function () {
-            var d0 = r.tables.map(function (t) { return t.dataset; }).filter(Boolean)[0], at = r.ready && (IK.dsLastAt(d0) || (!d0 && m.lastAt));
-            if (at) { var bad = r.failing && r.tables.filter(function (t) { return t.state === 'failing'; })[0];
-              return h(IK.DsLoadPill, { at: at, state: bad ? 'failed' : null, error: bad ? (bad.dataset.error || 'Last load failed') : undefined }); }
-            return statusOf(r, m.name) ? statusCell(r)
-              : h(IK.DsLoadPill, { state: loadingOf(r) ? (d0 && d0.status === 'queued' ? 'queued' : 'loading') : null, text: lastOf });
-          })()),
-          h(D.TableActionsCell, { reveal: !small /* a phone: ⋮ at rest, nothing to hover with */, onClick: stop }, metricMenu(p, m, r, fixOf, stop)));
-      }) : []));
   }
 
   /* ── Library — one list, as the approved list pages: search (the mockup's quick searches dropped, user 2026-12-07), the
@@ -1120,7 +998,7 @@
     /* one list, never grouped — one's own metrics and the ones shared with the person together, each
        shared row carrying its mark (user, 2026-12-17: «в метриках ми взагалі не групуємо. Там просто має
        бути суцільний список», «біля метрики можна ставити значок поширено») */
-    var groups = allMine.length ? [{ key: 'mine', title: 'My metrics', connector: null, sub: null, bare: true, metrics: allMine }] : [];
+    var groups = allMine.length ? [{ key: 'mine', title: 'My metrics', metrics: allMine }] : [];
     /* the page's Create Metric: each press bumps createTick — the picker first, as the mockup */
     R.useEffect(function () { if (!p.createTick) return; toLibrary(null); }, [p.createTick]);
     /* the page's menu: Create Metric */
@@ -1423,19 +1301,14 @@
           /* the Alias column as wide as the longest alias here, the same in every group's table — no fixed stretch (user, 2026-12-09:
              «забагато розтяжку»): ~6.6px a character at 12px, + Copy (28) + the cell's sides (32), from 7.5rem to 15rem */
           : h('div', { className: 'flex flex-col gap-4', style: { '--mxr-alias-w': Math.min(240, Math.max(120, Math.ceil(allMine.reduce(function (n, m) { return Math.max(n, (m.alias || '').length + 1); }, 0) * 6.6) + 60)) + 'px' } }, pageGroups.map(function (g) {
-            /* the head is a source, or "Shared with me" — never a connection to open (user, 2026-12-17) */
-            return h(MyGroup, { key: g.key, title: g.title || g.key, by: g.by, ws: g.ws, muted: !!g.muted, connector: g.connector, sub: g.sub, bare: !!g.bare, cards: !!p.cards, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
+            return h(MyGroup, { key: g.key, title: g.title || g.key, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
               onOpen: function (m) { setOpen(m.id); }, onFavorite: setFav,
               onEdit: function (m) { setEditor({ metric: m }); },
               onDuplicate: duplicate,
               onVerify: p.owner === false ? undefined : function (m, on) { if (m && m.shared) return; if (on) IK.mxVerifyOpenPage(m, datasets, conns); else setUnverifyM(m); },   /* owner only; Verify opens its data first (IK.MxVerifyDialog) */
               onFix: function (kind, x) { if (kind === 'reauth') reauthConn(x); else if (kind === 'retry') retryLoad(x); else newDataset(x.r, x.source, x.table); },
               onRemove: function (m) { askRemove(m, function () { setOpen(null); }); },
-              /* grouped by source: a metric added from a group's head is for that source */
-              readOnly: !!p.readOnly || !!g.shared,   /* shared: no Add, no ⋮ */
-              onAddFor: function () { setPicker({ source: g.connector, menu: true }); },
-              onCatalogFor: function () { toLibrary(g.connector); },
-              addMenu: true, onCustomFor: function () { setEditor({ metric: null, source: g.connector }); } });
+              readOnly: !!p.readOnly });
           }).concat(h(IK.LoadMore, { key: 'more', left: shownGroups.length - pageGroups.length, onClick: function () { setMxShown(mxShown + MXPAGE); } }))))
           : p.mode === 'none' ? h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No metrics yet', description: 'Connect a data source — its built-in metrics come with it',
               actions: h(D.Button, { variant: 'primary', size: 'sm', onClick: function () { dsGo({}); } }, 'Connect a Data Source') })
