@@ -760,7 +760,7 @@
     removed: function (o) {
       var them = severalOf(o);
       D.toast.success(h(IK.Fragment, null, itemOf(o), ' removed from ', h('span', { className: 'font-medium' }, o.wsName)),
-        { description: o.kind === 'dataset' ? 'Members can no longer use it in their chats — it stays yours' : o.kind === 'connection' ? 'Members can no longer use ' + (them ? 'them or their' : 'it or its') + ' metrics' : (them ? 'They stay' : 'It stays') + ' in your Files' });
+        { description: o.kind === 'metric' || o.kind === 'dataset' ? 'Members can no longer use it in their chats — it stays yours' : o.kind === 'connection' ? 'Members can no longer use ' + (them ? 'them or their' : 'it or its') + ' metrics' : (them ? 'They stay' : 'It stays') + ' in your Files' });
     },
     disconnected: function (label, metrics) {
       D.toast.success(h(IK.Fragment, null, h('span', { className: 'font-medium' }, label), ' disconnected'), { description: metrics ? 'Its ' + metricsN(metrics) + ' left the library' : undefined });
@@ -819,7 +819,9 @@
     return { ask: set, dialog: h(D.ConfirmationDialog, {
       open: !!q, variant: 'destructive', cancelLabel: 'Cancel', confirmLabel: 'Remove from Workspace',
       title: q ? 'Remove ' + (them ? x.count + (x.kind === 'connection' ? ' connections' : ' files') : x.name) + ' from ' + x.wsName + '?' : '',
-      description: !q ? '' : x.kind === 'dataset'
+      description: !q ? '' : x.kind === 'metric'
+        ? 'Members lose this metric in their chats. The dataset it reads stays shared, and the metric stays yours.'
+        : x.kind === 'dataset'
         ? 'Members lose this dataset' + (x.metrics ? ' and ' + metricsN(x.metrics) : '') + ' in their chats. The dataset stays yours — nothing is deleted.'
         : x.kind === 'connection'
         /* what goes with it, said in full: a connection carries its tables and the metrics on them, and a person
@@ -1036,10 +1038,7 @@
     var badge = h(D.Badge, { variant: 'secondary', size: 'sm', leftSlot: h(IK.Icon, { name: 'ws-users', size: 12 }) }, 'Shared');
     /* who and where, on two lines — as the owner mark's tooltip (user, 2026-10-20) */
     var ws = (Array.isArray(p.ws) ? p.ws : p.ws ? String(p.ws).split(/ · | and |, /) : []).filter(Boolean);
-    var tip = p.by || ws.length ? h('span', { className: 'flex flex-col gap-0.5' },
-      p.by ? h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, p.by)) : null,
-      ws.length ? h('span', null, 'In ' + ws.join(' · ')) : null) : null;
-    return h(IK.Tip, { tip: tip || 'Shared with you', wrap: true },
+    return h(IK.Tip, { tip: IK.wsSharedTip(p), wrap: true },
       h('span', { tabIndex: 0, className: IK.cx('inline-flex shrink-0 rounded-full', D.focusRing, p.className) }, badge));
   };
 
@@ -1176,7 +1175,11 @@
      про ренью — треба апгрейднути план"): one's own plan without the module → Upgrade; the owner's plan lapsed → ask them */
   /* IK.wsUnavailableReason(p) — the reason alone, where IK.wsUnavailableAction follows it and says the person's own
      half itself (a popover, a panel's note, the file preview) */
-  IK.wsUnavailableReason = function (p) { return IK.wsUnavailableTip(Object.assign({}, p, { free: false })); };
+  IK.wsUnavailableReason = function (p) {
+    p = p || {};
+    if (p.locked) return 'Your plan doesn’t include shared ' + (p.noun || 'items');
+    return 'The owner’s plan no longer includes Workspaces';
+  };
   /* both at once: Ask Owner to Renew is the action; one's own plan a quieter line under it, its link the way — a
      second button read odd (user, 2026-10-21: "виглядає дивно - потрібно було б просто дати це інфо меседжем менш
      контрастним") */
@@ -1312,23 +1315,29 @@
      its tooltip while it can be used; the amber warning with the Problem popover — who shared it, where, what
      is wrong, and Ask Owner to Renew — when the owner's plan lapsed. */
   IK.WsSharedMark = function WsSharedMark(p) {
-    if (!p.muted) return h(IK.WsOwnerMark, p);
+    if (!p.muted && !p.locked) return h(IK.WsOwnerMark, p);
     var ws = (Array.isArray(p.ws) ? p.ws : p.ws ? String(p.ws).split(/ · | and |, /) : []).filter(Boolean);
     var by = p.by || 'Its owner';
     /* it reads as one short story, not as two piles of labels (user, 2026-12-17: «зробив прям легкий для
        сприйняття … чітко буде сказано, що така-то людина поширила в таких-то workspaces, але по такій-то
        причині доступу нема. Можна зареквестити»): who shared it and where, then why it cannot be read,
        then the way back under it */
-    var desc = h('span', { className: 'flex flex-col gap-2' },
-      h('span', null, h('span', { className: 'font-semibold' }, by), ws.length ? ' shared this with you in' : ' shared this with you'),
-      ws.length ? h('span', { className: 'flex flex-col gap-1' },
-        ws.map(function (n) { return h(IK.WsLine, { key: n, name: n, tone: 'ink' }); })) : null,
-      p.pick ? h('span', { className: 'text-ink-secondary' }, p.pick) : null);
+    var desc = by + (ws.length ? ' shared this with you in ' + IK.wsJoin(ws) : ' shared this with you');
     /* the ask the page gives every mark (IK.wsMarks.renewal), so the popover always has its way back */
     var opt = IK.wsMarks || {};
     var renewal = p.renewal || (opt.renewal ? opt.renewal(by) : null);
     return h(IK.WsUnavailableMark, { name: p.name, by: p.by, noun: p.noun, feature: p.feature, renewal: renewal,
-      descLabel: 'Shared with you', description: desc, withAction: true });
+      locked: !p.muted && !!p.locked, descLabel: 'Shared with you', description: desc, withAction: true });
+  };
+  IK.wsTipList = function (ws) { return (Array.isArray(ws) ? ws : ws ? String(ws).split(/ · | and |, /) : []).filter(Boolean); };
+  IK.wsSharedTip = function (p) {
+    p = p || {};
+    var ws = IK.wsTipList(p.ws), by = p.by || '';
+    if (!by && !ws.length) return 'Shared with you';
+    return h('span', { className: 'flex flex-col gap-1' },
+      by ? h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, by)) : h('span', null, 'Shared with you'),
+      ws.map(function (n) { return h(IK.WsLine, { key: n, name: n, tone: p.tone }); }),
+      p.pick ? h('span', { className: 'opacity-80' }, p.pick) : null);
   };
   IK.WsOwnerMark = function WsOwnerMark(p) {
     var by = p.by || '';
@@ -1336,10 +1345,7 @@
     /* who, then each workspace on its own line with the workspace glyph, centred on its first line \u2014 the same list the
        chat's token card shows (user, 2026-10-28: '\u0442\u0438 \u043f\u043e-\u0440\u0456\u0437\u043d\u043e\u043c\u0443 \u043f\u0435\u0440\u0435\u043b\u0456\u0447\u0443\u0454\u0448 \u0432\u043e\u0440\u043a\u0441\u043f\u0435\u0439\u0441\u0438, \u0431\u0440\u0430\u043a\u0443\u0454 \u0456\u043a\u043e\u043d\u043a\u0438 \u0432\u043e\u0440\u043a\u0441\u043f\u0435\u0439\u0441\u0456\u0432',
        '\u0446\u0435\u043d\u0442\u0440\u0443\u0432\u0430\u043d\u043d\u044f \u0456\u043a\u043e\u043d\u043a\u0438 \u043c\u0430\u043b\u043e \u0431\u0443\u0442\u0438 \u043f\u043e \u0432\u0435\u0440\u0445\u043d\u044c\u043e\u043c\u0443 \u0440\u044f\u0434\u043a\u0443'); a long name wraps, nothing is cut */
-    var tip = h('span', { className: 'flex flex-col gap-1' },
-      h('span', null, 'Shared by ', h('span', { className: 'font-semibold' }, by)),
-      ws.map(function (n) { return h(IK.WsLine, { key: n, name: n }); }),
-      p.pick ? h('span', { className: 'opacity-80' }, p.pick) : null);
+    var tip = IK.wsSharedTip(p);
     return h(IK.Tip, { tip: tip, wrap: true },
       /* the people glyph after the name (Drive's and Dropbox's shared mark), secondary ink — seen at a glance,
          quieter than an avatar (user, 2026-10-19: the initial bubble read wrong; the filter alone hid it) */

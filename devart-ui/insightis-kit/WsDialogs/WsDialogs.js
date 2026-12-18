@@ -214,8 +214,7 @@
   IK.WsAddDatasetsDialog = function WsAddDatasetsDialog(p) {
     var ps = R.useState([]), picks = ps[0], setPicks = ps[1];
     var qs = R.useState(''), q = qs[0], setQ = qs[1];
-    var wm = R.useState(false), withMx = wm[0], setWithMx = wm[1];   /* the metrics on them go only if asked */
-    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); setWithMx(false); } }, [p.open]);
+    R.useEffect(function () { if (p.open) { setPicks([]); setQ(''); } }, [p.open]);
     var w = p.ws || { name: '' };
     var inWs = p.inWs || [];
     var offer = (p.datasets || []).filter(function (d) { return inWs.indexOf(d.id) < 0 && d.status !== 'disconnected'; });
@@ -240,23 +239,15 @@
                 by[k].map(function (d) {
                   return h(D.ChoiceCard, { key: d.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(d.id) >= 0, title: d.id,
                     description: [d.origin && d.origin !== d.id ? 'from ' + d.origin : null,
-                      d.rows != null ? Number(d.rows).toLocaleString('en-US') + ' rows' : null,
-                      d.metrics && d.metrics.length ? plural(d.metrics.length, 'metric', 'metrics') : null].filter(Boolean).join(' · '),
+                      d.rows != null ? Number(d.rows).toLocaleString('en-US') + ' rows' : null].filter(Boolean).join(' · '),
                     onSelect: function (on) { setPicks(toggle(picks, d.id, on)); } });
                 }));
             });
           })(), 'Your datasets'));
-    var nMx = chosen.reduce(function (n, d) { return n + ((d.metrics || []).length ? d.metrics.length : 0); }, 0);
-    var opt = nMx ? h('div', { className: 'flex items-center gap-2 border-t border-stroke px-6 pt-3' },
-      h(D.Checkbox, { checked: withMx, onCheckedChange: setWithMx, labelPosition: 'left',
-        label: nMx === 1 ? 'Also share the 1 metric on it' : 'Also share the ' + nMx + ' metrics on them' }),
-      h(IK.Tip, { tip: 'Metrics are shared on their own — a table does not take them along' },
-        h('span', { className: 'inline-flex flex-none text-ink-secondary', tabIndex: 0, role: 'note',
-          'aria-label': 'Metrics are shared on their own — a table does not take them along' }, h(IK.Icon, { name: 'info', size: 14 })))) : null;
-    var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen, nMx ? withMx : false); } },
+    var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen); } },
       chosen.length > 1 ? 'Add ' + chosen.length + ' Datasets' : 'Add Dataset'));
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
-      h(D.ModalContent, { size: 'md' }, head('Add datasets', 'Share data with ' + w.name), body, opt, foot));
+      h(D.ModalContent, { size: 'md' }, head('Add datasets', 'Share data with ' + w.name), body, foot));
   };
 
   /* ── Add metrics — the Owner's own metrics this workspace does not have yet, under their connections.
@@ -395,14 +386,6 @@
                   description: blocked ? 'Unavailable until you upgrade to Pro' : p.sub(w),
                   onSelect: function (on) { setPicks(toggle(picks, w.id, on)); } });
               }), 'Your workspaces')),
-        /* what else travels, decided here: the metrics already written on this table (user, 2026-12-17:
-           «коли шариш датасет, просто додай галочку "Пошарити метрики в ньому"»). One written later
-           stays with its author until they share it. */
-        p.option && all.length ? h('div', { className: 'flex items-center gap-2 border-t border-stroke px-6 pt-3' },
-          h(D.Checkbox, { checked: !!p.option.checked, onCheckedChange: p.option.onChange, labelPosition: 'left', label: p.option.label }),
-          p.option.hint ? h(IK.Tip, { tip: p.option.hint },
-            h('span', { className: 'inline-flex flex-none text-ink-secondary', tabIndex: 0, role: 'note', 'aria-label': p.option.hint },
-              h(IK.Icon, { name: 'info', size: 14 }))) : null) : null,
         h(D.ModalFooter, null,
           p.onCreate ? h(IK.Locked, { feature: 'workspaces', locked: !!p.createLocked, surface: 'modal', tip: 'Available on Pro' },
             h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', className: 'me-auto', leftSlot: h(IK.Icon, { name: 'plus' }),
@@ -430,28 +413,23 @@
   IK.WsAddToWorkspacesDialog = function WsAddToWorkspacesDialog(p) {
     /* p.dataset — one table on its own: a connection is never shared, so nothing else of it travels
        (user, 2026-12-17). p.tables: every table id of that source, to read the workspace's pick with.
-       The metrics on it are their authors', not the table's: they go only if the box is ticked, and it
-       starts off; p.onAdd(ids, out, withMetrics). */
+       The metrics on it are their authors', not the table's, and never travel with it: p.onAdd(ids, out). */
     if (p.dataset !== undefined) {
-      var d = p.dataset || {}, nMx = (d.metrics || []).length;
-      var mx = R.useState(false), withMx = mx[0], setWithMx = mx[1];
+      var d = p.dataset || {};
       return h(AddToWorkspaces, { open: p.open, onOpenChange: p.onOpenChange, workspaces: p.workspaces, taken: p.taken, onCreate: p.onCreate, createLocked: p.createLocked,
         title: 'Share ' + (d.id || 'the dataset'),
         has: function (w) { return IK.wsPickIds(w, d.connection, p.tables || [d.id]).indexOf(d.id) >= 0
           && w.connections.some(function (x) { return (x.label || x.name) === d.connection; }); },
         sub: wsSub,
         subtitle: 'Members read this data in their chats. Nothing else of ' + (d.connector || 'its source') + ' goes with it',
-        option: nMx ? { checked: withMx, onChange: setWithMx,
-          label: 'Also share the ' + plural(nMx, 'metric', 'metrics') + ' on it',
-          hint: 'Metrics are shared on their own — this table does not take them along' } : null,
-        onAdd: function (added) { p.onAdd(added, [], nMx ? withMx : false); } });
+        onAdd: function (added) { p.onAdd(added, []); } });
     }
     /* p.metric — one metric, shared on its own: the table it reads goes with it, since there is nothing
        to read it without (user, 2026-12-17: «під час шерінгу ми попереджаємо, що датасет буде поширений разом з нею») */
     var m = p.metric || {}, tb = p.tables || [];
     return h(AddToWorkspaces, { open: p.open, onOpenChange: p.onOpenChange, workspaces: p.workspaces, taken: p.taken, onCreate: p.onCreate, createLocked: p.createLocked,
       title: 'Share ' + (m.name || 'the metric'),
-      has: function (w) { return (w.metrics || []).some(function (x) { return (x.id || x) === (m.id || m.name); }); },
+      has: function (w) { return IK.wsWhereMetric([w], m.connection || m.provider || m.source, m.alias || m.name).length > 0; },
       sub: wsSub,
       subtitle: (tb.length === 1 ? 'The data it reads, ' + tb[0] + ', goes with it' : tb.length ? 'The ' + tb.length + ' datasets it reads go with it' : 'What it reads goes with it')
         + ' — members read it, they cannot edit it',

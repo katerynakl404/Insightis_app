@@ -134,6 +134,21 @@
     return IK.h(D.Alert, g ? Object.assign({}, p, { icon: IK.h(IK.Icon, { name: g }) }) : p);
   };
 
+  IK.MetricMark = function MetricMark(p) {
+    p = p || {};
+    var D = window.DevartUI, size = p.size || 'md';
+    var px = { '2xs': 10, xs: 14, sm: 16, md: 20, lg: 24, xl: 28 }[size] || 20;
+    return IK.h('span', {
+      className: IK.cx((D.cn || IK.cx)(D.connectorLogoVariants({ size: size }), 'border border-stroke bg-surface-card2 text-ink-secondary'), p.className),
+      role: p.label ? 'img' : undefined, 'aria-label': p.label, 'aria-hidden': p.label ? undefined : true
+    }, IK.h(IK.Icon, { name: 'dlt-metric', size: px }));
+  };
+
+  IK.AlertBand = function AlertBand(p) {
+    var own = Object.assign({}, p); delete own.className;
+    return IK.h('div', { className: IK.cx('border-b border-stroke', p.className) }, IK.h(IK.Alert, Object.assign(own, { bleed: true })));
+  };
+
   IK.defineIcons = function (map) {
     for (var k in map) if (Object.prototype.hasOwnProperty.call(map, k)) ICONS[k] = map[k];
   };

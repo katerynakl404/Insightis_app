@@ -479,7 +479,7 @@
         actions: fsCommit },
         h('div', { className: 'flex min-h-0 min-w-0 flex-1 flex-col' },
           /* full screen: the notice is a band flush under the head, edge to edge — DevartUI Alert bleed, no frame or padding around it (user, 2026-12-09: «alert приблизно під хедером, а не оце зайвий якийсь простір навколо нього») */
-          shareNotice, ownNotice ? h(IK.Alert, { variant: 'info', size: 'sm', bleed: true, icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' }) : null,
+          shareNotice, ownNotice ? h(IK.AlertBand, { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }), description: 'Saving makes it your custom metric. Delete it later to get the built-in one back from the Library' }) : null,
           vstep.stage(h('div', { className: 'ik-mxe-body' },
             h('main', { className: 'ik-dsb-main' }, preview),
             h('aside', { className: 'ik-mxe-side' }, data, PART, about)), verifyCtx),

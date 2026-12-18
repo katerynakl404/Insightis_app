@@ -116,8 +116,11 @@
     var f = p.noTag ? Object.assign({}, p.file, { shared: null }) : p.file, name = h('span', { className: IK.cx('ik-dsft-name min-w-0 truncate font-medium text-ink-primary', p.small && 'text-sm') }, f.name);
     /* beside the name: the Owner mark (Shared: Owner) and, its workspace Blocked, Unavailable — in every mode */
     var raw = p.file, extras = [
-      p.ownerMark && (raw.shared || raw.by) ? h(IK.WsOwnerMark, { key: 'o', by: raw.by || raw.shared.by, ws: raw.wsNames || (raw.shared && raw.shared.ws) || raw.wsName }) : null,
-      raw.locked || raw.muted ? h(IK.Fragment, { key: 'u' }, unavailableMark(raw)) : null
+      p.ownerMark && (raw.shared || raw.by)
+        ? h(IK.WsSharedMark, { key: 'o', name: raw.name, by: raw.by || raw.shared.by,
+            ws: raw.wsNames || (raw.shared && raw.shared.ws) || raw.wsName,
+            muted: !!raw.muted, locked: !!raw.locked, noun: 'files', feature: 'shared-files' })
+        : (raw.locked || raw.muted) ? h(IK.Fragment, { key: 'u' }, unavailableMark(raw)) : null
     ].filter(Boolean);
     if (!p.caption && !extras.length) return name;
     var cap = p.caption ? p.caption(f) : null;

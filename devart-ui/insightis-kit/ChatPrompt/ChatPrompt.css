@@ -47,3 +47,6 @@ a.ik-mention-ws:focus-visible { outline: 2px solid hsl(var(--input-focus)); outl
 
 /* The token card: name over definition. */
 .ik-mention-detail { width: 14rem; max-width: 14rem; padding: .5rem .625rem; }
+
+/* a metric already in the person's favourites: the star is filled, as the lists draw it (user, 2026-12-18) */
+.ik-mention-fav svg { fill: currentColor; }

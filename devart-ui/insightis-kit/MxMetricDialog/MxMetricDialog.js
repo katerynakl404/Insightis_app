@@ -172,10 +172,10 @@
     var last = R.useRef(null); if (q) last.current = q;
     var w = last.current, rm = !!(w && w.o && w.o.remove);
     return { ask: function (m, run, o) { set({ m: m, run: run, o: o }); }, dialog: h(D.ConfirmationDialog, {
-      open: !!q, variant: 'destructive', cancelLabel: 'Cancel', confirmLabel: rm ? 'Remove' : 'Delete',
-      title: w ? (rm ? 'Remove ' + w.m.name + ' from My metrics?' : 'Delete ' + w.m.name + '?') : '',
+      open: !!q, variant: 'destructive', cancelLabel: 'Cancel', confirmLabel: 'Delete',
+      title: w ? 'Delete ' + w.m.name + '?' : '',
       description: rm ? (w.m.edited ? 'It stays in the Library as it shipped — your changes to it are lost' : 'It stays in the Library — add it again any time')
-        : 'This action can’t be undone. The metric will be permanently removed.',
+        : 'This action can’t be undone. The metric is deleted for everyone it is shared with.',
       onOpenChange: function (o) { if (!o) set(null); },
       onConfirm: function () { var x = q, r = rm; set(null); x.run();
         if (r) D.toast.success(h(IK.Fragment, null, h('span', { className: 'font-medium' }, x.m.name), ' removed from My metrics')); else IK.wsToast.deleted([x.m.name]); } }) };

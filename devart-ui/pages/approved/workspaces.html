@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=06726f5672">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=06726f5672">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=58293228a6">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=58293228a6">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=06726f5672"></script>
-<script src="../../review-kit/review-kit.js?v=06726f5672"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=58293228a6"></script>
+<script src="../../review-kit/review-kit.js?v=58293228a6"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -237,15 +237,13 @@
         open: acting.kind === 'datasets', onOpenChange: function (o) { if (!o) setActing(null); }, ws: aw,
         datasets: IK.sharedRead('datasets', IK.dsSeedDatasets),
         inWs: IK.wsDatasets(aw).map(function (d) { return d.id; }),
-        onAdd: function (list, withMx) {
+        onAdd: function (list) {
           var by = {};
           list.forEach(function (d) { (by[d.connection] = by[d.connection] || []).push(d.id); });
           Object.keys(by).forEach(function (k) {
             var mine = (IK.WS_CONNECTIONS || []).filter(function (c) { return (c.label || c.name) === k; })[0];
-            var on = !withMx ? [] : (IK.MXR_METRICS || []).filter(function (x) {
-              return x.added && (x.tables || []).length && (x.tables || []).every(function (tb) { return by[k].indexOf(tb) >= 0; });
-            }).map(function (x) { return { name: x.name, alias: x.alias, desc: x.desc, custom: !!x.custom, active: x.active !== false }; });
-            ws.shareDatasets(aw.id, k, by[k], mine, on);
+            /* the tables alone: metrics are shared on their own (user, 2026-12-18) */
+            ws.shareDatasets(aw.id, k, by[k], mine, []);
           });
           setActing(null);
           IK.wsToast.added(ws, [aw.id], { kind: 'dataset', name: list[0].id, count: list.length });
@@ -629,17 +627,14 @@
         open: !!dlg && dlg.kind === 'datasets', onOpenChange: function (o) { if (!o) close(); }, ws: w,
         datasets: wdsData, inWs: wsDsIds(),
         hasConnection: function (k) { return w.connections.some(function (c) { return (c.label || c.name) === k; }); },
-        onAdd: function (list, withMx) {
+        onAdd: function (list) {
           /* each table to its own connection's pick; a connection not here yet joins, carrying these only */
           var by = {};
           list.forEach(function (d) { (by[d.connection] = by[d.connection] || []).push(d.id); });
           Object.keys(by).forEach(function (k) {
             var mine = (IK.WS_CONNECTIONS || []).filter(function (c) { return (c.label || c.name) === k; })[0];
-            /* the metrics that read only these tables come with them, if the tick says so */
-            var on = !withMx ? [] : (IK.MXR_METRICS || []).filter(function (x) {
-              return x.added && (x.tables || []).length && (x.tables || []).every(function (tb) { return by[k].indexOf(tb) >= 0; });
-            }).map(function (x) { return { name: x.name, alias: x.alias, desc: x.desc, custom: !!x.custom, active: x.active !== false }; });
-            ws.shareDatasets(w.id, k, by[k], mine, on);
+            /* the tables alone: metrics are shared on their own (user, 2026-12-18) */
+            ws.shareDatasets(w.id, k, by[k], mine, []);
           });
           close(); setTab('datasets');
           D.toast.success(list.length > 1 ? list.length + ' datasets added' : list[0].id + ' added', { description: 'Shared with ' + w.name });

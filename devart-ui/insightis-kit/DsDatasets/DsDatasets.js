@@ -49,7 +49,9 @@
        «просто біля пошарених, біля тайтлу мала з'явитись іконка»); where a band names the sharer the row
        stays bare, as before — p.mark false */
     var mark = p.mark && (d.shared || d.by)
-      ? h(IK.WsSharedMark, { name: d.id, by: d.by || (d.shared && d.shared.by), ws: d.wsNames, muted: !!d.muted, noun: 'datasets' }) : null;
+      ? h(IK.WsSharedMark, { name: d.id, by: d.by || (d.shared && d.shared.by),
+          ws: d.wsNames || (d.shared && d.shared.ws) || (IK.wsNamesOfDataset && IK._wsList ? IK.wsNamesOfDataset(IK._wsList, d) : null),
+          muted: !!d.muted, noun: 'datasets' }) : null;
     var ic = p.icon && d.connector ? h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }) : null;
     if (p.card) return h('span', { className: 'flex min-w-0 flex-1 items-center gap-2' }, ic,
       h('span', { className: 'flex min-w-0 flex-col' },
@@ -219,7 +221,7 @@
     /* o.bleed: a strip across the group card, edge to edge, one line (DevartUI Alert bleed — as a file preview's
        "Preview truncated"; user, 2026-12-08: «чому не впритик від краю до краю … міг бути в одну строку») */
     /* error, as the red Last check beside it says (user, 2026-12-09: «алерт не вірно виглядає» — a warning under an error pill) */
-    if (c.status === 'error') return h(IK.Alert, { variant: 'error', size: 'sm', bleed: !!o.bleed,
+    if (c.status === 'error') return h(o.bleed ? IK.AlertBand : IK.Alert, { variant: 'error', size: 'sm',
       icon: h(IK.Icon, { name: 'ds-err' }) /* DevartUI Alert draws a glyph only when given one: the error pill's */,
       title: o.bleed ? undefined : 'Last check failed',
       description: o.bleed ? 'Last check failed' + (c.error ? ': ' + c.error : '') + '. Its datasets do not update until it is reauthorized'
@@ -359,7 +361,7 @@
     /* flat: the band is a title, not a connection — the tables shared with the person and a workspace's own
        (a connection is never shared, so there is nothing to group them under; user, 2026-12-17). Each row then
        carries its Source, and a shared one who shares it. */
-    var flat = !!p.flat, srcCol = flat && !p.noSource;   /* grouped by source: the band names it, the rows do not */
+    var flat = !!p.flat, srcCol = flat && !p.noSource;   /* rows of mixed sources: the mark by the name says which (no Source column) */
     var c = p.c, list = flat ? (p.datasets || []) : IK.dsUnderConn(p.c, p.datasets), s = R.useState(true), open = s[0] && list.length > 0, setOpen = s[1];
     /* one list and nothing to fold it against: no band at all, the table alone (user, 2026-12-17: «взагалі
        не треба акордеон!») */
@@ -372,7 +374,7 @@
     var canAdd = !flat && !shared && !c.removed && p.onAdd && IK.dsCatalogOf(c.name).length;
     /* no row action to offer (shared, or a list that only reads — a workspace's tab): no ⋮ and no Actions column */
     var acts = !!p.onRemoveHere || (!shared && !!(p.onEdit || p.onRefresh || p.onDelete || p.onAddToWorkspace));
-    var span = srcCol ? 7 : 6;   /* a Source column of its own; in a workspace the Owner's Remove */
+    var span = 6;   /* in a workspace the Owner's Remove */
     /* the groups are stacked tables: each keeps the Actions column's room even with nothing in it, so a shared group's
        columns line up with the person's own (user, 2026-12-10: «що це за зміщення») — no header word, no cell content */
     var head = !banded ? null : h(D.TableRow, null,
@@ -403,9 +405,8 @@
         onClick: function () { if (p.onOpen) p.onOpen(d); } },
         h(D.TableCell, null, h(IK.DsDatasetName, { d: d, mark: true, icon: srcCol })),
         /* flat: what it reads is its source, never its connection — a connection is not shared (user, 2026-12-17:
-           «з поширених датасетів повністю забираємо коннекшени … лишаємо тільки source») */
-        srcCol ? h(D.TableCell, null,
-          h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'truncate' }, d.connector)) : null,
+           «з поширених датасетів повністю забираємо коннекшени … лишаємо тільки source»); the mark by the
+           name is where it is said (user, 2026-12-18) */
         h(D.TableCell, null, h(IK.DsDatasetCreated, { d: d })),
         /* Metrics before Rows (user, 2026-12-10: «поміняй місцями») */
         /* the cell is part of the row (its click opens the dataset); only its own button or link keeps the click (user,
@@ -423,7 +424,7 @@
     /* the notice is about the connection: right under its band, above the column heads */
     var noticeRow = (open || !list.length) && notice ? h(D.TableRow, { className: 'hover:bg-transparent' }, h(D.TableCell, { colSpan: span, className: 'p-0' }, h('div', { className: 'whitespace-normal' }, notice))) : null;   /* the cell keeps the table's nowrap: the strip wraps on a narrow screen */
     /* the column heads under the band, as My metrics' (user, 2026-12-08: «чому на метриках є а на датасеті ні») */
-    var cols = open ? h(D.TableRow, null, h(D.TableHead, null, 'Dataset'), srcCol ? h(D.TableHead, null, 'Source') : null,
+    var cols = open ? h(D.TableRow, null, h(D.TableHead, null, 'Dataset'),
       h(D.TableHead, null, 'Created'), h(D.TableHead, null, 'Metrics'),
       h(D.TableHead, { className: 'text-right' }, 'Rows'), h(D.TableHead, null, 'Last load'),
       acts ? h(D.TableHead, { className: 'text-right' }, phone ? h('span', { className: 'sr-only' }, 'Actions') : 'Actions') : h(D.TableHead, { 'aria-hidden': 'true' })) : null;
@@ -437,8 +438,7 @@
             role: 'button', tabIndex: 0, onClick: function () { if (p.onOpen) p.onOpen(d); },
             onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (p.onOpen) p.onOpen(d); } } },
             h('span', { className: 'flex min-w-0 flex-1' }, h(IK.DsDatasetName, { d: d, mark: true, card: true, icon: srcCol })),
-            srcCol ? h('span', { className: 'ik-dsd-rc-src flex min-w-0 items-center' },
-              h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body', className: 'truncate' }, d.connector)) : null,
+
             h('span', { className: 'ik-dsd-rc-created' }, h(IK.DsDatasetCreated, { d: d })),
             h('span', { className: 'ik-dsd-rc-mx' }, h(IK.DsDatasetMetrics, { d: d, onMetric: p.onMetric, onMetrics: p.onMetrics, noAdd: p.noAdd })),
             h('span', { className: 'ik-dsd-rc-rows text-right' }, h(IK.DsDatasetSize, { d: d })),
@@ -449,7 +449,7 @@
       }));
     /* the widths are classes: on a phone Created, Rows and Metrics fold away (visibility: collapse) — the details panel has them */
     return h(D.Table, { layout: 'fixed', className: 'ik-dsd-card', 'aria-label': flat ? name : 'Datasets of ' + name },
-      h('colgroup', null, h('col', { className: 'ik-dsd-c-name' }), srcCol ? h('col', { className: 'ik-dsd-c-src ik-dsd-c-opt' }) : null,
+      h('colgroup', null, h('col', { className: 'ik-dsd-c-name' }),
         h('col', { className: 'ik-dsd-c-made ik-dsd-c-opt' }), h('col', { className: 'ik-dsd-c-met ik-dsd-c-opt' }),
         h('col', { className: 'ik-dsd-c-cols ik-dsd-c-opt' }), h('col', { className: 'ik-dsd-c-last' }), h('col', { className: 'ik-dsd-c-act' })),
       h(D.TableHeader, null, head, noticeRow, cols), h(D.TableBody, null, body));

@@ -51,6 +51,7 @@
     { id: 'refunds_issued', name: 'Refunds issued', alias: 'refunds_issued', source: 'Stripe', category: 'Finance', kind: 'Value', tables: ['refunds'], added: false, desc: 'The amount refunded in the period.' },
     { id: 'new_customers', name: 'New customers', alias: 'new_customers', source: 'Stripe', category: 'Finance', kind: 'Count', tables: ['customers'], added: false, desc: 'Customers created in the period.' },
     { id: 'win_rate', name: 'Win rate', alias: 'win_rate', source: 'Salesforce', category: 'Sales', kind: 'Percentage', tables: ['opportunities'], added: true, active: true, value: '27%', trend: T(7), desc: 'Won opportunities, of all closed.' },
+    { id: 'sales_cycle', name: 'Sales cycle length', alias: 'sales_cycle', source: 'Salesforce', category: 'Sales', kind: 'Value', tables: ['deals_archive'], added: true, active: true, custom: true, orphan: true, value: '—', desc: 'Days from first touch to a closed deal.' },
     { id: 'accounts_by_industry', name: 'Accounts by industry', alias: 'accounts_by_industry', source: 'Salesforce', category: 'Sales', kind: 'Breakdown', tables: ['accounts'], added: false, desc: 'Accounts split by their industry.' },
     { id: 'cpc', name: 'Cost per click', alias: 'cpc', source: 'Google Ads', category: 'Marketing', kind: 'Value', tables: ['campaigns_report'], added: false, desc: 'Spend divided by clicks.' },
     { id: 'conversions', name: 'Conversions', alias: 'conversions', source: 'Google Ads', category: 'Marketing', kind: 'Count', tables: ['campaigns_report'], added: false, desc: 'Conversions Google attributes to your ads.' }
@@ -155,7 +156,7 @@
     function quiet(t) { return t; }
     var rows = [
       /* short ones in pairs (half), the list of dimensions full width: Value · Measure, Date · …, then Dimensions */
-    ].filter(Boolean).concat(r.tables.map(function (t) {
+    ].filter(Boolean).concat([].concat.apply([], r.tables.map(function (t) {
       var d = t.dataset;
       var cn = d && (o.connections || []).filter(function (c) { return (c.label || c.name) === d.connection; })[0];
       var broken = cn && cn.status === 'error';
@@ -163,28 +164,29 @@
          (user, 2026-12-08: «дай просто статус такий самий в деталях як і в таблиці») */
       /* none yet: said in words, not a table name beside a No dataset pill that read as the dataset's own (user, 2026-12-09:
          «чому раптом іконка датасету? що вона означає? що це за бейдж?») */
-      if (!d) return { label: 'Dataset', value: 'None yet', muted: true,
+      if (!d) return { label: 'Dataset', half: true, value: 'None yet', muted: true,
         action: r.connected && o.onNew ? { icon: 'plus', label: 'Create Dataset', onClick: function () { o.onNew(m.source, t.table); } } : null };
       var when = h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: t.state === 'waiting' ? (d.status === 'queued' ? 'queued' : 'loading') : t.state === 'failing' ? 'failed' : IK.dsLoadState(d),
             error: broken ? (cn.error || d.error) : d.error, text: IK.dsLast(d) });
       /* the dataset by its own name (d.id), as its row on Data Sources; the table only while there is none */
       var name = o.onDataset ? IK.dpLink(d.id, function () { o.onDataset(d); }) : d.id;
       /* the dataset it reads (user, 2026-12-08: «тейбл ?» — the link opens a dataset, not a table) */
-      return { label: 'Dataset', value: h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2 break-words' }, name,
+      return [{ label: 'Dataset', half: true, value: h('span', { className: 'flex min-w-0 flex-wrap items-center gap-2 break-words' }, name,
         t.state === 'failing' && broken && o.onReauth
           ? h(IK.DsLoadPill, { at: IK.dsLastAt(d), state: 'failed', text: IK.dsLast(d),
               error: (cn.error || d.error || 'Last load failed') + ' \u00b7 reauthorize ' + (cn.label || cn.name) + ' in Data Sources' })
-          : when) };
+          : when) },
+        { label: 'Dataset owner', half: true, value: d.by || (d.shared && d.shared.by) || 'You' }];
     /* who verified it and when, or nothing when no one has — read only: a metric is verified on save, in the editor's
        verify step (IK.MxVerifyStep), no switch here (user, 2026-12-09: «позабирай тогли верифікації»). Not verified opens the
        check, as the same badge does in the table (user, 2026-12-15: «не клікабельний з усіх місць … мав би поводитись однаково») */
-    }), m.added ? [{ label: 'Verification', value: h('span', { className: 'flex flex-wrap items-center gap-2' }, h(IK.MxVerifyBadge, { verified: m.verified, name: m.name, onVerify: o.onVerify ? function () { o.onVerify(m); } : null }), m.verified ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, m.verified.by + ' · ' + m.verified.at) : null) }] : []);
+    })), m.added ? [{ label: 'Verification', value: h('span', { className: 'flex flex-wrap items-center gap-2' }, h(IK.MxVerifyBadge, { verified: m.verified, name: m.name, onVerify: o.onVerify ? function () { o.onVerify(m); } : null }), m.verified ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, m.verified.by + ' · ' + m.verified.at) : null) }] : []);
     /* one state, one name (Not loaded, Loading…, Last load failed), as its row and its mark say it; not connected is
        said by the panel's Connect foot alone when it has one (o.connectFoot) */
     /* said as one band flush with the panel's bottom (DetailsPanel footNotice): a DevartUI Alert, bleed — what is wrong and
        the way out in words; the fix itself is the Dataset row's action above (user, 2026-12-08: «дай просто впритик
        червоний меседж») */
-    function band(variant, text) { return h(IK.Alert, { variant: variant, size: 'sm', bleed: true, description: text }); }
+    function band(variant, text) { return h(IK.AlertBand, { variant: variant, size: 'sm', description: text }); }
     /* the Dataset rows' pills say loading, not loaded and failed, the row's action fixes it; only a source that is not
        connected (no dataset row to carry it) keeps a band */
     var note = !r.connected && !o.connectFoot ? band('warning', m.source + ' is not connected. Connect it to load the tables this metric reads.') : null;
@@ -491,6 +493,10 @@
                кебаб, тому що там є опція використати в чаті її і додати фейворит або забрати з фейворита») */
             m.shared || p.readOnly ? [
               h(D.DropdownMenuItem, { key: 'chat', asChild: true }, h('a', { href: IK.mxUseChatHref(m) }, h(IK.Icon, { name: 'add-chat', size: 16 }), 'Use in Chat')),
+              /* a copy of it is the person's own, theirs to change — the original stays the owner's
+                 (user, 2026-12-18: «хіба чужу метрику не можна здублювати до себе?») */
+              p.onDuplicate ? h(D.DropdownMenuItem, { key: 'dup', onSelect: function () { p.onDuplicate(m); } },
+                h(IK.Icon, { name: 'duplicate', size: 16 }), 'Duplicate to My Metrics') : null,
               p.onFavorite ? h(D.DropdownMenuItem, { key: 'fav', onSelect: function () { p.onFavorite(m, !m.fav); } },
                 h(IK.Icon, { name: 'fav-star', size: 16 }), m.fav ? 'Remove from Favorites' : 'Add to Favorites') : null
             ] : [
@@ -508,7 +514,7 @@
             /* verify it, or take the mark off — no switch any more (user, 2026-12-09: «не верифіковані метрики має бути опція верифікувати, і навпаки») */
             p.onVerify ? h(D.DropdownMenuItem, { key: 'ver', onSelect: function () { p.onVerify(m, !m.verified); } }, h(IK.Icon, { name: 'mxr-verified', size: 16 }), m.verified ? 'Remove Verification' : 'Verify Metric') : null,
             h(D.DropdownMenuSeparator, { key: 'sep2' }),
-            h(D.DropdownMenuItem, { key: 'rm', variant: 'danger', onSelect: function () { p.onRemove(m); } }, h(IK.Icon, { name: 'delete', size: 16 }), m.custom ? 'Delete' : 'Remove')]);
+            h(D.DropdownMenuItem, { key: 'rm', variant: 'danger', onSelect: function () { p.onRemove(m); } }, h(IK.Icon, { name: 'delete', size: 16 }), 'Delete')]);
   }
 
   function MyGroup(p) {
@@ -637,6 +643,9 @@
             h('div', { className: 'flex min-w-0 flex-1 flex-col gap-0.5' },
               h('span', { className: 'flex min-w-0 items-center gap-1' }, /* the marks close to the name (user, 2026-12-09: «задалеко») */
                 h(IK.ItemTitle, { className: 'ik-mxr-name' }, m.name),
+                m.orphan ? h(IK.StatusMark, { name: m.name, problems: [{ kind: 'warning',
+                  text: m.shared ? 'The dataset it read was deleted — ask its owner to point it at another one'
+                    : 'The dataset it read was deleted — point it at another one' }] }) : null,
                 /* one list, so each shared row says it itself (user, 2026-12-17) — superseding the 2026-12-16
                    rule that the group's head said it: «в чому сенс показувати на метриці, що вона поширена,
                    якщо шериться весь датасет або весь коннекшн?» */
@@ -1092,14 +1101,20 @@
     var mine = metrics.filter(function (m) { return m.added && (!p.sources || p.sources.indexOf(m.source) !== -1) &&
       (!p.onlyConnections || p.onlyConnections.indexOf(connectionOf(m)) !== -1); });
     if (p.mineOnly && tab !== 'mine') tab = 'mine';
+    var fsh = R.useState({}), favShared = fsh[0], setFavShared = fsh[1];
     /* p.shared: the metrics others shared with the person (IK.mxrSharedOf) — read-only, one group per connection, after
        the person's own; none with nothing connected (Empty is empty) or in a list that only reads */
     var sharedMx = p.mode === 'none' || p.readOnly ? [] : (p.shared || []);
     /* an alias the person already uses is namespaced, as IK.wsMetricRows does: alias + '__' + its connection's id (@revenue__a3f9c1) */
     var ownAl = {}; mine.forEach(function (m) { ownAl[m.alias] = true; });
     sharedMx = sharedMx.map(function (m) { return ownAl[m.alias] ? Object.assign({}, m, { alias: m.alias + '__' + m.id.split('-')[1] }) : m; });
+    sharedMx = sharedMx.map(function (m) { return favShared[m.id] === undefined ? m : Object.assign({}, m, { fav: !!favShared[m.id] }); });
     var allMine = mine.concat(sharedMx);
     var del = IK.useMxDeleteConfirm();
+    function setFav(m, on) {
+      if (!m.shared) { patch(m.id, { fav: on }); return; }
+      setFavShared(function (x) { var y = Object.assign({}, x); y[m.id] = on; return y; });
+    }
     function connectionOf(m) { return m.shared ? m.connection : IK.ownConnectionOf(m, conns, datasets); }
     var order = sourcesOf(mine).concat(sourcesOf(metrics));   /* the Library groups by source, in My metrics' order */
     /* one list, never grouped — one's own metrics and the ones shared with the person together, each
@@ -1136,7 +1151,8 @@
     function duplicate(m) {
       var alias = m.alias + '_copy', n = 2;
       while (metrics.some(function (x) { return x.alias === alias; })) alias = m.alias + '_copy' + n++;
-      var copy = Object.assign({}, m, { id: m.id + '_copy_' + Date.now().toString(36), name: m.name + ' (Copy)', alias: alias, custom: true, edited: false, verified: null, added: true });
+      var copy = Object.assign({}, m, { id: m.id + '_copy_' + Date.now().toString(36), name: m.name + ' (Copy)', alias: alias, custom: true, edited: false, verified: null, added: true,
+        shared: false, by: null, wsNames: null, muted: false });
       setMetrics(function (l) { return l.concat([copy]); });
       D.toast.success('Metric duplicated', { description: copy.name + ' is in My metrics' });
     }
@@ -1280,7 +1296,7 @@
         onVerify: p.owner === false || opened.shared ? undefined : function () { if (opened.verified) setUnverifyM(opened); else IK.mxVerifyOpenPage(opened, datasets, conns); }, verified: !!opened.verified,   /* owner only; Verify opens its data first */
         onEdit: function () { setEditor({ metric: opened }); }, onDuplicate: function () { duplicate(opened); }, onDelete: function () { askRemove(opened, function () { setOpen(null); }); },
         /* a built-in one goes back to the Library, as its row menu says */
-        deleteLabel: opened.custom ? 'Delete' : 'Remove'
+        deleteLabel: 'Delete'
       });
       var srcOn = conns.some(function (c) { return c.name === opened.source; });
       var more = IK.mxrDetails(opened, r, { connections: conns, onVerify: p.owner === false || opened.shared ? undefined : function (m) { IK.mxVerifyOpenPage(m, datasets, conns); }, onRetry: retryLoad, onReauth: reauthConn, connectFoot: !opened.added && !srcOn,
@@ -1299,10 +1315,16 @@
       if (opened.verified) props.after = h(R.Fragment, null, props.after || null, h(IK.MxVerifiedMark, { verified: opened.verified }));
       /* the preview panel is tabbed, as a dataset's: About, then where it is read (user, 2026-12-17: «в preview
          details будуть таби на датасеті і метриках») — DetailsPanel adds the Workspaces tab itself (accessTab) */
-      if (opened.orphan) props.notice = h(D.Alert, { variant: 'warning', size: 'sm',
-        title: 'The dataset it read was deleted',
-        description: 'Point it at another dataset — until then it has no values.',
-        actions: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: function () { setEditor({ metric: opened }); } }, 'Edit Metric') });
+      if (opened.orphan) props.notice = opened.shared
+        ? h(D.Alert, { variant: 'warning', size: 'sm',
+            title: 'The dataset it reads was deleted',
+            description: 'Only ' + ((opened.shared && opened.shared.by) || 'its owner') + ' can point it at another one — until then it has no values.',
+            actions: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button',
+              onClick: function () { D.toast.success('Update requested', { description: ((opened.shared && opened.shared.by) || 'The owner') + ' is asked to point ' + opened.name + ' at another dataset' }); } }, 'Request Update') })
+        : h(D.Alert, { variant: 'warning', size: 'sm',
+            title: 'The dataset it read was deleted',
+            description: 'Point it at another dataset — until then it has no values.',
+            actions: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: function () { setEditor({ metric: opened }); } }, 'Edit Metric') });
       props.accessTab = true;
       props.tabs = [{ value: 'about', label: 'About' }];
       /* a metric reads a dataset, so that is the thing it travels with — and the dataset's name is the link
@@ -1317,8 +1339,9 @@
       };
       /* sharing the metric itself — the dialog warns that its table goes too (user, 2026-12-17: «метрику
          можна шерити напряму, але під час шерінгу ми попереджаємо, що датасет буде поширений разом з нею») */
-      if (props.access && p.onShareMetric && !opened.shared) props.access.action = h(D.Button, { variant: 'secondary', size: 'sm', type: 'button',
-        leftSlot: h(IK.Icon, { name: 'ws-layers', size: 14 }), onClick: function () { p.onShareMetric(opened, mxDs); } }, 'Share via Workspace');
+      if (props.access && p.onShareMetric && !opened.shared) props.access.action = IK.detailsKit.shareBtn('Share via Workspace', p.shareLocked,
+        function () { p.onShareMetric(opened, mxDs); }, (props.access.names || []).length ? 'secondary' : 'primary');
+      if (props.access && p.onUnshareMetric && !opened.shared) props.access.onRemove = function (it) { p.onUnshareMetric(opened, it, mxDs); };
       props.footNotice = more.note;   /* over the actions, pinned with them */
       if (more.how) props.extra = h(R.Fragment, null, props.extra || null, more.how);   /* How this metric is counted, last */
       if (!opened.added && srcOn) props.foot = { end: h(IK.Locked, { feature: 'metrics', surface: 'modal', marker: 'none' },
@@ -1396,7 +1419,7 @@
           : h('div', { className: 'flex flex-col gap-4', style: { '--mxr-alias-w': Math.min(240, Math.max(120, Math.ceil(allMine.reduce(function (n, m) { return Math.max(n, (m.alias || '').length + 1); }, 0) * 6.6) + 60)) + 'px' } }, pageGroups.map(function (g) {
             /* the head is a source, or "Shared with me" — never a connection to open (user, 2026-12-17) */
             return h(MyGroup, { key: g.key, title: g.title || g.key, by: g.by, ws: g.ws, muted: !!g.muted, connector: g.connector, sub: g.sub, bare: !!g.bare, cards: !!p.cards, metrics: g.metrics, datasets: datasets, connections: conns, selected: open,
-              onOpen: function (m) { setOpen(m.id); }, onFavorite: function (m, on) { patch(m.id, { fav: on }); },
+              onOpen: function (m) { setOpen(m.id); }, onFavorite: setFav,
               onEdit: function (m) { setEditor({ metric: m }); },
               onDuplicate: duplicate,
               onVerify: p.owner === false ? undefined : function (m, on) { if (m && m.shared) return; if (on) IK.mxVerifyOpenPage(m, datasets, conns); else setUnverifyM(m); },   /* owner only; Verify opens its data first (IK.MxVerifyDialog) */

@@ -47,13 +47,13 @@
           onMouseEnter: show, onMouseLeave: hide, onFocus: show, onBlur: hide, onClick: stop },
           h(IK.Icon, { name: worst ? TONE[worst].icon : 'rm-info', size: 14 }))),
       /* never into the screen's edge: it flips and shifts to stay in view (user, 2026-12-17: «не має впиратися в край екрану») */
-      h(D.PopoverContent, { align: 'start', collisionPadding: 16, avoidCollisions: true, className: 'ik-statusmark-pop w-80',
+      h(D.PopoverContent, { align: 'start', collisionPadding: 16, avoidCollisions: true, className: 'ik-statusmark-pop w-96',
         onOpenAutoFocus: function (e) { e.preventDefault(); }, onCloseAutoFocus: function (e) { e.preventDefault(); },
         onMouseEnter: show, onMouseLeave: hide, onClick: stop },
-        h('div', { className: 'flex flex-col gap-3' },
+        h('div', { className: 'flex flex-col gap-2.5' },
           desc ? h('div', { className: 'flex flex-col gap-1' }, label(p.descLabel || 'Description'),
             h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'primary', className: 'ik-statusmark-desc m-0 break-words' }, desc)) : null,
-          desc && problems.length ? h(D.Separator, null) : null,
+
           problems.length ? h('div', { className: 'flex flex-col gap-2' }, label(problems.length === 1 ? 'Problem' : 'Problems (' + problems.length + ')'),
             problems.map(function (x) { return h(StatusLine, { key: x.text, kind: x.kind }, x.text); })) : null,
           p.action ? h('div', { className: 'flex' }, p.action) : null)));

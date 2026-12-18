@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=06726f5672">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=06726f5672">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=58293228a6">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=58293228a6">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=06726f5672"></script>
-<script src="../../review-kit/review-kit.js?v=06726f5672"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=58293228a6"></script>
+<script src="../../review-kit/review-kit.js?v=58293228a6"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -939,6 +939,13 @@
           redesign ? h(IK.Fragment, null,
             h(IK.MxRedesign, { cards: shape.cards,
               onShareMetric: wsOn ? function (m) { setAddWsMx(m); } : undefined,
+              shareLocked: free,
+              onUnshareMetric: wsOn ? function (m, it) {
+                var w = (ws.list || []).filter(function (x) { return x.name === (it.name || it); })[0];
+                if (!w) return;
+                rm.ask({ kind: 'metric', name: m.name, wsName: w.name,
+                  run: function () { ws.unshareMetric(w.id, m.provider || m.source, m.alias); } });
+              } : undefined,
               onShareSaved: function (m, names) {
                 var d = mxDatasets.filter(function (x) { return x.id === (m.tables || [])[0]; })[0];
                 if (!d) return;
@@ -1044,14 +1051,10 @@
           open: !!addWsDs, onOpenChange: function (o) { if (!o) setAddWsDs(null); }, dataset: d, tables: tables,
           workspaces: ws.owned, createLocked: free,
           taken: function (n) { return IK.wsNameTaken(ws.list, n); }, onCreate: function (n, x) { return ws.create(n, x); },
-          onAdd: function (ids, out, withMx) {
-            /* the metrics that read this table come with it */
-            var on = (IK.MXR_METRICS || []).filter(function (x) {
-              return x.added && (x.tables || []).length && (x.tables || []).every(function (tb) { return tb === d.id; });
-            }).map(function (x) { return { name: x.name, alias: x.alias, desc: x.desc, custom: !!x.custom, active: x.active !== false }; });
-            if (!withMx) on = [];
+          onAdd: function (ids, out) {
+            /* the table alone: the metrics on it are their authors' and are shared on their own */
             (out || []).forEach(function (id) { ws.dropFromPick(id, d.connection, tables, d.id); });
-            ids.forEach(function (id) { ws.shareDatasets(id, d.connection, [d.id], mine, on); });
+            ids.forEach(function (id) { ws.shareDatasets(id, d.connection, [d.id], mine, []); });
             setAddWsDs(null);
             IK.wsToast.added(ws, ids, { kind: 'dataset', name: d.id });
           }

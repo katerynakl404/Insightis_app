@@ -39,7 +39,7 @@
     var own = kind === 'custom' || kind === 'builtin';
     return {
       title: 'Metric details', control: control,
-      mark: h(IK.ConnectorMark, { connector: m.logo || m.provider, size: 'md' }), name: m.name,
+      mark: h(IK.MetricMark, { size: 'md' }), name: m.name,
       meta: h('span', { className: 'flex flex-wrap items-center gap-2' },
         h(D.Badge, { variant: 'secondary', size: 'sm' }, m.alias || '—'),
         h(D.Badge, { variant: m.custom ? 'brand' : 'secondary', size: 'sm' }, m.custom ? 'Custom' : 'Built-in')),
@@ -65,7 +65,9 @@
       /* a metric names its source and nothing of a connection — a shared one has none the person knows, and
          one's own travels by its table, not by a connection (user, 2026-12-17: «з усіх метрик і поширених і
          своїх забери інформацію про connection») */
-      rows: [{ label: 'Source', value: m.provider }],
+      rows: [{ label: 'Data source', half: true, value: h('span', { className: 'flex min-w-0 items-center gap-2' },
+        h(IK.ConnectorMark, { connector: m.logo || m.provider, size: 'xs' }),
+        h('span', { className: 'min-w-0 truncate' }, m.provider)) }],
       access: kind === 'readonly' ? (names.length ? { names: names, links: m.links } : null)
         /* Link: no "Not shared yet" — the note and its link say it (user, 2026-10-22: "забери текст нот шерд") */
         /* always on one's own metric, in none as in many: the section is where a person learns that a metric
@@ -76,7 +78,7 @@
            connection (user, 2026-12-17) */
         : own ? { names: names, links: m.links, empty: names.length ? false : 'In no workspace yet',
             note: { label: 'The data it reads goes with it' + (m.tableName ? ', ' + m.tableName : '') },
-            action: o.onShare ? shareBtn('Share via Workspace', o.shareLocked, o.onShare) : null,
+            action: o.onShare ? shareBtn('Share via Workspace', o.shareLocked, o.onShare, o.docked || names.length ? 'secondary' : 'primary') : null,
             onRemove: o.onRemoveFromWorkspace } : null,
       /* what a metric is for: asking it in a chat by its alias — the same action its row's ⋮ carries, so the panel
          is not the one place without it (user, 2026-12-17: «досі не зроблено функціонал використати метрику в
@@ -86,8 +88,8 @@
             note: h('div', { className: 'flex min-w-0 flex-col' },
               h(D.Typography, { element: 'span', textStyle: 'label14', textColor: 'primary' }, 'Duplicate'),
               h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'Your own copy with a custom formula')) }
-        /* someone else's metric: nothing to change, but it is still theirs to ask about */
-        : useChat ? { specific: useChat } : null,
+        : (useChat || o.onDuplicate) ? { specific: (useChat || []).concat(o.onDuplicate
+            ? [act('Duplicate to My Metrics', 'duplicate', { feature: 'metrics', locked: free, onClick: o.onDuplicate })] : []) } : null,
       /* not connected yet: why and Connect, pinned at the bottom (the product's own block) */
       foot: kind === 'library' ? { block: h('div', { className: 'ik-mx-connect flex flex-col gap-3' },
         h('div', { className: 'flex items-start gap-2.5' },

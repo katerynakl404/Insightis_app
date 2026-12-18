@@ -43,7 +43,7 @@
               /* one line, one type (user, 2026-12-17: «в емпті станах текст не більше двох рядків») */
               note: { label: 'Members read this data and the metrics you send with it' },
               /* docked, the blocks are banners of one weight: the share is secondary there, primary in the panel */
-              action: o.onAddToWorkspace ? shareBtn('Share via Workspace', o.wsLocked, function () { o.onAddToWorkspace(d); }, o.docked ? 'secondary' : 'primary') : null }
+              action: o.onAddToWorkspace ? shareBtn('Share via Workspace', o.wsLocked, function () { o.onAddToWorkspace(d); }, o.docked || (o.wsNames || []).length ? 'secondary' : 'primary') : null }
           : null,
       rows: [
         /* Refresh Now is the last load's own action (a row action, as Metrics' Add Metric): the footer keeps one primary

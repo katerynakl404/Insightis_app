@@ -114,7 +114,7 @@
     if (!n) return h('span', { className: 'text-ink-inactive' }, '\u2014');
     var t = n === 1 ? '1 dataset' : n + ' datasets';
     return p.onDatasets ? h(D.LinkButton, { href: '#', variant: 'secondary', className: IK.cx('tabular-nums', cls),
-      onClick: function (e) { e.preventDefault(); e.stopPropagation(); p.onDatasets(c); } }, t) : h('span', { className: IK.cx('tabular-nums text-ink-secondary', cls) }, t);
+      onClick: function (e) { e.preventDefault(); e.stopPropagation(); p.onDatasets(c); } }, t) : h('span', { className: IK.cx('tabular-nums text-ink-body', cls) }, t);
   }
   function metricsText(n) { return !n ? h('span', { className: 'text-ink-inactive' }, '\u2014') : n === 1 ? '1 metric' : n + ' metrics'; }
   function count(c) { return Array.isArray(c.metrics) ? c.metrics.length : (c.metrics || 0); }

@@ -103,7 +103,7 @@
              what they reach for in a chat (user, 2026-12-17: «в чаті ж в першу чергу мала би підсвічуватися …
              метрика з фейворитом, з іконкою фейворита») */
           m.fav ? h(IK.Tip, { tip: 'In your favorites' },
-            h('span', { className: 'flex flex-none text-brand-primary' }, h(IK.Icon, { name: 'fav-star', size: 12 }))) : null,
+            h('span', { className: 'ik-mention-fav flex flex-none text-brand-primary' }, h(IK.Icon, { name: 'fav-star', size: 12 }))) : null,
           /* who only, as the Metrics list says it; where it comes from is the token card's (as Metric details is on
              Metrics) — user, 2026-10-28: 'чому тут воркспейси якщо в інших місцях ні?' */
           m.shared ? h(IK.WsOwnerMark, { by: m.shared.by, inert: true }) : null),
