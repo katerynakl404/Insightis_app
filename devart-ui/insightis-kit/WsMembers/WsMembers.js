@@ -12,7 +12,8 @@
               Workspace; an invitation → Resend Invitation (locked while Blocked) · Revoke Invitation; the Owner none
    20 rows at a time + IK.LoadMore; nothing matching → "No matches found" in the table. Nobody but the Owner and
    nothing pending → StatusView "Only you so far" + emptyAction (Invite Members). readOnly (a Member's tab): no ⋮
-   column, no empty state. Below 640px Role folds away, below 768px Status.
+   column, no empty state. Below 640px Role folds away; Status stays at every width, and below 768px the
+   Actions head is read by screen readers only — the word does not fit the column there.
 
    h(IK.WsMembers, { ws, me, readOnly, emptyAction, onRemove(member), onResend(invite), onRevoke(invite) })      */
 (function () {
@@ -102,7 +103,7 @@
           ], m.initial)),
         h(D.TableCell, { className: 'whitespace-nowrap max-sm:hidden' },
           owner ? ownerBadge() : h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body' }, 'Member')),
-        h(D.TableCell, { className: 'whitespace-nowrap max-md:hidden' }, badge('Active', 'success')),
+        h(D.TableCell, { className: 'whitespace-nowrap' }, badge('Active', 'success')),
         ro ? null : h(D.TableActionsCell, { reveal: !phone }, owner ? null :
           h(D.RowMenuButton, menuProps(m.email),
             h(D.DropdownMenuItem, { variant: 'danger', onSelect: function () { p.onRemove(m); } },
@@ -124,7 +125,7 @@
         h(D.TableCell, { className: 'whitespace-nowrap max-sm:hidden' },
           h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'body' }, 'Member')),
         /* Invited, while Blocked too (user, 2026-10-20: "\u0442\u0430\u043c \u043c\u0430\u043b\u043e \u0431\u0443\u0442\u0438 \u0456\u043d\u0432\u0430\u0439\u0442\u0435\u0434") */
-        h(D.TableCell, { className: 'whitespace-nowrap max-md:hidden' }, badge('Invited', 'attention')),
+        h(D.TableCell, { className: 'whitespace-nowrap' }, badge('Invited', 'attention')),
         ro ? null : h(D.TableActionsCell, { reveal: !phone },
           h(D.RowMenuButton, menuProps('i:' + i.email),
             /* Resend is an invitation: while Blocked it is locked (a plan brings it back), Revoke works */
@@ -135,10 +136,11 @@
 
     var table = h(D.Table, { layout: 'fixed', 'aria-label': 'Members of ' + w.name },
       h(D.TableHeader, null, h(D.TableRow, null,
-        h(D.TableHead, { style: { width: '52%' } }, 'Name'),
+        h(D.TableHead, null, 'Name'),
         h(D.TableHead, { style: { width: '16%' }, className: 'max-sm:hidden' }, 'Role'),
-        h(D.TableHead, { style: { width: '22%' }, className: 'max-md:hidden' }, 'Status'),
-        ro ? null : h(D.TableHead, { style: { width: '10%' }, className: 'text-right' }, 'Actions'))),
+        h(D.TableHead, { style: { width: phone ? '32%' : '22%' } }, 'Status'),
+        ro ? null : h(D.TableHead, { style: { width: phone ? '3.5rem' : '6rem' }, className: 'text-right' },
+          phone ? h('span', { className: 'sr-only' }, 'Actions') : 'Actions'))),
       h(D.TableBody, null, page.length ? page.map(function (r) { return r.kind === 'member' ? memberRow(r.m) : inviteRow(r.i); })
         : h(D.TableRow, null, h(D.TableCell, { colSpan: 4, className: 'py-12' },
             h(D.StatusView, { size: 'lg', surface: 'embedded', withIconHalo: false, role: 'status', icon: h(D.EmptyStateIllustration),
