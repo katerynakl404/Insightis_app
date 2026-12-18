@@ -61,14 +61,14 @@
          (user, 2026-10-22: 'нема сенсу в підпису тільки ти', 'перераховувати мемберів теж не треба') */
       description: owner && w.invites.length ? plural(w.invites.length, 'invitation', 'invitations') + ' pending' : undefined });
     var lastFile = w.files.reduce(function (t, f) { return Math.max(t, f.date || 0); }, 0);
-    var tFiles = h(D.StatTile, { size: 'sm', label: 'Files', value: w.files.length, rightSlot: act('files', 'Add Files', p.onShareFiles),
+    var tFiles = h(D.StatTile, { size: 'sm', label: 'Files', value: w.files.length, rightSlot: act('files', 'Share Files', p.onShareFiles),
       description: lastFile ? 'Last added ' + IK.wsAgo(lastFile).toLowerCase() : undefined });
     /* Metrics and the Connections list are gone from here (user, 2026-10-20: "метрики забери, конекшени забери") —
        their own tabs hold them; three counts stay, in one row (one column on a phone) */
     /* the redesign: the tables the workspace has, between its connections and its files — its own tile,
        with the Owner's + (user, 2026-12-16) */
     var tDatasets = p.datasets == null ? null : h(D.StatTile, { size: 'sm', label: 'Datasets', value: p.datasets,
-      rightSlot: act('datasets', 'Add Datasets', p.onAddDatasets),
+      rightSlot: act('datasets', 'Share Datasets', p.onAddDatasets),
       description: p.datasets ? undefined : 'Share a table and it shows here' });
     /* in the tabs' order — Datasets · Files · Members, the data first, the people last (user, 2026-10-19:
        'не логічний порядок'). No Connections tile: a connection is never shared (user, 2026-12-17) */

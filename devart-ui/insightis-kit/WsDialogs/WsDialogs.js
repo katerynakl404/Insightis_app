@@ -205,7 +205,7 @@
   function toggle(list, id, on) { return on ? list.concat([id]) : list.filter(function (x) { return x !== id; }); }
 
   /* ── Add connections (their metrics said in one line) ───────────────────────────────────────────────── */
-  function addLabel(n) { return n > 1 ? 'Add ' + n + ' Connections' : 'Add Connection'; }
+  function addLabel(n) { return IK.pickLabel('Add', n, 'Connection'); }
 
   /* ── Add datasets — the Owner's own tables that this workspace does not have yet, under their connections.
      A table whose connection is not in the workspace brings the connection with it, carrying that table only
@@ -225,28 +225,21 @@
       offer.length ? search(q, setQ, 'Search datasets…') : null,
       !offer.length ? nothing('Nothing left to add', 'Every table you have is already in this workspace', create)
         : !shown.length ? nothing('No dataset matches “' + q.trim() + '”', 'Try a different term, or create a new one', create)
-        /* grouped under their connection, as the Datasets tab heads its groups; a group the workspace does
-           not have yet says so once, over its tables */
-        : pickList((function () {
-            var keys = [], by = {};
-            shown.forEach(function (d) { if (!by[d.connector]) { by[d.connector] = []; keys.push(d.connector); } by[d.connector].push(d); });
-            return keys.map(function (k) {
-              var first = by[k][0];
-              return h('div', { key: k, role: 'group', 'aria-label': first.connector, className: 'flex flex-col gap-2' },
-                h('div', { className: 'flex items-center gap-2 pt-1' }, h(IK.ConnectorMark, { connector: first.connector, size: 'xs' }),
-                  h(D.Typography, { element: 'span', textStyle: 'label12', textColor: 'secondary', className: 'font-semibold' }, first.connector)),
-                by[k].map(function (d) {
-                  return h(D.ChoiceCard, { key: d.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(d.id) >= 0, title: d.id,
-                    description: [d.origin && d.origin !== d.id ? 'from ' + d.origin : null,
-                      d.rows != null ? Number(d.rows).toLocaleString('en-US') + ' rows' : null].filter(Boolean).join(' · '),
-                    onSelect: function (on) { setPicks(toggle(picks, d.id, on)); } });
-                }));
-            });
-          })(), 'Your datasets'));
+        : pickList(shown.map(function (d) {
+            /* the mark beside the name, square as every connector mark — ChoiceCard's own icon slot
+               plates it round, which is for a glyph (DsDatasetStart's recipe) */
+            return h(D.ChoiceCard, { key: d.id, indicator: 'checkbox', indicatorSide: 'leading', selected: picks.indexOf(d.id) >= 0,
+              title: h('span', { className: 'flex w-full min-w-0 items-center gap-2' },
+                h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }),
+                h('span', { className: 'truncate' }, d.id)),
+              description: [d.origin && d.origin !== d.id ? 'from ' + d.origin : null,
+                d.rows != null ? Number(d.rows).toLocaleString('en-US') + ' rows' : null].filter(Boolean).join(' · '),
+              onSelect: function (on) { setPicks(toggle(picks, d.id, on)); } });
+          }), 'Your datasets'));
     var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen); } },
-      chosen.length > 1 ? 'Add ' + chosen.length + ' Datasets' : 'Add Dataset'));
+      IK.pickLabel('Share', chosen.length, 'Dataset')));
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
-      h(D.ModalContent, { size: 'md' }, head('Add datasets', 'Share data with ' + w.name), body, foot));
+      h(D.ModalContent, { size: 'md' }, head('Share datasets', 'Share data with ' + w.name), body, foot));
   };
 
   /* ── Add metrics — the Owner's own metrics this workspace does not have yet, under their connections.
@@ -288,9 +281,9 @@
             });
           })(), 'Your metrics'));
     var foot = footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length, onClick: function () { if (chosen.length) p.onAdd(chosen); } },
-      chosen.length > 1 ? 'Add ' + chosen.length + ' Metrics' : 'Add Metric'));
+      IK.pickLabel('Share', chosen.length, 'Metric')));
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
-      h(D.ModalContent, { size: 'md' }, head('Add metrics', 'Share metrics with ' + w.name + ' — with the tables they read'), body, foot));
+      h(D.ModalContent, { size: 'md' }, head('Share metrics', 'Share metrics with ' + w.name + ' — with the tables they read'), body, foot));
   };
 
   function fileDesc(f) { return [String(f.type || '').toUpperCase(), f.size].filter(Boolean).join(' \u00b7 '); }
@@ -309,7 +302,7 @@
     function close() { p.onOpenChange(false); }
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
       h(D.ModalContent, { size: 'md' },
-        head('Add files', 'Add files to ' + w.name),
+        head('Share files', 'Share files with ' + w.name),
         h('div', { className: 'flex min-h-0 flex-col gap-3' },
           offer.length ? search(q, setQ, 'Search files…') : null,
           !offer.length ? nothing('Nothing left to share', 'Every file you have is already shared here', toPage('Upload Files', 'ds-upload', FILES))
@@ -321,7 +314,7 @@
                   onSelect: function (on) { setPicks(toggle(picks, f.id, on)); } });
               }), 'Your files')),
         footer(close, h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: !chosen.length,
-          onClick: function () { p.onShare(chosen); } }, chosen.length > 1 ? 'Add ' + chosen.length + ' Files' : 'Add File'))));
+          onClick: function () { p.onShare(chosen); } }, IK.pickLabel('Share', chosen.length, 'File')))));
   };
 
   /* one file → the person's workspaces, LinkAI's "Add workspaces". A Blocked workspace can't take it:
@@ -391,10 +384,10 @@
               onClick: function () { setView('create'); } }, 'Create Workspace')) : null,
           h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: close }, 'Cancel'),
           added.length ? h(D.Button, { variant: 'primary', size: 'sm', type: 'button',
-              onClick: function () { p.onAdd(ids(added)); } }, added.length > 1 ? 'Add (' + added.length + ')' : 'Add')
+              onClick: function () { p.onAdd(ids(added)); } }, IK.pickLabel('Share with', added.length, 'Workspace'))
             : h(IK.Tip, { tip: 'Tick a workspace to share it with' },
                 h('span', { className: 'inline-flex' },
-                  h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: true }, 'Add'))))));
+                  h(D.Button, { variant: 'primary', size: 'sm', type: 'button', disabled: true }, 'Share with Workspace'))))));
   }
   function ids(list) { return list.map(function (w) { return w.id; }); }
 
@@ -453,12 +446,12 @@
     var l = p.list || [], one = l.length === 1;
     return h(D.ConfirmationDialog, { open: !!p.open && l.length > 0, onOpenChange: p.onOpenChange, variant: 'destructive', cancelLabel: 'Cancel',
       title: one ? 'Delete ' + l[0].name + '?' : 'Delete ' + l.length + ' workspaces?', description: IK.wsDeleteText(l.length) + '.',
-      confirmLabel: one ? 'Delete Workspace' : 'Delete ' + l.length + ' Workspaces', onConfirm: p.onConfirm });
+      confirmLabel: IK.pickLabel('Delete', l.length, 'Workspace'), onConfirm: p.onConfirm });
   };
   IK.WsLeaveConfirm = function WsLeaveConfirm(p) {
     var l = p.list || [], one = l.length === 1;
     return h(D.ConfirmationDialog, { open: !!p.open && l.length > 0, onOpenChange: p.onOpenChange, variant: 'destructive', cancelLabel: 'Cancel',
       title: one ? 'Leave ' + l[0].name + '?' : 'Leave ' + l.length + ' workspaces?', description: IK.wsLeaveText(l) + '.',
-      confirmLabel: one ? 'Leave Workspace' : 'Leave ' + l.length + ' Workspaces', onConfirm: p.onConfirm });
+      confirmLabel: IK.pickLabel('Leave', l.length, 'Workspace'), onConfirm: p.onConfirm });
   };
 })();

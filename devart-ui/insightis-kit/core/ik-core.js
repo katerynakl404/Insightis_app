@@ -134,6 +134,10 @@
     return IK.h(D.Alert, g ? Object.assign({}, p, { icon: IK.h(IK.Icon, { name: g }) }) : p);
   };
 
+  IK.pickLabel = function (verb, n, single, plural) {
+    return n > 1 ? verb + ' ' + n + ' ' + (plural || single + 's') : verb + ' ' + single;
+  };
+
   IK.CountList = function CountList(p) {
     var D = window.DevartUI, R = window.React;
     var st = R.useState(false), open = st[0], setOpen = st[1];
