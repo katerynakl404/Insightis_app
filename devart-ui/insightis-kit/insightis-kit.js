@@ -94,7 +94,6 @@
     "QueueItem/QueueItem.js",
     "SidebarChats/SidebarChats.js",
     "SortableList/SortableList.js",
-    "SplitButton/SplitButton.js",
     "StatusMark/StatusMark.js",
     "ThinkingIndicator/ThinkingIndicator.js",
     "UpgradeModal/UpgradeModal.js",
@@ -192,7 +191,6 @@
     "QueueItem/QueueItem.stories.js",
     "SidebarChats/SidebarChats.stories.js",
     "SortableList/SortableList.stories.js",
-    "SplitButton/SplitButton.stories.js",
     "StatusMark/StatusMark.stories.js",
     "ThinkingIndicator/ThinkingIndicator.stories.js",
     "UpgradeModal/UpgradeModal.stories.js",
@@ -208,5 +206,5 @@
     "WsOverview/WsOverview.stories.js"
   ];
   if (me.hasAttribute('data-stories')) files = files.concat(stories);
-  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=a409948c31"><\/script>');
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=f2a3fee103"><\/script>');
 })();

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=a409948c31">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=a409948c31">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=f2a3fee103">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=f2a3fee103">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=a409948c31"></script>
-<script src="../../review-kit/review-kit.js?v=a409948c31"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=f2a3fee103"></script>
+<script src="../../review-kit/review-kit.js?v=f2a3fee103"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -222,9 +222,11 @@
     var PAGE = 20;
     var cpg = R.useState(PAGE), cShown = cpg[0], setCShown = cpg[1];
     var dpg = R.useState(PAGE), dShown = dpg[0], setDShown = dpg[1];
-    /* the Datasets tab narrows by source — the one thing a table is grouped and marked by now that no
-       connection is shared (user, 2026-12-17: «на мої датасети даю фільтр по сорсу») */
-    var sfs = R.useState('any'), srcF = sfs[0], setSrcF = sfs[1];
+    /* the Datasets tab narrows by data source — the one thing a table is grouped and marked by now that no
+       connection is shared (user, 2026-12-17: «на мої датасети даю фільтр по сорсу»). Several at a time, as
+       the Metrics redesign's Data source does it (user, 2026-12-18: «це фільтр з чекбоксами і фільтром має
+       бути — подивись як в лінк аі»): nothing chosen IS every source. */
+    var sfs = R.useState([]), srcV = sfs[0], setSrcV = sfs[1];
     /* and whose they are, as before the lists were split — two filters, not one (user, 2026-12-17: «фільтра
        на датасетах мало бути 2. За оверством не треба було видаляти») */
     var dofs = R.useState('any'), dsOwnerF = dofs[0], setDsOwnerF = dofs[1];
@@ -597,18 +599,24 @@
                  own — their connection is not shared and is not named (user, 2026-12-17: «окремий акордіон з
                  поширеними датасетами … лишаємо тільки source») */
               var all = (hasConn ? ownRows : []).filter(function (c) { return datasetsOf(c).length || IK.dsCatalogOf(c.name).length; });
-              var srcPass = function (name) { return srcF === 'any' || name === srcF; };
+              var srcPass = function (name) { return !srcV.length || srcV.indexOf(name) !== -1; };
               var mineOn = IK.wsOwnerPass(dsOwnerF, null), sharedOn = inList && dsOwnerF !== 'me';
               var shown = mineOn ? findConns(all.filter(function (c) { return srcPass(c.name); }), true) : [];
               /* every source in play, each with how many tables it holds — one's own and the shared ones together */
               var srcCount = {};
               all.forEach(function (c) { srcCount[c.name] = (srcCount[c.name] || 0) + datasetsOf(c).length; });
               sharedDs.forEach(function (d) { srcCount[d.connector] = (srcCount[d.connector] || 0) + 1; });
-              var srcOptions = [{ value: 'any', label: 'Any source', count: Object.keys(srcCount).reduce(function (n, k) { return n + srcCount[k]; }, 0) }]
-                .concat(Object.keys(srcCount).sort().map(function (k) { return { value: k, label: k, count: srcCount[k] }; }));
+              /* each source with its own logo, as the Metrics Provider filter lists them (IK.mxSourceOptions) —
+                 a name alone made a column of identical rows (user, 2026-12-18: «додай іконки») */
+              var srcOptions = [{ value: 'any', label: 'All', count: Object.keys(srcCount).reduce(function (n, k) { return n + srcCount[k]; }, 0) }]
+                .concat(Object.keys(srcCount).sort().map(function (k) {
+                  return { value: k, label: k, count: srcCount[k], icon: h(IK.ConnectorMark, { connector: k, size: 'xs' }) }; }));
               var ownerOptions = IK.wsOwnerOptions({ me: all.reduce(function (n, c) { return n + datasetsOf(c).length; }, 0), shared: sharedDs.length });
               var filters = h('div', { className: 'flex flex-wrap gap-2' },
-                srcOptions.length > 2 ? h(D.FilterMenu, { label: 'Source', value: srcF, onValueChange: setSrcF, options: srcOptions }) : null,
+                /* searchable + multiple: a connected account can hold many sources, and narrowing to two of them is
+                   the ordinary case — D.filterMenu is the ds-bridge until the bundle's FilterMenu takes both */
+                srcOptions.length > 2 ? D.filterMenu({ searchable: true, multiple: true, label: 'Data source',
+                  values: srcV, onValuesChange: setSrcV, options: srcOptions }) : null,
                 inList ? h(D.FilterMenu, { label: 'Owner', value: dsOwnerF, onValueChange: setDsOwnerF, options: ownerOptions }) : null);
               var shownShared = sharedOn ? sharedDs.filter(function (d) {
                 if (!IK.wsOwnerPass(dsOwnerF, d.by || (d.shared && d.shared.by))) return false;
