@@ -7,7 +7,7 @@
               why metrics matter and how many built-in metrics the source brought — or, with none
               (MySQL), to add one with Add Metric.
      chat     the whole composer: the tip above it, two annotations under it with arrows to
-              Attach + Connections and to the model (≤ 640px: listed in the bottom sheet).
+              Attach + Datasets (≤ 640px: listed in the bottom sheet).
    Numbering runs on from the setup: Step 4 of 5 / 5 of 5 with a connector, Step 4 of 4 without.
    The first tour step has no Back (the brief: what step 3 connected is not undone); Back on Chat
    returns to Metrics. Skip / Esc / Start Chatting end the tour.
@@ -52,9 +52,8 @@
       content: h('p', null, 'This is your chat. Type a question in plain language and press ', b('Enter'), '. Insightis picks the right data and metrics, then answers with numbers, tables and charts.'),
       annotations: [
         { target: ['[data-tour="cmp-attach"]', '[data-tour="cmp-connections"]'], icon: h(IK.Icon, { name: 'onb-workflow' }),
-          text: path === 'conn' ? h(IK.Fragment, null, 'Choose a connector (', b(name), ' is on) or attach a file')
-            : path === 'files' ? 'Attach your file or choose a connector' : 'Choose a connector or attach a file' },
-        { target: '[data-tour="cmp-model"]', icon: h(IK.Icon, { name: 'model' }), text: 'Pick a model and how deeply it thinks' }
+          text: path === 'conn' ? h(IK.Fragment, null, 'Choose the datasets to read (', b(name), '\u2019s are on) or attach a file')
+            : path === 'files' ? 'Attach your file or choose a dataset' : 'Choose a dataset or attach a file' }
       ]
     };
     var steps = path === 'conn' ? [metrics, chat] : [chat];
