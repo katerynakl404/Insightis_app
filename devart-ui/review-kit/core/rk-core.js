@@ -124,4 +124,20 @@
       control: { label: 'Lists', value: v, onChange: update,
         options: [{ value: 'grouped', label: 'Grouped' }, { value: 'flat', label: 'Table' }, { value: 'cards', label: 'Cards' }] } };
   };
+  RK.useShareNotice = function () {
+    var KEY = 'rk-mxshare', norm = function (v) { return v === 'on' || v === 'off' ? v : null; };
+    var q = norm(new URLSearchParams(location.search).get('mxshare'));
+    var s = R.useState(function () { try { return q || norm(sessionStorage.getItem(KEY)) || 'off'; } catch (e) { return q || 'off'; } });
+    var v = s[0], set = s[1];
+    var update = R.useCallback(function (next) {
+      set(next);
+      try { sessionStorage.setItem(KEY, next); } catch (e) {}
+      var u = new URL(location.href);
+      if (next === 'off') u.searchParams.delete('mxshare'); else u.searchParams.set('mxshare', next);
+      history.replaceState(null, '', u);
+    }, []);
+    return { on: v === 'on', value: v, set: update,
+      control: { label: 'Share notice', value: v, onChange: update,
+        options: [{ value: 'off', label: 'Off' }, { value: 'on', label: 'On' }] } };
+  };
 })();

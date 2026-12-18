@@ -417,10 +417,14 @@
        створюєш метрику, в тебе зверху має бути alert, що датасет цей поширено в певних workspaces.
        якщо хочеш поширити, то включи … тогл») */
     var dsWsNames = (p.wsNamesOf && ds ? p.wsNamesOf(ds) : (ds && ds.wsNames) || []) || [];
-    var sharePropsBase = !existing && dsWsNames.length ? { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }),
+    var sn = R.useState(true), noticeOpen = sn[0], setNoticeOpen = sn[1];
+    var sharePropsBase = p.shareNotice && noticeOpen && !existing && dsWsNames.length ? { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }),
       title: ds.id + ' is shared in ' + (dsWsNames.length === 1 ? dsWsNames[0] : dsWsNames.length + ' workspaces'),
       description: 'This metric stays yours unless you send it there too',
-      actions: h(D.Switch, { checked: !!shareOn, onCheckedChange: setShareOn, label: 'Share it there' }) } : null;
+      actions: h('span', { className: 'flex items-center gap-3' },
+        h(D.Switch, { checked: !!shareOn, onCheckedChange: setShareOn, label: 'Share it there' }),
+        h(IK.Tip, { tip: 'Dismiss' }, h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Dismiss',
+          onClick: function () { setNoticeOpen(false); } }, h(IK.Icon, { name: 'ws-x' })))) } : null;
     var shareNotice = sharePropsBase ? h(IK.Alert, sharePropsBase) : null;
     var shareBand = sharePropsBase ? h(IK.AlertBand, sharePropsBase) : null;
 
