@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=4ff0776275">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=4ff0776275">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d1688f99b">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d1688f99b">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=4ff0776275"></script>
-<script src="../../review-kit/review-kit.js?v=4ff0776275"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d1688f99b"></script>
+<script src="../../review-kit/review-kit.js?v=6d1688f99b"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -538,7 +538,7 @@
          на всіх сторінках навіть там де нічого не змінюють»): while a dataset is being made or edited, or a connection on its
          own page, the list's switches (data state, skeleton, datasets, catalog, plan, workspaces) act on nothing in view — only
          that view's own are shown */
-      (function () { var focus = dsOn && (!!dsFor || !!dsEdit || !!dsView) || !!connectPage;   /* Open data too: the list's switches act on nothing there (user, 2026-12-08: «зайві сегмент контроли») */ return h(RK.ReviewBar, { title: 'Data Sources', status: dsOn ? 'wip' : 'approved', size: 'sm', autoHeight: true, plan: !focus && !RK.wsOwnsPlan(wsq), controls: [ver.control].concat(focus ? [].concat(
+      (function () { var focus = dsOn && (!!dsFor || !!dsEdit || !!dsView) || !!connectPage;   /* Open data too: the list's switches act on nothing there (user, 2026-12-08: «зайві сегмент контроли») */ return h(RK.ReviewBar, { title: 'Data Sources', status: dsOn ? 'wip' : 'old', size: 'sm', autoHeight: true, plan: !focus && !RK.wsOwnsPlan(wsq), controls: [ver.control].concat(focus ? [].concat(
         dsOn && dsFor ? [{ label: 'Builder', value: dbQ[0], onChange: dbQ[1], options: [{ value: 'list', label: 'List' }, { value: 'tree', label: 'Tree' }] }] : [],
         /* only where the List's columns show (the Tree has its own) */
         dsOn && dsFor && dbQ[0] === 'list' ? [{ label: 'Columns', value: dcQ[0], onChange: dcQ[1], options: [{ value: 'cards', label: 'Cards' }, { value: 'table', label: 'Table' }] }] : []) : [

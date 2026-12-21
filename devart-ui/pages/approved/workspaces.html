@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=4ff0776275">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=4ff0776275">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d1688f99b">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d1688f99b">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=4ff0776275"></script>
-<script src="../../review-kit/review-kit.js?v=4ff0776275"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d1688f99b"></script>
+<script src="../../review-kit/review-kit.js?v=6d1688f99b"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -172,7 +172,7 @@
     var leaveList = leaving ? leaving.ids.map(function (id) { return ws.find(id); }).filter(Boolean) : [];
 
     return h(IK.Fragment, null,
-      h(RK.ReviewBar, { title: 'Workspaces', status: lver.redesign ? 'wip' : 'approved', size: 'sm', autoHeight: true, plan: false,
+      h(RK.ReviewBar, { title: 'Workspaces', status: lver.redesign ? 'wip' : 'old', size: 'sm', autoHeight: true, plan: false,
         controls: [lver.control].concat(RK.workspaceControls({ here: 'workspaces' })) }),
       h(IK.AppShell, { nav: 'workspaces', burger: false, scroll: false, workspaces: ws, trialDays: trial ? 3 : undefined },
         h('div', { className: 'pg-split' }, /* the standard head: the title wraps beside its action (wrap is Metrics' own original) — user, 2026-10-22 */
@@ -597,7 +597,7 @@
           D.toast.success(h(IK.Fragment, null, 'You left ', strong(name)));
         }
       }),
-      h(RK.ReviewBar, { title: 'Workspaces', status: ver.redesign ? 'wip' : 'approved', size: 'sm', autoHeight: true, plan: false,
+      h(RK.ReviewBar, { title: 'Workspaces', status: ver.redesign ? 'wip' : 'old', size: 'sm', autoHeight: true, plan: false,
         controls: [ver.control].concat(dsOn && dsL.control && (cur === 'connections' || cur === 'datasets') ? [dsL.control] : [])
           .concat(RK.workspaceControls({ here: 'workspace', ws: ws, w: w, tab: cur })) }),
       h(IK.AppShell, { nav: 'workspaces', burger: false, scroll: false, workspaces: ws, trialDays: trial ? 3 : undefined },

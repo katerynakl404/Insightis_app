@@ -8,7 +8,7 @@
    window.ReviewKit (alias RK in page code) holds:
      ReviewBar, AuthReviewNav, AuthScreenSwitch — one per folder next to this one
      useQueryState  — a review state seeded from the URL, so a link opens the page in it
-     versionPage / useVersion / version — Approved · Redesigned, the page's two builds
+     versionPage / useVersion / version — Redesigned (the base) · Old version, the page's two builds
      story          — IK.story tagged kit: 'review', so the storybook lists these apart
    ============================================================================================ */
 (function () {
@@ -82,7 +82,9 @@
     }, []);
     return { value: v, redesign: v === 'redesign', approved: v === 'approved', set: update,
       control: { label: 'Version', value: v, onChange: update,
-        options: [{ value: 'redesign', label: 'Redesigned' }, { value: 'approved', label: 'Approved' }] } };
+        /* the redesign is the base; the build it replaces is the old version (user, 2026-12-21:
+           «база не approved, а база redesigned … те, що було раніше approved, називай його old version») */
+        options: [{ value: 'redesign', label: 'Redesigned' }, { value: 'approved', label: 'Old version' }] } };
   };
 
   RK.useDatasetsLayout = function () {

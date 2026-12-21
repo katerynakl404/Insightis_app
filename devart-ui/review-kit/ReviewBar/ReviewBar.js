@@ -27,6 +27,8 @@
 
   var STATUS = {
     approved: { label: 'Approved',    variant: 'success' },
+    /* a versioned page flipped to the build the redesign replaces (user, 2026-12-21) */
+    old:      { label: 'Old version', variant: 'secondary' },
     concept:  { label: 'Concept',     variant: 'brand' },
     wip:      { label: 'In redesign', variant: 'attention' }
   };

@@ -1,91 +1,73 @@
 # Every screen by link
 
-One address per screen, so a state can be opened, pinned to a task or sent to someone instead of
-being clicked through to. Local: `http://localhost:8765/devart-ui/pages/…`; published:
-`https://katerynakl404.github.io/Insightis_app/devart-ui/pages/…` (GitHub Pages, rebuilt on push).
+Прямі посилання на опубліковану версію (GitHub Pages, оновлюється з кожним пушем у `main`).
+Локально той самий шлях відкривається з `http://localhost:8765/devart-ui/pages/…`.
 
-Параметри складаються: `?version=redesign&state=empty`. Це ті самі перемикачі, що в рев'ю-панелі, —
-посилання відкриває рівно той стан, який там видно. **Тема й план посиланням не задаються**: вони
-живуть у сховищі сесії, тож їх перемикають у панелі.
+**База — редизайн.** Посилання нижче відкривають саме його; білд, який редизайн замінює, —
+це «Old version», `&version=approved` у тій самій адресі.
 
-## Metrics — `approved/metrics-landing.html`
+## Metrics
 
-| Екран | Параметри |
+| Екран | Посилання |
 |---|---|
-| Каталог (Library) — сторінка відкривається на ньому | — |
-| Каталог, звужений до джерела / таблиці | `?mxsource=HubSpot` · `?mxtable=orders` |
-| My metrics | `?mxtab=mine` |
-| My metrics, знайдене | `?mxfind=Contacts%20created` |
-| **Метрика відкрита** — панель деталей | `?mxopen=Contacts%20created` |
-| **Edit метрики** — повний екран | `?mxedit=Contacts%20created` |
-| **Create metric** — порожній редактор | `?mxnew=1` |
-| Create metric на джерелі | `?mxnew=1&mxsource=HubSpot` |
-| Редактор: порожня / заповнена форма | `?mxnew=1&mxform=empty` · `&mxform=filled` |
-| Білдер датасета з редактора: дерево / список | `&builder=tree` · `&builder=list` |
-| Його колонки: картки / таблиця | `&dscols=cards` · `&dscols=table` |
-| Порожня сторінка | `?state=empty` |
-| Скелетон · помилка завантаження | `?load=skeleton` · `?state=empty&load=error` |
-| Нічого не підключено | `?mxdata=none` |
-| Список рядками, без обраних | `?list=rows&fav=none` |
+| Каталог метрик (Library) | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/metrics-landing.html) |
+| My metrics | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/metrics-landing.html?mxtab=mine) |
+| Метрика відкрита — панель деталей | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/metrics-landing.html?mxopen=Contacts%20created) |
+| Edit метрики — повний екран | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/metrics-landing.html?mxedit=Contacts%20created) |
+| Create metric — порожній редактор | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/metrics-landing.html?mxnew=1) |
+| Каталог, звужений до джерела | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/metrics-landing.html?mxsource=HubSpot) |
+| Порожній стан | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/metrics-landing.html?state=empty) |
+| Скелетон | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/metrics-landing.html?load=skeleton) |
 
-## Datasets і Connections — `approved/data-sources_connections-landing.html`
+## Datasets і Connections
 
-| Екран | Параметри |
+| Екран | Посилання |
 |---|---|
-| Список датасетів | — |
-| **Датасет відкритий** — панель деталей | `?dsopen=orders` |
-| Його вкладка Metrics / Workspaces | `?dsopen=orders&dstab=metrics` · `&dstab=workspaces` |
-| **Прев'ю даних** (Open Data) | `?dsdata=orders` |
-| **Edit датасета** — повний екран | `?dsedit=orders` |
-| **Create Dataset** — вибір конекшена | `?dsstart=1` |
-| Create Dataset на конекшені | `?dsadd=Production%20DB` |
-| Датасети одного конекшена | `?dsof=Production%20DB` |
-| Білдер: дерево / список · колонки | `?builder=tree` · `?dscols=cards` |
-| Конекшени: порожньо · багато | `?state=empty` · `?state=many` |
-| Перепідключення конекшена | `?reauth=Production%20DB` |
+| Список датасетів | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_connections-landing.html) |
+| Датасет відкритий — панель деталей | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_connections-landing.html?dsopen=orders) |
+| Його вкладка Metrics | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_connections-landing.html?dsopen=orders&dstab=metrics) |
+| Прев'ю даних (Open Data) | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_connections-landing.html?dsdata=orders) |
+| Edit датасета — повний екран | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_connections-landing.html?dsedit=orders) |
+| Create Dataset — вибір конекшена | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_connections-landing.html?dsstart=1) |
+| Create Dataset на конекшені | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_connections-landing.html?dsadd=Production%20DB) |
+| Датасети одного конекшена | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_connections-landing.html?dsof=Production%20DB) |
+| Конекшени порожні | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_connections-landing.html?state=empty) |
+| Перепідключення конекшена | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_connections-landing.html?reauth=Production%20DB) |
 
-## Files — `approved/data-sources_files-landing.html`
+## Files
 
-| Екран | Параметри |
+| Екран | Посилання |
 |---|---|
-| Список файлів | — |
-| Порожньо | `?data=empty` |
-| Скелетон | `?load=skeleton` |
-| Місце вичерпано | `?storage=over` |
-| Прев'ю файла | клік по рядку — посилання ще нема |
+| Список файлів | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_files-landing.html) |
+| Порожній стан | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_files-landing.html?data=empty) |
+| Місце вичерпано | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/data-sources_files-landing.html?storage=over) |
 
-## Workspaces — `approved/workspaces.html`
+## Workspaces
 
-| Екран | Параметри |
+| Екран | Посилання |
 |---|---|
-| Список воркспейсів | — |
-| **Відкритий воркспейс** | `?w=sales` |
-| Його вкладки | `?w=sales&tab=datasets` · `metrics` · `files` · `members` |
-| Діалог усередині | `?w=sales&do=add` · `do=invite` · `do=files` |
-| Список: тільки свої / тільки чужі | `?own=mine` · `?own=shared` |
-| Пошук у списку | `?q=sales` |
-| Фіча вимкнена — як було до неї | `?ws=0` |
+| Список воркспейсів | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/workspaces.html) |
+| Воркспейс · Overview | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/workspaces.html?w=sales) |
+| Воркспейс · Datasets | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/workspaces.html?w=sales&tab=datasets) |
+| Воркспейс · Metrics | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/workspaces.html?w=sales&tab=metrics) |
+| Воркспейс · Files | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/workspaces.html?w=sales&tab=files) |
+| Воркспейс · Members | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/workspaces.html?w=sales&tab=members) |
+| Додати датасети (діалог) | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/workspaces.html?w=sales&do=add) |
+| Запросити людей (діалог) | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/workspaces.html?w=sales&do=invite) |
+| Листи воркспейсів | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/approved/workspace-emails.html) |
 
-## Листи — `approved/workspace-emails.html`
+## Chats
 
-| Екран | Параметри |
+| Екран | Посилання |
 |---|---|
-| Запрошення | — |
-| Прохання поновити план | `?email=renewal` |
+| Бібліотека чатів | [відкрити](https://katerynakl404.github.io/Insightis_app/devart-ui/pages/concept/chats-landing.html) |
 
-## Chats — `concept/chats-landing.html`
+## Що задається посиланням, а що ні
 
-| Екран | Параметри |
+| | |
 |---|---|
-| Бібліотека чатів | — |
-| Скелетон | `?load=skeleton` |
-
-## Спільне
-
-| Що | Параметри |
-|---|---|
-| Білд | `?version=redesign` · `?version=approved` |
+| Білд | за замовчуванням редизайн; `?version=approved` — Old version |
 | Воркспейси | `?ws=1` · `?ws=0` |
+| Тема і план | тільки перемикачами в рев'ю-панелі — у сховищі сесії, не в адресі |
 
-Перевірено в браузері: `mxtab`, `mxopen`, `mxedit`, `mxnew`, `dsopen`, `dsdata`, `dsedit`, `w` і `tab`.
-Решта — з самих перемикачів рев'ю-панелі кожної сторінки.
+Перевірено в браузері: `mxtab`, `mxopen`, `mxedit`, `mxnew`, `dsopen`, `dsdata`, `dsedit`, `w`, `tab`.

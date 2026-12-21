@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Chat landing</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=4ff0776275">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=4ff0776275">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d1688f99b">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d1688f99b">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=4ff0776275"></script>
-<script src="../../review-kit/review-kit.js?v=4ff0776275"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=6d1688f99b"></script>
+<script src="../../review-kit/review-kit.js?v=6d1688f99b"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -102,7 +102,7 @@
       h(RK.ReviewBar, {
         /* onboarding mode: no Plan (a new account is on the free trial) and, while the tour runs, no
            Popover state (no menu opens under it) — only the switches that change this screen */
-        title: 'Chat landing', status: ver.redesign ? 'wip' : 'approved', size: 'sm', plan: onb || RK.wsOwnsPlan(wsq) ? false : { showLabel: true },
+        title: 'Chat landing', status: ver.redesign ? 'wip' : 'old', size: 'sm', plan: onb || RK.wsOwnsPlan(wsq) ? false : { showLabel: true },
         controls: [ver.control, touring ? null : {
           label: 'Popover state', showLabel: true, value: pop[0], onChange: pop[1],
           options: [{ value: 'loading', label: 'Loading' }, { value: 'empty', label: 'Empty' },
