@@ -23,8 +23,7 @@
 .ik-fsl-actions { display: flex; align-items: center; gap: .5rem; margin-left: auto; flex-shrink: 0; }
 .ik-fsl-body { display: flex; flex: 1 1 auto; min-height: 0; }
 /* narrow: the data and the details docked beside it stop sharing a line — the panel took the screen and left
-   the rows a sliver (user, 2026-12-17: «вузькіші арени 100% треба перевірити»). The page layout
-   (.ik-dsv-page) folds at the same width. */
+   the rows a sliver (user, 2026-12-17: «вузькіші арени 100% треба перевірити») */
 @media (max-width: 900px) {
   .ik-fsl-body { flex-direction: column; overflow-y: auto; }
   .ik-fsl-body > * { flex: 0 0 auto; }

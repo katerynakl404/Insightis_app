@@ -12,7 +12,7 @@
                            Data   Connection (none chosen at first; one whose last check failed can't be) · Dataset —
                                   the connection's datasets (none → says so; they are made on Data Sources) · Measure (a number column, or Number of
                                   rows) · Dimensions (the text columns, each on or off) · Date and Time
-                         Cancel · Save Metric in a divided footer, as a page or over it; Save Metric waits for a name, a
+                         Cancel · Save Metric in the layer's head, before Close; Save Metric waits for a name, a
                          table, a measure and a valid alias. Closing with changes asks
                          first. A table still loading or whose last load failed says so over the preview.
 
@@ -308,7 +308,7 @@
              the tabs hug their labels, as on Data Sources and Metrics (user, 2026-12-09: «полоска нижня мала бути на всю ширину,
              але таби – hug content») — Chart · Chart & Table · SQL */
           /* the value as Metric details shows it, its switches included — one look wherever a metric is charted (user, 2026-12-10: «уніфікуй») */
-          : h(IK.MxValue, { metric: { id: existing ? existing.id : 'new', name: dr.name.trim() || 'Untitled metric', value: shown, trend: pts, def: { date: dateOf() } }, big: !p.asPage /* full screen: the switches the check shows next (md), one size through the flow (user, 2026-12-15: «чому не консистентні розміри») */ }),
+          : h(IK.MxValue, { metric: { id: existing ? existing.id : 'new', name: dr.name.trim() || 'Untitled metric', value: shown, trend: pts, def: { date: dateOf() } }, big: true /* full screen: the switches the check shows next (md), one size through the flow (user, 2026-12-15: «чому не консистентні розміри») */ }),
         shownCols.length ? h(IK.DataPreviewGrid, { label: 'Rows the metric reads', columns: shownCols, rows: 8, emptyText: waiting ? 'No data yet — it appears after the first load' : undefined }) : null);
     }
 
@@ -407,11 +407,10 @@
           : h(D.Select, { size: 'md', 'aria-label': 'Count by', options: dates(cols).map(function (c) { return { id: c.n, label: 'Count by ' + c.n }; }),
               value: dateOf(), onValueChange: function (v) { if (v) patch({ date: v }); } })) : null);
 
-    /* a built-in metric: editing it makes it the person's own (user, 2026-12-07) — said once over the whole form, above the
-       card, not inside its left column; with its glyph, as every Alert of the kit (user, 2026-12-08: «оцей меседж виведи
-       над таблицею, над взагалі білою частиною і верни іконку») */
-    var ownNotice = existing && !existing.custom && !existing.edited ? h(IK.Alert, { variant: 'info', size: 'sm', icon: h(IK.Icon, { name: 'info' }),
-      title: 'Saving makes it your custom metric', description: 'Delete it later to get the built-in one back from the Library' }) : null;
+    /* a built-in metric: editing it makes it the person's own (user, 2026-12-07) — said once over the whole form, in a band
+       flush under the layer's head, not inside its left column (user, 2026-12-08: «оцей меседж виведи над таблицею, над
+       взагалі білою частиною і верни іконку») */
+    var ownNotice = !!(existing && !existing.custom && !existing.edited);
     /* the dataset it reads is already shared: a metric written on it stays the author's until they say
        otherwise, and the switch here says it with them (user, 2026-12-17: «коли ти на поширеному датасеті
        створюєш метрику, в тебе зверху має бути alert, що датасет цей поширено в певних workspaces.
@@ -425,7 +424,6 @@
         h(D.Switch, { checked: !!shareOn, onCheckedChange: setShareOn, label: 'Share it there' }),
         h(IK.Tip, { tip: 'Dismiss' }, h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Dismiss',
           onClick: function () { setNoticeOpen(false); } }, h(IK.Icon, { name: 'ws-x' })))) } : null;
-    var shareNotice = sharePropsBase ? h(IK.Alert, sharePropsBase) : null;
     var shareBand = sharePropsBase ? h(IK.AlertBand, sharePropsBase) : null;
 
     /* ── About ── */
@@ -448,36 +446,12 @@
         h(D.TextArea, { id: 'ik-mxe-def', rows: 4, maxLength: 1500, showCount: true, placeholder: 'Describe how to compute this metric…', value: dr.desc, onChange: function (e) { patch({ desc: e.target.value }); } })));
       /* no Verified switch: a metric is verified on save, by the step that shows its data again (IK.MxVerifyStep; user, 2026-12-09: «позабирай тогли верифікації») */
 
-    /* as a page: the title, Not saved, Back and Save Metric belong to the page's own head — handed up through onHead
-       (the callbacks read the latest draft from a ref, so the head is set again only when what it shows changes) */
-    var live = R.useRef(null); live.current = { save: save, close: close };
-    var headKey = existing ? 'Edit metric' : 'Create metric';
-    R.useEffect(function () {
-      if (!p.asPage || !p.onHead) return;
-      p.onHead({ title: existing ? 'Edit metric' : 'Create metric', fixedHead: true /* pinned, condensing on scroll, as New dataset's */, onBack: function () { live.current.close(); } });
-    }, [p.asPage, headKey]);
-    R.useEffect(function () { return function () { if (p.asPage && p.onHead) p.onHead(null); }; }, [p.asPage]);
     var confirm = h(IK.Fragment, null, guard.dialog, vstep.dialog);
-    /* as a page: the inline dataset builder's card (LinkAI's Permissions card) — DevartUI SplitPane, the form as the left
-       panel and the preview beside it from md up (user, 2026-12-08: «чому превью метрики внизу а не збоку?»), the commit
-       as the card's sticky divided footer, Cancel · Save Metric, not in the page head (user: «чому зверху а не в футері?») */
-    if (p.asPage) return h(IK.Fragment, null,
-      shareNotice ? h('div', { className: 'mb-4' }, shareNotice) : null,
-      ownNotice ? h('div', { className: 'mb-4' }, ownNotice) : null,
-      h(D.Card, { variant: 'outline', className: 'ik-dsb-inline-card' },
-        vstep.stage(D.splitPane({ pin: 'content' /* the PAGE scrolls with the form, the preview pinned beside it — no form scrolling in its own box, cut under the footer (user, 2026-12-09: «проаналізуй цю скролабл поведінку - вона мені виглядає підозрілою» → page scroll) */, ruled: false /* the card's edge is the line (user: «зайве задвоєння») */, list: h('div', { className: 'ik-dsb-inline' }, h('section', { className: 'ik-dsb-band' }, data), h('section', { className: 'ik-dsb-band' }, about)   /* the data first: the preview waits on it, the name follows (user, 2026-12-09: Connection first) */),
-          listWidth: '23.75rem', stackBelow: D.BREAKPOINTS.lg, /* the same form column as the dataset builder's and the full-screen panel (380px, stacked below lg) (user, 2026-12-09: «чому в метриках і в датасеті по-різному ширини колонок») */ stickyBottom: '4.375rem' /* the card's sticky footer (py-4 + a sm button + its rule): the form's end scrolls into view above it (user, 2026-12-09: «форма не доскролюється») */, stickyTop: 'var(--list-header-height, 5.5rem)' /* the page scrolls below the review bar: its height is not counted again (user, 2026-12-09: «величезний білий шматок під час скролу») */, stickyBottom: '4.5rem' },
-          h('div', { className: 'ik-dsb-inline-preview ik-dsb-band' }, preview)), verifyCtx),
-        h(D.CardFooter, { sticky: true, divided: true, className: 'justify-end px-6 py-4' },
-          vstep.footer(close, save, [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'),
-          h(D.Button, { key: 's', variant: 'primary', size: 'sm', onClick: save }, 'Save Metric')]))),
-      confirm);
 
     var fsFoot = vstep.footer(close, save, [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'),
       h(D.Button, { key: 's', variant: 'primary', size: 'sm', onClick: save }, 'Save Metric')]);
     /* the head carries Cancel and the commit, square (user, 2026-12-15: «прямокутні кнопки»; «бракує кнопки cancel») */
     var fsCommit = [].concat(fsFoot).filter(Boolean);
-    /* over the page: the same commit as the page's — Cancel · Save Metric in the divided footer, not in the head */
     return h(IK.Fragment, null,
       h(IK.FullScreenLayer, { open: !!p.open, onClose: close, title: existing ? 'Edit metric' : 'Create metric',
         /* full screen: the commit in the layer's head, before Close, as the dataset builder's Use This Data / Save Dataset —

@@ -206,9 +206,6 @@
 
   /* "Open data" — the dataset's rows, read-only, on the whole screen (the mockup's DatasetDataView): back to the list,
      the id and its status, Details back to its panel; what went wrong over the grid; a first load says so instead */
-  /* In the page (page: true): the same body, its head the page's (IK.dsDataHead) — as Create and Edit dataset in the
-     page; one review switch decides for all three (user, 2026-12-08: «якщо все працює модалкою, то все модалкою… якщо в
-     рамках сторінки, то все в рамках сторінки») */
   IK.dsDataHead = function (d, onBack, onDetails, backLabel, o) {
     o = o || {};
     /* Share via Workspace stands before Details, as a connection's panel has it (user, 2026-12-16:
@@ -244,12 +241,11 @@
        повністю ця панель з деталями» · «дати ці деталі збоку») */
     var dk = R.useState(true), dock = dk[0], setDock = dk[1];
     var d = p.dataset;
-    if (p.page && !d) return null;
     if (!d) return h(IK.FullScreenLayer, { open: false, title: '', onClose: p.onClose });
     var cols = IK.mxeColumnsOf ? IK.mxeColumnsOf(d) : [];
     var first = d.status === 'queued' || (d.status === 'loading' && d.last === 'Never');
     var shownCols = cols.slice(0, 8), more = cols.length - shownCols.length;
-    var body = h(p.page ? 'div' : 'main', { className: p.page ? 'flex flex-col gap-4' : 'ik-dsb-main' },
+    var body = h('main', { className: 'ik-dsb-main' },
         h('div', { className: 'flex flex-wrap items-center gap-3' },
           h('span', { className: 'flex min-w-0 flex-1 flex-wrap items-center gap-3' }, h(IK.DsDatasetStatus, { d: d }),
           first ? null : h(D.MetaRowCount, { className: 'tabular-nums' }, 'Showing 16 of ' + d.rows.toLocaleString('en-US') + ' rows' + (more > 0 ? ' · ' + more + ' more columns' : ''))),
@@ -265,8 +261,6 @@
         d.status === 'disconnected' ? h(IK.Alert, { variant: 'neutral', size: 'sm', title: 'Connection removed', description: 'These rows are from ' + IK.dsLast(d) + ' and do not update' }) : null,
         first ? h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No data yet', description: 'The rows appear when the first load finishes' })
           : h(IK.DataPreviewGrid, { label: 'Rows of ' + d.id, columns: shownCols, rows: 16 }));
-    if (p.page) return !p.dock ? body
-      : h('div', { className: 'ik-dsv-page' }, h('div', { className: 'ik-dsv-data' }, body), dockPanel(p, d, p.onDockClose));
     /* Details is the switch of that panel, beside Share via Workspace */
     var head = IK.dsDataHead(d, p.onClose, function () { setDock(!dock); }, null, { onEdit: p.onEdit, wsLocked: p.wsLocked, detailsOn: dock });
     return h(IK.FullScreenLayer, { open: true, onClose: p.onClose, backLabel: head.backLabel, title: d.id,

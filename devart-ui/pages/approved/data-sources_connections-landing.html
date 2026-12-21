@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=0fc1dc3734">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=0fc1dc3734">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=ac2cd9a680">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=ac2cd9a680">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=0fc1dc3734"></script>
-<script src="../../review-kit/review-kit.js?v=0fc1dc3734"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=ac2cd9a680"></script>
+<script src="../../review-kit/review-kit.js?v=ac2cd9a680"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -71,13 +71,11 @@
     var wsq = RK.useWsQuery(), ws = IK.useWorkspaces(RK.wsStore(wsq)), wsOn = wsq.on;
     var plan = IK.usePlan()[0], free = plan === 'free';
     var seg = RK.useQueryState('state', 'connected');
-    var load = RK.useQueryState('load', 'loaded');
     /* Connection details is the unified panel (IK.DetailsPanel via IK.connectionDetails), the only one — the product's
        old one is gone (user, 2026-10-22: "лишаєм нову панель всюди") */
     IK.wsMarks = { popover: true, renewal: function (by) {
       return IK.wsRenewal(ws, ws.list.filter(function (x) { return x.role === 'member' && x.owner.name === by; }).map(function (x) { return x.id; }));
     } };
-    var loading = load[0] === 'skeleton';
 
     /* the stored list (IK.useConnections): what is created, edited, reauthorized or disconnected here is so on Metrics and
        the workspaces too. Support Hub — the concept's second HubSpot account — is shown only with Datasets on */
@@ -159,8 +157,9 @@
     if (catPage && curTab === 'catalog') curTab = 'connections';
     var dbQ = RK.useQueryState('builder', 'list');
     var dcQ = RK.useQueryState('dscols', 'table');   /* default: Table (user, 2026-12-08: «дефолт») */   /* the List's columns: cards, or a table with checkboxes (user, 2026-12-08) */
-    /* the dataset form: over the page, full screen, or in the page's content (concept, as LinkAI's connection form) */
-    var dfQ = RK.useQueryState('dsform', 'screen' /* default Full screen (user, 2026-12-15: «по дефолту … full page view … датасет, метрика і верифікація через full page») */), dsInline = dfQ[0] === 'page';
+    /* a dataset is made, edited and read on a full page — the only way it opens (user, 2026-12-15: «по дефолту …
+       full page view … датасет, метрика і верифікація через full page», 2026-12-21: «ми ж домовились, що в нас
+       будуть full page»); the In page variant and its switch are gone */
     /* the datasets live in the concept's stored world (IK.useShared): Metrics sees what is added here, and back */
     var dss = IK.useShared('datasets', IK.dsSeedDatasets), setDatasets = dss[1];
     var datasets = IK.useDatasetsWithMetrics(dss[0]);
@@ -319,8 +318,6 @@
     }
     /* which tab a dataset's panel opens on — not dsTab, which is the page's own My datasets tab */
     var dpt = R.useState(undefined), dsPanelTab = dpt[0], setDsPanelTab = dpt[1];
-    /* the data screen in page: its details dock open (the head's fold) */
-    var dkp = R.useState(true), dsDock = dkp[0], setDsDock = dkp[1];
     /* taking a table out of a workspace: the connection it came with leaves that workspace, so the members lose
        the table they were reading (user, 2026-12-17) */
     function dsRemove(it, d) {
@@ -443,7 +440,7 @@
             action: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: function () { setUpModal(true); } }, 'See Plans'),
             onDismiss: function () { setCatOff(true); }, dismissLabel: 'Collapse' }) : null,
           h(IK.DsCatalog, { connectors: CONNECTORS, categories: CATEGORIES, category: cat, onCategoryChange: setCat, query: query, onQueryChange: setQuery,
-            loading: loading, entering: entering, onConnect: function (n) { openForm(n); } })));
+            entering: entering, onConnect: function (n) { openForm(n); } })));
     }
     function create(r) {
       setWizOpen(false); setConnectPage(null);
@@ -497,23 +494,35 @@
       ? { value: 'connections', disabled: connTabDisabled && !catPage, count: tabDsN || undefined, countLabel: plural(tabDsN, 'dataset'), children: dsTabName }
       : { value: 'connections', disabled: connTabDisabled && !catPage, count: tabConns.length || undefined,
           countLabel: plural(tabConns.length, 'connection'), children: 'Connections' });   /* no "My" (user, 2026-12-08: «забери май») */
-    /* Edit dataset — the builder full screen, or in the page as Create Dataset is (Dataset form: In page; user, 2026-12-08:
-       «чому едіт та адд не зробити однаково») */
-    function editBuilder(inline) {
+    /* Edit dataset — the builder on a full page, the same way Create Dataset opens (user, 2026-12-08: «чому едіт та
+       адд не зробити однаково») */
+    function editBuilder() {
         var d = dsEdit ? datasets.filter(function (x) { return x.id === dsEdit; })[0] : null, c = d ? connOf(d.connection) : null;
-        return h(IK.DatasetBuilder, { inline: inline, open: !!d, dataset: d,
+        return h(IK.DatasetBuilder, { open: !!d, dataset: d,
           /* its strip says where the table is read, as the preview's does */
           wsNames: d ? wsOfDs(d) : [], shared: !!(d && d.shared), free: free,
           connector: d ? d.connector : 'HubSpot', connection: d ? d.connection : '',
           failure: c && c.status === 'error' ? c.error : null, onClose: function () { setDsEdit(null); },
           /* the connection's name is a link to its details (nothing to lose here but the refresh rate) */
           onConnection: function (label) { var cc = connOf(label); setDsEdit(null); if (cc) setPanel(keyC(cc)); },
-          onSaveEdit: function (x, rate) {
+          /* Edit saves everything the screen offers — the table it reads, its columns, how far back it loads and
+             how often it refreshes (user, 2026-12-21: «Edit мав відкривати повністю Edit Mode»). A changed set of
+             columns or a changed range means the data must be read again: the dataset goes back to loading. */
+          onSaveEdit: function (x, next) {
             setDsEdit(null);
-            if (rate === x.rate) { D.toast.info('No changes'); } else {
-              setDatasets(function (l) { return l.map(function (y) { return y.id === x.id && y.connection === x.connection ? Object.assign({}, y, { rate: rate }) : y; }); });
-              D.toast.success('Changes saved', { description: x.id + ' refreshes ' + IK.dsRateLabel(rate).toLowerCase() });
-            }
+            var sameCols = (x.colList || []).length === next.columns.length &&
+              (x.colList || []).every(function (c, i) { return (c.n || c) === (next.columns[i].n || next.columns[i]); });
+            var sameAll = sameCols && (x.hist || '1') === (next.hist || '1') && (x.rate || 'never') === next.rate && x.id === next.id;
+            if (sameAll) { D.toast.info('No changes'); setDsPanel(x.id); return; }
+            var reload = !sameCols || (x.hist || '1') !== (next.hist || '1');
+            setDatasets(function (l) { return l.map(function (y) {
+              if (!(y.id === x.id && y.connection === x.connection)) return y;
+              return Object.assign({}, y, { origin: next.table.src, rows: next.rows, cols: next.columns.length, colList: next.columns,
+                hist: next.hist, rate: next.rate }, reload ? { status: 'loading', pct: 0, error: null } : null);
+            }); });
+            if (reload) IK.loads.addDataset(x.id, x.connection);
+            D.toast.success('Changes saved', { description: reload ? x.id + ' is loading again with the data you chose'
+              : x.id + ' refreshes ' + IK.dsRateLabel(next.rate).toLowerCase() });
             setDsPanel(x.id);
           } });
     }
@@ -523,17 +532,14 @@
          own page, the list's switches (data state, skeleton, datasets, catalog, plan, workspaces) act on nothing in view — only
          that view's own are shown */
       (function () { var focus = dsOn && (!!dsFor || !!dsEdit || !!dsView) || !!connectPage;   /* Open data too: the list's switches act on nothing there (user, 2026-12-08: «зайві сегмент контроли») */ return h(RK.ReviewBar, { title: 'Data Sources', status: dsOn ? 'wip' : 'approved', size: 'sm', autoHeight: true, plan: !focus && !RK.wsOwnsPlan(wsq), controls: [ver.control].concat(focus ? [].concat(
-        dsOn && (dsFor || dsEdit || dsView) ? [{ label: 'Opens', value: dfQ[0], onChange: dfQ[1], options: [{ value: 'screen', label: 'Full screen' }, { value: 'page', label: 'In page' }] }] : [],
-        dsOn && dsFor && !dsInline ? [{ label: 'Builder', value: dbQ[0], onChange: dbQ[1], options: [{ value: 'list', label: 'List' }, { value: 'tree', label: 'Tree' }] }] : [],
+        dsOn && dsFor ? [{ label: 'Builder', value: dbQ[0], onChange: dbQ[1], options: [{ value: 'list', label: 'List' }, { value: 'tree', label: 'Tree' }] }] : [],
         /* only where the List's columns show (the Tree has its own) */
-        dsOn && dsFor && (dsInline || dbQ[0] === 'list') ? [{ label: 'Columns', value: dcQ[0], onChange: dcQ[1], options: [{ value: 'cards', label: 'Cards' }, { value: 'table', label: 'Table' }] }] : []) : [
+        dsOn && dsFor && dbQ[0] === 'list' ? [{ label: 'Columns', value: dcQ[0], onChange: dcQ[1], options: [{ value: 'cards', label: 'Cards' }, { value: 'table', label: 'Table' }] }] : []) : [
         /* Many is the one world's, not this page's: the same wdata the workspaces read, so the connections a
            workspace shows in Many are these (user, 2026-12-17) */
         { label: 'Data state', value: IK.dsMany() ? 'many' : seg[0],
           onChange: function (v) { if (v === 'many') { RK.setWs({ wdata: 'many' }); setSeg('connected'); } else { RK.setWs({ wdata: null }); setSeg(v); } },
           options: [{ value: 'empty', label: 'Empty' }, { value: 'connected', label: 'Connected' }, { value: 'many', label: 'Many' }] },
-        { label: 'Page state', value: load[0], onChange: load[1],
-          options: [{ value: 'loaded', label: 'Loaded' }, { value: 'skeleton', label: 'Skeleton' }] },
         /* the two dataset concepts, while the choice is open */
         /* where the datasets are was settled: a tab of their own (no switch) */
       ].concat(RK.workspaceControls({ here: 'data-sources' }))) }); })(),
@@ -541,28 +547,8 @@
          the person goes next (user, 2026-12-17: «перезавантаження теж мало йти в аплоад трей»; it supersedes the
          2026-12-08 «на самій сторінці датасету нехай буде сховано», which left a refresh with no trace) */
       h(IK.AppShell, { nav: 'data-sources', burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
-        /* Create Dataset is one flow everywhere (IK.DatasetCreate, IK.datasetPageHead) — Metrics opens the same */
-        connectPage ? connectView() : dsOn && dsView && dsInline && !dsFor && !dsEdit ? (function () {
-            var d = dsById(dsView) || { id: dsView };
-            /* Details opens over the data it was called from; closing it returns there (user, 2026-12-09: «панель деталей чи попап відкривається поверх контенту на якому був виклик») */
-            function det(x) { setDsPanel(x.id); }
-            /* shared from here too, as from its details — one's own only (user, 2026-12-16) */
-            var shareDs = wsOn && dsOn && !d.shared ? function (x) { setAddWsDs(x.id); } : undefined;
-            return h(IK.ListPage,
-              IK.dsDataHead(d, function () { setDsView(null); }, function () { setDsDock(!dsDock); }, 'Back to Data Sources',
-                { onEdit: function (x) { setDsEdit(x.id); }, wsLocked: free, detailsOn: dsDock }),
-              h(IK.DsDataView, { page: true, dock: dsDock, dataset: d.connector ? d : null,
-                onClose: function () { setDsView(null); }, onDockClose: function () { setDsDock(false); },
-                onConnection: function (label) { var c = connOf(label); setDsView(null); if (c) setPanel(keyC(c)); },
-                onMetric: dsHandlers.onMetric, onErrors: function (x) { setDsErr(x.id); },
-                /* Refresh stands over the table, beside the last load it acts on (user, 2026-12-17) */
-                onRefresh: d.shared ? undefined : dsHandlers.onRefresh,
-                onAddMetric: function (x, how) { location.href = IK.dsAddMetricHref(x, how); },
-                onShare: shareDs, onRemoveFromWorkspace: wsOn ? dsRemove : undefined, wsLocked: free,
-                wsNames: wsOfDs(d), links: dsWsLinks(d), shared: !!d.shared, free: free })); })()
-        : dsOn && dsEdit && dsInline && !dsFor ? h(IK.ListPage, IK.datasetEditHead(datasets.filter(function (x) { return x.id === dsEdit; })[0] || { id: dsEdit }, function () { setDsEdit(null); }, 'Back to Data Sources'), editBuilder(true))
-        : dsOn && dsFor && dsInline ? h(IK.ListPage, IK.datasetPageHead(dsFor, function () { setDsFor(null); }, 'Back to Data Sources'),
-            h(IK.DatasetCreate, { target: dsFor, page: true, columnsAs: dcQ[0], connections: list, datasets: datasets, onClose: function () { setDsFor(null); }, onSave: saveDataset }))
+        /* Create Dataset is one flow everywhere (IK.DatasetCreate) — Metrics opens the same */
+        connectPage ? connectView()
         : h(IK.ListPage, {
             title: dsOn ? 'Datasets' : 'Data Sources',   /* datasets are the page's main thing (user, 2026-12-09: «дата сети») */
             /* two actions with the datasets: the row wraps on a phone, as Metrics' (the actions drop under the title) */
@@ -584,7 +570,7 @@
                 headCreate('primary', dsOn && !dsTab && hasConn ? 'pg-link' : 'plus', 'Create Connection', 'Connection', openCatalog))) : null
           },
           /* nothing connected and nothing shared: no tabs to choose between, the way in alone (user, 2026-12-09: «в порожній нема сенсу в табах») */
-          connTabDisabled && !loading ? emptyConnect() : h(D.Tabs, { value: curTab, onValueChange: switchTab, className: 'flex flex-col gap-4' },
+          connTabDisabled ? emptyConnect() : h(D.Tabs, { value: curTab, onValueChange: switchTab, className: 'flex flex-col gap-4' },
             h(D.TabsList, { className: 'mb-0 flex w-full' },
               dsTab ? h(D.TabsTrigger, { value: 'datasets', count: tabDsN || undefined, countLabel: plural(tabDsN, 'dataset'), children: dsTabName }) : null,
               catPage ? null : h(D.TabsTrigger, { value: 'catalog', count: CONNECTORS.length, countLabel: plural(CONNECTORS.length, 'data source') + ' in the catalog', children: 'Catalog' }),
@@ -623,11 +609,6 @@
                 var q = qOf();
                 return srcPass(d.connector) && (!q || ((d.id || '') + ' ' + (d.origin || '') + ' ' + (d.connector || '') + ' ' + (d.by || '')).toLowerCase().indexOf(q) !== -1);
               }) : [];
-              /* loading: only the search box — what is there is not known yet, so no empty state and no Owner filter,
-                 whose counts come with the data. The ghost that used to fill this drew the old grouped TABLE while the
-                 list is cards, so it went (user, 2026-12-18: «забери помилкові скелетони»); the card ghost belongs to
-                 the redesign's skeleton pass */
-              if (loading) return searchBox('datasets');
               /* nothing connected: Create Dataset would open an empty list of connections (user, 2026-12-08), so the way in is
                  connecting a source — the Catalog, as Create Connection does */
               if (!all.length && !shownShared.length && !hasConn) return emptyConnect();
@@ -658,7 +639,7 @@
               h(IK.DsCatalog, {
                 connectors: CONNECTORS, categories: CATEGORIES,
                 category: cat, onCategoryChange: setCat, query: query, onQueryChange: setQuery,
-                loading: loading, entering: entering,
+                entering: entering,
                 onConnect: function (name) { setConnectFor(name); setWizOpen(true); }
               })),
 
@@ -706,13 +687,13 @@
                 action: h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: openCatalog }, 'Browse Catalog')
               }) : null,
               h('div', { className: IK.cx('pg-conn-section', (hasConn || inList) && 'is-open') },
-                qOf() && !findConns(ownRows, connDs).length && !loading ? noMatch() :
+                qOf() && !findConns(ownRows, connDs).length ? noMatch() :
                 h('div', { className: 'flex flex-col gap-4' }, h(IK.DsConnections, {
                   /* every count a link (user, 2026-12-07: «непослідовно» — Support Hub's was text): the workspace's own
                      address where it has one, else Metrics searched for the source */
                   metricsHref: IK.connMetricsHref,
                   /* a connection is never shared: this list is one's own, always (user, 2026-12-17) */
-                  connections: pageOf(findConns(hasConn ? ownRows : [], connDs), cShown, setCShown).page, loading: loading, selected: panel, leaving: leaving,
+                  connections: pageOf(findConns(hasConn ? ownRows : [], connDs), cShown, setCShown).page, selected: panel, leaving: leaving,
                   /* no Workspaces column: where a connection is shared lives in its details panel (Access) only (user, 2026-10-20) */
                   wsCol: false,
                   ownerMark: true,
@@ -775,7 +756,7 @@
           D.toast.success(r.label + (back ? ' connected again' : ' reauthorized'), { description: back ? 'Its datasets are loading again' : again.length ? 'Its failed loads started again' : 'Its loads resume on schedule' });
         } }) : null,
       h(IK.ConnectDialog, { open: wizOpen, connector: connectFor, mark: 'logo', onOpenChange: setWizOpen, onCreate: create }),
-      dsOn ? h(IK.DatasetCreate, { target: dsInline ? null : dsFor, variant: dbQ[0], columnsAs: dcQ[0], connections: list, datasets: datasets,
+      dsOn ? h(IK.DatasetCreate, { target: dsFor, variant: dbQ[0], columnsAs: dcQ[0], connections: list, datasets: datasets,
         onClose: function () { setDsFor(null); }, onSave: saveDataset }) : null,
       /* For a Metric: Metrics' Add metric window on this connection — the metric's datasets are made here and load */
       dsOn ? h(IK.MxAddMetricWindow, { open: !!mxPick, onOpenChange: function (o) { if (!o) setMxPick(null); },
@@ -822,7 +803,7 @@
           if (m.name !== name || !m.added) return m; var o = m.edited && IK.MXR_METRICS.filter(function (x) { return x.id === m.id; })[0];
           return Object.assign({}, o || m, { added: false, edited: false, def: null, verified: null, connection: null }); }); }); }
       }, dsById(dsPanel) && dsById(dsPanel).shared ? SHARED_DS_RO : null)) : null,
-      dsOn && !dsInline ? h(IK.DsDataView, { dataset: dsView ? dsById(dsView) : null,
+      dsOn ? h(IK.DsDataView, { dataset: dsView ? dsById(dsView) : null,
         onClose: function () { setDsView(null); }, onDetails: function (d) { setDsPanel(d.id); } /* over the data, as in page */,
         /* Edit beside the details switch, as the in-page head has it (user, 2026-12-17: «досі не додав кнопку
            Edit, яка мала бути біля іконки експанду колапсу»); the data stays open under the editor, so saving
@@ -842,7 +823,7 @@
         wsNames: dsView ? wsOfDs(dsById(dsView)) : [], links: dsView ? dsWsLinks(dsById(dsView)) : [],
         shared: !!(dsView && (dsById(dsView) || {}).shared), free: free }) : null,
       dsOn ? h(IK.DsRefreshErrors, { dataset: dsErr ? datasets.filter(function (d) { return d.id === dsErr; })[0] || null : null, onOpenChange: function (o) { if (!o) setDsErr(null); } }) : null,
-      dsOn && !(dsEdit && dsInline) ? editBuilder(false) : null,
+      dsOn ? editBuilder() : null,
       dsOn ? h(D.ConfirmationDialog, {
         open: !!dsDel, variant: 'destructive', cancelLabel: 'Cancel', confirmLabel: 'Delete',
         title: dsDel ? 'Delete ' + dsDel.id + '?' : '',

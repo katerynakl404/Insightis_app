@@ -146,9 +146,6 @@
       h('main', { className: 'ik-dsb-main ik-mxv-main' }, h(IK.MxValue, { metric: m, lead: 'trend', wide: true, onRefresh: p.onRefresh, refreshing: p.refreshing })),
       h('aside', { className: 'ik-mxe-side ik-mxv-side' }, p.status || null, h(Ask, { stack: true, lift: true, onChat: p.onChat }),
         h(HowCounted, { open: true, ctx: c, metric: m, sqlAs: p.sqlAs, onEdit: p.onEdit })));
-    if (p.layout === 'page') return h('div', { className: 'ik-mxv-pagegrid' },
-      h('div', { className: 'flex min-w-0 flex-col gap-6' }, h(IK.MxValue, { metric: m, lead: 'trend' })),
-      h('aside', { className: 'ik-mxv-rail' }, p.status || null, h(Ask, { stack: true, onChat: p.onChat }), p.decide || null, h(HowCounted, { ctx: c, metric: m, sqlAs: p.sqlAs, onEdit: p.onEdit })));
     return h('div', { className: 'flex flex-col gap-5' }, h(Ask, { onChat: p.onChat }), p.status || null, h(IK.MxValue, { metric: m, lead: 'trend' }), h(HowCounted, { ctx: c, metric: m, sqlAs: p.sqlAs, onEdit: p.onEdit }));
   }
 
@@ -157,8 +154,9 @@
   /* the check as a page of its own, with its own address (user, 2026-12-10: «окремий URL, щоб можна було оновлювати»):
      the draft rides in sessionStorage, so a reload keeps it; ?m=<alias> opens a catalog metric without one */
   IK.MX_VERIFY_PAGE = 'concept/metric-verify.html';
-  /* ?dsform rides along: the check opens as the form did — Full screen or In page (user, 2026-12-15: «верифікація … через full page») */
-  IK.mxVerifyPageHref = function (m) { var f = new URLSearchParams(location.search).get('dsform'); return IK.pageHref(IK.MX_VERIFY_PAGE + '?m=' + encodeURIComponent(m.alias || m.id || '') + (f ? '&dsform=' + encodeURIComponent(f) : '')); };
+  /* it opens on a full page, the only way (user, 2026-12-15: «верифікація … через full page», 2026-12-21: «ми ж домовились,
+     що в нас будуть full page») — no In page variant, so no ?dsform to carry along */
+  IK.mxVerifyPageHref = function (m) { return IK.pageHref(IK.MX_VERIFY_PAGE + '?m=' + encodeURIComponent(m.alias || m.id || '')); };
 
   /* the verified metric whose data changed / the one still verified */
   function Status(p) {

@@ -41,3 +41,14 @@
 .ik-dsb-band + .ik-dsb-band { border-top: 1px solid hsl(var(--stroke-border)); }
 /* never shrinks below its content: the pane scrolls it, so the bottom padding stays under the last row as the top one over the first (user, 2026-12-09: «знизу превью мала б бути така ж дистанція як зверху») */
 .ik-dsb-inline-preview { display: flex; flex: 1 0 auto; flex-direction: column; min-width: 0; min-height: 24rem; }
+
+/* A required choice left empty when Save was pressed: its section is ringed, so the error is seen on a full
+   screen where the button is at the top right and the field far down the side (user, 2026-12-21: «ця помилка
+   абсолютно не видна … зроби якийсь тост … який би підсвічував секцію»). The ring is the error colour at the
+   section's own corner radius; the toast says the same thing in words. */
+.ik-dsb-miss {
+  border-radius: .75rem;
+  outline: 1px solid hsl(var(--fb-red));
+  outline-offset: .625rem;
+  scroll-margin: 2rem;
+}

@@ -32,7 +32,7 @@
        taken: ['contacts'],                                 // table ids that are already datasets
        initialTable: 'deals',                               // optional — opens with this table chosen
        failure: 'API key expired …',                         // optional — the connection cannot be read: Preview says why
-       dataset: d, onSaveEdit: function (d, rate) {}          // optional — Edit an existing dataset (its refresh rate)
+       dataset: d, onSaveEdit: function (d, next) {}         // optional — Edit: the same screen filled with that dataset
        onSave: function (d) {},   // { id, table, connector, connection, columns, hist, rate, runNow, rows }
        onClose: function () {}
      })                                                                                                    */
@@ -87,7 +87,7 @@
         onOpenChange: function (o) { if (!o) setPending(null); }, onConfirm: function () { var go = pending; setPending(null); if (go) go(); } }) };
   };
 
-  /* ── the builder's choices — kept by the builder, so Back from step 2 finds them all ── */
+  /* ── the builder's choices — one screen holds them all ── */
   function useChoices() {
     var s = R.useState({ table: null, picked: {}, hist: {}, preview: null }), sel = s[0], set = s[1];
     var b = R.useState(false), busy = b[0], setBusy = b[1];
@@ -98,6 +98,15 @@
     return {
       sel: sel, busy: busy, touched: touched,
       reset: function () { clearTimeout(timer.current); setBusy(false); setTouched(false); set({ table: null, picked: {}, hist: {}, preview: null }); },
+      /* Edit opens the screen already filled with the dataset: its table ticked, its columns, how far back it
+         loads. Nothing here is the person's doing, so touched stays false and the unsaved guard keeps quiet
+         until they change something (user, 2026-12-21: «Edit мав відкривати повністю Edit Mode») */
+      seed: function (tableId, cols, hist) {
+        clearTimeout(timer.current); setBusy(false); setTouched(false);
+        var pk = {}, hh = {};
+        if (tableId) { pk[tableId] = (cols || []).slice(); if (hist) hh[tableId] = hist; }
+        set({ table: tableId || null, picked: pk, hist: hh, preview: null });
+      },
       pickTable: function (id, quiet) { if (!quiet) setTouched(true); set(function (x) { return Object.assign({}, x, { table: id }); }); },
       toggle: function (t, name, on) {
         setTouched(true);
@@ -121,7 +130,7 @@
 
   /* ── the parts both variants share ── */
   function Section(p) {
-    return h('section', { className: 'flex flex-col gap-2.5' },
+    return h('section', { className: IK.cx('flex flex-col gap-2.5', p.miss && 'ik-dsb-miss') },
       /* the side panel's one label style: a DevartUI field label's (label14, body ink — FieldLabel, as Refresh rate and
        Load data for are), so a section and a field read alike (user, 2026-12-08) */
       h(D.Typography, { element: 'h2', textStyle: 'label14', textColor: 'body' }, p.title), p.children);
@@ -294,11 +303,11 @@
     if (!open.length) return h('aside', { className: 'ik-dsb-side' }, h(D.StatusView, { surface: 'embedded', size: 'md', title: 'Every table is a dataset already',
       description: 'All the tables ' + p.connector + ' offers here are loaded. Open one from the datasets list to change it' }));
     return h('aside', { className: 'ik-dsb-side' },
-      h(Section, { title: 'Table' }, h(TableField, { connector: p.connector, taken: p.taken, value: ch.sel.table, onChange: ch.pickTable }),
+      h(Section, { title: 'Table', miss: p.missTable }, h(TableField, { connector: p.connector, taken: p.taken, value: ch.sel.table, onChange: ch.pickTable }),
         p.missTable ? h('div', { className: 'mt-1.5' }, fieldError('Select a table')) : null),
       t && IK.dsDateColumn(t.cols) ? h(LoadDataFor, { value: histOf(ch.sel, t), onChange: function (v) { ch.setHist(t, v); } }) : null,
-      t ? h(ColumnList, { key: t.id, table: t, sel: ch.sel, look: p.look, miss: p.missCols,
-        onToggle: function (n, v) { ch.toggle(t, n, v); }, onSelectAll: function () { ch.selectAll(t); }, onClear: function () { ch.clear(t); } }) : null,
+      t ? h('div', { className: IK.cx(p.missCols && 'ik-dsb-miss') }, h(ColumnList, { key: t.id, table: t, sel: ch.sel, look: p.look, miss: p.missCols,
+        onToggle: function (n, v) { ch.toggle(t, n, v); }, onSelectAll: function () { ch.selectAll(t); }, onClear: function () { ch.clear(t); } })) : null,
       t ? h(LargeLoad, { table: t, hist: histOf(ch.sel, t) }) : null,
       /* when it loads, on the same screen — the rate was a step of its own, and a dataset is made in one
          (user, 2026-12-17: «попередній крок мав мати кнопку Create Dataset») */
@@ -429,125 +438,79 @@
     return h('main', { className: 'ik-dsb-main' }, bar, tail, body);
   }
 
-  /* ── step 2: set it up ── */
-  /* no "Share with": the redesign has no workspaces (user, 2026-12-10) — the field, and sharing a dataset at all, is
-     parked for the workspace task (_local/workspaces-on-redesign-2026-12-10/) */
-  function SetUp(p) {
-    var t = p.table, cols = p.cols || selectedCols(p.sel, t), strategy = IK.dsStrategy(t), dc = IK.dsDateColumn(t.cols);
-    var hist = p.hist || histOf(p.sel, t);
-    return h('div', { className: 'flex min-h-0 flex-1' },
-      h('main', { className: 'ik-dsb-main' },
-        h(IK.DataPreviewGrid, { label: t.id, columns: cols, rows: p.edit ? 8 : undefined, emptyText: p.edit ? undefined : 'No data yet. It appears after the first load' })),
-      h('aside', { className: 'ik-dsb-side ik-dsb-side-end' },
-        h(Section, { title: 'Name' },
-          h('div', { className: 'flex flex-col gap-1' },
-            h('span', { className: 'text-sm font-medium text-ink-primary' }, t.id),
-            h('span', { className: 'text-xs text-ink-secondary' }, 'Queried as prep.' + t.id))),
-        h(Section, { title: 'Data source' },
-          h('div', { className: 'flex items-center gap-2' },
-            h(IK.ConnectorMark, { connector: p.connector, size: 'sm' }),
-            h('div', { className: 'flex min-w-0 flex-col' },
-              /* the connection as a link to its details — LinkButton secondary, as Metric details' Linked to (no colour of its own); the source is said by its mark (user, 2026-12-07) */
-              p.onConnection ? h(D.LinkButton, { href: '#', variant: 'secondary', className: 'self-start truncate',
-                onClick: function (e) { e.preventDefault(); p.onConnection(p.connection); } }, p.connection)
-                : h('span', { className: 'truncate text-sm font-medium text-ink-primary' }, p.connection),
-              h('span', { className: 'truncate text-xs text-ink-secondary' }, t.src)))),
-        /* the refresh rate and the first load are one decision — when it loads — so they sit together, 8px apart, not a
-           section away (user, 2026-12-08: «чому не ближче? воно ж взаємопов'язане») */
-        h('div', { className: 'flex flex-col gap-2' }, h(D.Select, {
-          size: 'md', label: 'Refresh rate', value: strategy.kind === 'full' ? 'never' : p.rate, disabled: !!p.rateLock || strategy.kind === 'full', onValueChange: function (v) { if (v) p.setRate(v); },
-          /* every rate: the mockup greyed out 15 min – 3 h 'for the plan' (a PowerMetrics guess), but Pro is Insightis's top
-             plan and Free never gets here — a lower paid tier would bring the lock back (DS_RATES' third field) */
-          options: IK.DS_RATES.map(function (r) { return { id: r[0], label: r[1] }; })
-        }),
-        p.rateLock ? h(D.StatusLine, { variant: 'neutral' }, p.rateLock)
-          /* in full: locked to Never, as the mockup's refreshRule (and the edit form) */
-          : strategy.kind === 'full' ? h(D.StatusLine, { variant: 'neutral' }, 'Loaded in full each time: ' + strategy.reason.toLowerCase() + ' — it refreshes when you ask') : null,
-          p.edit ? null : h('label', { className: 'flex items-start gap-2 text-sm text-ink-primary' },
-            h(IK.Checkbox, { checked: p.runNow, onCheckedChange: function (v) { p.setRunNow(v === true); }, 'data-bridge-size': 'sm', className: 'mt-0.5' /* 16px beside the 14px label: centred on its 20px line */ }),
-            'Start the first load after saving')),
-        dc ? h(Section, { title: 'Load data for' },
-          h('span', { className: 'text-sm text-ink-primary' },
-            IK.DS_HIST.filter(function (x) { return x[0] === hist; })[0][1] + ' · ' + (function (n) { return n.toLocaleString('en-US') + (n === 1 ? ' row' : ' rows'); })(IK.dsFilteredRows(t, hist)))) : null,
-        p.edit ? h(Section, { title: 'Last load' }, h('span', { className: 'flex' }, h(IK.DsDatasetStatus, { d: p.edit }))) : null,
-        null));
-  }
-
   IK.DatasetBuilder = function DatasetBuilder(p) {
     var ch = useChoices();
-    var st = R.useState('choose'), step = st[0], setStep = st[1];
     var rs = R.useState('24h'), rate = rs[0], setRate = rs[1];
     var rn = R.useState(true), runNow = rn[0], setRunNow = rn[1];
     var taken = p.taken || [];
 
-    /* a new open starts over */
+    /* a new open starts over — Create empty, Edit filled with the dataset it was called on, so Edit IS the
+       create screen with its answers already in it (user, 2026-12-21: «кнопка Edit датасету мала би відкривати
+       таке саме, як при створенні датасету … Edit мав відкривати повністю Edit Mode») */
     R.useEffect(function () {
       if (!p.open) return;
-      ch.reset(); setStep('choose'); setRunNow(true);
+      var d = p.dataset;
+      if (d) {
+        var td = IK.dsTable(d.id);
+        /* the columns it was made with: what the dataset carries, minus the key and the change column (they are
+           always in and cannot be unticked) */
+        var had = (d.colList || (td ? td.cols.slice(0, d.cols) : [])).map(function (c) { return c && c.n ? c.n : c; });
+        var free = td ? had.filter(function (n) {
+          var col = td.cols.filter(function (c) { return c.n === n; })[0];
+          return col && !IK.dsIsLocked(col);
+        }) : had;
+        ch.seed(d.id, free, d.hist);
+        setRate(d.rate || 'never');
+        /* an existing dataset has loaded already: it does not reload on save unless asked */
+        setRunNow(false);
+        return;
+      }
+      ch.reset(); setRunNow(true);
       /* opened for one table (a metric's Data needed → New Dataset): it starts chosen */
       if (p.initialTable) ch.pickTable(p.initialTable, true);
-    }, [p.open, p.connector, p.initialTable]);
+    }, [p.open, p.connector, p.initialTable, p.dataset && p.dataset.id]);
 
-    /* Edit — an existing dataset (p.dataset): straight to its settings; only how often it refreshes changes (the mockup's
-       DatasetEditor in edit mode). Locked, with the reason, when it loads in full each time, its connection cannot be read
-       or a full reload is queued. */
-    var er = R.useState(null), editRate = er[0], setEditRate = er[1];
-    R.useEffect(function () { if (p.open && p.dataset) setEditRate(p.dataset.rate || 'never'); }, [p.open, p.dataset && p.dataset.id]);
+    /* Edit and Create share every hook and the same screen; what differs is the title, the button and where the
+       answers go (p.onSaveEdit) */
     var rt = R.useState(false), rateSet = rt[0], setRateSet = rt[1];
     R.useEffect(function () { if (p.open) setRateSet(false); }, [p.open]);
-    var dirty = !!p.open && (p.dataset ? (editRate != null && editRate !== (p.dataset.rate || 'never')) : ch.touched || rateSet);
+    var dirty = !!p.open && (ch.touched || rateSet);
     var guard = IK.useUnsavedGuard(dirty, { title: p.dataset ? 'Discard your changes?' : 'Discard this dataset?' });
-    /* every hook of the builder is called before the Edit branch returns: one component serves Create and Edit, and a
-       hook after that return would be skipped in Edit — React then renders the screen blank */
     var trd = R.useState(false), tried = trd[0], setTried = trd[1];
     function close() { guard.ask(p.onClose); }
     function out(x) { return h(IK.Fragment, null, x, guard.dialog); }
     function setRateByHand(v) { setRateSet(true); setRate(v); }
     function setRunNowByHand(v) { setRateSet(true); setRunNow(v); }
-    /* inline: the refresh rate follows the table chosen (incremental → every 24 hours, in full → never), as Use This Data does */
-    R.useEffect(function () {
-      if (!p.inline || !ch.sel.table) return;
-      var tt = IK.dsTable(ch.sel.table); if (tt) setRate(IK.dsStrategy(tt).kind === 'cursor' ? '24h' : 'never');
-    }, [p.inline, ch.sel.table]);
-    if (p.dataset) {
-      var dx = p.dataset, tx = IK.dsTable(dx.id) || { id: dx.id, src: dx.origin, rows: dx.rows, key: 'Id', change: null, cols: IK.mxeColumnsOf ? IK.mxeColumnsOf(dx) : [] };
-      var full = IK.dsStrategy(tx).kind === 'full';
-      var lock = p.failure ? 'Paused until the connection is reauthorized' : dx.status === 'stale' ? 'Locked until the full reload finishes'
-        : full ? 'Loaded in full each time: ' + IK.dsStrategy(tx).reason.toLowerCase() + ' — it refreshes when you ask' : null;
-      var setUp = h(SetUp, { table: tx, sel: ch.sel, cols: dx.colList || tx.cols.slice(0, dx.cols), hist: dx.hist, connector: p.connector, connection: p.connection, onConnection: p.onConnection,
-        rate: editRate || dx.rate, setRate: setEditRate, rateLock: lock, edit: dx });
-      /* in the page, as Create Dataset is (user, 2026-12-08: «чому едіт та адд не зробити однаково»): one card in the page's
-         column, the commit as its sticky divided footer — Cancel · Save Changes; the page gives the head (the dataset's
-         name, Back, the connection) — IK.datasetEditHead */
-      if (p.inline) {
-        if (!p.open) return null;
-        return out(h(D.Card, { variant: 'outline', className: 'ik-dsb-inline-card' },
-          h('section', { className: 'ik-dsb-band' }, setUp),
-          h(D.CardFooter, { sticky: true, divided: true, className: 'justify-end px-6 py-4' },
-            h(D.Button, { variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'),
-            h(D.Button, { variant: 'primary', size: 'sm', onClick: function () { if (p.onSaveEdit) p.onSaveEdit(dx, editRate || dx.rate); } }, 'Save Changes'))));
-      }
-      return out(h(IK.FullScreenLayer, {
-        open: !!p.open, onClose: close, title: dx.id, mark: h(IK.ConnectorMark, { connector: p.connector, size: 'sm' }),
-        actions: [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'), h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: function () { if (p.onSaveEdit) p.onSaveEdit(dx, editRate || dx.rate); } }, 'Save Changes')]   /* Cancel beside the commit, in the head (user, 2026-12-15: «бракує кнопки cancel») */
-      }, setUp));
-    }
     var t = ch.sel.table ? IK.dsTable(ch.sel.table) : null;
     var canUse = !!t && chosenCount(ch.sel, t) > 0;
-    /* Save Dataset / Use This Data are never disabled (user, 2026-12-08): pressed with a required choice missing, it says
-       which — the table, or at least one column — under that field (DevartUI StatusLine error: DevartUI's Autocomplete
-       has no error state of its own yet) */
+    /* Save is never disabled (user, 2026-12-08): pressed with a required choice missing, it says which. The line under
+       the field alone was missed on a full screen, where the button is at the top right and the field far down the side
+       (user, 2026-12-21: «ця помилка абсолютно не видна … зроби якийсь тост … який би підсвічував секцію»), so pressing
+       it does three things at once: a toast with what is missing, a ring around that section, and the section scrolled
+       into view. */
     var missTable = tried && !t, missCols = tried && !!t && chosenCount(ch.sel, t) === 0;
-    function needs() { if (canUse) return false; setTried(true); return true; }
+    function needs() {
+      if (canUse) return false;
+      setTried(true);
+      D.toast.error('Fill in the required fields', { description: !t ? 'Choose a table to load, then the columns you need' : 'Select at least one column of ' + ch.sel.table });
+      /* after the ring is painted: the browser scrolls to the first section that is missing something */
+      setTimeout(function () {
+        var el = document.querySelector('.ik-dsb-miss');
+        if (el && el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 0);
+      return true;
+    }
     /* kept for the rate's default when a table is picked — there is no second step to carry it any more */
     function pickedRate() { return t && IK.dsStrategy(t).kind === 'full' ? 'never' : rate; }
     function save() {
       if (needs()) return;
-      var cols = selectedCols(ch.sel, t);
-      p.onSave && p.onSave({
-        id: t.id, table: t, connector: p.connector, connection: p.connection, columns: cols,
+      var next = {
+        id: t.id, table: t, connector: p.connector, connection: p.connection, columns: selectedCols(ch.sel, t),
         hist: histOf(ch.sel, t), rate: pickedRate(), runNow: runNow, rows: IK.dsFilteredRows(t, histOf(ch.sel, t))
-      });
+      };
+      /* Edit: the same answers, written back to the dataset this opened on */
+      if (p.dataset) { p.onSaveEdit && p.onSaveEdit(p.dataset, next); return; }
+      p.onSave && p.onSave(next);
     }
     var mark = h(IK.ConnectorMark, { connector: p.connector, size: 'sm' });
 
@@ -556,52 +519,6 @@
        settings and nothing else, all of it on screen"): the data, the columns, the preview (still on Preview Data), the
        settings, and the commit as the card's last band — Cancel · Save Dataset — not a bar over the page. The page gives the
        head: "New dataset", Back, the connection. */
-    if (p.inline) {
-      if (!p.open) return null;
-      var left = IK.dsCatalogOf(p.connector);
-      if (!left.length) return out(h(D.Card, { variant: 'outline', className: 'ik-dsb-inline' }, h('div', { className: 'ik-dsb-band' },
-        h(D.StatusView, { surface: 'embedded', size: 'md', title: 'Every table is a dataset already', description: 'All the tables ' + p.connector + ' offers here are loaded' }))));
-      var strat = t ? IK.dsStrategy(t) : null;
-      function band(kids, cls) { return h('section', { className: IK.cx('ik-dsb-band', cls) }, kids); }
-      /* LinkAI's Permissions card (user, 2026-12-08: «на сторінці мав взяти подібний підхід — ліва панель, а на правій
-         превью»): one card — its head (what this is), DevartUI SplitPane (the form as the left panel, pinned and scrolling
-         on its own; the preview on the right), the commit as the card's sticky divided footer. Stacks below lg. */
-      var formList = h('div', { className: 'ik-dsb-inline' },
-        band([h(Section, { key: 't', title: 'Table' }, h(TableField, { connector: p.connector, taken: taken, value: ch.sel.table, onChange: ch.pickTable }),
-          missTable ? h('div', { className: 'mt-1.5' }, fieldError('Select a table')) : null),
-          t && IK.dsDateColumn(t.cols) ? h(LoadDataFor, { key: 'h', value: histOf(ch.sel, t), onChange: function (v) { ch.setHist(t, v); } }) : null,
-          t ? h(LargeLoad, { key: 'l', table: t, hist: histOf(ch.sel, t) }) : null,
-          /* when it loads, as one group (rate · why in full · the first load), 8px apart (user, 2026-12-08) */
-          t ? h('div', { key: 'r', className: 'flex flex-col gap-2' },
-            h(D.Select, { size: 'md', label: 'Refresh rate', value: strat && strat.kind === 'full' ? 'never' : rate, disabled: !!(strat && strat.kind === 'full'), onValueChange: function (v) { if (v) setRateByHand(v); },
-              options: IK.DS_RATES.map(function (r) { return { id: r[0], label: r[1] }; }) }),
-            strat && strat.kind === 'full' ? h(D.StatusLine, { variant: 'neutral' }, 'Loaded in full each time: ' + strat.reason.toLowerCase() + ' — it refreshes when you ask') : null,
-            h('label', { className: 'flex items-start gap-2 text-sm text-ink-primary' },
-              h(IK.Checkbox, { checked: runNow, onCheckedChange: function (v) { setRunNowByHand(v === true); }, 'data-bridge-size': 'sm', className: 'mt-0.5' }), 'Start the first load after saving')) : null,
-          ]),
-        t ? band([h(ColumnList, { key: t.id, table: t, sel: ch.sel, look: p.columnsAs, miss: missCols, onToggle: function (n, v) { ch.toggle(t, n, v); }, onSelectAll: function () { ch.selectAll(t); }, onClear: function () { ch.clear(t); } })]) : null,
-        null);
-      /* no card head: the page's own says it (New dataset, the connection beside it) — a "Choose data" title and a line
-         naming the connection again only repeated it (user, 2026-12-08: «для чого choose data, якщо є описовий текст? …
-         вказувати ще раз connection»); what to do is in the fields and the preview's empty state */
-      return out(h(D.Card, { variant: 'outline', className: 'ik-dsb-inline-card' },
-        /* pin 'content': the form scrolls with the page, the preview stays in view — one scroll, not two side by side
-           (user, 2026-12-08: «тобі не здається що забагато елементів скроляться») */
-        D.splitPane({ pin: 'both' /* the form scrolls on its own, the preview beside it; their bottoms meet (user, 2026-12-09) */, ruled: false /* the card's edge is the line (user: «зайве задвоєння») */, list: formList, listWidth: '23.75rem' /* the same form column as the metric editor's and the full-screen panel (user, 2026-12-09) */, stackBelow: D.BREAKPOINTS.lg, stickyTop: 'var(--list-header-height, 5.5rem)' /* the page scrolls below the review bar: its height is not counted again (user, 2026-12-09: «величезний білий шматок під час скролу») */, stickyBottom: '4.5rem' },
-          h('div', { className: 'ik-dsb-inline-preview' }, h(PreviewPane, { table: t, choices: ch, connector: p.connector, failure: p.failure }))),
-        h(D.CardFooter, { sticky: true, divided: true, className: 'justify-end px-6 py-4' },
-          h(D.Button, { variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'),
-          h(D.Button, { variant: 'primary', size: 'sm', onClick: save }, 'Save Dataset'))));
-    }
-
-    if (step === 'edit' && t) {
-      return out(h(IK.FullScreenLayer, {
-        open: !!p.open, onClose: close, onBack: function () { setStep('choose'); }, backLabel: 'Back to the data',
-        title: t.id, mark: mark,
-        actions: [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'), h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: save }, 'Save Dataset')]
-      }, h(SetUp, { table: t, sel: ch.sel, connector: p.connector, connection: p.connection, onConnection: p.onConnection, rate: rate, setRate: setRateByHand, runNow: runNow, setRunNow: setRunNowByHand })));
-    }
-
     /* List: the form on the left, the preview on the right from the start — a static layout, as Tree (no centred form
        sliding aside, no fade-in); the preview pane's own Preview Data reads the rows */
     var strat = t ? IK.dsStrategy(t) : null;
@@ -622,36 +539,26 @@
         h(PreviewPane, { table: t, choices: ch, connector: p.connector, failure: p.failure }));
     return out(h(IK.FullScreenLayer, {
       open: !!p.open, onClose: close,
-      title: 'Choose data for your dataset', mark: mark, badge: p.connection,   /* the connection's name; the mark already says the source */
-      actions: [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'), h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: save }, 'Create Dataset')]
+      /* Edit wears the dataset's own name; Create says what the screen is for */
+      title: p.dataset ? p.dataset.id : 'Choose data for your dataset', mark: mark, badge: p.connection,   /* the connection's name; the mark already says the source */
+      actions: [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'), h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: save }, p.dataset ? 'Save Changes' : 'Create Dataset')]
     }, body));
   };
 
   /* ── Create Dataset, one flow wherever it starts (Data Sources, Metrics, a metric's New Dataset) — the builder for one
-     connection, full screen or in the page (p.page), with what every caller needs worked out once: the failure of a
+     connection, with what every caller needs worked out once: the failure of a
      connection whose check failed, the names already taken on it (user, 2026-12-08: «чому створення датасету … окремо на
      метриках і окремо … яка в цьому логіка?»)
-       h(IK.DatasetCreate, { target: { name, label, table? } | null, page, variant, columnsAs, connections, datasets,
-         onClose, onSave(d) })
-       IK.datasetPageHead(target, onBack, backLabel) → IK.ListPage props for the page form: New dataset, the connection
-         beside it (titleBadge with its mark), Back, the head fixed ── */
+       h(IK.DatasetCreate, { target: { name, label, table? } | null, variant, columnsAs, connections, datasets,
+         onClose, onSave(d) }) ── */
   IK.DatasetCreate = function DatasetCreate(p) {
     var t = p.target;
     var c = t ? (p.connections || []).filter(function (x) { return (x.label || x.name) === t.label; })[0] : null;
-    return h(IK.DatasetBuilder, { open: !!t, inline: !!p.page, variant: p.variant, columnsAs: p.columnsAs,
+    return h(IK.DatasetBuilder, { open: !!t, variant: p.variant, columnsAs: p.columnsAs,
       connector: t ? t.name : 'HubSpot', connection: t ? t.label : '', initialTable: t && t.table || null,
       /* a connection whose last check failed cannot be read: its preview says why */
       failure: c && c.status === 'error' ? (c.error || 'Last check failed') + '.' : null,
       taken: t ? (p.datasets || []).filter(function (d) { return d.connection === t.label; }).map(function (d) { return d.id; }) : [],
       onClose: p.onClose, onSave: p.onSave });
-  };
-  /* Edit in the page: the dataset's own name, Back, its connection beside it — as New dataset's head */
-  IK.datasetEditHead = function (d, onBack, backLabel) {
-    return { title: d.id, onBack: function () { IK.guardLeave(onBack); }, backLabel: backLabel, fixedHead: true,
-      badge: d.connection, badgeIcon: h(IK.ConnectorMark, { connector: d.connector, size: 'xs' }) };
-  };
-  IK.datasetPageHead = function (t, onBack, backLabel) {
-    return { title: 'New dataset', onBack: function () { IK.guardLeave(onBack); }, backLabel: backLabel, fixedHead: true,
-      badge: t.label, badgeIcon: h(IK.ConnectorMark, { connector: t.name, size: 'xs' }) };
   };
 })();

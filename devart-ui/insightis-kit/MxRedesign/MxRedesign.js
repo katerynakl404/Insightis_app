@@ -361,7 +361,7 @@
     /* sm everywhere — the panel, the editor's preview and the check page (md there was tried and found too big, 2026-12-10) */
     /* the full-screen check and the editor's full-screen preview take дизайн DevartUI's middle step, md 32 (§232 — made for
        this: the old md, 38, read far too big here, sm 26 is a toolbar size; user, 2026-12-15 «меншу версію», «новий розмір»);
-       sm on a phone, in the panel and In page */
+       sm on a phone and in the panel */
     var sz = (p.wide || p.big) && !phone ? 'md' : 'sm';
     var periodSw = pts.length > 1 ? h(D.SegmentedControl, { value: period, onValueChange: function (v) { if (v) setPeriod(v); }, size: sz },
       h(D.SegmentedControlList, { 'aria-label': 'Period' }, MXV_PERIODS.map(function (o) {
@@ -448,7 +448,7 @@
             : view === 'table' ? table : h(D.Card, { variant: 'outline', className: 'p-4' }, body),
           /* the check: the chart, and the table of its points under it — see the shape, then hold each figure against yours
              (user, 2026-12-10: «може треба чарт і під ним таблицю?»); Chart · SQL above */
-          p.wide ? null : p.lead === 'trend' && view !== 'table' && pts.length > 1 ? table : null));   /* In page: the table under the chart, as before */   /* the Table's own frame, no Card round it */
+          p.wide ? null : p.lead === 'trend' && view !== 'table' && pts.length > 1 ? table : null));   /* not wide: the table under the chart, as before */   /* the Table's own frame, no Card round it */
   };
 
   /* ── My metrics ── */
@@ -1250,14 +1250,10 @@
 
     /* the tabs as Data Sources has them: the full width of the content, 16px to what follows; each with its count —
        the trigger's own count (DevartUI TabsTrigger count — its Counter, user 2026-12-08: «подивись в дизайн системі як») */
-    var asPage = p.editorAs === 'page' && !!editor;
-    /* the dataset builder in the page, as Data Sources' "In page" (builderAs: 'page'): its head is the page's — New dataset,
-       the connection beside it, Back — over the editor's head while it is open; the editor stays mounted under it (hidden),
-       so a metric being made keeps what was set (user, 2026-12-08: «де ділася взагалі вбудована сторінка?») */
-    var buildPage = p.builderAs === 'page' && !!build;
-    /* Open Data follows the same switch: in the page, its head the page's (IK.dsDataHead) */
+    /* the metric editor, the dataset builder and Open Data each open as a full-screen layer over the list — the only way
+       they open (user, 2026-12-21: «ми ж домовились, що в нас будуть full page»); the In page variants and their head
+       hand-up (onHead) are gone */
     var viewDs = dataView ? datasets.filter(function (d) { return d.id === dataView.id && d.connection === dataView.connection; })[0] || null : null;
-    var viewPage = p.builderAs === 'page' && !!viewDs;
     /* Details over the data, which stays under it (user, 2026-12-09: «кнопка деталей відкриває панель не поверх сторінки а викидає на таблицю») */
     function viewDetails(d) { setDsPanel(d); }
     /* the dataset's workspace side, from the page: where it is read, how it is shared and taken back. Without
@@ -1270,48 +1266,24 @@
       return { wsNames: dsWsOf(d), links: dsWsLinks(d), wsLocked: dsws.locked,
         onRemoveFromWorkspace: dsws.onRemove ? function (it) { dsws.onRemove(it, d); } : undefined };
     }
-    /* the data page's own fold, as Data Sources has it */
-    var dk = R.useState(true), dsDock = dk[0], setDsDock = dk[1];
     /* Edit opens the table's own editor HERE, over the data or the panel it was pressed in, and saving closes
        it back onto that screen — it used to carry the person off to Data Sources and leave them there (user,
        2026-12-17: «після сейву метрики, дата-сорсу і так далі ми повертаємось на попередню сторінку») */
     var dse = R.useState(null), dsEditId = dse[0], setDsEdit = dse[1];
     var dsEditDs = dsEditId ? datasets.filter(function (x) { return x.id === dsEditId; })[0] || null : null;
-    var eh = R.useState(null), editorHead = eh[0], setEditorHead = eh[1];
-    R.useEffect(function () {
-      if (!p.onHead) return;
-      p.onHead(buildPage ? IK.datasetPageHead(build, function () { setBuild(null); })
-        : viewPage ? IK.dsDataHead(viewDs, function () { setDataView(null); }, function () { setDsDock(!dsDock); }, 'Back to metrics',
-            { onEdit: function (d) { setDsEdit(d.id); }, detailsOn: dsDock, wsLocked: dsws.locked,
-              onShare: dsws.onShare && viewDs && !viewDs.shared ? dsws.onShare : undefined }) : editorHead);
-    }, [buildPage, build && build.label, viewPage, viewDs && viewDs.id, editorHead, dsDock]);
-    var hideList = asPage || buildPage || viewPage;
     /* what is on screen, for the page's review switches (each shows only where it acts) */
     /* picker: the Add a metric picker is open (its list plays the add's moment); loading: a dataset loads (My metrics' cells play the load) */
     var anyLoading = datasets.some(function (d) { return d.status === 'loading'; });
     R.useEffect(function () { if (p.onView) p.onView({ tab: tab, editor: !!editor, editing: !!(editor && editor.metric), builder: !!build, data: !!dataView, picker: !!picker, loading: anyLoading }); }, [tab, !!editor, !!build, !!dataView, !!picker, anyLoading]);
     return h('div', { className: 'flex flex-col gap-4' },
-      /* Create Dataset is one flow everywhere (IK.DatasetCreate): here in the page, or full screen below */
-      buildPage ? h(IK.DatasetCreate, { target: build, page: true, columnsAs: p.columnsAs, connections: conns, datasets: datasets,
-        onClose: function () { setBuild(null); }, onSave: function (d) { setBuild(null); if (p.onSaveDataset) p.onSaveDataset(d); } }) : null,
-      viewPage ? h(IK.DsDataView, Object.assign({ page: true, dock: dsDock, dataset: viewDs, onClose: function () { setDataView(null); },
-        onDockClose: function () { setDsDock(false); }, onDetails: viewDetails, onMetric: function (name) { var m = mxOf(name); if (m) setOpen(m.id); },
-        onConnection: function (label) { setConnPanel({ key: label, metrics: countFor(label) }); },
-        onAddMetric: function (d, how) { if (how === 'custom') setEditor({ metric: null, source: d.connector, connection: d.connection, table: d.id }); else setPicker({ source: d.connector, table: d.id }); },
-        onEditMetric: function (d, name) { var m = mxOf(name); if (m) setEditor({ metric: m }); },
-        onDeleteMetric: function (d, name) { var m = mxOf(name); if (m) patch(m.id, removed(m)); },
-        onShare: dsws.onShare }, dsWsProps(viewDs))) : null,
-      asPage ? h('div', { hidden: buildPage || viewPage }, h(IK.MxMetricEditor, { wsNamesOf: dsWsOf, shareNotice: p.shareNotice, onConnectSource: p.onConnectSource, open: true, asPage: true, onHead: setEditorHead, metric: editor.metric, source: editor.source, connection: editor.connection, table: editor.table,
-        connections: conns, datasets: datasets, metrics: metrics, onClose: function () { setEditor(null); }, onSave: saveMetric,
-        onNewDataset: function (c) { setBuild({ name: c.name, label: c.label || c.name, conn: c }); } })) : null,
-      hideList || p.mineOnly ? null : h(D.Tabs, { value: tab, onValueChange: setTab },
+      p.mineOnly ? null : h(D.Tabs, { value: tab, onValueChange: setTab },
         h(D.TabsList, { className: 'mb-0 flex w-full' },
           /* Library leads, as Catalog leads Data Sources (user, 2026-12-08) */
           (function () { var n = metrics.filter(function (m) { return !m.custom; }).length;
             return h(D.TabsTrigger, { value: 'library', count: n, countLabel: n + ' metrics in the library', children: 'Library' }); })(),
           h(D.TabsTrigger, { value: 'mine', disabled: !allMine.length, count: allMine.length, countLabel: allMine.length + (allMine.length === 1 ? ' metric' : ' metrics'), children: 'My metrics' }))),
-      hideList ? null : tab === 'mine' && allMine.length ? toolbar : null,
-      hideList ? null : tab === 'mine'
+      tab === 'mine' && allMine.length ? toolbar : null,
+      tab === 'mine'
         ? (allMine.length ? (!shownGroups.length ? h(D.StatusView, IK.mxrNoMatch({
               actions: findFiltered || words.length ? h(D.Button, { variant: 'secondary', size: 'sm', onClick: clearFind }, findFiltered ? 'Clear Filters' : 'Clear Search') : undefined }))   /* search alone too (user, 2026-12-09) */
           /* the Alias column as wide as the longest alias here, the same in every group's table — no fixed stretch (user, 2026-12-09:
@@ -1336,7 +1308,7 @@
             mine: function (id) { return mine.some(function (m) { return m.id === id; }); },
             onOpen: function (m) { setOpen(m.id); }, onAdd: add, onConnectFor: connectFor,
             onCreate: function (source, table) { setEditor({ metric: null, source: source, table: table }); } }),
-      opened && !asPage ? h(IK.DetailsPanel, Object.assign({ open: true, onOpenChange: function (o) { if (!o) setOpen(null); } }, props)) : null,
+      opened ? h(IK.DetailsPanel, Object.assign({ open: true, onOpenChange: function (o) { if (!o) setOpen(null); } }, props)) : null,
       del.dialog,
       h(D.Modal, { open: !!connFor, onOpenChange: function (o) { if (!o) setConnFor(null); } },
         /* sm: a short confirm, the small window (user, 2026-12-09: «величезне вікно … щоб воно було меншим») */
@@ -1357,7 +1329,7 @@
         cancelLabel: 'Cancel', confirmLabel: 'Remove Verification',
         onOpenChange: function (o) { if (!o) setUnverifyM(null); },
         onConfirm: function () { var m = unverifyM; setUnverifyM(null); if (m) { patch(m.id, { verified: null }); D.toast.success('Verification removed', { description: m.name }); } } }),
-      asPage ? null : h(IK.MxMetricEditor, { wsNamesOf: dsWsOf, shareNotice: p.shareNotice, onConnectSource: p.onConnectSource, open: !!editor && p.editorAs !== 'page', metric: editor ? editor.metric : null, source: editor ? editor.source : null, connection: editor ? editor.connection : null, table: editor ? editor.table : null,
+      h(IK.MxMetricEditor, { wsNamesOf: dsWsOf, shareNotice: p.shareNotice, onConnectSource: p.onConnectSource, open: !!editor, metric: editor ? editor.metric : null, source: editor ? editor.source : null, connection: editor ? editor.connection : null, table: editor ? editor.table : null,
         connections: conns, datasets: datasets, metrics: metrics, onClose: function () { setEditor(null); }, onSave: saveMetric,
         onNewDataset: function (c) { setBuild({ name: c.name, label: c.label || c.name, conn: c }); } }),
       h(IK.DsDatasetStart, { open: !!pick, source: pick ? pick.source : undefined, connections: conns,
@@ -1378,7 +1350,7 @@
           if (p.onDatasets) p.onDatasets(function (l) { return l.map(function (y) { return y.id === x.id && y.connection === x.connection ? Object.assign({}, y, { rate: rate }) : y; }); });
           D.toast.success('Changes saved', { description: x.id + ' refreshes ' + IK.dsRateLabel(rate).toLowerCase() });
         } }),
-      h(IK.DatasetCreate, { target: buildPage ? null : build, variant: p.builder || 'list', columnsAs: p.columnsAs, connections: conns, datasets: datasets,
+      h(IK.DatasetCreate, { target: build, variant: p.builder || 'list', columnsAs: p.columnsAs, connections: conns, datasets: datasets,
         onClose: function () { setBuild(null); },
         onSave: function (d) { setBuild(null); if (p.onSaveDataset) p.onSaveDataset(d); } }),
       /* a dataset shared with the person is read, not run: the panel keeps Open Data and drops every act that
@@ -1401,7 +1373,7 @@
           onErrors: undefined, onAddMetric: undefined, onEditMetric: undefined, onDeleteMetric: undefined,
           /* someone else's table is not yours to share on */
           onAddToWorkspace: undefined, onRemoveFromWorkspace: undefined } : null)),
-      p.builderAs === 'page' ? null : h(IK.DsDataView, Object.assign({ dataset: viewDs, onClose: function () { setDataView(null); }, onDetails: viewDetails,
+      h(IK.DsDataView, Object.assign({ dataset: viewDs, onClose: function () { setDataView(null); }, onDetails: viewDetails,
         /* the same acts the panel has, so the data opened from Metrics is not a poorer screen */
         onEdit: function (d) { setDsEdit(d.id); },
         onMetric: function (name) { var m = mxOf(name); if (m) setOpen(m.id); },

@@ -24,9 +24,3 @@
 @media (max-width: 900px) {
   .ik-dp-dock { width: 100%; border-left: 0; border-top: 1px solid hsl(var(--stroke-border)); }
 }
-
-/* the data screen in page: the rows on the left, the details docked on the trailing edge — the same pair the
-   full-screen one shows, so one screen does not read differently from the other (user, 2026-12-17) */
-.ik-dsv-page { display: flex; align-items: stretch; gap: 1.5rem; min-height: 0; }
-.ik-dsv-data { min-width: 0; flex: 1 1 auto; }
-@media (max-width: 900px) { .ik-dsv-page { flex-direction: column; } }
