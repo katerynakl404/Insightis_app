@@ -15,7 +15,8 @@
        badge: 'HubSpot · Marketing Hub',    // optional, after the title
        subtitle: 'Verify metric · …',       // optional, a quiet line under the title (the step, what it reads)
        after: h(IK.MxVerifyBadge, …),       // optional, a node after the title (a status of its own)
-       actions: h(D.Button, …),             // the commit, before Close
+       actions: h(D.Button, …),             // the commit, before Close — never a Cancel: Back is the cancel
+                                            // (user, 2026-12-21: «не треба cancel там, де вона просто дублює кнопку back»)
        backLabel: 'Back'                    // optional
      }, body)                                                                                          */
 (function () {

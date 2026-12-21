@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Check metric</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=fec412834b">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=fec412834b">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=9ced95d10c">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=9ced95d10c">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=fec412834b"></script>
-<script src="../../review-kit/review-kit.js?v=fec412834b"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=9ced95d10c"></script>
+<script src="../../review-kit/review-kit.js?v=9ced95d10c"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -64,8 +64,9 @@
     var phS = R.useState(phQ.matches), phone = phS[0], setPhone = phS[1];
     R.useEffect(function () { function on() { setPhone(phQ.matches); } phQ.addEventListener('change', on); return function () { phQ.removeEventListener('change', on); }; }, []);
     var heads = h('div', { className: 'flex items-center gap-2' },
-      /* a saved metric opened to check: nothing to save, so Cancel leaves it as it is — never a lone Verify (user, 2026-12-15: «чому нема кенсел») */
-      st.saved ? h(D.Button, { variant: 'secondary', size: 'sm', onClick: back }, 'Cancel') : h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { done('plain'); } }, phone ? 'Save' : 'Save Without Verifying'),
+      /* a saved metric opened to check has nothing to save, so only Verify is offered: the Cancel that stood here did
+         exactly what the head's Back does (user, 2026-12-21: «не треба cancel там, де вона просто дублює кнопку back») */
+      st.saved ? null : h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { done('plain'); } }, phone ? 'Save' : 'Save Without Verifying'),
       h(D.Button, { variant: 'primary', size: 'sm', leftSlot: h(IK.Icon, { name: 'mxv-check', size: 16 }), onClick: function () { done('verify'); } }, st.saved ? 'Verify Metric' : 'Verify and Save' /* never cut to Verify on a phone (user, 2026-12-15) */));
     var check = h(IK.MxVerifyCheck, { onRefresh: refresh, refreshing: refreshing, layout: 'screen', metric: m, ctx: st.ctx, sqlAs: sqlQ[0], onChat: function () { done('chat'); }, onEdit: st.back && !st.saved ? back /* from the editor: back into it, the draft kept */ : function () { answer('insightis.mxedit', m.id || m.alias); }   /* Edit opens the metric's editor (user, 2026-12-10: «кнопка едіт веде на едіт») */,
             status: st.existing ? h(IK.MxVerifyStatus, { existing: st.existing, changed: true }) : null });

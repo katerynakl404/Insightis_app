@@ -448,9 +448,9 @@
 
     var confirm = h(IK.Fragment, null, guard.dialog, vstep.dialog);
 
-    var fsFoot = vstep.footer(close, save, [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'),
-      h(D.Button, { key: 's', variant: 'primary', size: 'sm', onClick: save }, 'Save Metric')]);
-    /* the head carries Cancel and the commit, square (user, 2026-12-15: «прямокутні кнопки»; «бракує кнопки cancel») */
+    var fsFoot = vstep.footer(close, save);
+    /* the head carries the commit, square (user, 2026-12-15: «прямокутні кнопки»). No Cancel beside it: it did the same
+       as Back, which is the cancel (user, 2026-12-21) — the rule the ✕ already follows. */
     var fsCommit = [].concat(fsFoot).filter(Boolean);
     return h(IK.Fragment, null,
       h(IK.FullScreenLayer, { open: !!p.open, onClose: close, title: existing ? 'Edit metric' : 'Create metric',

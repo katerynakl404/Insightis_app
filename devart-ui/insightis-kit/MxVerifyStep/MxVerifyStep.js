@@ -14,7 +14,7 @@
      step.active                     always true (the editor's Verified switch is gone — user, 2026-12-09)
      step.open(metric, ctx)          Continue: the check page; ctx = { dataset, measure, dims, date, cols }
      step.decide(metric, how)        'verify' | 'plain' | 'chat' — what the bar's buttons call (after the editor's own checks)
-     step.footer(onCancel, commit)   the editor's footer: Cancel · Continue
+     step.footer(onCancel, commit)   the editor's head: Continue alone — Back is the cancel
      step.dialog                     null (kept for the editor's slot)
 
    Verify Metric on a saved one (My metrics, Metric details): IK.mxVerifyOpenPage(m, datasets, conns) — the same page;
@@ -220,9 +220,9 @@
       dialog: null,
       stage: function (formBody) { return formBody; },   /* the form stays the form; the check opens at its own address */
       /* Continue opens the check (user, 2026-12-10: «після створення метрики кнопка Continue, яка відкриває вікно … дані») */
+      /* Continue alone: the head's Back is the cancel (user, 2026-12-21) */
       footer: function (cancel, commit) {
-        return [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: cancel }, 'Cancel'),
-          h(D.Button, { key: 'n', variant: 'primary', size: 'sm', onClick: function () { commit(); } }, 'Continue')];
+        return [h(D.Button, { key: 'n', variant: 'primary', size: 'sm', onClick: function () { commit(); } }, 'Continue')];
       }
     };
   };

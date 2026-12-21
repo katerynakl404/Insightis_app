@@ -514,11 +514,6 @@
     }
     var mark = h(IK.ConnectorMark, { connector: p.connector, size: 'sm' });
 
-    /* inline (concept, user 2026-12-07: "створення датасету вбудовується в контент сторінки, як у LinkAI з дата-коннекшенами"):
-       no layer and no steps — one card in the page's column, its sections as bands (LinkAI's connection form: "creating is the
-       settings and nothing else, all of it on screen"): the data, the columns, the preview (still on Preview Data), the
-       settings, and the commit as the card's last band — Cancel · Save Dataset — not a bar over the page. The page gives the
-       head: "New dataset", Back, the connection. */
     /* List: the form on the left, the preview on the right from the start — a static layout, as Tree (no centred form
        sliding aside, no fade-in); the preview pane's own Preview Data reads the rows */
     var strat = t ? IK.dsStrategy(t) : null;
@@ -541,7 +536,8 @@
       open: !!p.open, onClose: close,
       /* Edit wears the dataset's own name; Create says what the screen is for */
       title: p.dataset ? p.dataset.id : 'Choose data for your dataset', mark: mark, badge: p.connection,   /* the connection's name; the mark already says the source */
-      actions: [h(D.Button, { key: 'c', variant: 'secondary', size: 'sm', onClick: close }, 'Cancel'), h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: save }, p.dataset ? 'Save Changes' : 'Create Dataset')]
+      /* no Cancel beside it: the head's Back does the very same thing (user, 2026-12-21) */
+      actions: [h(D.Button, { key: 'p', variant: 'primary', size: 'sm', onClick: save }, p.dataset ? 'Save Changes' : 'Create Dataset')]
     }, body));
   };
 
