@@ -5,7 +5,7 @@
        node devart-ui/tools/clickcheck.mjs --only approved/           # paths containing this text
        node devart-ui/tools/clickcheck.mjs --only connections-landing --verbose
        options: --base http://localhost:8765   (its own static server if nothing answers there)
-                --only <path fragment>  --max 160 (targets per level)  --depth 3  --open 28
+                --only <path fragment[,fragment…]>  --max 160 (targets per level)  --depth 3  --open 28
                 --jobs 4 (pages checked side by side)  --theme light|dark  --width 1440
                 --query "version=approved&ws=0" (open every page in that review state)
                 --call-timeout 20  --page-timeout 900 (seconds, both)
@@ -33,7 +33,8 @@
    WHAT COUNTS AS "SOMETHING HAPPENED". Recorded across the click: location (href/search/hash,
    a bare "#" appended by an <a href="#"> does not count), the set of visible texts, the number of
    open overlays ([role=dialog|alertdialog|menu|listbox|tooltip], Radix poppers, toasts), the
-   element's own aria-expanded / aria-selected / aria-checked / aria-pressed / data-state, the set
+   element's own aria-expanded / aria-selected / aria-checked / aria-pressed / data-state and the
+   state of any switch or checkbox drawn inside it, the set
    of targets, scroll position, form submits, and calls to window.open / print / alert / confirm /
    history.pushState / clipboard.writeText, a hidden file input or an <a download> clicked from
    code (all hooked, so a copy, an upload or a download button is not read as dead). DOM
@@ -68,7 +69,8 @@ const root = path.resolve(here, '..');
 const repo = path.resolve(root, '..');
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-const ONLY = opt('--only', '');
+/* --only takes one path fragment, or several separated by commas: a page matches if it holds any */
+const ONLY = opt('--only', '').split(',').map(s => s.trim()).filter(Boolean);
 const MAX = +opt('--max', 160);
 const DEPTH = +opt('--depth', 3);
 const OPENS = +opt('--open', 28);
@@ -95,8 +97,8 @@ const DEMO = new Set(['concept/tokens-popover-review.html', 'concept/shared-prob
 
 const pages = walk(path.join(root, 'pages')).filter(f => f.endsWith('.html'))
   .map(f => path.relative(path.join(root, 'pages'), f).split(path.sep).join('/'))
-  .filter(rel => !ONLY || rel.includes(ONLY)).sort();
-if (!pages.length) { console.log('clickcheck: no page matches --only ' + ONLY); process.exit(0); }
+  .filter(rel => !ONLY.length || ONLY.some(o => rel.includes(o))).sort();
+if (!pages.length) { console.log('clickcheck: no page matches --only ' + ONLY.join(', ')); process.exit(0); }
 
 /* ── the server: the one already running, else our own ────────────────────────────────────── */
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -162,9 +164,19 @@ const LIB = String.raw`(() => {
     return out;
   };
   const ARIA = ['aria-expanded', 'aria-selected', 'aria-checked', 'aria-pressed', 'aria-current', 'data-state'];
-  const aria = (el) => el ? ARIA.map(a => el.getAttribute(a) == null ? '—' : el.getAttribute(a)) : null;
+  /* the element's own state, and then the state of any switch, checkbox or radio it holds: a menu
+     row whose whole effect is that the switch drawn inside it flipped did something, and is not dead */
+  const INNER = '[role=switch], [role=checkbox], [role=radio], input[type=checkbox], input[type=radio]';
+  const ARIA_LABELS = ARIA.concat(['the switch inside']);
+  const aria = (el) => {
+    if (!el) return null;
+    const out = ARIA.map(a => el.getAttribute(a) == null ? '—' : el.getAttribute(a));
+    out.push([...el.querySelectorAll(INNER)].map(e => e.getAttribute('aria-checked')
+      || e.getAttribute('data-state') || (e.checked == null ? '—' : String(e.checked))).join('/') || '—');
+    return out;
+  };
   const ariaDiff = (was, now) => !was || !now ? null
-    : ARIA.map((a, i) => was[i] === now[i] ? null : a + ' ' + was[i] + ' → ' + now[i]).filter(Boolean).join(', ') || null;
+    : ARIA_LABELS.map((a, i) => was[i] === now[i] ? null : a + ' ' + was[i] + ' → ' + now[i]).filter(Boolean).join(', ') || null;
   /* the one already picked: pressing it again has nothing to change, and that is not a dead button */
   const current = (el) => !!el && (el.getAttribute('aria-current') != null || el.getAttribute('aria-selected') === 'true'
     || /^(active|on|checked|open)$/.test(el.getAttribute('data-state') || '') || /(^|\s)(is-active|is-selected|is-current)(\s|$)/.test(typeof el.className === 'string' ? el.className : ''));
