@@ -905,7 +905,7 @@
       file: function (f, close) {
         var inWs = fileIn(f.id);
         return { item: Object.assign({}, f, { sharedWith: inWs.map(function (w) { return w.name; }), links: IK.wsLinks(inWs) }), opts: {
-          onDownload: function () { D.toast('Download started'); },
+          onDownload: function () { D.toast.info('Download started'); },
           /* a new chat with the file in it, as Files' Add to Chat */
           onAddToChat: function () { location.assign(IK.wsHref('approved/chat-landing.html', { attach: f.name, w: null, tab: null })); },
           onDelete: function () { closeRef.current = close; setDelF([f]); },

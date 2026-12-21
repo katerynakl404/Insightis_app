@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d1688f99b">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d1688f99b">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1b5713be6f">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1b5713be6f">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=6d1688f99b"></script>
-<script src="../../review-kit/review-kit.js?v=6d1688f99b"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=1b5713be6f"></script>
+<script src="../../review-kit/review-kit.js?v=1b5713be6f"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -504,7 +504,7 @@
                 else if (a === 'share') pa.shareFiles(list);
                 else if (a === 'delete') pa.deleteFiles(list, function () { if (filePrev && ids.indexOf(filePrev.id) >= 0) setFilePrev(null); });
                 else if (a === 'add-to-chat') toChat(list[0]);
-                else D.toast(ids.length > 1 ? 'Downloading ' + ids.length + ' files' : 'Download started');
+                else D.toast.info(ids.length > 1 ? 'Downloading ' + ids.length + ' files' : 'Download started');
               } })
           : emptyState({ title: 'No files yet', description: 'Add files here or from the Files page',
               action: h(IK.Locked, lockWs, h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'plus' }), onClick: shareFiles }, 'Add Files')) }) },
@@ -533,7 +533,7 @@
                 var f = w.files.filter(function (x) { return x.id === ids[0]; })[0];
                 if (a === 'view') openFile(ids[0]);
                 else if (a === 'add-to-chat') toChat(f);
-                else D.toast(a === 'download' ? (ids.length > 1 ? 'Downloading ' + ids.length + ' files' : 'Download started') : 'Opening ' + (f ? f.name : 'the file'));
+                else D.toast.info(a === 'download' ? (ids.length > 1 ? 'Downloading ' + ids.length + ' files' : 'Download started') : 'Opening ' + (f ? f.name : 'the file'));
               } })
           : emptyState({ title: 'No files yet', description: w.owner.name + ' hasn’t added any yet' }) },
         /* who is in it, to look at (user, 2026-10-19: "чому до мемберів нема переходу") — no actions */
@@ -618,7 +618,7 @@
           /* the Owner's file: Files' panel, whole — out of this workspace from its Workspaces list (×), no button of its own */
           filePrev ? (owner
             ? (function () { var y = pa.file(filePrev, function () { setFilePrev(null); }); return h(IK.FileDetails, Object.assign({ file: y.item, onClose: function () { setFilePrev(null); } }, y.opts)); })()
-            : h(IK.FileDetails, { file: filePrev, onClose: function () { setFilePrev(null); }, onDownload: function () { D.toast('Download started'); }, onAddToChat: function () { toChat(filePrev); },
+            : h(IK.FileDetails, { file: filePrev, onClose: function () { setFilePrev(null); }, onDownload: function () { D.toast.info('Download started'); }, onAddToChat: function () { toChat(filePrev); },
                 renewal: IK.wsRenewal(ws, [w.id]) })) : null)),
 
       owner ? h(IK.WsInviteDialog, {

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Details panels</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d1688f99b">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d1688f99b">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1b5713be6f">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1b5713be6f">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=6d1688f99b"></script>
-<script src="../../review-kit/review-kit.js?v=6d1688f99b"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=1b5713be6f"></script>
+<script src="../../review-kit/review-kit.js?v=1b5713be6f"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -66,7 +66,7 @@
       long: 'Won deals as a share of all deals closed in the period — won and lost. Deals closed as duplicates or spam are left out, so the rate can differ from the CRM’s own report.' }
   };
 
-  function toast(t) { return function () { D.toast(t); }; }
+  function toast(t) { return function () { D.toast.info(t); }; }
   function lockable(feature, locked, node) { return locked ? h(IK.Locked, { feature: feature, locked: true, surface: 'modal' }, node) : node; }
   function btn(variant, label, icon, onClick) { return h(D.Button, { variant: variant, size: 'sm', type: 'button', leftSlot: icon ? h(IK.Icon, { name: icon, size: 16 }) : undefined, onClick: onClick || toast(label) }, label); }
   function share(free, label) { return lockable('workspaces', free, btn('secondary', label || 'Share via Workspace', 'ws-share')); }

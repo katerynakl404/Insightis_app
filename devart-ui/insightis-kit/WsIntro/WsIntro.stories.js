@@ -1,6 +1,6 @@
 (function () {
   var IK = window.InsightisKit, D = window.DevartUI, h = IK.h;
-  function create() { D.toast('Create workspace'); }
+  function create() { D.toast.info('Create workspace'); }
   IK.story('WsIntro', { title: 'Cards (default) — a faint glow behind the head, numbered cards', wide: true, render: function () {
     return h(IK.WsIntro, { onCreate: create, variant: 'cards' });
   } });

@@ -4,11 +4,11 @@
   var OWN = { id: 'c-sf', name: 'Salesforce', label: 'Main CRM', desc: 'Deals, contacts & pipeline metrics', metrics: 12, lastSync: NOW - 32 * MIN, status: 'active', sharedWith: ['Sales', 'Support'] };
   var SHARED = { id: 'a3f9c1', name: 'HubSpot', label: 'Campaigns HubSpot', desc: 'Campaign performance and leads for the EMEA team', metrics: 4, lastSync: NOW - 40 * MIN, status: 'active',
     by: 'Olena Petrenko', wsNames: ['Marketing analytics — EMEA regional team', 'Brand'] };
-  function toast(t) { return function () { D.toast(t); }; }
+  function toast(t) { return function () { D.toast.info(t); }; }
   /* every handler a page gives it */
   var OPTS = { metricsHref: function () { return '#'; }, onEdit: toast('Edit connection'), onDisconnect: toast('Disconnect'), onTest: toast('Checking…'),
     onDetails: toast('Check failed: API key expired or revoked (HTTP 401)'), onAddMetric: toast('Create metric'), onAddToWorkspace: toast('Share via Workspace'),
-    onRemoveFromWorkspace: function (it) { D.toast('Removed from ' + it.name); } };
+    onRemoveFromWorkspace: function (it) { D.toast.info('Removed from ' + it.name); } };
   function Panel(c, o) { return h(IK.ConnectionDetails, Object.assign({ connection: c, inline: true, style: { width: '26.25rem', maxWidth: '100%', height: '36rem' } }, OPTS, o)); }
 
   IK.story('ConnectionDetails', { title: 'One’s own, in two workspaces', description: 'Metrics (a link, + Add Metric), Last check (↻ Test Connection), Workspaces with × to take it out of one and Share via Workspace; Disconnect · Edit at the foot.', render: function () {

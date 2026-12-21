@@ -5,7 +5,7 @@
   var BUILTIN = { kind: 'builtin', active: true, name: 'Win rate', alias: '@win_rate', provider: 'Salesforce', connector: 'Main CRM', desc: 'Percentage of opportunities closed as won.', wsNames: [] };
   var SHARED = { kind: 'readonly', readOnly: true, name: 'Revenue', alias: '@revenue__a3f9c1', custom: true, provider: 'HubSpot', connector: 'Campaigns HubSpot',
     desc: 'Closed-won amount, net of refunds', by: 'Olena Petrenko', ws: { id: 'marketing', name: 'Marketing', owner: { name: 'Olena Petrenko' } }, wsNames: ['Marketing'] };
-  function toast(t) { return function () { D.toast(t); }; }
+  function toast(t) { return function () { D.toast.info(t); }; }
   var OPTS = { workspaces: true, onActive: toast('Active changed'), onEdit: toast('Edit metric'), onDuplicate: toast('Duplicated'), onDelete: toast('Deleted'),
     onConnect: toast('Connect'), onOpenConnection: toast('Connection details opens over it') };
   function Panel(m, o) { return h(IK.MetricDetails, Object.assign({ metric: m, inline: true, style: { width: '26.25rem', maxWidth: '100%', height: '34rem' } }, OPTS, o)); }

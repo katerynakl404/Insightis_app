@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Data Sources (Files)</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=6d1688f99b">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=6d1688f99b">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1b5713be6f">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1b5713be6f">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=6d1688f99b"></script>
-<script src="../../review-kit/review-kit.js?v=6d1688f99b"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=1b5713be6f"></script>
+<script src="../../review-kit/review-kit.js?v=1b5713be6f"></script>
 <style>
   /* Page layout only. The list column (IK.ListPage — DevartUI ListPageLayout, its own scroller) and
      the preview split the main column side by side: the preview is a third column, so the list
@@ -167,7 +167,7 @@
     function onAction(a, id) {
       var f = find(id); if (!f) return;
       if (a === 'view') { setPreviewId(id); return; }
-      if (a === 'download') { D.toast('Download started'); return; }
+      if (a === 'download') { D.toast.info('Download started'); return; }
       else if (a === 'share') setShareIds([id]);
       else if (a === 'delete') setDelTarget(id);
       else if (a === 'add-to-chat') location.assign(IK.wsHref('approved/chat-landing.html', { attach: f.name }));
@@ -260,7 +260,7 @@
               h(D.Button, { variant: 'tertiary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'ws-share' }),
                 onClick: function () { setShareIds(vis.filter(function (f) { return f.selected; }).map(function (f) { return f.id; })); } }, 'Share via Workspace')) : null,
             h(D.Button, { variant: 'tertiary', size: 'sm', type: 'button', leftSlot: h(IK.Icon, { name: 'pg-download' }),
-              onClick: function () { var n = vis.filter(function (f) { return f.selected; }).length; D.toast(n > 1 ? 'Downloading ' + n + ' files' : 'Download started'); } }, 'Download'),
+              onClick: function () { var n = vis.filter(function (f) { return f.selected; }).length; D.toast.info(n > 1 ? 'Downloading ' + n + ' files' : 'Download started'); } }, 'Download'),
             h(D.Button, {
               variant: 'destructiveTertiary', size: 'sm', type: 'button',
               leftSlot: h(IK.Icon, { name: 'pg-trash' }), onClick: function () { setDelTarget('selected'); }
@@ -345,7 +345,7 @@
           previewFile ? (function () {
             var pf = previewFile, mineF = !pf.by, canChat = (pf.menu || ['add-to-chat']).indexOf('add-to-chat') >= 0;
             return h(IK.FileDetails, { file: pf, onClose: function () { setPreviewId(null); setPreviewW(null); }, width: previewW, onWidthChange: setPreviewW,
-              onDownload: function () { D.toast('Download started'); },
+              onDownload: function () { D.toast.info('Download started'); },
               onAddToChat: canChat ? function (id) { onAction('add-to-chat', id); } : null,
               onDelete: mineF ? function (id) { onAction('delete', id); } : null,
               onShare: mineF && wsOn && ws.owned.length ? function (id) { onAction('share', id); } : null, shareLocked: free,

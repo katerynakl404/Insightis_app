@@ -1,9 +1,9 @@
 (function () {
   var IK = window.InsightisKit, D = window.DevartUI, h = IK.h;
   var CSV = { id: 'f1', name: 'quarterly-report.csv', size: '2.4 MB', origin: 'artifact', date: 'Oct 19, 2026', sharedWith: ['Sales'] };
-  function toast(t) { return function () { D.toast(t); }; }
+  function toast(t) { return function () { D.toast.info(t); }; }
   var OPTS = { onDownload: toast('Download started'), onAddToChat: toast('Added to a new chat'), onDelete: toast('Delete'), onShare: toast('Share via Workspace'),
-    onRemoveFromWorkspace: function (it) { D.toast('Removed from ' + it.name); } };
+    onRemoveFromWorkspace: function (it) { D.toast.info('Removed from ' + it.name); } };
   function Panel(f, o) { return h(IK.FileDetails, Object.assign({ file: f, inline: true, style: { width: '28rem', maxWidth: '100%', height: '36rem' } }, OPTS, o)); }
 
   IK.story('FileDetails', { title: 'One’s own CSV — the preview first', description: 'Download in the head, the ⋮: Add to Chat · Share via Workspace · Delete; the facts and Workspaces fold under Details; the truncated strip on top of the sample.', render: function () {
