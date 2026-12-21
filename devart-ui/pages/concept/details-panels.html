@@ -203,7 +203,9 @@
             specific: s === 'wspage' ? [A('Remove from Workspace', 'ws-remove', { danger: true })] : [] }, fileAt));
       }
     }
-    return h(IK.DetailsPanel, Object.assign({ inline: true, layout: o.layout, style: { width: WIDTH[kind], maxWidth: '100%', height: HEIGHT } }, p));
+    /* the × is part of the anatomy on show, so it stays and says what it would do — the panel itself
+       cannot close on a sheet of panels (clickcheck, 2026-12-21: three dead Close buttons) */
+    return h(IK.DetailsPanel, Object.assign({ inline: true, onClose: toast('Panel closes here'), layout: o.layout, style: { width: WIDTH[kind], maxWidth: '100%', height: HEIGHT } }, p));
   }
 
   var STATES = [['own', 'Own'], ['free', 'Free'], ['inws', 'In workspaces'], ['wspage', 'Workspace page'], ['other', 'Other cases'], ['library', 'Not connected'],
