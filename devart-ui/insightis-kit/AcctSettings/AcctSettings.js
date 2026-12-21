@@ -90,24 +90,29 @@
         h(D.Button, { variant: 'primary', size: 'sm' }, 'Change Password')));
   };
 
-  /* Both buttons used to do nothing at all (clickcheck, 2026-12-21): Attach File opens the file
-     picker and names what was picked, Send Feedback sends what is written and empties the box. */
+  /* Both buttons used to do nothing at all (clickcheck, 2026-12-21). A prototype's button shows the
+     result instead of doing the real thing (user, 2026-12-21: «решту ми робимо вигляд так, наче воно
+     і працює. Наприклад, attach file ми робимо вигляд, наче ми заатачили файл»), so Attach File lays
+     a file under the box — the composer's own chip, removable — and never opens a system picker. */
+  var FB_FILES = ['screenshot.png', 'export-2026-12-21.csv', 'console-log.txt'];
   IK.AcctFeedback = function AcctFeedback() {
     var ms = R.useState(''), msg = ms[0], setMsg = ms[1];
     var fs_ = R.useState([]), files = fs_[0], setFiles = fs_[1];
-    var pick = R.useRef(null);
+    function attach() {
+      var next = FB_FILES[files.length % FB_FILES.length];
+      setFiles(function (l) { return l.concat([next + (l.length >= FB_FILES.length ? ' (' + (l.length + 1) + ')' : '')]); });
+    }
+    function remove(name) { setFiles(function (l) { return l.filter(function (x) { return x !== name; }); }); }
     return h(IK.AcctSection, { divider: false, pb: 'none' },
       h(D.TextArea, { id: 'fb-msg', rows: 5, label: 'Your feedback', value: msg,
         onChange: function (e) { setMsg(e.target.value); } }),
-      files.length ? h(D.Typography, { element: 'div', textStyle: 'body14', textColor: 'body' },
-        files.join(' · ')) : null,
-      h('input', { ref: pick, type: 'file', multiple: true, className: 'hidden', onChange: function (e) {
-        var names = Array.prototype.map.call(e.target.files || [], function (x) { return x.name; });
-        if (names.length) setFiles(function (l) { return l.concat(names); });
-      } }),
+      files.length ? h('div', { className: 'flex flex-wrap gap-2' },
+        files.map(function (n) {
+          return h(IK.ComposerFileChip, { key: n, name: n, onRemove: function () { remove(n); } });
+        })) : null,
       h('div', { className: 'flex items-center justify-end gap-2' },
         h(D.Button, { variant: 'secondary', size: 'sm', leftSlot: h(IK.Icon, { name: 'accts-clip' }),
-          onClick: function () { if (pick.current) pick.current.click(); } }, 'Attach File'),
+          onClick: attach }, 'Attach File'),
         h(D.Button, { variant: 'primary', size: 'sm', disabled: !msg.trim() && !files.length,
           onClick: function () { setMsg(''); setFiles([]); D.toast.success('Feedback sent', { description: 'Thank you — we read every message' }); } },
           'Send Feedback')));
@@ -159,7 +164,7 @@
           title: 'Payment method',
           value: load ? vGhost('13rem') : 'Visa ending in 4242 · expires 08 / 27',
           action: h(D.Button, { variant: 'secondary', size: 'sm',
-            onClick: p.onUpdateCard || function () { D.toast.info('Redirecting to the payment provider'); } }, 'Update')
+            onClick: p.onUpdateCard || function () { D.toast.success('Payment method updated'); } }, 'Update')
         })),
       h(IK.AcctSection, { divider: false, pb: 'none' },
         h('div', { className: 'flex flex-wrap items-center justify-between gap-2.5' },
