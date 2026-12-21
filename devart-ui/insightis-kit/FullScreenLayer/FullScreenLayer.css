@@ -28,11 +28,14 @@
   .ik-fsl-body { flex-direction: column; overflow-y: auto; }
   .ik-fsl-body > * { flex: 0 0 auto; }
 }
-/* a phone: the title gives way first (ellipsis), the badge folds away — the action and Close always show */
+/* a phone: the badge folds away and the title takes a line of its own — squeezed between Back and the commit it
+   was down to "Choose…" (user, 2026-12-21). Line one is what you press: Back, the subject's mark, the commit;
+   line two is what you are in: the title, the full width to itself. */
 .ik-fsl-head > h1 { flex: 0 1 auto; }   /* shrinks (ellipsis), never grows: the badge stays beside it */
 @media (max-width: 639px) {
-  .ik-fsl-head { gap: .5rem; padding: .5rem .75rem; }
+  .ik-fsl-head { flex-wrap: wrap; gap: .5rem; row-gap: .125rem; padding: .5rem .75rem; }
   .ik-fsl-badge { display: none; }
+  .ik-fsl-head > h1, .ik-fsl-head > .ik-fsl-title { order: 2; flex: 1 1 100%; }
 }
 /* the layer itself takes focus when it opens (not Back, 2026-12-15) — no ring round the whole screen: a dark strip
    showed under the review bar and down the edge (user, 2026-12-15: «тут якась чорна полоска»); its controls keep theirs */
