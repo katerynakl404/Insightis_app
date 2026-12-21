@@ -24,3 +24,8 @@
 @media (max-width: 900px) {
   .ik-dp-dock { width: 100%; border-left: 0; border-top: 1px solid hsl(var(--stroke-border)); }
 }
+
+/* A details panel is not a modal: it opens beside the list and leaves it usable. Until дизайн DevartUI's Sheet
+   can skip its overlay (modal={false} there renders none), the overlay the vendored bundle always draws is taken
+   out of the way here — it was catching the first press on the page (user, 2026-12-21: «кнопки досі не працюють»). */
+.ik-dp-noverlay { display: none; }

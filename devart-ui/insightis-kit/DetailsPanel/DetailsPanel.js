@@ -363,8 +363,14 @@
          h(Foot, Object.assign({ key: 'f' }, p))];
     if (p.inline) return h(D.Card, { variant: 'outline', className: IK.cx('flex w-full flex-col gap-0 overflow-hidden p-0', p.className), style: p.style, 'aria-label': p.title }, inner);
     if (p.bare) return h('div', { className: IK.cx('flex min-h-0 w-full flex-1 flex-col', p.className), style: p.style, 'aria-label': p.title }, inner);
-    return h(D.Sheet, { open: !!p.open, onOpenChange: p.onOpenChange },
-      h(D.SheetContent, { side: 'right', isCloseButtonVisible: false, className: IK.cx('ik-dp-sheet flex flex-col gap-0 p-0', p.sheetClassName), 'aria-describedby': undefined,
+    /* the panel opens BESIDE the list, not over it: a modal sheet laid an invisible overlay across the page, so the
+       first press on anything — a row's Create Metric, a tab, the search — only closed the panel and was swallowed
+       (user, 2026-12-21: «кнопки досі не працюють»). Non-modal, and with no overlay to catch it, that press both
+       closes the panel and reaches what was pressed. sheetOverlayClassName hides the overlay until дизайн DevartUI's
+       own modal={false} (no overlay rendered at all) reaches the bundle. */
+    return h(D.Sheet, { open: !!p.open, onOpenChange: p.onOpenChange, modal: false },
+      h(D.SheetContent, { side: 'right', isCloseButtonVisible: false, modal: false, sheetOverlayClassName: 'ik-dp-noverlay',
+        className: IK.cx('ik-dp-sheet flex flex-col gap-0 p-0', p.sheetClassName), 'aria-describedby': undefined,
         /* a press on the review bar is not a press outside the product: the panel stays open, so a reviewer can flip a
            switch and watch what it changes (user, 2026-12-16: the Load animation could not be compared — every flip
            closed the panel it plays in). Review chrome marks itself with data-ik-review. */
