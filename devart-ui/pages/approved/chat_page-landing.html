@@ -103,12 +103,12 @@
     function stream(text) {
       setSent(function (l) { return l.concat([{ id: 'm' + Date.now() + l.length, text: text, done: false }]); });
       setBusy(true);
-      tmr.current = setTimeout(function () { finish(false); }, 1800);
+      tmr.current = setTimeout(finish, 1800);
     }
-    function finish(stopped) {
+    function finish() {
       clearTimeout(tmr.current);
       setSent(function (l) {
-        return l.map(function (m, i) { return i === l.length - 1 && !m.done ? Object.assign({}, m, { done: true, stopped: !!stopped }) : m; });
+        return l.map(function (m, i) { return i === l.length - 1 && !m.done ? Object.assign({}, m, { done: true }) : m; });
       });
       var next = queue.current.shift();
       if (next) { stream(next); return; }
@@ -164,14 +164,15 @@
               h(IK.ChatUserMessage, { time: 'Just now' }, m.text),
               h(IK.ChatAnswer, { time: 'Just now' },
                 h(IK.ChatAnswerGroup, null,
-                  !m.done ? h(IK.ChatProse, null, h(IK.ChatStreamCaret))
-                    : m.stopped ? h(IK.ChatTurnState, null, 'Stopped')
-                    : h(IK.ChatProse, null, 'This prototype doesn’t run live queries, so there is no answer to show.'))));
+                  m.done ? h(IK.ChatProse, null, 'This prototype doesn’t run live queries, so there is no answer to show.')
+                    : h(IK.ChatProse, null, h(IK.ChatStreamCaret)))));
           }),
           plan === 'free' && usedConnections ? h(IK.ChatPausedNotice, { sources: 'Salesforce and HubSpot' }) : null),
         h(IK.ChatComposerArea, null,
           h(IK.Composer, { prompt: 'rich', metrics: metrics, seed: seed, popState: pop[0], sendIdle: 'filled', sendLabelCollapse: false, modelIcon: 'model-brain',
-            apiRef: cmp, onSend: send, streaming: busy, onStop: function () { finish(true); } }))),
+            /* Send stays a Send while an answer streams: that is what lets the next message be
+               written and queued at all (a Stop in its place would take the queue away) */
+            apiRef: cmp, onSend: send }))),
       h(IK.Toaster));
   }
   IK.mount(App);
