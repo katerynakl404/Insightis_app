@@ -10037,6 +10037,7 @@ var DevartUI = (() => {
   // dist/components/Typography/index.js
   init_define_import_meta_env();
   var import_jsx_runtime27 = __toESM(require_react_shim(), 1);
+  var lineThroughBand = "bg-[length:100%_max(1px,0.075em)] bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_calc(50%+0.107em)] bg-no-repeat";
   var typographyVariants = cva2(null, {
     variants: {
       variant: {
@@ -10154,7 +10155,7 @@ var DevartUI = (() => {
          leading is added evenly above and below). `box-decoration-break` is
          left at `slice`, so a wrapped run is struck on every line. */
       lineThrough: {
-        true: "bg-[length:100%_max(1px,0.075em)] bg-[linear-gradient(currentColor,currentColor)] bg-[position:0_calc(50%+0.107em)] bg-no-repeat",
+        true: lineThroughBand,
         false: null
       },
       overline: {
@@ -10184,7 +10185,7 @@ var DevartUI = (() => {
     lead: "p",
     large: "div"
   };
-  function Typography({ className, variant, textStyle, align, noWrap, textColor, element, underline, overline, lineThrough, leading, weight, ref, ...props }) {
+  function Typography({ className, variant, textStyle, align, noWrap, textColor, element, underline, overline, lineThrough, leading, weight, ref, children, ...props }) {
     const Component = element || (variant ? variantElementMap[variant] : "p");
     return (0, import_jsx_runtime27.jsx)(Component, { ref, className: cn(typographyVariants({
       variant,
@@ -10193,12 +10194,11 @@ var DevartUI = (() => {
       noWrap,
       textColor,
       weight,
-      lineThrough,
       underline,
       overline,
       leading,
       className
-    })), ...props });
+    })), ...props, children: lineThrough ? (0, import_jsx_runtime27.jsx)("span", { "data-slot": "line-through", className: lineThroughBand, children }) : children });
   }
 
   // dist/components/ActivityTray/ActivityTrayHeader.js
@@ -24838,7 +24838,7 @@ Defaulting to \`null\`.`;
   var import_jsx_runtime147 = __toESM(require_react_shim(), 1);
   var CLEAR = "Clear";
   var selectedLabel = (count3) => `${count3.toLocaleString("en-US")} selected`;
-  var filterMenuClearRowVariants = cva2("flex items-center gap-2 py-0.5 pr-0.5 pl-3");
+  var filterMenuClearRowVariants = cva2("sticky -bottom-1 z-10 -mx-1 mt-1 -mb-1 flex items-center gap-2 border-stroke border-t bg-surface-card py-1 pr-1.5 pl-4");
   var filterMenuSelectedCountVariants = cva2("min-w-0 flex-1 truncate");
   var FilterMenuClearRow = ({ count: count3, onClear }) => {
     const onKeyDown = (e) => {
@@ -24852,10 +24852,10 @@ Defaulting to \`null\`.`;
       const items = menu?.querySelectorAll('[role^="menuitem"]:not([data-disabled])');
       items?.[items.length - 1]?.focus();
     };
-    return (0, import_jsx_runtime147.jsxs)(import_jsx_runtime147.Fragment, { children: [(0, import_jsx_runtime147.jsx)(DropdownMenuSeparator, {}), (0, import_jsx_runtime147.jsxs)("div", { "data-slot": "filter-menu-clear-row", className: filterMenuClearRowVariants(), onKeyDown, children: [(0, import_jsx_runtime147.jsx)(Typography, { element: "span", role: "status", textStyle: "body14", textColor: "secondary", className: filterMenuSelectedCountVariants(), children: selectedLabel(count3) }), (0, import_jsx_runtime147.jsx)(Button, { type: "button", variant: "primaryTertiary", size: "xs", leftSlot: (0, import_jsx_runtime147.jsx)(X, { "aria-hidden": "true" }), onClick: (e) => {
+    return (0, import_jsx_runtime147.jsxs)("div", { "data-slot": "filter-menu-clear-row", className: filterMenuClearRowVariants(), onKeyDown, children: [(0, import_jsx_runtime147.jsx)(Typography, { element: "span", role: "status", textStyle: "body14", textColor: "secondary", className: filterMenuSelectedCountVariants(), children: selectedLabel(count3) }), (0, import_jsx_runtime147.jsx)(Button, { type: "button", variant: "primaryTertiary", size: "xs", leftSlot: (0, import_jsx_runtime147.jsx)(X, { "aria-hidden": "true" }), onClick: (e) => {
       e.currentTarget.closest('[role="menu"]')?.focus();
       onClear();
-    }, children: CLEAR })] })] });
+    }, children: CLEAR })] });
   };
 
   // dist/components/FilterMenu/filter-options.js
