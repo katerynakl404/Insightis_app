@@ -7,10 +7,10 @@
   font-size: var(--font-size-sm); line-height: var(--line-height-sm); cursor: default;
   transition: background-color var(--motion-fast);
 }
-.ik-qi:hover, .ik-sort-item:focus-within > .ik-qi { background: var(--state-hover); }
+.ik-qi:hover, [data-slot="sortable-list-item"]:focus-within > .ik-qi { background: var(--state-hover); }
 /* Keyboard focus on the row: an inset ring — a row sits flush in a scroller that would clip an outer one. */
-.ik-qb-list > .ik-sort-item:focus-visible { box-shadow: none; }
-.ik-qb-list > .ik-sort-item:focus-visible > .ik-qi { box-shadow: inset 0 0 0 2px hsl(var(--focus-ring-brand)); }
+.ik-qb-list > [data-slot="sortable-list-item"]:focus-visible { box-shadow: none; }
+.ik-qb-list > [data-slot="sortable-list-item"]:focus-visible > .ik-qi { box-shadow: inset 0 0 0 2px hsl(var(--focus-ring-brand)); }
 /* The number and the grip share one 20px box on the FIRST line; the grip replaces the number on hover. */
 .ik-qi-lead { position: relative; flex: none; align-self: flex-start; display: flex; align-items: center; justify-content: center; width: 1.25rem; height: var(--line-height-sm); }
 .ik-qi-num { position: relative; transition: opacity var(--motion-fast); }
@@ -28,9 +28,9 @@
   flex: none; align-self: flex-start; height: var(--line-height-sm); display: flex; align-items: center; gap: .125rem;
   opacity: 0; pointer-events: none; transition: opacity var(--motion-fast);
 }
-.ik-qi:hover .ik-qi-grip, .ik-sort-item:focus-within > .ik-qi .ik-qi-grip { opacity: 1; }
-.ik-qi:hover .ik-qi-num, .ik-sort-item:focus-within > .ik-qi .ik-qi-num { opacity: 0; }
-.ik-qi:hover .ik-qi-acts, .ik-sort-item:focus-within > .ik-qi .ik-qi-acts { opacity: 1; pointer-events: auto; }
+.ik-qi:hover .ik-qi-grip, [data-slot="sortable-list-item"]:focus-within > .ik-qi .ik-qi-grip { opacity: 1; }
+.ik-qi:hover .ik-qi-num, [data-slot="sortable-list-item"]:focus-within > .ik-qi .ik-qi-num { opacity: 0; }
+.ik-qi:hover .ik-qi-acts, [data-slot="sortable-list-item"]:focus-within > .ik-qi .ik-qi-acts { opacity: 1; pointer-events: auto; }
 /* Below 1024px the actions stay out (prod's lg: rule — covers every touch device too). */
 @media (max-width: 1023px) { .ik-qi-acts { opacity: 1; pointer-events: auto; } }
 

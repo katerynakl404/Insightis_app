@@ -11,7 +11,7 @@
    The number and the actions sit on the FIRST line of a wrapped message. Hover / focus-within:
    State/Hover; keyboard focus on the row: an inset ring.
 
-   It is the content of an IK.SortableList row (renderItem): IK.QueueBand renders it.
+   It is the content of a D.SortableList row (renderItem): IK.QueueBand renders it.
    h(IK.QueueItem, { item: { id, text, file }, index, handle, onEdit, onRemove, motion })
      motion   'entering' (prod's enter: 150ms, 4px up) · 'sending' (the mirrored exit) — the row
               leaving for the thread */
@@ -37,7 +37,7 @@
     return h('div', { className: IK.cx('ik-qi', p.motion && 'is-' + p.motion) },
       h('span', { className: 'ik-qi-lead' },
         h(D.Counter, { className: 'ik-qi-num' }, p.index + 1),
-        h('button', Object.assign({ type: 'button', className: 'ik-qi-grip' }, p.handle || {}), h(IK.Icon, { name: 'qi-grip', size: 14 }))),
+        h('button', Object.assign({ type: 'button', className: 'ik-qi-grip', 'aria-label': 'Drag to reorder' }, p.handle || {}), h(IK.Icon, { name: 'qi-grip', size: 14 }))),
       h('span', { className: 'ik-qi-body' },
         h('span', { className: 'ik-qi-text' }, it.text),
         it.file ? h(IK.QueueFileBadge, { name: it.file }) : null),

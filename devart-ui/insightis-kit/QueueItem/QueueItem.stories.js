@@ -3,7 +3,7 @@
   function List(p) {
     var s = R.useState(p.items), items = s[0], setItems = s[1];
     return h('div', { className: 'ik-qb' },
-      h(IK.SortableList, {
+      h(D.SortableList, {
         items: items, getKey: function (it) { return it.id; }, className: 'ik-qb-list is-tall', itemClassName: 'ik-qb-row',
         onReorder: function (from, to) { var n = items.slice(), m = n.splice(from, 1)[0]; n.splice(to, 0, m); setItems(n); },
         renderItem: function (it, i, handle) { return h(IK.QueueItem, { item: it, index: i, handle: handle, motion: p.motion && i === 0 ? p.motion : null }); }

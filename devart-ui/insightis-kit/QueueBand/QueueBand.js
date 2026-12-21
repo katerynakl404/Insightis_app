@@ -7,7 +7,7 @@
      head     list glyph · "N queued · sends after this reply" · Expand (IconButton xs) — Expand
               exists only while the list is measured as CLIPPED (or already expanded); it points up
               (the band grows upward) and turns back down once open
-     list     IK.QueueItem rows in an IK.SortableList (drag by the grip, Alt+↑/↓, Delete removes);
+     list     IK.QueueItem rows in a D.SortableList (drag by the grip, Alt+↑/↓, Delete removes);
               three rows tall, scrolls, pinned to its END; both edges fade while there is more;
               Expanded: the band's own ceiling (50vh) instead of three rows
      notes    "Message removed · Undo" in the gap a removed row left, each with its own clock
@@ -155,7 +155,7 @@
             variant: 'tertiary', size: 'xs', type: 'button', className: 'ik-qb-head-act', 'aria-expanded': tallOn ? 'true' : 'false',
             'aria-label': tallOn ? 'Collapse the queue' : 'Expand the queue', onClick: p.onToggleTall
           }, h(IK.Icon, { name: 'qb-chev' })))),
-      h(IK.SortableList, {
+      h(D.SortableList, {
         items: rows, getKey: function (r) { return r.id; }, onReorder: reorder,
         className: IK.cx('ik-qb-list', tallOn && 'is-tall'), itemClassName: 'ik-qb-row',
         renderItem: function (r, i, handle) {
