@@ -968,6 +968,10 @@
       if (a.edit) { var em = metrics.filter(function (x) { return x.id === a.edit || x.alias === a.edit; })[0]; if (em) setEditor({ metric: em }); }
       /* p.edit: a metric's name — Edit from a dataset's Metrics tab opens its editor here (user, 2026-12-14) */
       if (p.edit) { var en = metrics.filter(function (x) { return x.name === p.edit; })[0]; if (en) { setTab('mine'); setEditor({ metric: en }); } }
+      /* p.openMetric / p.tab: a link that opens one screen of this page — a metric's details, or the tab itself
+         (user, 2026-12-21: «просто всі екрани, щоб … можна було легко до них достучатись») */
+      if (p.openMetric) { var om = metrics.filter(function (x) { return x.name === p.openMetric || x.alias === p.openMetric || x.id === p.openMetric; })[0]; if (om) { setTab('mine'); setOpen(om.id); } }
+      else if (p.tab === 'mine' || p.tab === 'library') setTab(p.tab);
     }, []);
     var ed = R.useState(null), editor = ed[0], setEditor = ed[1];     /* the full-screen editor: { metric | null, source } */
     var bd = R.useState(null), build = bd[0], setBuild = bd[1];

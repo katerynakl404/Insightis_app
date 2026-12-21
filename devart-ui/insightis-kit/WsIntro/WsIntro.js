@@ -39,7 +39,7 @@
   var LEAD = 'Connect your sources once and share them with your team. Nobody has to set up the same connection again or keep their own copy of a file';
   var STEPS = [
     ['ws-layers', 'Create a workspace', 'Name it after the team or project that will use it'],
-    ['ws-share', 'Add your data', 'Pick the connections and files your team needs'],
+    ['ws-share', 'Add your data', 'Pick the datasets and files your team needs'],
     ['ws-users', 'Invite your team', 'Members can use all of it in their own chats']
   ];
 

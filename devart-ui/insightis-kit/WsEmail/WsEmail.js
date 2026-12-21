@@ -26,7 +26,9 @@
     var subject = inv ? from.name + ' invited you to ' + w.name + ' on Insightis' : from.name + ' asked you to renew ' + w.name;
     var body = inv ? [
       p(h(IK.Fragment, null, b(from.name), ' (' + from.email + ') invited you to ', b(w.name),
-        ' — a workspace where they share connections, metrics and files you can use in your own chats.')),
+        /* datasets, not connections: a connection is never shared (user, 2026-12-21: «в листі пишеться про
+           коннекшени, а ми коннекшени більше не шаримо, ми шаримо датасети») */
+        ' — a workspace where they share datasets, metrics and files you can use in your own chats.')),
       p(h(IK.Fragment, null, 'Sign in or create an account with ', b(o.to), ' to accept.'))
     ] : [
       p(h(IK.Fragment, null, b(from.name), ' (' + from.email + ') is a member of ', b(w.name), ' and asked you to renew it.')),

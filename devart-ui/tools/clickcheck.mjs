@@ -24,7 +24,8 @@
    clicked), so Radix handlers, :active and pointer-capture behave as for a person.
    Before every click the page is brought back to a known state: Escape twice, the pointer parked
    in a corner, then the page's SIGNATURE — location + the ordered labels of all targets + the
-   number of open overlays — is compared with the signature taken right after load. Same signature,
+   number of open overlays + a hash of every visible text (so a step, a pick or a filled field
+   counts too) — is compared with the signature taken right after load. Same signature,
    the page is reused; different, the page is RELOADED and the clicks that opened the current level
    are replayed. So every click starts from the same state and the order of clicks cannot matter,
    while a click that changes nothing costs no reload.
@@ -44,7 +45,8 @@
    VERDICTS   ok · dead (nothing happened) · error (console error / unhandled rejection during the
    click) · 404 (link target missing). Listed but not failures: closes-only (a ⋮ item or dialog
    button whose whole effect was that the menu it sits in closed — right for a Close, suspect for
-   a Log out), disabled (never enabled in this state), covered / unreachable (could not be clicked).
+   a Log out), disabled (never enabled in this state), inert (pointer-events: none — a control kept
+   in its fill on purpose), covered / unreachable (could not be clicked).
    Exit code 1 on any dead, error or 404, so the tool can gate a push.
 
    LIMITS. Each page is checked in the state its URL opens in — no review switch is flipped, and
@@ -177,7 +179,12 @@ const LIB = String.raw`(() => {
   addEventListener('unhandledrejection', (e) => errs.push('unhandled rejection: ' + ((e.reason && (e.reason.message || e.reason)) || '?')));
 
   let watch = null, mut = 0, before = null;
-  const sig = () => loc() + ' ¦ ' + overlays() + ' ¦ ' + keyed().map(t => t.key).join('·');
+  /* The page's state in one string. The visible text is in it, not only the location, the open
+     overlays and the targets: a step of a flow, a picked card or a filled field changes none of
+     those, and a click read against a page that had quietly moved on is how a working button comes
+     out "dead". Any difference at all sends restore() to a reload. */
+  const hash = (s) => { let h = 5381; for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+  const sig = () => loc() + ' ¦ ' + overlays() + ' ¦ ' + hash([...texts()].join('\u0001')) + ' ¦ ' + keyed().map(t => t.key).join('·');
 
   const list = (exclude) => {
     const skip = new Set(exclude || []);
@@ -185,7 +192,10 @@ const LIB = String.raw`(() => {
       const e = t.el, href = e.tagName === 'A' ? e.getAttribute('href') : null;
       let abs = null; try { abs = href == null ? null : new URL(href, location.href).href; } catch (x) {}
       return { key: t.key, label: t.label, tag: e.tagName.toLowerCase(), role: e.getAttribute('role') || '',
-        href, abs, target: e.getAttribute('target') || '', off: off(e) };
+        href, abs, target: e.getAttribute('target') || '', off: off(e),
+        /* pointer-events: none is a control kept in its fill on purpose — the Composer's idle Send
+           is drawn whole but takes no click. Not a dead button: a decision. */
+        inert: getComputedStyle(e).pointerEvents === 'none' };
     });
   };
 
@@ -324,6 +334,7 @@ async function checkPage(cdp, rel, say) {
     const row = { rel, depth, via: where, key: t.key, label: t.label, tag: t.tag + (t.role ? '[' + t.role + ']' : ''), href: t.href };
 
     if (t.off) { row.verdict = 'disabled'; row.why = 'disabled in this state'; return row; }
+    if (t.inert) { row.verdict = 'inert'; row.why = 'pointer-events: none — drawn whole, takes no click on purpose'; return row; }
 
     /* a link is resolved, not followed */
     if (t.tag === 'a' && t.href != null) {
@@ -473,7 +484,7 @@ all.sort((a, b) => pages.indexOf(a.rel) - pages.indexOf(b.rel));
 
 /* ── the summary ──────────────────────────────────────────────────────────────────────────── */
 const BAD = ['dead', 'error', '404'];
-const SOFT = ['closes-only', 'demo', 'disabled', 'covered', 'unreachable'];
+const SOFT = ['closes-only', 'demo', 'disabled', 'inert', 'covered', 'unreachable'];
 const line = (r) => `  ${r.rel}${r.via ? '  ·  ' + r.via : ''}  ·  ${r.label}  ·  ${r.why}`;
 console.log('');
 for (const v of BAD) {

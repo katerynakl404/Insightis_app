@@ -9,10 +9,10 @@
                   names truncate, the whole name in a tooltip.
      Owner        "You", or the Owner's name (the person invited you)
      Members      how many people are in it (the LinkAI list's Contributors)
-     Connections  the LinkAI list's cell: "2 connections ⌄" (tertiary xs) opens a menu of
-                  them — logo, name, metrics — each opening Connection details in place (onConnection; without it,
-                  the workspace's Connections tab), "Add Connection" (accent) at the foot on the person's own;
-                  none → "+ Add Connection" (primaryTertiary xs, brand); invited and none → "—". Locked while Blocked.
+     Datasets     the LinkAI list's cell: "2 datasets ⌄" (tertiary xs) opens a menu of
+                  them — mark, name, metrics — each opening Dataset details in place (onDataset; without it,
+                  the workspace's Datasets tab), "Add Datasets" (accent) at the foot on the person's own;
+                  none → "+ Add Datasets" (primaryTertiary xs, brand); invited and none → "—". Locked while Blocked.
      Last activity  "1 minute ago", "4 hours ago" (secondary)
      Actions      the Insightis row menu — ⋮ (DevartUI RowMenuButton) revealed on row hover / focus /
                   while open, always shown below 768px. Own: Invite Members · Add Connection — locked while
@@ -21,7 +21,7 @@
    No Files column (user, 2026-10-20: "забери файли") — a workspace's files are on its Files tab.
    A row opens the workspace's own page (IK.wsHrefFor) — the Owner's view of it, or the read-only
    one for a workspace the person was invited to. Own and invited rows sit in one list: the role is
-   the workspace's, not the person's. Below 768px (or compact) Owner / Members / Connections fold into one line
+   the workspace's, not the person's. Below 768px (or compact) Owner / Members / Datasets fold into one line
    under the name.
    many    20 rows at a time, then IK.LoadMore under the table; a search starts over
    empty   no table: p.intro — the page gives IK.WsIntro, what a workspace is for on the person's own data and Create
@@ -137,7 +137,7 @@
         })
       : h(D.StatusView, {
           size: 'lg', surface: 'embedded', withIconHalo: false, icon: h(D.EmptyStateIllustration),
-          title: 'No workspaces yet', description: 'Create one to share connections, metrics and files with colleagues',
+          title: 'No workspaces yet', description: 'Create one to share datasets, metrics and files with colleagues',
           actions: p.createButton
         })) : null;
 

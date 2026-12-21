@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=e676eda2d9">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=e676eda2d9">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=4ff0776275">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=4ff0776275">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=e676eda2d9"></script>
-<script src="../../review-kit/review-kit.js?v=e676eda2d9"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=4ff0776275"></script>
+<script src="../../review-kit/review-kit.js?v=4ff0776275"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -963,6 +963,9 @@
               /* a dataset's Add Metric (Data Sources) lands here with the library narrowed to it */
               /* a "N metrics" link elsewhere lands here searched (IK.mxMetricsHref: a dataset, a connection, a metric) */
               find: new URLSearchParams(location.search).get('mxfind') || undefined, edit: new URLSearchParams(location.search).get('mxedit') || undefined,
+              /* one link per screen: ?mxopen=<metric> its details, ?mxtab=mine|library the tab (2026-12-21) */
+              openMetric: new URLSearchParams(location.search).get('mxopen') || undefined,
+              tab: new URLSearchParams(location.search).get('mxtab') || undefined,
               libraryTable: new URLSearchParams(location.search).get('mxtable') || undefined, librarySource: new URLSearchParams(location.search).get('mxnew') ? undefined : new URLSearchParams(location.search).get('mxsource') || undefined, connections: mxConns, builder: mxbQ[0], columnsAs: mxcQ[0], onView: setMxView,
               datasets: mxShown, createTick: mxCreate, customTick: mxCustom, customSource: new URLSearchParams(location.search).get('mxnew') ? new URLSearchParams(location.search).get('mxsource') || undefined : undefined, customTable: new URLSearchParams(location.search).get('mxds') || undefined, onSaveDataset: mxSaveDataset, connectionPanel: mxConnPanel,
               onDatasets: setMxDatasets, onLoads: function (ids) { ids.forEach(function (id) { IK.loads.addDataset(id); }); },
