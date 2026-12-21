@@ -31,6 +31,6 @@
                   h(IK.Icon, { name: 'chat-chevron' })))),
             h(D.TooltipContent, { side: 'top' }, 'Chat options')),
           h(D.DropdownMenuContent, { side: 'bottom', align: 'start', sideOffset: 4, className: 'min-w-40' },
-            h(IK.ChatMenuItems, { chats: p.chats, id: p.id }))) : null));
+            h(IK.ChatMenuItems, { chats: p.chats, id: p.id, announce: true }))) : null));
   };
 })();

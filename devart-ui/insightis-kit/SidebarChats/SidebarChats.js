@@ -128,7 +128,12 @@
     if (!c) return null;
     var label = chats.isPinned(c.id) ? 'Unpin' : 'Pin';
     return h(IK.Fragment, null,
-      h(D.DropdownMenuItem, { onSelect: function () { chats.togglePin(c.id); } },
+      /* announce: where the result is out of sight — the chat page's own header, whose sidebar row
+         is not on screen — the pin says what it did (clickcheck, 2026-12-21: it looked dead) */
+      h(D.DropdownMenuItem, { onSelect: function () {
+        chats.togglePin(c.id);
+        if (p.announce) D.toast.info(label === 'Unpin' ? 'Chat unpinned' : 'Chat pinned', { description: c.title });
+      } },
         h(IK.Icon, { name: label === 'Unpin' ? 'unpin' : 'pin', size: 16 }), label),
       h(D.DropdownMenuItem, { onSelect: function () { chats.requestRename(c.id); } },
         h(IK.Icon, { name: 'rename', size: 16 }), 'Rename'),
