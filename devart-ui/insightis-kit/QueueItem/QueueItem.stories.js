@@ -1,5 +1,5 @@
 (function () {
-  var IK = window.InsightisKit, R = window.React, h = IK.h;
+  var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
   function List(p) {
     var s = R.useState(p.items), items = s[0], setItems = s[1];
     return h('div', { className: 'ik-qb' },
