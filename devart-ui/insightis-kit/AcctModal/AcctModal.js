@@ -193,7 +193,7 @@
       h('div', { className: 'ik-acct-foot mt-auto border-t border-stroke pt-2' },
         h(D.SidebarMenu, { className: 'ik-acct-list' },
           h(D.SidebarMenuItem, null,
-            h(D.SidebarMenuButton, { variant: 'destructive', className: 'ik-acct-danger px-2', onClick: p.onLogOut },
+            h(D.SidebarMenuButton, { variant: 'destructive', className: 'ik-acct-danger px-2', onClick: p.onLogOut || IK.logOut },
               h(IK.Icon, { name: 'acctm-logout', size: 16 }), h('span', null, 'Log out'))))));
 
     return h('div', { className: 'ik-acct-overlay absolute inset-0 z-40 flex items-center justify-center bg-overlay-scrim p-6 max-md:p-0' },

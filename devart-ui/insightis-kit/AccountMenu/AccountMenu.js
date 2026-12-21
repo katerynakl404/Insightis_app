@@ -147,6 +147,8 @@
   /* Resources ↗ opened a new tab on the same page (href '#'): the product's public site until there
      is a help centre to send people to (clickcheck, 2026-12-21) */
   IK.RESOURCES_HREF = 'https://insightis-landing.vercel.app/';
+  /* where logging out ends, wherever it is pressed — the account menu and the account window share it */
+  IK.logOut = function () { location.href = IK.pageHref('concept/auth/login.html'); };
 
   var keyboard = false;
   document.addEventListener('pointerdown', function () { keyboard = false; }, true);
@@ -217,7 +219,7 @@
           h(Row, { icon: 'acct-resources', label: 'Resources', ext: true, href: p.resourcesHref || IK.RESOURCES_HREF, set: p.iconSet }),
           h(Row, { icon: 'acct-about', label: 'About Insightis', onSelect: function () { aboutNext.current = true; } })),
         h(ThemeItem, { set: p.iconSet }),
-        h(Row, { icon: 'log-out', label: 'Log out', onSelect: p.onLogOut })));
+        h(Row, { icon: 'log-out', label: 'Log out', onSelect: p.onLogOut || IK.logOut })));
     return h(R.Fragment, null, menu,
       h(IK.AboutDialog, { open: about, onOpenChange: setAbout, version: p.version || IK.RELEASE.version, released: p.released || IK.RELEASE.released }));
   };

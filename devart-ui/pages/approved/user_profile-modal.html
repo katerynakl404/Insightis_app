@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Account modal</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=81920a7636">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=81920a7636">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=3fae32962f">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=3fae32962f">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=81920a7636"></script>
-<script src="../../review-kit/review-kit.js?v=81920a7636"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=3fae32962f"></script>
+<script src="../../review-kit/review-kit.js?v=3fae32962f"></script>
 <style>
   /* Page layout only. The plan grid goes 2-over-1 between 768 and 1024px (the original's own
      range, 1024 included) and one column below 768px. */
@@ -252,7 +252,8 @@
         open: !!dlg.cancel, onOpenChange: function (o) { if (!o) closeDlg('cancel'); },
         title: 'Cancel Starter plan?', items: STARTER_FEATS,
         text: 'Your plan stays active until Sep 30, 2026, then moves to Free. You will lose access to these:',
-        cancelLabel: 'Keep Starter', confirmLabel: 'Cancel Plan', confirmVariant: 'destructive'
+        cancelLabel: 'Keep Starter', confirmLabel: 'Cancel Plan', confirmVariant: 'destructive',
+        onConfirm: function () { IK.setPlan('free'); D.toast.success('Starter cancelled', { description: 'Your plan stays active until Sep 30, 2026' }); }
       }),
       !SHOW_PLAN_DIALOGS ? null : h(IK.AcctConfirmDialog, {
         open: !!dlg.downgrade, onOpenChange: function (o) { if (!o) closeDlg('downgrade'); },
@@ -261,7 +262,8 @@
         cancelLabel: 'Keep Current Plan', confirmVariant: 'primary',
         /* the plan name is its own <span> in the original's title and .btn — in the button (a flex row,
            gap 8px) it sits 8px after 'to', not a space — reproduced (rule 1a) */
-        confirmLabel: h(IK.Fragment, null, 'Switch to ', h('span', null, 'Free'))
+        confirmLabel: h(IK.Fragment, null, 'Switch to ', h('span', null, 'Free')),
+        onConfirm: function () { IK.setPlan('free'); D.toast.success('You are on Free', { description: 'The change takes effect at the end of this billing period' }); }
       }),
       !SHOW_PLAN_DIALOGS ? null : h(IK.AcctYearlyDialog, {
         open: !!dlg.yearly, sent: yearlySent, onSend: function () { setYearlySent(true); },
@@ -274,7 +276,8 @@
                                      : 'Your ' + ws.owned.length + ' workspaces are deleted with it, and their members lose access to everything shared there:'),
         items: ws.owned.slice(0, 5).map(function (w) { return w.name; })
           .concat(ws.owned.length > 5 ? ['and ' + (ws.owned.length - 5) + ' more'] : []),
-        cancelLabel: 'Cancel', confirmLabel: 'Delete Account', confirmVariant: 'destructive'
+        cancelLabel: 'Cancel', confirmLabel: 'Delete Account', confirmVariant: 'destructive',
+        onConfirm: function () { D.toast.success('Account deleted'); setTimeout(IK.logOut, 900); }
       }) : null,
       h(IK.Toaster));
   }
