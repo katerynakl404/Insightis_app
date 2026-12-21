@@ -93,3 +93,28 @@ body {
   background: var(--tbl-row-pressed);
   border-color: color-mix(in srgb, hsl(var(--brand-primary)) var(--tint-25), transparent);
 }
+
+/* ── A glyph that is set and taken back ───────────────────────────────────────────────────────────
+   One motion for every toggle that marks a thing: the favourite star, the pin of a chat row. Set, the
+   glyph pops — grows, tilts, overshoots back and settles; taken back, it dips and returns (user,
+   2026-10-21: «бракує анімацій при лайку і його забиранні»; 2026-12-21: the pin wants the same one).
+   Only on a click — the caller sets .is-set / .is-unset and clears it on animationend, so nothing plays
+   on mount. */
+/* scale / rotate, not transform: the pressed pin is already tilted 30° through transform, and these
+   individual properties compose with it instead of replacing it — the pin pops while it stays tilted. */
+@keyframes ik-togglepop-set {
+  0%   { scale: 1; rotate: 0deg; }
+  45%  { scale: 1.4; rotate: -15deg; }
+  75%  { scale: .9; rotate: 4deg; }
+  100% { scale: 1; rotate: 0deg; }
+}
+@keyframes ik-togglepop-unset {
+  0%   { scale: 1; }
+  50%  { scale: .6; }
+  100% { scale: 1; }
+}
+.ik-togglepop.is-set svg { animation: ik-togglepop-set calc(var(--motion-slow) * 1.5) ease-out; }
+.ik-togglepop.is-unset svg { animation: ik-togglepop-unset var(--motion-slow) ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  .ik-togglepop.is-set svg, .ik-togglepop.is-unset svg { animation: none; }
+}

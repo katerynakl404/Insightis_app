@@ -36,7 +36,7 @@
     return h(D.IconButton, { tooltip: tip,
       type: 'button', size: p.size || '2xs', variant: on ? 'primaryTertiary' : 'tertiary',
       'aria-pressed': on, 'aria-label': on ? 'Remove ' + what + 'from Favorites' : 'Add ' + what + 'to Favorites',
-      className: IK.cx('ik-fav', anim && 'is-' + anim, p.reveal && !on && !anim && REVEAL, p.className),
+      className: IK.cx('ik-fav ik-togglepop', anim && 'is-' + anim, p.reveal && !on && !anim && REVEAL, p.className),
       onClick: function (e) { e.stopPropagation(); setAnim(on ? 'unset' : 'set'); if (on && p.reveal) e.currentTarget.blur(); if (p.onPressedChange) p.onPressedChange(!on); },
       onAnimationEnd: function () { setAnim(null); },
       onKeyDown: function (e) { if (e.key === 'Enter' || e.key === ' ') e.stopPropagation(); }

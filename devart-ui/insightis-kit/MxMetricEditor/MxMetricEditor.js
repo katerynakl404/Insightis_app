@@ -427,10 +427,10 @@
     var shareBand = sharePropsBase ? h(IK.AlertBand, sharePropsBase) : null;
 
     /* ── About ── */
-    var GEN_BTN = h(IK.Tip, { tip: ds ? undefined : 'Choose a dataset first' }, h('span', { className: 'inline-flex', tabIndex: ds ? undefined : 0 },
-          h(D.Button, { variant: 'primaryTertiary', size: 'xs', flush: 'end', leftSlot: h(IK.Icon, { name: 'sparkles', size: 14 }),
-            disabled: !ds, onClick: function () { patch({ desc: (dr.measure === ROWS ? 'How many rows' : 'The ' + String(dr.measure || 'value').toLowerCase()) + ' of ' + ds.id + (dr.date ? ', by ' + dr.date : '') + (dims(cols).filter(function (c) { return dr.dimOff.indexOf(c.n) === -1; }).length ? ', split by ' + dims(cols).filter(function (c) { return dr.dimOff.indexOf(c.n) === -1; }).map(function (c) { return c.n; }).join(', ') : '') + '.' }); } },
-            'Generate with AI')));   /* beside the Definition label: «Definition» is already said */
+    var GEN_BTN = h(D.Button, { variant: 'primaryTertiary', size: 'xs', flush: 'end', leftSlot: h(IK.Icon, { name: 'sparkles', size: 14 }),
+      tooltip: ds ? undefined : 'Choose a dataset first',   /* disabled with a tooltip: DevartUI soft-disables it, so the why still opens */
+      disabled: !ds, onClick: function () { patch({ desc: (dr.measure === ROWS ? 'How many rows' : 'The ' + String(dr.measure || 'value').toLowerCase()) + ' of ' + ds.id + (dr.date ? ', by ' + dr.date : '') + (dims(cols).filter(function (c) { return dr.dimOff.indexOf(c.n) === -1; }).length ? ', split by ' + dims(cols).filter(function (c) { return dr.dimOff.indexOf(c.n) === -1; }).map(function (c) { return c.n; }).join(', ') : '') + '.' }); } },
+      'Generate with AI');   /* beside the Definition label: «Definition» is already said */
     var about = h('div', { className: 'flex flex-col gap-5' },
       /* the approved metric dialog's fields (IK.MxMetricDialog): DevartUI's own labels, the @ addon, Definition counted to 1500 */
       h(D.InputGroup, { size: 'md', label: 'Name', required: true, inputId: 'ik-mxe-name', isInvalid: !!miss.name, errorText: miss.name ? 'Enter a name' : undefined }, h(D.InputGroupInput, { id: 'ik-mxe-name', required: true, type: 'text', placeholder: 'Net revenue', value: dr.name, onChange: function (e) { patch({ name: e.target.value }); } })),

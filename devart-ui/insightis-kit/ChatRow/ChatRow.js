@@ -9,8 +9,11 @@
      [☐] Name [pin] …………… time [⋮]
      name  Body/14, Text/Body, one line, truncated; Text/Highlight while the chat is open in a
            side preview (preview)
-     pin   pinned rows only: DevartUI PinToggle, pressed — the filled Brand/Primary pin turned 30°,
-           "Unpin" on hover
+     pin   DevartUI PinToggle on every row — pinned: pressed, the filled Brand/Primary pin turned 30°,
+           always shown, "Unpin" on hover; not pinned: the outline pin, revealed on the row's hover and
+           focus (always on touch and below 768px), "Pin". It is set and taken back with the star's own
+           motion — .ik-togglepop (user, 2026-12-21: «тут була маленька іконка, подібна до фейворіта з
+           тою ж анімацією… і така сама мала бути анімація, коли ти хочеш розпінити»)
      time  Body/12, Text/Secondary, tabular
      ⋮     Pin / Unpin · — · Select / Deselect · Rename · Delete (danger)
    Rename is INLINE: DevartUI InlineRename takes the name's place (Enter or blur commits, Esc /
@@ -52,6 +55,9 @@
 
   IK.ChatRow = function ChatRow(p) {
     var rn = R.useState(!!p.defaultRenaming), renaming = rn[0], setRenaming = rn[1];
+    /* the pop plays on a click only, never on mount: the class goes on with the click and off with the
+       animation's end */
+    var pa = R.useState(null), pinAnim = pa[0], setPinAnim = pa[1];
 
     var name = renaming
       ? h(D.InlineRename, {
@@ -89,7 +95,15 @@
         cardContent: h('span', { className: 'ik-chatrow-main' },
           name,
           /* one text line tall, as the ⋮ is: the 24px toggle gives 4px back, so the row stays 44px */
-          p.pinned && !renaming ? h(D.PinToggle, { pressed: true, className: '-my-0.5', onPressedChange: function () { call(p.onTogglePin); } }) : null),
+          renaming ? null : h(D.PinToggle, {
+            pressed: !!p.pinned,
+            className: IK.cx('ik-togglepop -my-0.5', pinAnim && 'is-' + pinAnim, !p.pinned && !pinAnim && IK.REVEAL),
+            /* taken back on a revealed row: nothing is left focused under a pointer that has moved on (the
+               star learned this on 2026-12-09) */
+            onClick: function (e) { if (p.pinned) e.currentTarget.blur(); },
+            onPressedChange: function () { setPinAnim(p.pinned ? 'unset' : 'set'); call(p.onTogglePin); },
+            onAnimationEnd: function () { setPinAnim(null); }
+          })),
         rightSlot: p.time ? h('span', { className: 'ik-chatrow-time' }, p.time) : null,
         menu: menu,
         menuLabel: 'More actions'

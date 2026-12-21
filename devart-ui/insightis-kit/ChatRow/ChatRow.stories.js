@@ -22,7 +22,7 @@
       });
     }));
   }
-  IK.story('ChatRow', { title: 'List — rest, pinned rows (hover a row for its ⋮; the pin unpins)', wide: true, render: function () { return h(Live); } });
+  IK.story('ChatRow', { title: 'List — rest, pinned rows (hover a row: its pin and its ⋮ come up; the pin pins and unpins, and pops as the star does)', wide: true, render: function () { return h(Live); } });
   IK.story('ChatRow', { title: 'Selecting — every row shows its checkbox; a row click toggles it', wide: true,
     render: function () { return h(Live, { selecting: true, rows: SEED.map(function (r, i) { return i === 1 ? Object.assign({}, r, { selected: true }) : r; }) }); } });
   IK.story('ChatRow', { title: 'Selected — State/Pressed + Brand border (wins over hover)', wide: true,
