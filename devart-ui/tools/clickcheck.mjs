@@ -52,7 +52,8 @@
    LIMITS. Each page is checked in the state its URL opens in — no review switch is flipped, and
    the review kit's remembered choices are cleared at every load, so a page is always its own
    default (--query opens them all in another state, e.g. --query "version=approved"). A button
-   that only exists in another data state is not seen. A click is given 450 ms to show its effect.
+   that only exists in another data state is not seen. cdp.mjs's open() also pins the plan to paid,
+   so what a padlock covers on Free is not reached. A click is given 450 ms to show its effect.
    Progress goes to stderr, the report to stdout. */
 import fs from 'node:fs';
 import http from 'node:http';

@@ -533,6 +533,33 @@
             setDsPanel(x.id);
           } });
     }
+    /* The plan's notice and what was shared belong to BOTH lists: the subscription that ended takes the
+       datasets with the connections they read (user, 2026-12-21: «чому на датасетах нема такого ж
+       альорту, як на коннекшенах?»). One stack, one dismiss — the tab only says which noun it lists. */
+    function planNotices(noun) {
+      var u4 = free && hasConn && !u4Off ? h(IK.Alert, {
+        key: 'u4',
+        /* the × stays on the first line on a phone (DevartUI lays actions full width there) */
+        variant: 'warning', size: 'md', role: 'note', actionsClassName: 'max-sm:w-auto',
+        /* a subscription, not a fault: the wallet illustration, not a warning sign (user, 2026-10-21: "мав бути банер з гарною ілюстрацією про підписку"):
+           the wallet on a plate in the alert's own tone */
+        illustration: h(IK.Icon, { name: 'wallet', size: 20 }),
+        title: 'Your subscription ended, so these ' + noun + ' can\'t be used',
+        description: h(IK.Fragment, null, 'Nothing was deleted. ',
+          h(IK.Locked, { feature: 'connections', clickOnly: true, marker: 'none', locked: true },
+            h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); } }, 'Upgrade to Starter')),
+          /* with shared ones in the list, the same notice covers them (no second "Upgrade to Starter") */
+          inList ? ' to switch them back on, edit them and use the ones shared with you.' : ' to switch them back on and edit them.'),
+        actions: h(D.IconButton, { variant: 'tertiary', size: '2xs', 'aria-label': 'Dismiss', tooltip: true, onClick: function () { setU4Off(true); } },
+            h(IK.Icon, { name: 'pg-x' }))
+      }) : null;
+      /* the invitation first: something shared waits for Accept (user, 2026-10-20) */
+      /* on a list only the invitation that waits for Accept; the others (another address, expired, unavailable)
+         come after the sign-in, on the chat (rule 15; user, 2026-10-20) */
+      /* no invitation here (user, 2026-10-20: "інвайту не буде") — it shows on the chat and the Workspaces list */
+      return inList ? h(IK.WsSharedNotices, { ws: ws, free: free, trial: wsq.trial, module: 'Connectors', feature: 'connections', before: [u4], planCovered: free && hasConn })
+        : u4;
+    }
     return h(IK.Fragment, null,
       /* a switch only where it changes something on screen (user, 2026-12-07, again 2026-12-08: «чому досі сегмент контроли
          на всіх сторінках навіть там де нічого не змінюють»): while a dataset is being made or edited, or a connection on its
@@ -622,7 +649,8 @@
               if (!all.length && !shownShared.length) return h(D.StatusView, { surface: 'embedded', size: 'lg', title: 'No datasets yet',
                 description: 'A dataset is one table of a connection, loaded into Insightis',
                 actions: h(IK.Locked, { feature: 'connections', surface: 'modal', locked: free }, h(D.Button, { variant: 'primary', size: 'sm', leftSlot: h(IK.Icon, { name: 'plus' }) /* a create button leads with +, as Create Metric and the group head's Create Dataset (user, 2026-12-15: «в чому сенс … інша лідінг-іконка») */, onClick: function () { setDsStart(true); } }, 'Create Dataset')) });
-              return h(IK.Fragment, null, searchBox('datasets'), filters,
+              /* the same stack as My Connections, in the noun this list speaks (user, 2026-12-21) */
+              return h(IK.Fragment, null, planNotices('datasets'), searchBox('datasets'), filters,
                 !shown.length && !shownShared.length ? noMatch()
                   : h(IK.Fragment, null,
                       /* One list: one's own and the shared ones together, no split and no groups — a shared
@@ -654,30 +682,7 @@
             h(D.TabsContent, { value: 'connections', className: 'flex flex-col gap-4' },
               /* the notices first, as one stack (the plan's own, then what was shared), then the chips: the
                  notices never depend on the chip, so filtering moves nothing (user, 2026-10-19) */
-              (function () {
-                var u4 = free && hasConn && !u4Off ? h(IK.Alert, {
-                key: 'u4',
-                /* the × stays on the first line on a phone (DevartUI lays actions full width there) */
-                variant: 'warning', size: 'md', role: 'note', actionsClassName: 'max-sm:w-auto',
-                /* a subscription, not a fault: the wallet illustration, not a warning sign (user, 2026-10-21: "мав бути банер з гарною ілюстрацією про підписку з гаманцем") — DevartUI Alert's illustration:
-                   the wallet on a plate in the alert's own tone */
-                illustration: h(IK.Icon, { name: 'wallet', size: 20 }),
-                title: 'Your subscription ended, so these connections can\'t be used',
-                description: h(IK.Fragment, null, 'Nothing was deleted. ',
-                  h(IK.Locked, { feature: 'connections', clickOnly: true, marker: 'none', locked: true },
-                    h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); } }, 'Upgrade to Starter')),
-                  /* with shared ones in the list, the same notice covers them (no second "Upgrade to Starter") */
-                  inList ? ' to switch them back on, edit them and use the ones shared with you.' : ' to switch them back on and edit them.'),
-                actions: h(D.IconButton, { variant: 'tertiary', size: '2xs', 'aria-label': 'Dismiss', tooltip: true, onClick: function () { setU4Off(true); } },
-                    h(IK.Icon, { name: 'pg-x' }))
-              }) : null;
-                /* the invitation first: something shared waits for Accept (user, 2026-10-20) */
-                /* on a list only the invitation that waits for Accept; the others (another address, expired, unavailable)
-                   come after the sign-in, on the chat (rule 15; user, 2026-10-20) */
-                /* no invitation here (user, 2026-10-20: "інвайту не буде") — it shows on the chat and the Workspaces list */
-                return inList ? h(IK.WsSharedNotices, { ws: ws, free: free, trial: wsq.trial, module: 'Connectors', feature: 'connections', before: [u4], planCovered: free && hasConn })
-                  : u4;
-              })(),
+              planNotices('connections'),
               /* Shared: Owner — Connections filter by owner only (user, 2026-10-19), a pill where filters start */
               hasConn || inList ? searchBox(connDs ? 'datasets and connections' : 'connections') : null,
 
