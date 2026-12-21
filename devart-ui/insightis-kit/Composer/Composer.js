@@ -261,7 +261,7 @@
           c.by ? h(IK.WsSharedBy, { ws: c.wsName, by: c.by, withBy: !!c.withBy })
             : h('span', { className: 'min-w-0 truncate text-xs text-ink-secondary' }, c.sub))
         : h('span', { className: 'ik-cmp-name min-w-0 flex-1 truncate font-medium text-ink-primary' }, c.name),
-      h(D.Switch, { size: 'sm', checked: !p.locked && !!p.on, tabIndex: -1, 'aria-label': 'Use ' + c.name + ' in this chat', className: 'ms-auto', onClick: function (e) { e.preventDefault(); } }));
+      h(D.Switch, { size: 'sm', checked: !p.locked && !!p.on, tabIndex: -1, 'aria-label': 'Use ' + c.name + ' in this chat', className: 'ms-auto' }));
     if (!p.locked) return item;
     return h(IK.Locked, { feature: 'connections', locked: true }, item);
   }

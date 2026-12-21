@@ -51,6 +51,9 @@
 
 /* Menus: compact connection rows (24px logo → 4px rail), the gear in the logos' 24px column. */
 .ik-cmp-conn-row { padding-top: .25rem; padding-bottom: .25rem; }
+/* the whole row is the control (it carries the keyboard focus too) — the switch shows the state
+   and never takes the click, which used to die on it (clickcheck, 2026-12-21) */
+.ik-cmp-conn-row [role='switch'] { pointer-events: none; }
 .ik-cmp-conn-sep { margin-top: .375rem; }
 .ik-cmp-lead { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; }
 /* the menu holds one scroller — its own rows' — so a long list never shows two tracks
