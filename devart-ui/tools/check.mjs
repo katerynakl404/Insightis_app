@@ -101,6 +101,12 @@ for (const f of cssFiles) {
 
 // 5. bridges (warning only) — a ds-bridge/ component the vendored bundle now ships is dead weight:
 //    the guard already skips it; delete the bridge (ds-bridge.js header says how).
+const flat = s => s.replace(/\s+/g, ' ');
+const flatBundle = {};
+//    DS_BUNDLE_DIR points the markers at another bundle — the one way to show a marker still fires: copy
+//    ds-bundle/ aside, take the marked string out of the copy, and run the check against the copy.
+const bundleDir = process.env.DS_BUNDLE_DIR || path.join(repo, 'ds-bundle');
+const bundleText = which => (flatBundle[which] ??= flat(fs.readFileSync(path.join(bundleDir, `_ds_bundle.${which}`), 'utf8')));
 const bridgeFile = path.join(root, 'ds-bridge', 'ds-bridge.js');
 if (fs.existsSync(bridgeFile)) {
   const bundle = fs.readFileSync(path.join(repo, 'ds-bundle/_ds_bundle.js'), 'utf8');
@@ -108,27 +114,41 @@ if (fs.existsSync(bridgeFile)) {
   const shipped = names.filter(n => new RegExp(`\\b${n}:\\s*\\(\\)\\s*=>`).test(bundle));
   if (names.length) console.log(`ds-bridge: ${names.length - shipped.length} bridged (${names.filter(n => !shipped.includes(n)).join(', ') || '—'})`);
   for (const n of shipped) console.log(`WARNING ds-bridge: the bundle now ships ${n} — remove its bridge`);
-  //  a fixed component (one the bundle ships in an older shape) names, in a "ships-when-js:" comment, the class
-  //  string the fixed one carries in the bundle's JS
-  for (const [, needle] of fs.readFileSync(bridgeFile, 'utf8').matchAll(/ships-when-js: (.+?)\s*\*\//g)) {
-    if (bundle.includes(needle)) console.log(`WARNING ds-bridge: the bundle now ships ${needle} — remove its JS fix`);
-    else console.log(`ds-bridge: 1 JS fix bridged (${needle.slice(0, 48)}…)`);
-  }
+  readBridgeMarkers(bridgeFile, 'JS');
 }
-//    A CSS fix names, in a "ships-when:" comment, the bundle selector that will replace it.
 const bridgeCss = path.join(root, 'ds-bridge', 'ds-bridge.css');
-if (fs.existsSync(bridgeCss)) {
-  const bundleCss = fs.readFileSync(path.join(repo, 'ds-bundle/_ds_bundle.css'), 'utf8');
-  for (const [, needle] of fs.readFileSync(bridgeCss, 'utf8').matchAll(/ships-when: (.+?) \*\//g)) {
-    if (bundleCss.includes(needle)) console.log(`WARNING ds-bridge: the bundle now ships ${needle} — remove its CSS bridge`);
-    else console.log(`ds-bridge: 1 CSS fix bridged (${needle.slice(0, 48)}…)`);
-  }
-  //  …or, when the fix is a class the bundle already compiles for other components, "ships-when-js:" names the
-  //  component's own class string that will appear in the bundle's JS once it ships
-  const bundleJs = fs.readFileSync(path.join(repo, 'ds-bundle/_ds_bundle.js'), 'utf8');
-  for (const [, needle] of fs.readFileSync(bridgeCss, 'utf8').matchAll(/ships-when-js: (.+?) \*\//g)) {
-    if (bundleJs.includes(needle)) console.log(`WARNING ds-bridge: the bundle now ships ${needle} — remove its CSS bridge`);
-    else console.log(`ds-bridge: 1 CSS fix bridged (${needle.slice(0, 48)}…)`);
+if (fs.existsSync(bridgeCss)) readBridgeMarkers(bridgeCss, 'CSS');
+
+//    A fix that is not a whole component says in its comment when it becomes dead weight. Four forms, each read
+//    against the bundle with every run of whitespace flattened to one space — so a marker is written on one line
+//    whatever the bundle's own indentation does:
+//      ships-when:     <selector>          dead once the selector is in the bundle's CSS
+//      ships-when-js:  <text>              dead once the text is anywhere in the bundle's JS
+//      ships-when-js:  <text> @ <anchor>   …once the text sits within 300 characters either side of the
+//                                           anchor. Anchor on ONE string the change will not touch: the very
+//                                           line we wait for often lands between two neighbouring ones.
+//      gone-when-js:   <text>              dead once the text is GONE — the shape the fix patches
+//    Name a string the bundle really carries. A marker that can never match — prose, or a bare utility class the
+//    fixed component does not spell out on its own — never fires, and the bridge rots on unnoticed; that is what
+//    the three Skeleton / Tooltip markers did until 2026-12-21. The two self-checking forms say so themselves:
+//    gone-when-js warns the day its text leaves, and an anchor warns the day it stops being found.
+function readBridgeMarkers(file, label) {
+  const js = bundleText('js'), css = bundleText('css');
+  const say = (text, why) => console.log(`WARNING ds-bridge: ${why} — ${text.slice(0, 60)}`);
+  for (const [, kind, body] of fs.readFileSync(file, 'utf8').matchAll(/\b(ships-when-js|gone-when-js|ships-when): (.+?)\s*\*\//g)) {
+    const cut = body.indexOf(' @ ');
+    const text = flat(cut < 0 ? body : body.slice(0, cut)), anchor = cut < 0 ? null : flat(body.slice(cut + 3));
+    let landed;
+    if (kind === 'ships-when') landed = css.includes(text);
+    else if (kind === 'gone-when-js') landed = !js.includes(text);
+    else if (!anchor) landed = js.includes(text);
+    else {
+      const at = js.indexOf(anchor);
+      if (at < 0) { say(anchor, `an anchor is gone from the bundle, so its ${label} fix is no longer checked`); continue; }
+      landed = js.slice(Math.max(0, at - 300), at + 300 + anchor.length).includes(text);
+    }
+    if (landed) say(text, `the bundle now ships this — remove its ${label} fix`);
+    else console.log(`ds-bridge: 1 ${label} fix bridged (${text.slice(0, 48)}…)`);
   }
 }
 

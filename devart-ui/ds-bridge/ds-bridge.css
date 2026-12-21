@@ -18,19 +18,24 @@
    colour over what scrolls under it; on a form page it smears the card's edge (user, 2026-12-09: «що це за розмиття —
    подивись на лінк аі, там нема такого», «зайве зглажування»). LinkAI's pinned band has none. The fade is the header's
    only gradient child, so the selector is the component and nothing else.
-   ships-when-js: list-page-layout-header-no-fade */
+   The marker is that fade's own node, the one this hides: when ListPageLayout stops drawing it, the bridge is done.
+   gone-when-js: top-full h-3 bg-gradient-to-b from-surface-page */
 [data-slot="list-page-layout-header"] > .bg-gradient-to-b { display: none; }
 
 /* Checkbox size 'sm' (16px box, 10px tick) — дизайн DevartUI's Checkbox ships md (18px) only, and the bundle's
    namespace cannot be wrapped: a call asks for it with 'data-bridge-size': 'sm' (its props reach the box), to become
    size: 'sm' once the library has it (user, 2026-12-09: «чекбокс мав бути меншим»).
-   ships-when-js: size-4 [&>svg]:size-2.5 (a 'sm' in checkboxVariants) */
+   The marker is checkboxVariants' whole size vocabulary — md and nothing else (Radio's reads the same but has no
+   rounded, so this picks the Checkbox): the day a second size joins it, the bridge is done.
+   gone-when-js: size: { md: "size-[18px]" }, rounded: { md: "rounded" } */
 [data-bridge-size="sm"] { width: 1rem; height: 1rem; }
 
 /* Tooltip text never leaves one word alone on its last line (README rule 12; user, 2026-12-09: «вже ж не раз
    домовлялись щоб тексти в дефолтних тултіпах не переносились одним словом на нову строку»): DevartUI
    TooltipContent's own box (w-max max-w-72, the dark fill) — text-wrap: pretty moves a word down to the last line.
-   ships-when-js: text-pretty (on TooltipContent) */
+   The anchor is TooltipContent's own dark fill, the one class in that list nobody would reword: a bare
+   text-pretty elsewhere in the bundle is some other component's.
+   ships-when-js: text-pretty @ "rounded-md bg-ink-primary" */
 .w-max.max-w-72.whitespace-normal.bg-ink-primary { text-wrap: pretty; }
 
 /* D.filterMenu searchable (ds-bridge.js): the field sticks at the top while the rows scroll under it, flush with the
@@ -55,7 +60,8 @@
    surface is behind it by the same amount on the page and on a card.
    The library change itself is parked: user, 2026-12-14 — «поки лишити місток». Do not open it in
    дизайн DevartUI until she says so; this bridge stands in the meantime.
-   ships-when-js: a Skeleton base that does not depend on the surface under it */
+   The marker is the base itself: the day bg-surface-chips leaves the Skeleton base, the bridge is done.
+   gone-when-js: "overflow-hidden", "bg-surface-chips" */
 .skeleton { background-color: color-mix(in srgb, hsl(var(--stroke-border)) 50%, transparent); }
 
 /* ds-bridge (TEMPORARY, NOT yet in дизайн DevartUI) — D.Skeleton's default animation is "shimmer": a sweep painted
@@ -65,6 +71,7 @@
    2026-12-14: «мені не подобаються оці скелетони з зеленим переливом … ми їх вже фіксили»). Here it is fixed where
    it belongs: the sweep goes and every skeleton pulses, DevartUI's own (ListSelectionBar isPending, AsyncList
    loadingContent, the Table skeletons) included — those take no props from us.
-   ships-when-js: animation: 'pulse' as Skeleton's default variant */
+   The marker is the default this replaces: the day skeletonVariants stops defaulting to shimmer, the bridge is done.
+   gone-when-js: defaultVariants: { animation: "shimmer" */
 .skeleton::after { display: none; }
 .skeleton { animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
