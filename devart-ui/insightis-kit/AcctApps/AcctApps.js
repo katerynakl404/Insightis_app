@@ -180,9 +180,8 @@
               h(IK.Locked, { feature: 'assistants', clickOnly: true, marker: 'none', locked: true, onUpgrade: p.onUpgrade },
                 h(D.LinkButton, { href: '#', onClick: function (e) { e.preventDefault(); } }, 'Upgrade to Pro')),
               ' to switch them back on.'),
-            actions: h(IK.Tip, { tip: 'Dismiss' },
-              h(D.IconButton, { variant: 'tertiary', size: '2xs', 'aria-label': 'Dismiss', onClick: function () { setNoticeOff(true); } },
-                h(IK.Icon, { name: 'apps-x' })))
+            actions: h(D.IconButton, { tooltip: 'Dismiss', variant: 'tertiary', size: '2xs', 'aria-label': 'Dismiss', onClick: function () { setNoticeOff(true); } },
+              h(IK.Icon, { name: 'apps-x' }))
           })
         : h(Intro),
       rows.map(row),

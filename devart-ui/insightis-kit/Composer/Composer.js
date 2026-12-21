@@ -384,9 +384,8 @@
       h(D.File, {
         name: p.name, fileSize: p.size || IK.composerFileSize(p.name),
         icon: h(IK.Icon, { name: 'cmp-file-chip', size: 20, className: 'shrink-0 text-brand-primary' }),
-        rightSlot: h(IK.Tip, { tip: 'Remove file' },
-          h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove file', onClick: p.onRemove },
-            h(IK.Icon, { name: 'cmp-x' })))
+        rightSlot: h(D.IconButton, { tooltip: 'Remove file', variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove file', onClick: p.onRemove },
+          h(IK.Icon, { name: 'cmp-x' }))
       }));
   };
 

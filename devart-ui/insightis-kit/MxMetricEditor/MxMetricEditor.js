@@ -422,8 +422,8 @@
       description: 'This metric stays yours unless you send it there too',
       actions: h('span', { className: 'flex items-center gap-3' },
         h(D.Switch, { checked: !!shareOn, onCheckedChange: setShareOn, label: 'Share it there' }),
-        h(IK.Tip, { tip: 'Dismiss' }, h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Dismiss',
-          onClick: function () { setNoticeOpen(false); } }, h(IK.Icon, { name: 'ws-x' })))) } : null;
+        h(D.IconButton, { tooltip: 'Dismiss', variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Dismiss',
+        onClick: function () { setNoticeOpen(false); } }, h(IK.Icon, { name: 'ws-x' }))) } : null;
     var shareBand = sharePropsBase ? h(IK.AlertBand, sharePropsBase) : null;
 
     /* ── About ── */

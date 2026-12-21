@@ -130,12 +130,11 @@
     var pinLabel = pinOnly ? 'Show all' : 'Show pinned only';
     var search = chats.length ? h('div', { className: 'flex gap-3' },
       searchField,
-      h(IK.Tip, { tip: pinLabel },
-        h(D.IconButton, {
-          variant: pinOnly ? 'primary' : 'secondary', size: 'lg', rounded: 'md', type: 'button',
-          className: 'flex-none', 'aria-label': pinLabel, 'aria-pressed': pinOnly ? 'true' : 'false',
-          onClick: function () { setPinOnly(!pinOnly); }
-        }, h(IK.Icon, { name: 'pin', size: 16, className: pinOnly ? 'fill-current' : undefined })))) : null;
+      h(D.IconButton, { tooltip: pinLabel,
+        variant: pinOnly ? 'primary' : 'secondary', size: 'lg', rounded: 'md', type: 'button',
+        className: 'flex-none', 'aria-label': pinLabel, 'aria-pressed': pinOnly ? 'true' : 'false',
+        onClick: function () { setPinOnly(!pinOnly); }
+      }, h(IK.Icon, { name: 'pin', size: 16, className: pinOnly ? 'fill-current' : undefined }))) : null;
 
     var meta = null;
     if (visible.length) {

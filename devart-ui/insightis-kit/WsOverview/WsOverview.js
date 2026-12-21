@@ -41,9 +41,8 @@
       h('div', { className: 'flex flex-col gap-1' },
         h('div', { className: 'flex min-w-0 items-center gap-1' },
           h(D.Typography, { element: 'h2', textStyle: 'title16', textColor: 'primary', className: 'm-0 min-w-0 break-words' }, w.name),
-          owner ? h(IK.Tip, { tip: 'Edit' },
-            h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Edit ' + w.name, onClick: p.onEdit },
-              h(IK.Icon, { name: 'rename', size: 14 }))) : null),
+          owner ? h(D.IconButton, { tooltip: 'Edit', variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Edit ' + w.name, onClick: p.onEdit },
+            h(IK.Icon, { name: 'rename', size: 14 })) : null),
         /* what it is used for, as written when it was created (user, 2026-10-19) */
         w.desc ? h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'body', className: 'm-0 break-words' }, w.desc) : null,
         h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', className: 'm-0 break-words' },

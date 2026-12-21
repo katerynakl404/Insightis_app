@@ -203,17 +203,15 @@
         'data-mobile-state': mobile || undefined
       },
         h('div', { className: 'hidden flex-none items-center gap-1 border-b border-stroke px-3 py-1.5 max-md:flex' },
-          h(IK.Tip, { tip: 'Back' },
-            h(D.IconButton, { variant: 'tertiary', size: '2xs', 'aria-label': 'Back', onClick: function (e) { back(); e.currentTarget.blur(); } },
-              h(IK.Icon, { name: 'acctm-back' }))),
+          h(D.IconButton, { tooltip: 'Back', variant: 'tertiary', size: '2xs', 'aria-label': 'Back', onClick: function (e) { back(); e.currentTarget.blur(); } },
+            h(IK.Icon, { name: 'acctm-back' })),
           h(D.Typography, { element: 'span', textStyle: 'title20', textColor: 'primary' }, mobile === 'menu' ? 'Settings' : title)),
         nav,
         h('div', { className: 'ik-acct-body flex min-w-0 flex-1 flex-col overflow-hidden' },
           h('div', { className: IK.cx('flex flex-none items-center gap-2 border-b border-stroke px-5 max-md:hidden', slim ? 'py-2' : 'py-3.5') },
             h(D.Typography, { element: 'h2', id: 'acct-modal-title', textStyle: 'heading20', textColor: 'primary', className: 'min-w-0 flex-1' }, title),
-            h(IK.Tip, { tip: 'Close' },
-              h(D.IconButton, { variant: 'tertiary', size: 'md', 'aria-label': 'Close account settings', onClick: close },
-                h(IK.Icon, { name: 'acctm-close' })))),
+            h(D.IconButton, { tooltip: 'Close', variant: 'tertiary', size: 'md', 'aria-label': 'Close account settings', onClick: close },
+              h(IK.Icon, { name: 'acctm-close' }))),
           /* DevartUI's ModalBody: the bar against the window's right edge, the content inset alike on both sides (§176);
              mx-0 — this window has no padding of its own to reach over */
           h(D.ModalBody, { className: 'mx-0 gap-5 p-5 max-md:p-4' }, p.children))));

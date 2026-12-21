@@ -42,9 +42,8 @@
            user, 2026-12-15: «постійно в фокусі кнопка назад»); Tab still starts inside the layer */
         onOpenAutoFocus: function (e) { e.preventDefault(); } },
         h('header', { className: 'ik-fsl-head' },
-          h(IK.Tip, { tip: p.backLabel || 'Back' },
-            h(D.IconButton, { variant: 'tertiary', size: 'sm', 'aria-label': p.backLabel || 'Back', onClick: p.onBack || p.onClose },
-              h(IK.Icon, { name: 'fsl-back' }))),
+          h(D.IconButton, { tooltip: p.backLabel || 'Back', variant: 'tertiary', size: 'sm', 'aria-label': p.backLabel || 'Back', onClick: p.onBack || p.onClose },
+            h(IK.Icon, { name: 'fsl-back' })),
           p.mark || null,
           /* p.subtitle: the subject as the title, the step and what it is under it — not the subject in a badge beside the
              step's name (user, 2026-12-15: «в чому сенс цього бейджа?»; picked «назва + підпис під нею») */
@@ -58,9 +57,8 @@
             p.actions || null,
             /* Close only where Back does something else (a step back): otherwise both leave, and two ways out of one
                layer say nothing (user, 2026-12-15: «в чому сенс кнопки закрити, якщо бек виконує ту саму дію?») */
-            p.onBack ? h(IK.Tip, { tip: 'Close' },
-              h(D.IconButton, { variant: 'tertiary', size: 'sm', 'aria-label': 'Close', onClick: p.onClose },
-                h(IK.Icon, { name: 'fsl-close' }))) : null)),
+            p.onBack ? h(D.IconButton, { tooltip: 'Close', variant: 'tertiary', size: 'sm', 'aria-label': 'Close', onClick: p.onClose },
+              h(IK.Icon, { name: 'fsl-close' })) : null)),
         h('div', { className: 'ik-fsl-body' }, p.children)));
   };
 })();

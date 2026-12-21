@@ -42,11 +42,9 @@
         h('span', { className: 'ik-qi-text' }, it.text),
         it.file ? h(IK.QueueFileBadge, { name: it.file }) : null),
       h('span', { className: 'ik-qi-acts' },
-        h(IK.Tip, { tip: 'Edit' },
-          h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Edit queued message', onClick: function () { if (p.onEdit) p.onEdit(it.id); } },
-            h(IK.Icon, { name: 'qi-edit' }))),
-        h(IK.Tip, { tip: 'Remove' },
-          h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove from queue', onClick: function () { if (p.onRemove) p.onRemove(it.id); } },
-            h(IK.Icon, { name: 'qi-x' })))));
+        h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Edit queued message', tooltip: 'Edit', onClick: function () { if (p.onEdit) p.onEdit(it.id); } },
+          h(IK.Icon, { name: 'qi-edit' })),
+        h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Remove from queue', tooltip: 'Remove', onClick: function () { if (p.onRemove) p.onRemove(it.id); } },
+          h(IK.Icon, { name: 'qi-x' }))));
   };
 })();

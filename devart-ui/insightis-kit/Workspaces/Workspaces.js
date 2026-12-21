@@ -1439,8 +1439,7 @@
     return 'Ask Owner to Renew';
   }
   function dismiss(fn) {
-    return fn ? h(IK.Tip, { tip: 'Dismiss' },
-      h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Dismiss', onClick: fn }, h(IK.Icon, { name: 'ws-x' }))) : null;
+    return fn ? h(D.IconButton, { tooltip: 'Dismiss', variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Dismiss', onClick: fn }, h(IK.Icon, { name: 'ws-x' })) : null;
   }
   function act(label, onClick, o) {
     return h(D.Button, Object.assign({ variant: 'secondary', size: 'sm', type: 'button', onClick: onClick }, o || {}), label);

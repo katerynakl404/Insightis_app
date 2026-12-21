@@ -17,6 +17,7 @@
 .ik-qi-grip {
   position: absolute; inset: 0; display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%;
   padding: 0; border: 0; background: transparent; color: hsl(var(--ink-icon)); cursor: grab; opacity: 0;
+  touch-action: none;   /* a finger on the grip drags the row, it does not scroll the page (DevartUI puts this on its own SortHandle) */
   transition: opacity var(--motion-fast);
 }
 .ik-qi-grip:active { cursor: grabbing; }

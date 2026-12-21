@@ -150,11 +150,10 @@
       pause ? null : h('div', { className: 'ik-qb-head' },
         h(IK.Icon, { name: 'qb-list', size: 16, className: 'ik-qb-head-ic' }),
         h('span', { className: 'ik-qb-head-t' }, p.head),
-        h(IK.Tip, { tip: tallOn ? 'Collapse' : 'Expand' },
-          h(D.IconButton, {
-            variant: 'tertiary', size: 'xs', type: 'button', className: 'ik-qb-head-act', 'aria-expanded': tallOn ? 'true' : 'false',
-            'aria-label': tallOn ? 'Collapse the queue' : 'Expand the queue', onClick: p.onToggleTall
-          }, h(IK.Icon, { name: 'qb-chev' })))),
+        h(D.IconButton, { tooltip: tallOn ? 'Collapse' : 'Expand',
+          variant: 'tertiary', size: 'xs', type: 'button', className: 'ik-qb-head-act', 'aria-expanded': tallOn ? 'true' : 'false',
+          'aria-label': tallOn ? 'Collapse the queue' : 'Expand the queue', onClick: p.onToggleTall
+        }, h(IK.Icon, { name: 'qb-chev' }))),
       h(D.SortableList, {
         items: rows, getKey: function (r) { return r.id; }, onReorder: reorder,
         className: IK.cx('ik-qb-list', tallOn && 'is-tall'), itemClassName: 'ik-qb-row',

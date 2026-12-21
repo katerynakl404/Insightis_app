@@ -194,9 +194,8 @@
 
     var dismiss = h('span', { className: 'ik-ask-top-r' },
       h('span', { className: 'ik-ask-esc' }, 'Esc to cancel'),
-      h(IK.Tip, { tip: 'Dismiss' },
-        h(D.IconButton, { variant: 'tertiary', size: 'xs', type: 'button', 'aria-label': 'Dismiss', onClick: function () { if (p.onDismiss) p.onDismiss(); } },
-          h(IK.Icon, { name: 'ask-x' }))));
+      h(D.IconButton, { tooltip: 'Dismiss', variant: 'tertiary', size: 'xs', type: 'button', 'aria-label': 'Dismiss', onClick: function () { if (p.onDismiss) p.onDismiss(); } },
+        h(IK.Icon, { name: 'ask-x' })));
 
     var top = stepped
       ? h('div', { className: 'ik-ask-top' },

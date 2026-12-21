@@ -130,8 +130,8 @@
     if (!p.onRefresh || d.status === 'disconnected' || d.blocked) return pill;
     var busy = d.status === 'loading';   /* not loaded yet is no reason to wait: ↻ loads it now */
     return h('div', { className: 'ik-dslc' }, pill,
-      h(IK.Tip, { tip: 'Refresh now' }, h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Refresh ' + d.id + ' now',
-        disabled: busy, className: busy ? 'invisible' : undefined, onClick: function (e) { e.stopPropagation(); p.onRefresh(d); } }, h(IK.Icon, { name: 'test-conn' }))));
+      h(D.IconButton, { variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Refresh ' + d.id + ' now', tooltip: 'Refresh now',
+        disabled: busy, className: busy ? 'invisible' : undefined, onClick: function (e) { e.stopPropagation(); p.onRefresh(d); } }, h(IK.Icon, { name: 'test-conn' })));
   };
 
   /* the metrics that read a dataset: their count as a link to Metrics, narrowed to them (My metrics searched for the
@@ -163,10 +163,10 @@
     if (!m.length) return p.d.status === 'disconnected' || p.noAdd ? h('span', { className: 'text-ink-inactive' }, '—')
       /* while it loads there is nothing to count yet: Add Metric waits, said in its tooltip — it comes back when the load
          finishes, as Edit does (user, 2026-12-10: «під час провантаження не можна ж метрики додавати») */
-      : p.d.status === 'loading' ? h(IK.Tip, { tip: 'Available when the load finishes' }, h('span', { className: 'flex', onClick: function (e) { e.stopPropagation(); } },
+      : p.d.status === 'loading' ? h('span', { className: 'flex' },
           /* the same shape as the menu it waits to be — its label and a chevron, no + — so a loading row matches its
              neighbours (user, 2026-12-15: «Create Metric … справа, а Add Metric … зліва. Воно … конфліктує в одній таблиці») */
-          h(D.Button, { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, disabled: true, rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }, IK.mxHasLibrary && !IK.mxHasLibrary(p.d.connector) ? 'Create Metric' : 'Add Metric')))
+          h(D.Button, { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, disabled: true, tooltip: 'Available when the load finishes', rightSlot: h(IK.Icon, { name: 'chevron-down', size: 14 }), 'aria-label': 'Add a metric on ' + p.d.id }, IK.mxHasLibrary && !IK.mxHasLibrary(p.d.connector) ? 'Create Metric' : 'Add Metric'))
       /* the connections list's Add Metric cell: primaryTertiary xs, a button; metrics are a Starter feature, so on
          Free it is locked here as it is on Metrics (user, 2026-12-17: «чому ти не зробив таке саме блокування на
          створення датасетів, метрик, як в нас вже було заапровано») */
@@ -236,7 +236,7 @@
     /* under the rows: the quiet primaryTertiary, flush with the names */
     var props = { variant: 'primaryTertiary', size: 'xs', type: 'button', flush: true, className: cls, leftSlot: h(IK.Icon, { name: 'plus', size: 14 }) };   /* + here too: one create glyph (user, 2026-12-15) */
     return h(IK.Locked, { feature: 'connections', surface: 'modal', marker: 'none' }, c.status === 'error'
-      ? h(IK.Tip, { tip: 'Reauthorize the connection first' }, h('span', { className: cls }, h(D.Button, Object.assign({}, props, { className: undefined, disabled: true }), 'Create Dataset')))
+      ? h(D.Button, Object.assign({}, props, { disabled: true, tooltip: 'Reauthorize the connection first' }), 'Create Dataset')
       : h(D.Button, Object.assign({}, props, { onClick: function (e) { stop(e); onAdd(c.name, c.label || c.name); } }), 'Create Dataset'));
   }
   /* a dataset's cells under a connection's columns (name · source · metrics · last load), the same in Data Sources' rows

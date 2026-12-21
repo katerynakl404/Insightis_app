@@ -96,10 +96,9 @@
       h('div', { ref: ref, className: 'ik-thread', style: { paddingLeft: sb }, onScroll: check },
         h('div', { ref: inner, className: 'ik-thread-inner' }, p.children)),
       h('div', { className: IK.cx('ik-thread-end', atEnd && 'is-hidden') },
-        h(IK.Tip, { tip: 'Scroll to bottom' },
-          h(D.IconButton, { variant: 'secondary', size: 'sm', rounded: 'full', type: 'button', 'aria-label': 'Scroll to bottom',
-            tabIndex: atEnd ? -1 : undefined, className: 'shadow-card-hover', onClick: toEnd },
-            h(IK.Icon, { name: 'chat-chevron' })))));
+        h(D.IconButton, { tooltip: 'Scroll to bottom', variant: 'secondary', size: 'sm', rounded: 'full', type: 'button', 'aria-label': 'Scroll to bottom',
+          tabIndex: atEnd ? -1 : undefined, className: 'shadow-card-hover', onClick: toEnd },
+          h(IK.Icon, { name: 'chat-chevron' }))));
   };
 
   IK.ChatTurn = function ChatTurn(p) {

@@ -115,8 +115,7 @@
   IK.story('Locked', { title: 'Locked ≠ disabled', description: 'Disabled: no hover surface, not-allowed, Text/Inactive, a tooltip says why. Locked: full colour, hover, pointer, and a panel that says what turns it on.',
     render: function () {
       return h('div', { className: 'flex flex-wrap items-center gap-3' },
-        h(IK.Tip, { tip: 'Select a connection first' },
-          h(D.Button, { variant: 'secondary', size: 'sm', 'aria-disabled': 'true', onClick: function (e) { e.preventDefault(); } }, 'Test (disabled)')),
+        h(D.Button, { variant: 'secondary', size: 'sm', disabled: true, tooltip: 'Select a connection first' }, 'Test (disabled)'),
         h(IK.Locked, { feature: 'connection-test', locked: true },
           h(D.Button, { variant: 'secondary', size: 'sm' }, 'Test (locked)')));
     } });

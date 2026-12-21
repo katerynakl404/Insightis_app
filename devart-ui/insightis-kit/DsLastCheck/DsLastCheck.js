@@ -84,12 +84,11 @@
       pill = h(IK.Tip, { tip: IK.dsAbsTime(p.lastSync) },
         h(D.Badge, { variant: 'secondary', size: 'sm', rounded: 'full', leftSlot: h(IK.Icon, { name: 'ds-ok', size: 12 }) }, time));
     }
-    var test = p.onTest ? h(IK.Tip, { tip: 'Test connection' },
-      h(D.IconButton, {
-        variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Test connection',
-        disabled: !!p.busy, className: p.busy ? 'invisible' : undefined,
-        onClick: function (e) { e.stopPropagation(); p.onTest(); }
-      }, h(IK.Icon, { name: 'test-conn' }))) : null;
+    var test = p.onTest ? h(D.IconButton, { tooltip: 'Test connection',
+      variant: 'tertiary', size: '2xs', type: 'button', 'aria-label': 'Test connection',
+      disabled: !!p.busy, className: p.busy ? 'invisible' : undefined,
+      onClick: function (e) { e.stopPropagation(); p.onTest(); }
+    }, h(IK.Icon, { name: 'test-conn' })) : null;
     return h('div', { className: IK.cx('ik-dslc', p.className) }, pill, test);
   };
   /* DsLoadPill — a dataset's (or a metric's) Last load, ONE pill for every state, wherever it shows (user, 2026-12-08:
