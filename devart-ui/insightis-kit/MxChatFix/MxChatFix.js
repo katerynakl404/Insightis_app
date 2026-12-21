@@ -79,7 +79,7 @@
         h(IK.MxVerifyBadge, { verified: done ? { by: 'Kateryna K.', at: 'Today' } : null, name: m.name, onVerify: function () { setDone(true); if (p.onVerify) p.onVerify(m); } })),
       h('div', { className: 'flex items-baseline gap-3' },
         h(D.Typography, { element: 'span', textStyle: 'title24', textColor: 'primary', className: 'tabular-nums' }, p.after),
-        p.before ? h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', className: 'tabular-nums line-through' }, p.before) : null),
+        p.before ? h(D.Typography, { element: 'span', textStyle: 'body14', textColor: 'secondary', lineThrough: true, className: 'tabular-nums' }, p.before) : null),
       p.change ? h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'body', className: 'm-0' }, p.change) : null,
       h('div', { className: 'flex flex-wrap gap-2' },
         done ? null : h(D.Button, { variant: 'primary', size: 'sm', leftSlot: h(IK.Icon, { name: 'mxr-verified', size: 14 }), onClick: function () { setDone(true); if (p.onVerify) p.onVerify(m); } }, 'Verify Metric'),
