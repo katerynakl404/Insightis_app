@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Check metric</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=0fc1dc3734">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=0fc1dc3734">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=ac2cd9a680">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=ac2cd9a680">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=0fc1dc3734"></script>
-<script src="../../review-kit/review-kit.js?v=0fc1dc3734"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=ac2cd9a680"></script>
+<script src="../../review-kit/review-kit.js?v=ac2cd9a680"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -19,8 +19,10 @@
    «верифікаційне вікно … окремою сторінкою», «окремий URL, щоб можна було оновлювати нормально»).
    Reached from Create / Edit metric → Continue when the ReviewBar's Verify step is Page: the draft rides in
    sessionStorage (insightis.mxverify), so a reload keeps it. Without one, ?m=<alias> opens a catalog metric
-   (default pipeline_value). The body is IK.MxVerifyCheck (layout 'page'): the trend leads, the rows under it; on
-   the right the question with Fix in Chat, the decision (Verify and Save · Save Without Verifying), Definition.
+   (default pipeline_value). It opens on a full page — the only way (user, 2026-12-21: «ми ж домовились, що в нас
+   будуть full page»; the In page variant and its Opens switch are gone). The body is IK.MxVerifyCheck (layout
+   'screen') in a full-screen layer: the trend leads; on the right the question with Fix in Chat and How this metric is
+   counted; the decision (Verify and Save · Save Without Verifying) is in the layer's head.
    Back returns to where it came from (the form, its draft kept); a decision returns to Metrics. */
 (function () {
   var IK = window.InsightisKit, RK = window.ReviewKit, D = window.DevartUI, R = window.React, h = IK.h;
@@ -42,9 +44,7 @@
     var rf = R.useState(false), refreshing = rf[0], setRefreshing = rf[1];
     function refresh() { setRefreshing(true); setTimeout(function () { setRefreshing(false); dataQ[1]('filled'); }, 1200); }   /* the prototype's refresh: a moment, then the history */
     var m = dataQ[0] === 'empty' ? Object.assign({}, st.metric, { trend: [] }) : st.metric;
-    var sqlQ = RK.useQueryState('sql', 'popup');
-    /* Opens: Full screen (default) or In page — as the forms that lead here (user, 2026-12-15: «верифікація … через full page»; «кнопки … всі в хедері») */
-    var fQ = RK.useQueryState('dsform', 'screen'), screen = fQ[0] !== 'page';   /* review: the query under How this metric is counted — right there, or behind View SQL */
+    var sqlQ = RK.useQueryState('sql', 'popup');   /* review: the query under How this metric is counted — right there, or behind View SQL */
     var chats = IK.useChats();
     function back() { if (st.saved) { try { sessionStorage.setItem('insightis.mxback', '1'); } catch (e) {} } location.assign(st.back || IK.pageHref('approved/metrics-landing.html?version=redesign')); }
     /* a saved metric (Metrics → Verify Metric, st.saved): back to Metrics with the answer — no save, it is saved already */
@@ -58,8 +58,7 @@
       D.toast.success(how === 'verify' ? 'Metric verified and saved' : 'Metric saved', { description: m.name });
       setTimeout(function () { location.assign(IK.pageHref('approved/metrics-landing.html?version=redesign')); }, 900);
     }
-    var badge = h(IK.MxVerifyBadge, { verified: null, name: m.name, onVerify: function () { done('verify'); } });
-    /* the decision, one pair wherever the check opens: the page head In page, the layer's head full screen */
+    /* the decision is in the layer's head (user, 2026-12-15: «кнопки … всі в хедері») */
     /* a phone: the head's two buttons in short words, so they fit beside Back (user, 2026-12-15: «кнопку скоротити в назві») */
     var phQ = R.useMemo(function () { return window.matchMedia('(max-width: 639px)'); }, []);
     var phS = R.useState(phQ.matches), phone = phS[0], setPhone = phS[1];
@@ -68,27 +67,19 @@
       /* a saved metric opened to check: nothing to save, so Cancel leaves it as it is — never a lone Verify (user, 2026-12-15: «чому нема кенсел») */
       st.saved ? h(D.Button, { variant: 'secondary', size: 'sm', onClick: back }, 'Cancel') : h(D.Button, { variant: 'secondary', size: 'sm', onClick: function () { done('plain'); } }, phone ? 'Save' : 'Save Without Verifying'),
       h(D.Button, { variant: 'primary', size: 'sm', leftSlot: h(IK.Icon, { name: 'mxv-check', size: 16 }), onClick: function () { done('verify'); } }, st.saved ? 'Verify Metric' : 'Verify and Save' /* never cut to Verify on a phone (user, 2026-12-15) */));
-    var check = h(IK.MxVerifyCheck, { onRefresh: refresh, refreshing: refreshing, layout: screen ? 'screen' : 'page', metric: m, ctx: st.ctx, sqlAs: sqlQ[0], onChat: function () { done('chat'); }, onEdit: st.back && !st.saved ? back /* from the editor: back into it, the draft kept */ : function () { answer('insightis.mxedit', m.id || m.alias); }   /* Edit opens the metric's editor (user, 2026-12-10: «кнопка едіт веде на едіт») */,
-            status: st.existing ? h(IK.MxVerifyStatus, { existing: st.existing, changed: true }) : null,
-            decide: screen ? null : h('div', { className: 'ik-mxv-decide' },   /* In page as it was: the decision in the rail — only Full screen is redesigned (user, 2026-12-15: «ти ж правиш тільки full page, не треба … правити inline») */
-              h('div', null, h(D.Button, { variant: 'primary', size: 'md', fullWidth: true, leftSlot: h(IK.Icon, { name: 'mxv-check', size: 16 }), onClick: function () { done('verify'); } }, st.saved ? 'Verify Metric' : 'Verify and Save')),
-              st.saved ? null : h('div', null, h(D.Button, { variant: 'tertiary', size: 'md', fullWidth: true, onClick: function () { done('plain'); } }, 'Save Without Verifying'))) });
+    var check = h(IK.MxVerifyCheck, { onRefresh: refresh, refreshing: refreshing, layout: 'screen', metric: m, ctx: st.ctx, sqlAs: sqlQ[0], onChat: function () { done('chat'); }, onEdit: st.back && !st.saved ? back /* from the editor: back into it, the draft kept */ : function () { answer('insightis.mxedit', m.id || m.alias); }   /* Edit opens the metric's editor (user, 2026-12-10: «кнопка едіт веде на едіт») */,
+            status: st.existing ? h(IK.MxVerifyStatus, { existing: st.existing, changed: true }) : null });
     return h(IK.Fragment, null,
-      h(RK.ReviewBar, { title: 'Check metric', status: 'concept', size: 'sm', plan: false, controls: [{ label: 'Data', value: dataQ[0], onChange: dataQ[1], options: [{ value: 'filled', label: 'Filled' }, { value: 'empty', label: 'No history' }] }, { label: 'Opens', value: fQ[0], onChange: fQ[1], options: [{ value: 'screen', label: 'Full screen' }, { value: 'page', label: 'In page' }] }, { label: 'SQL', showLabel: true, value: sqlQ[0], onChange: sqlQ[1], options: [{ value: 'inline', label: 'Inline' }, { value: 'popup', label: 'Popup' }] }] }),
+      h(RK.ReviewBar, { title: 'Check metric', status: 'concept', size: 'sm', plan: false, controls: [{ label: 'Data', value: dataQ[0], onChange: dataQ[1], options: [{ value: 'filled', label: 'Filled' }, { value: 'empty', label: 'No history' }] }, { label: 'SQL', showLabel: true, value: sqlQ[0], onChange: sqlQ[1], options: [{ value: 'inline', label: 'Inline' }, { value: 'popup', label: 'Popup' }] }] }),
       h(IK.AppShell, { chats: chats, scroll: false },
-        /* the kit's page frame — its column, gutters and title row with Back, as every page (user, 2026-12-10: «леяут зламаний»
-           about a hand-built header with no gutters) */
-        screen
-          /* Full screen: the layer's head — Back, the name, its Not verified, the decision before Close (user, 2026-12-15:
-             «кнопки … всі в хедері»); the body the same check, in the layer's scroll */
-          /* from the editor: its own title with the metric named beside it, as the step before (user, 2026-12-15: «як продовження
-             попередньої»); the head's Verify and Save is the action — no second Verify beside the title */
-          ? h(IK.FullScreenLayer, { open: true, onClose: back, backLabel: st.back && !st.saved ? 'Back to Edit' : 'Back to Metrics',
+        /* the layer's head — Back, the name, its Not verified, the decision before Close (user, 2026-12-15:
+           «кнопки … всі в хедері»); the body the check, in the layer's scroll */
+        /* from the editor: its own title with the metric named beside it, as the step before (user, 2026-12-15: «як продовження
+           попередньої»); the head's Verify and Save is the action — no second Verify beside the title */
+        h(IK.FullScreenLayer, { open: true, onClose: back, backLabel: st.back && !st.saved ? 'Back to Edit' : 'Back to Metrics',
               title: m.name, subtitle: st.saved ? 'Check the numbers against yours, then verify' : 'Check the numbers against yours before you save',   /* what to do here, in plain words — not the step's name and the query in shorthand (user, 2026-12-15: «геть дивний … не зрозуміло, що відбувається»); how it is counted is in the panel */   /* this step IS the verification — its own name, the metric beside it (user, 2026-12-15: «створення метрики — це верифікація метрики» on a «Create metric» title here) */
               actions: heads },
-              check)
-          : h(IK.ListPage, { title: m.name, after: badge,   /* clickable as everywhere: the page's own Verify (user, 2026-12-15) */ onBack: back, backLabel: st.back && !st.saved ? 'Back to Edit' : 'Back to Metrics', fixedHead: true /* pinned, as Create metric's head the person came from (user, 2026-12-10: «занадто сильний стрибок між двома сторінками») */ },
-          check)),
+              check)),
       h(IK.Toaster));
   }
   IK.mount(App);

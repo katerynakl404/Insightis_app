@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Metrics</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=0fc1dc3734">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=0fc1dc3734">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=ac2cd9a680">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=ac2cd9a680">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=0fc1dc3734"></script>
-<script src="../../review-kit/review-kit.js?v=0fc1dc3734"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=ac2cd9a680"></script>
+<script src="../../review-kit/review-kit.js?v=ac2cd9a680"></script>
 <script>
   /* onboarding mode (?onb=…): a new account's app is dark by default, so every tour step opens
      dark (the setup screens are always dark); the ReviewBar's Theme still flips the page */
@@ -405,11 +405,12 @@
     var mxdQ = RK.useQueryState('mxdata', 'filled');
     var mxbQ = RK.useQueryState('builder', 'list');
     var mlaA = IK.mxAddAnim.use();   /* the add's moment: Off · Orbit · Fly · Flip · Sparks */
-    /* the dataset builder as Data Sources has it: Full screen or In page, and the List's columns (the same query keys) */
+    /* the metric editor, the dataset builder and Open Data open on a full page over the list — the only way they open (user,
+       2026-12-15: «по дефолту … full page view … датасет, метрика і верифікація через full page», 2026-12-21: «ми ж
+       домовились, що в нас будуть full page»); the In page variant and its switch are gone. The List's columns use the
+       same query key as Data Sources */
     var mxeQ = RK.useQueryState('mxform', 'empty'); R.useEffect(function () { IK.setMxEditorFill(mxeQ[0]); }, [mxeQ[0]]);   /* a new metric's form: Empty · Filled (IK.setMxEditorFill) */
-    var mxfQ = RK.useQueryState('dsform', 'screen' /* default Full screen (user, 2026-12-15: «по дефолту … full page view … датасет, метрика і верифікація через full page») */), mxcQ = RK.useQueryState('dscols', 'table');   /* defaults: In page · Table, as Data Sources (user, 2026-12-08: «дефолт») */
-    /* the metric editor as a page of its own (user, 2026-12-07: «Редактор — сторінкою») or over the page, full screen */
-    var mxh = R.useState(null), mxHead = mxh[0], setMxHead = mxh[1];   /* the editor's head while it is the page */
+    var mxcQ = RK.useQueryState('dscols', 'table');   /* default: Table, as Data Sources (user, 2026-12-08: «дефолт») */
     var mxvw = R.useState({ tab: 'mine' }), mxView = mxvw[0], setMxView = mxvw[1];   /* what MxRedesign shows */
     /* the same stored datasets as Data Sources (IK.useShared) */
     var mxConnsS = IK.useConnections(), mxConns = mxConnsS[0];   /* the stored connections: a Reauthorize on Data Sources is a working account here */
@@ -895,12 +896,10 @@
            My metrics' cells while a dataset loads; the add's moment on the Library's cards and in the Add a metric picker */
         /* no Load animation switch: Rows is the one, chosen 2026-12-16 («в анімації виглядає rows найбільш валідно») */
         /* Add animation: no switch — one look left, Glow light (user, 2026-12-15: «на add-metric залишаємо light версію») */
-        /* one switch for every view that opens over the list — the metric editor, Create Dataset, Open Data: all full screen
-           or all in the page (user, 2026-12-08: «це мав бути спільний сегмент») */
         mxView.editor && !mxView.editing ? { label: 'Form', value: mxeQ[0], onChange: mxeQ[1], options: [{ value: 'empty', label: 'Empty' }, { value: 'filled', label: 'Filled' }] } : null,
-        mxView.builder || mxView.editor || mxView.data ? { label: 'Opens', value: mxfQ[0], onChange: mxfQ[1], options: [{ value: 'screen', label: 'Full screen' }, { value: 'page', label: 'In page' }] } : null,
-        mxView.builder && mxfQ[0] !== 'page' ? { label: 'Builder', value: mxbQ[0], onChange: mxbQ[1], options: [{ value: 'list', label: 'List' }, { value: 'tree', label: 'Tree' }] } : null,
-        mxView.builder && (mxfQ[0] === 'page' || mxbQ[0] === 'list') ? { label: 'Columns', value: mxcQ[0], onChange: mxcQ[1], options: [{ value: 'cards', label: 'Cards' }, { value: 'table', label: 'Table' }] } : null
+        mxView.builder ? { label: 'Builder', value: mxbQ[0], onChange: mxbQ[1], options: [{ value: 'list', label: 'List' }, { value: 'tree', label: 'Tree' }] } : null,
+        /* only where the List's columns show (the Tree has its own) */
+        mxView.builder && mxbQ[0] === 'list' ? { label: 'Columns', value: mxcQ[0], onChange: mxcQ[1], options: [{ value: 'cards', label: 'Cards' }, { value: 'table', label: 'Table' }] } : null
         /* Plan · Invited · Reset Data, as on the approved Version — the plan still gates Add Metric here */
       ].concat(RK.workspaceControls({ here: 'metrics' })).filter(Boolean) : [
         ver.control,
@@ -914,16 +913,12 @@
         onbQ[0] || !rowsView ? null : { label: 'Favorites', showLabel: true, value: favQ[0], onChange: setFavState, options: [{ value: 'some', label: 'Some' }, { value: 'none', label: 'None' }] }].concat(onbQ[0] ? RK.onboardingControls({ here: 'metrics', step: onbQ[0] }) : RK.workspaceControls({ here: 'metrics' })) }),
       h(IK.AppShell, { nav: 'metrics', /* First load (review): its tables loading, in the tray with their metrics — not real loads, they do not move */ loads: mxdQ[0] === 'first' ? mxShown.filter(function (d) { return d.status === 'loading'; }) : null, burger: false, scroll: false, brandLink: false, accountIcons: 'classic', workspaces: wsOn ? ws : null, trialDays: wsOn && wsq.trial && IK.getPlan() !== 'free' ? 3 : undefined },
         h(IK.ListPage, {
-            title: redesign && mxHead ? mxHead.title : 'Metrics', wrap: true,
-            /* the editor as a page: its name and Back to metrics before it; Save Metric is in the editor card's footer */
-            onBack: redesign && mxHead ? mxHead.onBack : undefined, backLabel: 'Back to metrics',
-            badge: redesign && mxHead && mxHead.badge ? mxHead.badge : undefined,
-            badgeIcon: redesign && mxHead && mxHead.badgeIcon ? mxHead.badgeIcon : undefined, fixedHead: !!(redesign && mxHead && mxHead.fixedHead),   /* the title's chip: DevartUI PageHeader titleBadge */
+            title: 'Metrics', wrap: true,
             /* Add Metric on My metrics only — the Library adds from each card (user, 2026-12-08: «на бібліотеці зайва») */
             /* on Free these are locked, as the approved page locks them: the press opens the upgrade window and the
                menu never opens — a menu cannot carry the lock, so the locked state is the plain button (user,
                2026-12-17: «блокування на створення датасетів, метрик, як в нас вже було заапровано») */
-            actions: redesign && mxHead ? mxHead.actions : (redesign ? mxdQ[0] !== 'none' && mxView.tab === 'mine' : showList) ? h(IK.Locked, { feature: 'metrics', surface: 'modal' }, function (lock) {
+            actions: (redesign ? mxdQ[0] !== 'none' && mxView.tab === 'mine' : showList) ? h(IK.Locked, { feature: 'metrics', surface: 'modal' }, function (lock) {
               var btn = headCreate(lock, redesign ? 'Add Metric' : 'Create Metric', redesign ? 'Add' : 'Create');
               if (lock.locked) return btn;
               return redesign ? h(IK.MxAddMenu, { menu: true, onLibrary: function () { setMxCreate(function (n) { return n + 1; }); }, onCustom: function () { setMxCustom(function (n) { return n + 1; }); } }, btn)
@@ -968,7 +963,7 @@
               /* a dataset's Add Metric (Data Sources) lands here with the library narrowed to it */
               /* a "N metrics" link elsewhere lands here searched (IK.mxMetricsHref: a dataset, a connection, a metric) */
               find: new URLSearchParams(location.search).get('mxfind') || undefined, edit: new URLSearchParams(location.search).get('mxedit') || undefined,
-              libraryTable: new URLSearchParams(location.search).get('mxtable') || undefined, librarySource: new URLSearchParams(location.search).get('mxnew') ? undefined : new URLSearchParams(location.search).get('mxsource') || undefined, connections: mxConns, builder: mxbQ[0], builderAs: mxfQ[0], columnsAs: mxcQ[0], editorAs: mxfQ[0] === 'page' ? 'page' : 'overlay', onHead: setMxHead, onView: setMxView,
+              libraryTable: new URLSearchParams(location.search).get('mxtable') || undefined, librarySource: new URLSearchParams(location.search).get('mxnew') ? undefined : new URLSearchParams(location.search).get('mxsource') || undefined, connections: mxConns, builder: mxbQ[0], columnsAs: mxcQ[0], onView: setMxView,
               datasets: mxShown, createTick: mxCreate, customTick: mxCustom, customSource: new URLSearchParams(location.search).get('mxnew') ? new URLSearchParams(location.search).get('mxsource') || undefined : undefined, customTable: new URLSearchParams(location.search).get('mxds') || undefined, onSaveDataset: mxSaveDataset, connectionPanel: mxConnPanel,
               onDatasets: setMxDatasets, onLoads: function (ids) { ids.forEach(function (id) { IK.loads.addDataset(id); }); },
               dsWs: wsOn ? { names: dsWsNames, links: dsWsLinks, locked: free,
