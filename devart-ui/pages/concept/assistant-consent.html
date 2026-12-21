@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Assistant consent</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1b5713be6f">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1b5713be6f">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b88f8928a3">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b88f8928a3">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=1b5713be6f"></script>
-<script src="../../review-kit/review-kit.js?v=1b5713be6f"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=b88f8928a3"></script>
+<script src="../../review-kit/review-kit.js?v=b88f8928a3"></script>
 <script>
   /* An Identity page: always dark, like sign-in and the onboarding's setup (AuthLayout). */
   InsightisKit.AuthLayout.initTheme();
@@ -73,6 +73,9 @@
   function Back(p) {
     return h(D.Button, { type: 'button', variant: p.variant || 'secondary', size: 'lg', fullWidth: true, onClick: p.onClick }, 'Return to ' + APP);
   }
+  /* the end states' one button: back to the app that asked, which is what every line on them says */
+  var APP_HOME = 'https://claude.ai';
+  function BackCta() { return h(IK.AuthCard.Cta, { href: APP_HOME }, 'Return to ' + APP); }
 
   function App() {
     var stQ = RK.useQueryState('state', 'ready');
@@ -93,12 +96,12 @@
       card = h(IK.AuthCard, null,
         h(IK.AuthStatus, { glyph: 'circle-check', tone: 'success', title: APP + ' is connected' },
           'Taking you back to ' + APP + '. You can close this tab if it doesn’t happen on its own.'),
-        h(IK.AuthCard.Actions, null, h(IK.AuthCard.Cta, null, 'Return to ' + APP)));
+        h(IK.AuthCard.Actions, null, h(BackCta, null)));
     } else if (st === 'declined') {
       card = h(IK.AuthCard, null,
         h(IK.AuthStatus, { glyph: 'shield-check', tone: 'info', title: 'You didn’t allow access' },
           'Nothing was shared with ' + APP + ', and ' + APP + ' has been told you declined. You can connect it again later from ' + APP + '.'),
-        h(IK.AuthCard.Actions, null, h(IK.AuthCard.Cta, null, 'Return to ' + APP)));
+        h(IK.AuthCard.Actions, null, h(BackCta, null)));
     } else if (st === 'invalid') {
       card = h(IK.AuthCard, null,
         h(IK.AuthStatus, { glyph: 'triangle-alert', tone: 'error', title: 'This request can’t be completed' },
@@ -106,7 +109,7 @@
         /* auth/error.html's own line and order: the Request Id, then the one action */
         h(D.Typography, { element: 'p', textStyle: 'body12', textColor: 'light', align: 'center' },
           'Request Id: ', h(D.Typography, { element: 'code', variant: 'code', weight: 'normal', textColor: 'secondary' }, '0HN7Q2K4M1S9V:00000003')),
-        h(IK.AuthCard.Actions, null, h(IK.AuthCard.Cta, null, 'Return to ' + APP)));
+        h(IK.AuthCard.Actions, null, h(BackCta, null)));
     } else if (st === 'plan') {
       /* the consent card's structure, blocked: head (Pro in the link, title, who is signed in) · why, as a warning
          alert like the card's other context alerts · the same permission list as the consent card · the way back and

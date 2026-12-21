@@ -40,8 +40,10 @@
       /* centred — Typography is text-left unless told */
       h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', align: 'center' }, name),
       h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', align: 'center', className: 'm-0 max-w-64' }, 'Unfortunately, there’s no preview available for this file type.'),
-      h(D.Button, { variant: 'secondary', size: 'sm', type: 'button' }, 'Download'));
+      h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: IK.chatFileDownload }, 'Download'));
   }
+  /* what a Download does when the page has nothing of its own to do with it */
+  IK.chatFileDownload = function () { D.toast.info('Download started'); };
   IK.chatPreviewContent = function (name) {
     if (/\.png$/i.test(name)) return h(IK.ChatChart, { kind: /line/i.test(name) ? 'line' : 'bar' });
     if (/\.json$/i.test(name)) return json();
@@ -94,12 +96,13 @@
         h('div', { className: 'ik-fp-head' },
           h(D.Typography, { element: 'span', textStyle: 'title14', textColor: 'primary', className: 'min-w-0 flex-1 truncate' }, name),
           h('div', { className: 'flex flex-none items-center gap-0.5' },
-            h(D.IconButton, { variant: 'tertiary', size: 'xs', type: 'button', 'aria-label': 'Download file', tooltip: 'Download' }, h(IK.Icon, { name: 'fp-download' })),
+            h(D.IconButton, { variant: 'tertiary', size: 'xs', type: 'button', 'aria-label': 'Download file', tooltip: 'Download',
+              onClick: p.onDownload || IK.chatFileDownload }, h(IK.Icon, { name: 'fp-download' })),
             h(D.IconButton, { variant: 'tertiary', size: 'xs', type: 'button', 'aria-label': 'Close preview', tooltip: 'Close', onClick: p.onClose }, h(IK.Icon, { name: 'fp-close' })))),
         json ? h('div', { className: 'ik-fp-banner' },
           h(IK.Icon, { name: 'fp-warn', size: 16, className: 'ik-fp-banner-ic' }),
           h('span', null, 'Preview truncated. ',
-            h(D.LinkButton, { asChild: true }, h('button', { type: 'button' }, 'Download')),
+            h(D.LinkButton, { asChild: true }, h('button', { type: 'button', onClick: p.onDownload || IK.chatFileDownload }, 'Download')),
             ' to see the full file.')) : null,
         h('div', { ref: bodyRef, className: 'ik-fp-body' }, (p.content || IK.chatPreviewContent)(name))));
   };

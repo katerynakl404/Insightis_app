@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Balance — Versions 2 &amp; 3 (retired concepts)</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1b5713be6f">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1b5713be6f">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b88f8928a3">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b88f8928a3">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=1b5713be6f"></script>
-<script src="../../review-kit/review-kit.js?v=1b5713be6f"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=b88f8928a3"></script>
+<script src="../../review-kit/review-kit.js?v=b88f8928a3"></script>
 <style>
   /* Page layout only: the plan grid drops to one column below 768px (no tablet step here). */
   @media (max-width: 767px) { .pg-plan-grid { grid-template-columns: minmax(0, 1fr); } }
@@ -104,7 +104,12 @@
     var vr = R.useState('v2'), ver = vr[0], setVer = vr[1];
     var ps = R.useState('free'), planState = ps[0], setPlanState = ps[1];
     var pr = R.useState('monthly'), period = pr[0], setPeriod = pr[1];
+    /* every control on this page used to be a picture: Buy, Log out, About, Delete Account and the two
+       Upgrade buttons did nothing (clickcheck, 2026-12-21). They act as the account page's own do. */
+    var ab = R.useState(false), about = ab[0], setAbout = ab[1];
+    var da = R.useState(false), delAcct = da[0], setDelAcct = da[1];
     function toPlans() { setSection('manage-plan'); }
+    function upgrade(name, unlocked) { IK.setPlan('paid'); D.toast.success('You are on ' + name, { description: unlocked + ' are unlocked.' }); }
 
     var controls = section !== 'balance' ? [] : [
       { label: 'Concept version', value: ver, onChange: setVer,
@@ -138,7 +143,8 @@
           h('code', { className: 'font-mono text-ink-body' }, 'user_profile-modal.html'),
           '. These two alternatives are kept here for reference only.'),
         h('div', { key: ver }, h(IK.AcctSection, { divider: false, pb: 3 }, panel())),
-        h(IK.AcctBuyCredits, { id: 'acct-buy-block', tray: 'card2', hidden: ver === 'vb' }),
+        h(IK.AcctBuyCredits, { id: 'acct-buy-block', tray: 'card2', hidden: ver === 'vb',
+          onBuy: function (k) { D.toast.success(k.credits + ' credits added', { description: k.name + ' pack · ' + k.price }); } }),
         h(IK.AcctSection, null,
           h(D.Typography, { element: 'div', textStyle: 'title14', textColor: 'primary' }, 'Credit usage'),
           h(IK.AcctTable, { columns: [{ label: 'Date' }, { label: 'Request type' }, { label: 'Spent credits' }], rows: USAGE })));
@@ -157,19 +163,20 @@
           h(IK.AcctPlanCard, {
             name: 'Starter', badges: ['50% OFF'], tagline: 'For small teams',
             price: P.starter[0], was: P.starter[1], per: 'per user / month',
-            cta: { label: 'Upgrade to Starter', variant: 'outline' },
+            cta: { label: 'Upgrade to Starter', variant: 'outline', onClick: function () { upgrade('Starter', 'Unlimited connectors and the semantic layer'); } },
             features: ['Up to 5 users', '5,000 AI credits / month', 'Unlimited data connectors', '1-hour data refresh', 'Custom semantic layer', 'Priority email support']
           }),
           h(IK.AcctPlanCard, {
             name: 'Pro', badges: ['50% OFF'], ribbons: [{ tone: 'solid', label: 'Most popular' }], tagline: 'For growing teams',
             price: P.pro[0], was: P.pro[1], per: 'per user / month',
-            cta: { label: 'Upgrade to Pro', variant: 'primary' },
+            cta: { label: 'Upgrade to Pro', variant: 'primary', onClick: function () { upgrade('Pro', 'Every model, connection and metric'); } },
             features: ['Unlimited users', '25,000 AI credits / month', 'Unlimited data connectors', '15-minute data refresh', 'Full semantic-layer governance', 'Email + live-chat support', '99.5% SLA']
           })));
     }
 
     var body;
-    if (section === 'my-account') body = h(IK.AcctMyAccount, { onChangePassword: function () { setSection('change-password'); } });
+    if (section === 'my-account') body = h(IK.AcctMyAccount, { onChangePassword: function () { setSection('change-password'); },
+      onDelete: function () { setDelAcct(true); } });
     else if (section === 'manage-plan') body = managePlan();
     else if (section === 'billing') body = h(IK.AcctBilling, {
       plan: { name: 'Free', price: '$0 / month' }, next: { amount: '$9.99', date: 'Jul 11, 2026' }, rows: INVOICES, onChangePlan: toPlans });
@@ -184,7 +191,18 @@
         size: 'sm', theme: false, controls: controls
       }, h(D.Button, { variant: 'outline', size: 'xs', onClick: toggleTheme }, 'Light / Dark')),
       h('main', { className: 'relative min-h-0 flex-1 bg-surface-page', 'aria-label': 'Account modal' },
-        h(IK.AcctModal, { section: section, onSection: setSection, legacy: true }, h('div', { key: section }, body))));
+        h(IK.AcctModal, { section: section, onSection: setSection, legacy: true,
+          onAbout: function () { setAbout(true); },
+          onLogOut: function () { location.href = 'auth/login.html'; }
+        }, h('div', { key: section }, body))),
+      h(IK.AboutDialog, { open: about, onOpenChange: setAbout, version: IK.RELEASE.version, released: IK.RELEASE.released }),
+      h(IK.AcctConfirmDialog, {
+        open: delAcct, onOpenChange: setDelAcct,
+        title: 'Delete your account?',
+        text: 'Your chats, connections, metrics and files go with it. This cannot be undone.',
+        cancelLabel: 'Cancel', confirmLabel: 'Delete Account', confirmVariant: 'destructive'
+      }),
+      h(IK.Toaster));
   }
   IK.mount(App);
 })();

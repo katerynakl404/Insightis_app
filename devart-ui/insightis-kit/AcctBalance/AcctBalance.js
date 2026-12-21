@@ -26,7 +26,8 @@
                        "Buy credits" + its line, then the packs in a tinted tray (3-up, 1-up ≤600px)
                        or, `empty`, the same tray holding "No credit packs are available right now".
                        `hidden` keeps the title + line and drops the tray (the concept's Version B).
-   IK.AcctCreditPack   { name, price, credits, popular, onBuy }  one pack — DevartUI Card + Button
+   IK.AcctCreditPack   { name, price, credits, popular, onBuy }  onBuy is called with the pack itself,
+                       { name, price, credits } — one pack — DevartUI Card + Button
    IK.ACCT_PACKS       Small 5,000 $9.99 · Medium 12,500 $19.99 (Most popular) · Large 20,000 $29.99
 
    Loading (the product has both: BalanceSummarySectionSkeleton and BuyCreditsCardSkeleton):
@@ -154,7 +155,9 @@
         h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, 'credits')),
       /* No extra air above Buy: the original's margin-top sits inside an unclosed comment, so the
          pack runs at its 4px gap throughout — reproduced as drawn. */
-      h(D.Button, { variant: 'secondary', size: 'sm', fullWidth: true, onClick: p.onBuy }, 'Buy'));
+      h(D.Button, { variant: 'secondary', size: 'sm', fullWidth: true, onClick: p.onBuy && function () {
+        p.onBuy({ name: p.name, price: p.price, credits: p.credits });
+      } }, 'Buy'));
   };
 
   /* ── Loading ──────────────────────────────────────────────────────────────────────────── */

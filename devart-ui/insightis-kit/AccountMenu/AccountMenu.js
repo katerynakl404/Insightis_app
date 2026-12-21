@@ -144,6 +144,9 @@
 
   /* ── Release version: About Insightis ── */
   IK.RELEASE = { version: '1.0.0', released: 'Oct 22, 2026' };
+  /* Resources ↗ opened a new tab on the same page (href '#'): the product's public site until there
+     is a help centre to send people to (clickcheck, 2026-12-21) */
+  IK.RESOURCES_HREF = 'https://insightis-landing.vercel.app/';
 
   var keyboard = false;
   document.addEventListener('pointerdown', function () { keyboard = false; }, true);
@@ -211,7 +214,7 @@
         h(D.DropdownMenuGroup, null,
           h(D.DropdownMenuLabel, null, 'Support'),
           h(Row, { icon: 'acct-feedback', label: 'Leave feedback', href: sec('leave-feedback'), set: p.iconSet }),
-          h(Row, { icon: 'acct-resources', label: 'Resources', ext: true, href: p.resourcesHref, set: p.iconSet }),
+          h(Row, { icon: 'acct-resources', label: 'Resources', ext: true, href: p.resourcesHref || IK.RESOURCES_HREF, set: p.iconSet }),
           h(Row, { icon: 'acct-about', label: 'About Insightis', onSelect: function () { aboutNext.current = true; } })),
         h(ThemeItem, { set: p.iconSet }),
         h(Row, { icon: 'log-out', label: 'Log out', onSelect: p.onLogOut })));

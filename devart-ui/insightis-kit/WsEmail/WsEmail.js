@@ -46,7 +46,9 @@
           h(D.Typography, { element: 'h1', textStyle: 'title20', textColor: 'primary', className: 'm-0 min-w-0 break-words' },
             inv ? 'Join ' + w.name : w.name + ' is unavailable to its members')),
         h.apply(null, ['div', { className: 'flex flex-col gap-4' }].concat(body)),
-        h('div', null, h(D.Button, { variant: 'primary', size: 'md', type: 'button' }, inv ? 'Accept Invitation' : 'Upgrade Plan')),
+        h('div', null, h(D.Button, { variant: 'primary', size: 'md', asChild: true },
+          h('a', { href: inv ? (o.acceptHref || '../concept/auth/login.html') : (o.planHref || 'user_profile-modal.html?section=manage-plan') },
+            inv ? 'Accept Invitation' : 'Upgrade Plan'))),
         h(D.Typography, { element: 'p', textStyle: 'body12', textColor: 'secondary', className: 'm-0 break-words' },
           inv ? 'This invitation expires on ' + IK.wsFmtDate(o.expires) + '. If you didn’t expect it, you can ignore this email.'
               : 'You’re receiving this because you own ' + w.name + ' on Insightis.')));

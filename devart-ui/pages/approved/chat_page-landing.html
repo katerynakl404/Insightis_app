@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Chat page</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1b5713be6f">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1b5713be6f">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b88f8928a3">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b88f8928a3">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=1b5713be6f"></script>
-<script src="../../review-kit/review-kit.js?v=1b5713be6f"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=b88f8928a3"></script>
+<script src="../../review-kit/review-kit.js?v=b88f8928a3"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -92,6 +92,38 @@
     var seed = clash ? [clash.alias.split('__')[0], clash.alias] : ['mrr'].concat(sharedOne ? [sharedOne.alias] : []);
     /* U6 — only in a chat that HAD connections: the file chats never used one. */
     var usedConnections = !/\.(xlsx|csv|pdf|docx)\b/i.test(CHAT);
+
+    /* Send had no handler at all, so the chat's own button did nothing (clickcheck, 2026-12-21).
+       It sends: the message joins the thread and its answer streams; a message written while one is
+       still streaming waits its turn (user, 2026-12-21: «вже якесь повідомлення опрацьовується, то в
+       такому випадку додати в чергу. Якщо просто звичайний чат, то надіслати повідомлення»). */
+    var cmp = R.useRef(null), tmr = R.useRef(0), queue = R.useRef([]);
+    var sn = R.useState([]), sent = sn[0], setSent = sn[1];
+    var bs = R.useState(false), busy = bs[0], setBusy = bs[1];
+    function stream(text) {
+      setSent(function (l) { return l.concat([{ id: 'm' + Date.now() + l.length, text: text, done: false }]); });
+      setBusy(true);
+      tmr.current = setTimeout(function () { finish(false); }, 1800);
+    }
+    function finish(stopped) {
+      clearTimeout(tmr.current);
+      setSent(function (l) {
+        return l.map(function (m, i) { return i === l.length - 1 && !m.done ? Object.assign({}, m, { done: true, stopped: !!stopped }) : m; });
+      });
+      var next = queue.current.shift();
+      if (next) { stream(next); return; }
+      setBusy(false);
+    }
+    function send() {
+      var api = cmp.current; if (!api) return;
+      var text = (api.getText() || '').trim(); if (!text) return;
+      api.setText('');
+      /* one answer at a time: the next message waits, and goes on its own as soon as this one ends */
+      if (busy) { queue.current.push(text); D.toast.info('Message queued', { description: 'It goes as soon as this answer is done' }); return; }
+      stream(text);
+    }
+    R.useEffect(function () { return function () { clearTimeout(tmr.current); }; }, []);
+
     return h(IK.Fragment, null,
       h(RK.ReviewBar, {
         title: 'Chat page', status: ver.redesign ? 'wip' : 'old', size: 'sm', plan: RK.wsOwnsPlan(wsq) ? false : { showLabel: true },
@@ -126,9 +158,20 @@
                 h(IK.ChatToolCalls, { calls: GROUP_B }),
                 h(IK.ChatResultTable, { title: 'First 5 Jira Issues with Prefix AIINS', columns: COLUMNS, rows: ROWS }),
                 h(IK.ChatProse, null, 'These are the first 5 issues with the prefix "AIINS" from the available Jira issues dataset. Let me know if you need further details or analysis!')))),
+          /* what was sent from this page, in the order it was sent */
+          sent.map(function (m) {
+            return h(IK.ChatTurn, { key: m.id },
+              h(IK.ChatUserMessage, { time: 'Just now' }, m.text),
+              h(IK.ChatAnswer, { time: 'Just now' },
+                h(IK.ChatAnswerGroup, null,
+                  !m.done ? h(IK.ChatProse, null, h(IK.ChatStreamCaret))
+                    : m.stopped ? h(IK.ChatTurnState, null, 'Stopped')
+                    : h(IK.ChatProse, null, 'This prototype doesn’t run live queries, so there is no answer to show.'))));
+          }),
           plan === 'free' && usedConnections ? h(IK.ChatPausedNotice, { sources: 'Salesforce and HubSpot' }) : null),
         h(IK.ChatComposerArea, null,
-          h(IK.Composer, { prompt: 'rich', metrics: metrics, seed: seed, popState: pop[0], sendIdle: 'filled', sendLabelCollapse: false, modelIcon: 'model-brain' }))),
+          h(IK.Composer, { prompt: 'rich', metrics: metrics, seed: seed, popState: pop[0], sendIdle: 'filled', sendLabelCollapse: false, modelIcon: 'model-brain',
+            apiRef: cmp, onSend: send, streaming: busy, onStop: function () { finish(true); } }))),
       h(IK.Toaster));
   }
   IK.mount(App);

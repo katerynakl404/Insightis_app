@@ -90,12 +90,27 @@
         h(D.Button, { variant: 'primary', size: 'sm' }, 'Change Password')));
   };
 
+  /* Both buttons used to do nothing at all (clickcheck, 2026-12-21): Attach File opens the file
+     picker and names what was picked, Send Feedback sends what is written and empties the box. */
   IK.AcctFeedback = function AcctFeedback() {
+    var ms = R.useState(''), msg = ms[0], setMsg = ms[1];
+    var fs_ = R.useState([]), files = fs_[0], setFiles = fs_[1];
+    var pick = R.useRef(null);
     return h(IK.AcctSection, { divider: false, pb: 'none' },
-      h(D.TextArea, { id: 'fb-msg', rows: 5, label: 'Your feedback' }),
+      h(D.TextArea, { id: 'fb-msg', rows: 5, label: 'Your feedback', value: msg,
+        onChange: function (e) { setMsg(e.target.value); } }),
+      files.length ? h(D.Typography, { element: 'div', textStyle: 'body14', textColor: 'body' },
+        files.join(' · ')) : null,
+      h('input', { ref: pick, type: 'file', multiple: true, className: 'hidden', onChange: function (e) {
+        var names = Array.prototype.map.call(e.target.files || [], function (x) { return x.name; });
+        if (names.length) setFiles(function (l) { return l.concat(names); });
+      } }),
       h('div', { className: 'flex items-center justify-end gap-2' },
-        h(D.Button, { variant: 'secondary', size: 'sm', leftSlot: h(IK.Icon, { name: 'accts-clip' }) }, 'Attach File'),
-        h(D.Button, { variant: 'primary', size: 'sm' }, 'Send Feedback')));
+        h(D.Button, { variant: 'secondary', size: 'sm', leftSlot: h(IK.Icon, { name: 'accts-clip' }),
+          onClick: function () { if (pick.current) pick.current.click(); } }, 'Attach File'),
+        h(D.Button, { variant: 'primary', size: 'sm', disabled: !msg.trim() && !files.length,
+          onClick: function () { setMsg(''); setFiles([]); D.toast.success('Feedback sent', { description: 'Thank you — we read every message' }); } },
+          'Send Feedback')));
   };
 
   IK.AcctTable = function AcctTable(p) {
@@ -143,7 +158,8 @@
         h(IK.AcctFieldRow, {
           title: 'Payment method',
           value: load ? vGhost('13rem') : 'Visa ending in 4242 · expires 08 / 27',
-          action: h(D.Button, { variant: 'secondary', size: 'sm' }, 'Update')
+          action: h(D.Button, { variant: 'secondary', size: 'sm',
+            onClick: p.onUpdateCard || function () { D.toast.info('Redirecting to the payment provider'); } }, 'Update')
         })),
       h(IK.AcctSection, { divider: false, pb: 'none' },
         h('div', { className: 'flex flex-wrap items-center justify-between gap-2.5' },
@@ -155,7 +171,9 @@
           loading: load, rowCount: rows.length || 5,
           columns: [{ label: 'Date', ghost: '5.5rem' }, { label: 'Description', ghost: '9rem' }, { label: 'Amount', ghost: '3rem' }, { label: 'Invoice', align: 'right', ghost: '4.5rem' }],
           rows: rows.map(function (r) {
-            return r.concat([h(D.LinkButton, { asChild: true }, h('button', { type: 'button' }, 'Download'))]);
+            /* it did nothing before (clickcheck, 2026-12-21); the Files page's own wording */
+            return r.concat([h(D.LinkButton, { asChild: true }, h('button', { type: 'button',
+              onClick: function () { D.toast.info('Download started'); } }, 'Download'))]);
           })
         })));
   };

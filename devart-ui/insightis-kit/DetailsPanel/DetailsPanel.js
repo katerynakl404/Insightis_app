@@ -318,7 +318,7 @@
       p.control || null,
       h('div', { className: 'flex flex-none items-center gap-0.5' },
         p.actions || null,
-        h(IK.Tip, { tip: 'Close' },
+        (p.inline || p.bare) && !p.onClose ? null : h(IK.Tip, { tip: 'Close' },
           p.inline || p.bare ? h(D.IconButton, { variant: 'tertiary', size: 'xs', type: 'button', 'aria-label': 'Close panel', onClick: p.onClose }, h(IK.Icon, { name: 'x' }))
             : h(D.SheetClose, { asChild: true }, h(D.IconButton, { variant: 'tertiary', size: 'xs', type: 'button', 'aria-label': 'Close panel' }, h(IK.Icon, { name: 'x' }))))));
   }

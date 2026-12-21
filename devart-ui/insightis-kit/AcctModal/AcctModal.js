@@ -126,7 +126,7 @@
     ];
     var btn = it.ext
       ? h(D.SidebarMenuButton, { asChild: true, className: 'px-2' },
-          h('a', { href: p.resourcesHref || '#', target: '_blank', rel: 'noopener', 'aria-label': it.label + ' (opens in new tab)' }, inner))
+          h('a', { href: p.resourcesHref || IK.RESOURCES_HREF, target: '_blank', rel: 'noopener', 'aria-label': it.label + ' (opens in new tab)' }, inner))
       : it.dialog
       ? h(D.SidebarMenuButton, { className: 'px-2', onClick: p.onAbout }, inner)
       : h(D.SidebarMenuButton, { className: 'px-2',

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Details panels</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=1b5713be6f">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=1b5713be6f">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b88f8928a3">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b88f8928a3">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=1b5713be6f"></script>
-<script src="../../review-kit/review-kit.js?v=1b5713be6f"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=b88f8928a3"></script>
+<script src="../../review-kit/review-kit.js?v=b88f8928a3"></script>
 </head>
 <body>
 <div id="root"></div>
@@ -134,7 +134,7 @@
           rows: [
             /* none yet: Add Metric itself, labelled — the real panel's button, not "No metrics" and a glyph */
             other ? { label: 'Metrics', value: btn('secondary', 'Add Metric', 'plus', toast('Create metric opens here')) }
-            : { label: 'Metrics', value: h(D.LinkButton, { href: '#' }, '12 metrics'),
+            : { label: 'Metrics', value: h(D.LinkButton, { href: IK.connMetricsHref('Main CRM') }, '12 metrics'),
               action: { icon: 'plus', label: 'Add Metric', onClick: toast('Create metric opens here'), locked: free, lockFeature: 'metrics' } },
             { label: 'Last check', value: other
               ? h(IK.DsLastCheck, { lastSync: NOW - 26 * 3600e3, status: 'error', error: 'API key expired or revoked (HTTP 401)', onTest: toast('Checking…'), onDetails: toast('Check failed: API key expired or revoked (HTTP 401)') })

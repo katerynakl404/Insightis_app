@@ -35,7 +35,8 @@
    open overlays ([role=dialog|alertdialog|menu|listbox|tooltip], Radix poppers, toasts), the
    element's own aria-expanded / aria-selected / aria-checked / aria-pressed / data-state, the set
    of targets, scroll position, form submits, and calls to window.open / print / alert / confirm /
-   history.pushState / clipboard.writeText (hooked, so a copy button is not read as dead). DOM
+   history.pushState / clipboard.writeText, a hidden file input or an <a download> clicked from
+   code (all hooked, so a copy, an upload or a download button is not read as dead). DOM
    mutations are counted but never decide: a React re-render that shows nothing is still nothing.
 
    LINKS are not followed. A link to another page is resolved and fetched: a target that 404s is a
@@ -45,8 +46,9 @@
    VERDICTS   ok · dead (nothing happened) · error (console error / unhandled rejection during the
    click) · 404 (link target missing). Listed but not failures: closes-only (a ⋮ item or dialog
    button whose whole effect was that the menu it sits in closed — right for a Close, suspect for
-   a Log out), disabled (never enabled in this state), inert (pointer-events: none — a control kept
-   in its fill on purpose), covered / unreachable (could not be clicked).
+   a Log out), picker-only (all it did was open the system file picker — a prototype shows what was
+   picked instead), disabled (never enabled in this state), inert (pointer-events: none — a control
+   kept in its fill on purpose), covered / unreachable (could not be clicked).
    Exit code 1 on any dead, error or 404, so the tool can gate a push.
 
    LIMITS. Each page is checked in the state its URL opens in — no review switch is flipped, and
@@ -174,6 +176,15 @@ const LIB = String.raw`(() => {
   hook(window, 'alert', 'alert'); hook(window, 'confirm', 'confirm'); hook(window, 'prompt', 'prompt');
   hook(history, 'pushState', 'history.pushState'); hook(history, 'replaceState', 'history.replaceState');
   if (navigator.clipboard) hook(navigator.clipboard, 'writeText', 'clipboard.writeText');
+  /* a hidden file input, or an <a download> made on the spot, clicked from code: headless Chrome
+     opens no picker and saves no file, so without this the button that does it reads as dead */
+  const protoHook = (C, name, want) => {
+    if (!C || !C.prototype || typeof C.prototype.click !== 'function') return;
+    const f = C.prototype.click;
+    C.prototype.click = function () { try { if (want(this)) calls.push(name); } catch (e) {} return f.apply(this, arguments); };
+  };
+  protoHook(window.HTMLInputElement, 'file picker', (el) => el.type === 'file');
+  protoHook(window.HTMLAnchorElement, 'download link', (el) => el.hasAttribute('download'));
   addEventListener('submit', () => calls.push('form submit'), true);
   const errs = [];
   addEventListener('error', (e) => errs.push('error: ' + (e.message || e.type)));
@@ -400,9 +411,15 @@ async function checkPage(cdp, rel, say) {
     const closer = /^(close|cancel|dismiss|done|back|keep|ok|got it|not now|no thanks|×|x)\b/i.test(t.label);
     const closesOnly = r.inOvl && !closer && r.ovl < 0 && !r.nav && !r.nCame && !r.aria && !r.calls.length;
 
+    /* all it did was ask the operating system for a file. A prototype shows the result instead —
+       the attached chip, the downloaded row — so this is listed, not counted as working. */
+    const pickerOnly = r.calls.length === 1 && r.calls[0] === 'file picker'
+      && !r.nav && !r.ovl && !r.nCame && !r.nGone && !r.aria && !r.addedKeys.length && !r.lostKeys;
+
     row.why = did.join(' · ') || (r.mut ? r.mut + ' DOM mutations, nothing visible changed' : 'no DOM change, no navigation, no overlay');
-    row.verdict = errs.length ? 'error' : closesOnly ? 'closes-only' : did.length ? 'ok' : r.wasCurrent ? 'ok' : 'dead';
+    row.verdict = errs.length ? 'error' : closesOnly ? 'closes-only' : pickerOnly ? 'picker-only' : did.length ? 'ok' : r.wasCurrent ? 'ok' : 'dead';
     if (closesOnly) row.why = 'its whole effect was that the menu or dialog it sits in closed — nothing else happened';
+    if (pickerOnly) row.why = 'it opened the system file picker and nothing else — a prototype shows what was picked';
     if (!did.length && r.wasCurrent) row.why = 'already the current one — a second press has nothing to change';
     if (!did.length && !r.wasCurrent && t.href != null) row.why += ` (href="${t.href}")`;
     if (errs.length) row.why = errs.join(' | ') + (did.length ? ' (but ' + did.join(' · ') + ')' : '');
@@ -485,7 +502,7 @@ all.sort((a, b) => pages.indexOf(a.rel) - pages.indexOf(b.rel));
 
 /* ── the summary ──────────────────────────────────────────────────────────────────────────── */
 const BAD = ['dead', 'error', '404'];
-const SOFT = ['closes-only', 'demo', 'disabled', 'inert', 'covered', 'unreachable'];
+const SOFT = ['closes-only', 'picker-only', 'demo', 'disabled', 'inert', 'covered', 'unreachable'];
 const line = (r) => `  ${r.rel}${r.via ? '  ·  ' + r.via : ''}  ·  ${r.label}  ·  ${r.why}`;
 console.log('');
 for (const v of BAD) {
