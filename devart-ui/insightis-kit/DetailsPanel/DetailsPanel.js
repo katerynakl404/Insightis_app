@@ -73,7 +73,7 @@
   function label(p, small) {
     return h('span', { className: IK.cx('flex items-center gap-1', !small && 'w-28 shrink-0') },
       h(D.Typography, { element: 'span', textStyle: small ? 'body12' : 'body14', textColor: 'secondary' }, p.label),
-      p.hint ? IK.InfoHint({ text: p.hint }) : null);
+      p.hint ? h(D.IconHint, { tooltip: p.hint, label: p.hint }) : null);
   }
   function Row(p) {
     if (p.layout === 'stacked') return h('div', { className: 'flex min-w-0 flex-col gap-1' },
@@ -118,7 +118,7 @@
       /* how it is shared — under the title, the why in the info icon (user, 2026-10-20: "інфо іконці треба інше
          місце — наприклад під тайтлом") */
       note ? h('span', { className: 'flex items-center gap-1' },
-        h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, note.label), note.text ? IK.InfoHint({ text: note.text }) : null) : null);
+        h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, note.label), note.text ? h(D.IconHint, { tooltip: note.text, label: note.text }) : null) : null);
   }
   /* the Workspaces tab's body — the Metrics tab's shape (user, 2026-12-16: «ми ж вже робили подібне на табі метрик з empty
      state і кнопкою посередині, яка потім переміщується доверху»): in none, an empty state with the share button in the
@@ -174,7 +174,7 @@
         /* under it, what travels with it — the sentence wraps across the panel, not into a column beside the button */
         note ? h('span', { className: 'flex min-w-0 items-center gap-1' },
           h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'min-w-0' }, note.label),
-          note.text ? IK.InfoHint({ text: note.text }) : null) : null),
+          note.text ? h(D.IconHint, { tooltip: note.text, label: note.text }) : null) : null),
       /* the approved card: the layers mark in its outlined square, the name in the row's own ink, the owner and the
          members under it — IK.WsWorkspaceList's blocks, the same ones the Workspaces section shows everywhere
          (user, 2026-12-16: «ми ж вже їх заапрували, що отак виглядатимуть картки про workspaces») */

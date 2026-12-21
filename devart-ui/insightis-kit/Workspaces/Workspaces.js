@@ -60,7 +60,7 @@
      IK.WsWorkspaceList({ names, links, items })   the workspaces an item is in, as a details panel lists them
      IK.WsUnavailableMark · IK.wsUnavailableTip / Reason / Action · IK.wsMarks · IK.wsRenewal(ws, ids)
                                        a shared item that can't be used: the warning (IK.StatusMark), why, the way back
-     IK.SharedBadge · IK.InfoHint      the Shared tag (unused by the pages since 2026-10-20) · an info glyph
+     IK.SharedBadge                     the Shared tag (unused by the pages since 2026-10-20)
      IK.wsAlertStack(list) · IK.WsSharedNotices(…)   notices as one DevartUI AlertStack; the shared lists' notices
 
    ── IK.WsSharedBy ─────────────────────────────────────────────────────────────────────────────
@@ -1085,12 +1085,6 @@
     /* withAction — a details panel's name: the Problem popover with the way back under it */
     return h(IK.StatusMark, { name: p.name, description: p.description, descLabel: p.descLabel, problems: [{ kind: 'warning', text: IK.wsUnavailableReason(p) }],
       action: p.withAction ? IK.wsUnavailableAction(Object.assign({ size: 'sm' }, p)) : null });
-  };
-  /* IK.InfoHint({ text }) — the info glyph (14px, secondary) whose tooltip says the why of the line it sits on */
-  IK.InfoHint = function InfoHint(p) {
-    return h(IK.Tip, { tip: p.text, wrap: true },
-      h('span', { tabIndex: 0, role: 'img', 'aria-label': p.text, className: IK.cx('inline-flex shrink-0 rounded-sm text-ink-secondary', D.focusRing) },
-        h(IK.Icon, { name: 'info', size: 14 })));
   };
   /* IK.WsWorkspaceList({ names, links, items }) — the workspaces an item is in, each as a row (user, 2026-10-20:
      "куди пропала інформація про власника воркспейсу" · "воркспейс можна цікавіше обіграти"): its mark (the
