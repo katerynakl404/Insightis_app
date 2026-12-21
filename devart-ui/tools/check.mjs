@@ -141,7 +141,11 @@ function readBridgeMarkers(file, label) {
     let landed;
     if (kind === 'ships-when') landed = css.includes(text);
     else if (kind === 'gone-when-js') landed = !js.includes(text);
-    else if (!anchor) landed = js.includes(text);
+    else if (!anchor) {
+      /* the form that rotted: nothing about it says whether the string could ever turn up */
+      say(text, `a ships-when-js with no anchor never says when it is wrong — prefer gone-when-js, or scope it @ <anchor>`);
+      landed = js.includes(text);
+    }
     else {
       const at = js.indexOf(anchor);
       if (at < 0) { say(anchor, `an anchor is gone from the bundle, so its ${label} fix is no longer checked`); continue; }
