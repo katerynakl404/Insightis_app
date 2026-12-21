@@ -59,7 +59,10 @@
     var stub = e.kind === 'not_found' && inApp
       /* the in-app 404 is its own screen in the product: the numeral over the shell's light,
          with Go back beside Go to New Chat */
-      ? h(IK.NotFoundPage, {})
+      ? h(IK.NotFoundPage, {
+          /* its two ways out, like every other error screen's (clickcheck, 2026-12-21: both dead) */
+          onGoBack: function () { history.back(); },
+          onNewChat: function () { location.href = '../approved/chat-landing.html'; } })
       : h(IK.ErrorPage, { kind: e.kind, statusCode: e.code,
           /* every way out leads where the product's own does: the chat, or the sign-in */
           onGoHome: function () { location.href = '../approved/chat-landing.html'; },
