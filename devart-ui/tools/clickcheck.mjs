@@ -456,6 +456,9 @@ async function checkPage(cdp, rel, say) {
     const targets = (await ev(cdp, `__cc.list(${JSON.stringify([...known])})`)).slice(0, MAX);
     const toEnter = [];
     for (const t of targets) {
+      /* the control that opened this level is still on screen inside it. Pressing it again has
+         nothing left to do — its work is already on the page — and it came back as dead. */
+      if (openPath.includes(t.key)) continue;
       if (!await restore(openPath)) break;
       const row = await click(t, depth);
       rows.push(row);
