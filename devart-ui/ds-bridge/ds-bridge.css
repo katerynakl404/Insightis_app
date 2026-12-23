@@ -75,3 +75,10 @@
    gone-when-js: defaultVariants: { animation: "shimmer" */
 .skeleton::after { display: none; }
 .skeleton { animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
+
+/* Modal — the dialog's radius is 12 (--radius-xl), on the 4px step; the bundle draws rounded-2xl, 14px (дизайн
+   DevartUI §263; user, 2026-12-23: «радіус 14 на модалці точно дивний… стараємось уникати не 4х кратних значень»).
+   The marker is ModalContent's own radius class, which nothing else in the bundle spells: the day it leaves, the
+   bridge is done.
+   gone-when-js: "rounded-2xl" */
+[role="dialog"].rounded-2xl, [role="alertdialog"].rounded-2xl { border-radius: var(--radius-xl); }
