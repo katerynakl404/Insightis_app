@@ -329,7 +329,10 @@ async function checkPage(cdp, rel, say) {
   const url = `${BASE}/devart-ui/pages/${rel}` + (QUERY ? (rel.includes('?') ? '&' : '?') + QUERY : '');
   const rows = [];
   await load(cdp, url);
-  const baseSig = await ev(cdp, '__cc.sig()');
+  /* if the document changed under us, put the probe back rather than losing the page */
+  let baseSig;
+  try { baseSig = await ev(cdp, '__cc.sig()'); }
+  catch (e) { await ev(cdp, LIB); baseSig = await ev(cdp, '__cc.sig()'); }
   let sigFor = [baseSig];              // the signature expected at each depth of the open path
   let openPath = [];                   // the clicks that opened the level we are on
   const entered = new Set();           // fingerprints of overlays already entered on this page
@@ -492,6 +495,7 @@ async function checkPage(cdp, rel, say) {
 const JOBS = Math.max(1, Math.min(+opt('--jobs', 4), pages.length));
 const queue = pages.slice();
 const all = [];
+const done = new Set();   // pages a worker finished: a page with no targets at all is one of them
 /* a browser that will not start is not the end of the sweep: try again, and if it still will not,
    this worker steps aside and leaves its pages to the others rather than taking the run down */
 async function launchRetry() {
@@ -499,7 +503,10 @@ async function launchRetry() {
   for (let i = 1; i <= 3; i++) {
     try {
       const c = await launch();
-      await send(c, 'Page.addScriptToEvaluateOnNewDocument', { source: FRESH });
+      /* the probe goes in with every document, not only the one load() happens to catch: a page
+         that replaced its document between the load and the first question left __cc undefined,
+         and the whole page came back as one error */
+      await send(c, 'Page.addScriptToEvaluateOnNewDocument', { source: FRESH + ';' + LIB });
       return c;
     } catch (e) { last = e; await sleep(1500 * i); }
   }
@@ -525,6 +532,7 @@ async function worker() {
       }
       if (DEMO.has(rel)) for (const r of rows) if (r.verdict === 'dead') { r.verdict = 'demo'; r.why = 'a review sheet: its buttons are inert on purpose'; }
       all.push(...rows);
+      done.add(rel);
       const n = (v) => rows.filter(r => r.verdict === v).length;
       console.log(`${rel} … ${rows.length} targets · ${n('ok')} ok · ${n('dead')} dead · ${n('error')} error · ${n('404')} 404 · ${n('disabled')} disabled`
         + (out.length ? '\n' + out.join('\n') : ''));
@@ -533,9 +541,9 @@ async function worker() {
 }
 try { await Promise.allSettled(Array.from({ length: JOBS }, worker)); }
 finally { if (server) server.close(); }
-/* a page no worker reached is a hole, not a pass: said out loud, and it fails the run */
-const reached = new Set(all.map(r => r.rel));
-const missed = pages.filter(rel => !reached.has(rel));
+/* a page no worker reached is a hole, not a pass: said out loud, and it fails the run.
+   Reached means finished, not "produced rows": a page with nothing to click was still checked. */
+const missed = pages.filter(rel => !done.has(rel));
 all.sort((a, b) => pages.indexOf(a.rel) - pages.indexOf(b.rel));
 
 /* ── the summary ──────────────────────────────────────────────────────────────────────────── */
