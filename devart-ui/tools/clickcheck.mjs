@@ -5,7 +5,8 @@
        node devart-ui/tools/clickcheck.mjs --only approved/           # paths containing this text
        node devart-ui/tools/clickcheck.mjs --only connections-landing --verbose
        options: --base http://localhost:8765   (its own static server if nothing answers there)
-                --only <path fragment[,fragment…]>  --max 160 (targets per level)  --depth 3  --open 28
+                --only <path fragment[,fragment…]>  --skip <the same, left out>
+                --max 160 (targets per level)  --depth 3  --open 28  --settle 450 (ms)
                 --jobs 4 (pages checked side by side)  --theme light|dark  --width 1440
                 --query "version=approved&ws=0" (open every page in that review state)
                 --call-timeout 20  --page-timeout 900 (seconds, both)
@@ -50,7 +51,8 @@
    a Log out), picker-only (all it did was open the system file picker — a prototype shows what was
    picked instead), disabled (never enabled in this state), inert (pointer-events: none — a control
    kept in its fill on purpose), covered / unreachable (could not be clicked).
-   Exit code 1 on any dead, error or 404, so the tool can gate a push.
+   Exit code 1 on any dead, error or 404, so the tool can gate a push — and on any page no worker
+   reached, which the report names under NOT CHECKED: a sweep that skipped pages is not a pass.
 
    LIMITS. Each page is checked in the state its URL opens in — no review switch is flipped, and
    the review kit's remembered choices are cleared at every load, so a page is always its own
@@ -74,8 +76,10 @@ const root = path.resolve(here, '..');
 const repo = path.resolve(root, '..');
 const args = process.argv.slice(2);
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-/* --only takes one path fragment, or several separated by commas: a page matches if it holds any */
+/* --only takes one path fragment, or several separated by commas: a page matches if it holds any.
+   --skip reads the same way and drops what it matches, so a long sweep can leave the slow pages out */
 const ONLY = opt('--only', '').split(',').map(s => s.trim()).filter(Boolean);
+const SKIP = opt('--skip', '').split(',').map(s => s.trim()).filter(Boolean);
 const MAX = +opt('--max', 160);
 const DEPTH = +opt('--depth', 3);
 const OPENS = +opt('--open', 28);
@@ -102,7 +106,7 @@ const DEMO = new Set(['concept/tokens-popover-review.html', 'concept/shared-prob
 
 const pages = walk(path.join(root, 'pages')).filter(f => f.endsWith('.html'))
   .map(f => path.relative(path.join(root, 'pages'), f).split(path.sep).join('/'))
-  .filter(rel => !ONLY.length || ONLY.some(o => rel.includes(o))).sort();
+  .filter(rel => (!ONLY.length || ONLY.some(o => rel.includes(o))) && !SKIP.some(s => rel.includes(s))).sort();
 if (!pages.length) { console.log('clickcheck: no page matches --only ' + ONLY.join(', ')); process.exit(0); }
 
 /* ── the server: the one already running, else our own ────────────────────────────────────── */
@@ -488,9 +492,23 @@ async function checkPage(cdp, rel, say) {
 const JOBS = Math.max(1, Math.min(+opt('--jobs', 4), pages.length));
 const queue = pages.slice();
 const all = [];
+/* a browser that will not start is not the end of the sweep: try again, and if it still will not,
+   this worker steps aside and leaves its pages to the others rather than taking the run down */
+async function launchRetry() {
+  let last;
+  for (let i = 1; i <= 3; i++) {
+    try {
+      const c = await launch();
+      await send(c, 'Page.addScriptToEvaluateOnNewDocument', { source: FRESH });
+      return c;
+    } catch (e) { last = e; await sleep(1500 * i); }
+  }
+  throw last;
+}
 async function worker() {
-  let cdp = await launch();
-  await send(cdp, 'Page.addScriptToEvaluateOnNewDocument', { source: FRESH });
+  let cdp;
+  try { cdp = await launchRetry(); }
+  catch (e) { process.stderr.write(`· a browser did not start (${e.message}) — this worker stands down\n`); return; }
   try {
     while (queue.length) {
       const rel = queue.shift();
@@ -502,8 +520,8 @@ async function worker() {
       catch (e) {
         rows = [{ rel, depth: 1, via: '', key: '—', label: '(the page itself)', tag: 'page', verdict: 'error', why: e.message.split('\n')[0] }];
         try { cdp.close(); } catch (x) {}                // the browser may be the thing that died
-        cdp = await launch();
-        await send(cdp, 'Page.addScriptToEvaluateOnNewDocument', { source: FRESH });
+        try { cdp = await launchRetry(); }
+        catch (e2) { all.push(...rows); process.stderr.write(`· a browser did not come back (${e2.message}) — this worker stands down\n`); return; }
       }
       if (DEMO.has(rel)) for (const r of rows) if (r.verdict === 'dead') { r.verdict = 'demo'; r.why = 'a review sheet: its buttons are inert on purpose'; }
       all.push(...rows);
@@ -511,10 +529,13 @@ async function worker() {
       console.log(`${rel} … ${rows.length} targets · ${n('ok')} ok · ${n('dead')} dead · ${n('error')} error · ${n('404')} 404 · ${n('disabled')} disabled`
         + (out.length ? '\n' + out.join('\n') : ''));
     }
-  } finally { cdp.close(); }
+  } finally { try { cdp.close(); } catch (x) {} }
 }
-try { await Promise.all(Array.from({ length: JOBS }, worker)); }
+try { await Promise.allSettled(Array.from({ length: JOBS }, worker)); }
 finally { if (server) server.close(); }
+/* a page no worker reached is a hole, not a pass: said out loud, and it fails the run */
+const reached = new Set(all.map(r => r.rel));
+const missed = pages.filter(rel => !reached.has(rel));
 all.sort((a, b) => pages.indexOf(a.rel) - pages.indexOf(b.rel));
 
 /* ── the summary ──────────────────────────────────────────────────────────────────────────── */
@@ -535,11 +556,18 @@ if (soft.length) {
   soft.forEach(r => console.log(`  [${r.verdict}] ${line(r).slice(2)}`));
   console.log('');
 }
+if (missed.length) {
+  console.log(`NOT CHECKED — ${missed.length} (no worker reached them; this run says nothing about them)`);
+  missed.forEach(rel => console.log('  ' + rel));
+  console.log('');
+}
 const bad = all.filter(r => BAD.includes(r.verdict)).length;
-console.log(`clickcheck: ${all.length} targets on ${pages.length} pages · ${all.filter(r => r.verdict === 'ok').length} ok · ${bad} to fix`);
+console.log(`clickcheck: ${all.length} targets on ${pages.length - missed.length} of ${pages.length} pages`
+  + ` · ${all.filter(r => r.verdict === 'ok').length} ok · ${bad} to fix`
+  + (missed.length ? ` · ${missed.length} not checked` : ''));
 if (JSON_OUT) {
   fs.mkdirSync(path.dirname(path.resolve(JSON_OUT)), { recursive: true });
   fs.writeFileSync(path.resolve(JSON_OUT), JSON.stringify(all, null, 1));
   console.log(`json: ${JSON_OUT}`);
 }
-process.exit(bad ? 1 : 0);
+process.exit(bad || missed.length ? 1 : 0);
