@@ -53,7 +53,11 @@
           h(D.Button, { variant: 'primary', size: 'sm', type: 'button', onClick: save }, 'Save'))));
   };
 
-  IK.DsDisconnectDialog = function DsDisconnectDialog(p) {
+  /* NOT D.ConfirmationDialog, and the one dialog here that is not: its title names the connection in
+     ink-primary inside the question, and the library types `title` as a string, so the emphasis would
+     be lost. The ask for дизайн DevartUI is one line — title?: ReactNode; until then this stays ours.
+     Everything else about it is the library's dialog, so keep the two in step. */
+  IK.DsDisconnectDialog = function DsDisconnectDialog(p) {   // ik-allow-ds
     var ref = R.useRef(null);
     return h(D.Modal, { open: !!p.open, onOpenChange: p.onOpenChange },
       h(D.ModalContent, {

@@ -171,5 +171,40 @@ indexes.forEach((f, i) => {
   if (before[i] !== after[i]) { problems++; console.log(`${path.relative(repo, f)} was stale — regenerated it; commit the result`); }
 });
 
+// 6. REBUILDING THE LIBRARY (warning only) — the kit and the pages are read against the vendored bundle
+//    for work the library already does. Two reads, because the two ways it happens look different:
+//    a) a NOTE that waits for the library ("ds-candidate: X", "not in DevartUI: X", "until … X … lands")
+//       whose X the bundle now exports. Such a note is true the day it is written and silently false
+//       afterwards: nothing re-reads it when ds-bundle/ is re-vendored. (2026-12-29: of 47 such notes in
+//       the LinkAI kit, 18 had been answered — one of them by a component the kit was shadowing.)
+//    b) SHAPES the library has a part for, found by what they are built from. A hand-made copy never
+//       carries the name of the part it copies, so only its materials give it away.
+//    A deliberate case ends the line with  ik-allow-ds  (say why in the comment above it).
+const bundleJs = fs.readFileSync(path.join(bundleDir, '_ds_bundle.js'), 'utf8');
+const exported = n => new RegExp(`\\b${n}:\\s*\\(\\)\\s*=>`).test(bundleJs);
+const SHAPES = [
+  [/InputGroupInput[\s\S]{0,200}?type:\s*'search'/, 'SearchInput', 'a search field out of InputGroup parts'],
+  [/line-clamp-\d[\s\S]{0,400}?(Show|See) more/, 'ClampedText', 'a clamped text with its own Show more'],
+  [/ModalFooter[\s\S]{0,400}?'Cancel'[\s\S]{0,400}?variant:\s*'destructive'/, 'ConfirmationDialog', 'a two-button confirm out of Modal parts'],
+];
+for (const file of all.filter(f => /\.(js|html)$/.test(f) && !/\/ds-bundle\//.test(f) && !/\.stories\.js$/.test(f))) {
+  const text = fs.readFileSync(file, 'utf8'), lines = text.split('\n');
+  lines.forEach((ln, i) => {
+    if (/ik-allow-ds/.test(ln)) return;
+    const note = ln.match(/(?:ds-candidate|kit-candidate):\s*([A-Z]\w+)|(?:not in|нема[є]? в|until)[^.\n]{0,40}?\bDevartUI\b[^.\n]{0,40}?\b([A-Z]\w+)/);
+    const name = note && (note[1] || note[2]);
+    if (name && exported(name)) console.log(`WARNING ${path.relative(repo, file)}:${i + 1}  the bundle ships ${name} now — this note is stale`);
+  });
+  for (const [re, part, what] of SHAPES) {
+    if (!exported(part)) continue;
+    const m = text.match(re);
+    if (!m) continue;
+    const at = text.slice(0, m.index).split('\n').length;
+    /* the marker sits on the component the shape belongs to, which is above the materials that match */
+    if (lines.slice(Math.max(0, at - 41), at).some(l => /ik-allow-ds/.test(l))) continue;
+    console.log(`WARNING ${path.relative(repo, file)}:${at}  ${what} — D.${part} does this`);
+  }
+}
+
 console.log(problems ? `\n${problems} problem(s)` : 'devart-ui check: clean');
 process.exit(problems ? 1 : 0);
