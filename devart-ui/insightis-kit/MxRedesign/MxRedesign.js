@@ -807,15 +807,15 @@
          the options */
       h('div', { className: 'flex flex-wrap items-center gap-2' },
         /* searchable: there can be many categories (user, 2026-12-09: «на категоріях має бути така фільтрація з пошуком») — D.filterMenu is the ds-bridge until the bundle's FilterMenu takes searchable */
-        D.filterMenu({ searchable: true, multiple: true, label: 'Category', values: catV, onValuesChange: setCat,
+        h(D.FilterMenu, { searchable: true, multiple: true, label: 'Category', values: catV, onValuesChange: setCat,
           options: [{ value: 'all', label: 'All' }].concat(cats.map(function (c) { return { value: c, label: c }; })) }),
-        D.filterMenu({ searchable: true /* sources too can be many (user, 2026-12-09: «в сорсах так само») */, multiple: true, label: 'Data source', values: srcV, onValuesChange: function (v) { setSrc(v);
+        h(D.FilterMenu, { searchable: true /* sources too can be many (user, 2026-12-09: «в сорсах так само») */, multiple: true, label: 'Data source', values: srcV, onValuesChange: function (v) { setSrc(v);
             /* a dataset none of the chosen sources has drops out of the Dataset filter */
             if (v.length) setTbl(tblV.filter(function (t) { return all.some(function (m) { return v.indexOf(m.source) !== -1 && m.tables.indexOf(t) !== -1; }); })); },
           /* each source with its own logo, as the Provider filter and the Datasets tab list them (user, 2026-12-18: «додай іконки») */
           options: [{ value: 'all', label: 'All' }].concat(knownSrc.map(function (s) {
             return { value: s, label: s, icon: h(IK.ConnectorMark, { connector: s, size: 'xs' }) }; })) }),
-        D.filterMenu({ searchable: true, multiple: true, label: 'Dataset', values: tblV, onValuesChange: setTbl,
+        h(D.FilterMenu, { searchable: true, multiple: true, label: 'Dataset', values: tblV, onValuesChange: setTbl,
           options: [{ value: 'all', label: 'All' }].concat(tblOptions.map(function (t) { return { value: t, label: t }; })) })));
 
     return h('div', { className: 'flex flex-col gap-4' }, controls,
@@ -1118,12 +1118,12 @@
       h(D.SearchInput, { size: 'md', value: find, placeholder: 'Search metrics…', 'aria-label': 'Search metrics', onValueChange: setFind, onClear: function () { setFind(''); } }),
       h('div', { className: 'flex flex-wrap items-center gap-2' },
         h(D.FilterMenu, { label: 'Type', value: ftype, onValueChange: function (v) { setFtype(v || 'all'); }, options: typeOpts }),
-        D.filterMenu({ searchable: true /* sources too can be many (user, 2026-12-09: «в сорсах так само») */, multiple: true,
+        h(D.FilterMenu, { searchable: true /* sources too can be many (user, 2026-12-09: «в сорсах так само») */, multiple: true,
           label: 'Data source', values: fsrcV, onValuesChange: function (v) { setFsrcV(v);
             /* a dataset none of the chosen sources has drops out of the Dataset filter, as the Library does it */
             if (v.length) setFdsV(fdsV.filter(function (t) { return allMine.some(function (m) { return v.indexOf(keyOf(m)) !== -1 && (m.tables || []).indexOf(t) !== -1; }); })); },
           options: [{ value: 'all', label: 'All' }].concat(srcOpts) }),
-        dsOpts.length ? D.filterMenu({ searchable: true, multiple: true, label: 'Dataset', values: fdsV, onValuesChange: setFdsV,
+        dsOpts.length ? h(D.FilterMenu, { searchable: true, multiple: true, label: 'Dataset', values: fdsV, onValuesChange: setFdsV,
           options: [{ value: 'all', label: 'All' }].concat(dsOpts) }) : null,
         /* Owner: Me · Shared with me, while something is shared (the approved lists' filter) */
         sharedMx.length ? h(D.FilterMenu, { label: 'Owner', value: fown, onValueChange: function (v) { setFown(v || 'any'); },

@@ -46,8 +46,9 @@
 
   IK.ListPage = function ListPage(p) {
     var drawer = D.useSidebar().openMobile;
-    /* fixedHead: DevartUI ListPageLayout pinnedHeader (§224) — sticky and condensing at every width */
-    return h(D.ListPageLayout, D.usePinnedHeader({
+    /* fixedHead: DevartUI ListPageLayout pinnedHeader (§224) — sticky and condensing at every width.
+       The ds-bridge hook that stood here went when the bundle took the prop (2026-12-29) */
+    return h(D.ListPageLayout, {
       pinnedHeader: !!p.fixedHead,
       condenseAfter: 60,
       contentClassName: IK.cx('ik-list-page', p.className),
@@ -72,6 +73,6 @@
           className: p.wrap ? 'flex-wrap' : undefined
         });
       }
-    }), p.children);
+    }, p.children);
   };
 })();

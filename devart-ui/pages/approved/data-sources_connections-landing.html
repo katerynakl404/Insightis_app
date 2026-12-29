@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Datasets</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b01f9cca73">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b01f9cca73">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=af8fb92515">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=af8fb92515">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=b01f9cca73"></script>
-<script src="../../review-kit/review-kit.js?v=b01f9cca73"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=af8fb92515"></script>
+<script src="../../review-kit/review-kit.js?v=af8fb92515"></script>
 <style>
   /* Page layout only. The saved connections slide open once there is something to list and
      collapse when the last one goes (original .ds-conn-section). */
@@ -634,8 +634,8 @@
               var ownerOptions = IK.wsOwnerOptions({ me: all.reduce(function (n, c) { return n + datasetsOf(c).length; }, 0), shared: sharedDs.length });
               var filters = h('div', { className: 'flex flex-wrap gap-2' },
                 /* searchable + multiple: a connected account can hold many sources, and narrowing to two of them is
-                   the ordinary case — D.filterMenu is the ds-bridge until the bundle's FilterMenu takes both */
-                srcOptions.length > 2 ? D.filterMenu({ searchable: true, multiple: true, label: 'Data source',
+                   the ordinary case — both are DevartUI's FilterMenu's own now */
+                srcOptions.length > 2 ? h(D.FilterMenu, { searchable: true, multiple: true, label: 'Data source',
                   values: srcV, onValuesChange: setSrcV, options: srcOptions }) : null,
                 inList ? h(D.FilterMenu, { label: 'Owner', value: dsOwnerF, onValueChange: setDsOwnerF, options: ownerOptions }) : null);
               var shownShared = sharedOn ? sharedDs.filter(function (d) {
