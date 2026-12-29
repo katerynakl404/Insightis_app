@@ -87,28 +87,18 @@
   }
 
   /* the description: full width whatever the layout — a long one beside a 7rem label would be a narrow column */
-  /* five lines, then Show More — the button only when the text really runs past them, measured, not guessed from its
-     length (user, 2026-10-21: "кнопка мала бути тільки якщо більше 5ти рядків тексту"); re-measured as the panel resizes */
+  /* five lines, then Show more — DevartUI's ClampedText does the measuring: the button appears only when
+     the text really runs past them (user, 2026-10-21: "кнопка мала бути тільки якщо більше 5ти рядків
+     тексту"), re-measured on resize. The label above it stays ours — the library clamps a text, not a
+     labelled field. Its own `overflow-wrap: anywhere` also breaks a word longer than the column, which
+     the hand-made `break-words` did not. */
   function About(p) {
-    var d = p.description, st = R.useState(false), open = st[0], setOpen = st[1];
-    var os = R.useState(false), over = os[0], setOver = os[1], ref = R.useRef(null);
-    var text = d && d.text;
-    R.useLayoutEffect(function () {
-      var el = ref.current;
-      if (!el || open) return;
-      function check() { setOver(el.scrollHeight > el.clientHeight + 1); }
-      check();
-      var ro = window.ResizeObserver ? new ResizeObserver(check) : null;
-      if (ro) ro.observe(el);
-      return function () { if (ro) ro.disconnect(); };
-    }, [text, open]);
+    var d = p.description, text = d && d.text;
     if (!text) return null;
-    var long = over || open;
     return h('div', { className: 'flex min-w-0 flex-col gap-1' },
       d.label ? h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary' }, d.label) : null,
-      h(D.Typography, { ref: ref, element: 'p', textStyle: 'body14', textColor: 'primary', className: IK.cx('m-0 break-words', !open && 'line-clamp-5') }, text),
-      long ? h('span', { className: 'flex text-sm' },
-        h(D.LinkButton, { asChild: true }, h('button', { type: 'button', onClick: function () { setOpen(!open); } }, open ? 'Show less' : 'Show more'))) : null);
+      h(D.ClampedText, { text: text, lines: 5, textStyle: 'body14', textColor: 'primary',
+        moreLabel: 'Show more', lessLabel: 'Show less' }));
   }
 
   var ROW_GAP = { rows: 'gap-3', cards: 'gap-3', stacked: 'gap-4' };

@@ -169,23 +169,17 @@
           h(D.Button, { variant: 'primary', size: 'sm', type: 'button', onClick: save }, 'Save'))));
   }
 
+  /* DevartUI's ConfirmationDialog — it opens on Cancel for a destructive act, so Enter cannot
+     confirm a deletion by accident */
   function DeleteDialog(p) {
     var chats = p.chats, c = p.chat;
-    var confirmRef = R.useRef(null);
-    return h(D.Modal, { open: !!c, onOpenChange: function (o) { if (!o) chats.closeDialog(); } },
-      h(D.ModalContent, {
-        size: 'sm',
-        onOpenAutoFocus: function (e) { e.preventDefault(); if (confirmRef.current) confirmRef.current.focus(); }
-      },
-        h(D.ModalHeader, null, h(D.ModalTitle, null, 'Delete chat?')),
-        h(D.ModalBody, null, h(D.Typography, { element: 'p', textStyle: 'body14', textColor: 'secondary', className: 'm-0' },
-          'This action can\'t be undone. The chat will be permanently removed.')),
-        h(D.ModalFooter, null,
-          h(D.Button, { variant: 'secondary', size: 'sm', type: 'button', onClick: chats.closeDialog }, 'Cancel'),
-          h(D.Button, {
-            ref: confirmRef, variant: 'destructive', size: 'sm', type: 'button',
-            onClick: function () { var id = c && c.id; chats.closeDialog(); if (id) chats.remove(id); }
-          }, 'Delete'))));
+    return h(D.ConfirmationDialog, {
+      open: !!c, onOpenChange: function (o) { if (!o) chats.closeDialog(); }, variant: 'destructive',
+      title: 'Delete chat?',
+      description: 'This action can\'t be undone. The chat will be permanently removed.',
+      cancelLabel: 'Cancel', confirmLabel: 'Delete',
+      onConfirm: function () { var id = c && c.id; chats.closeDialog(); if (id) chats.remove(id); }
+    });
   }
 
   IK.ChatDialogs = function ChatDialogs(p) {

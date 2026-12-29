@@ -60,8 +60,6 @@
 
   /* Verbatim from chats-landing.html. */
   IK.defineIcons({
-    'clib-search': '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
-    'clib-clear': '<path d="M18 6 6 18M6 6l12 12"/>',
     'clib-empty': '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/>'
   });
 
@@ -117,14 +115,11 @@
       var el = inputRef.current; if (el) el.focus();
     }
 
-    var searchField = h(D.InputGroup, { size: 'md', role: 'search' },
-      h(D.InputGroupAddon, null, h(IK.Icon, { name: 'clib-search', size: 16 })),
-      h(D.InputGroupInput, {
-        ref: inputRef, type: 'search', value: query, placeholder: 'Search conversations…', 'aria-label': 'Search conversations',
-        onChange: function (e) { setQuery(e.target.value); }
-      }),
-      query ? h(IK.Tip, { tip: 'Clear search' },
-        h(D.InputGroupAction, { 'aria-label': 'Clear search', onClick: clearSearch }, h(IK.Icon, { name: 'clib-clear', size: 16 }))) : null);
+    /* DevartUI's SearchInput: the glyph, the ✕ that shows only with something typed, its tooltip and
+       the focus going back to the field are all its own — this was the same field written by hand */
+    var searchField = h(D.SearchInput, { size: 'md', value: query, ref: inputRef,
+      placeholder: 'Search conversations…', 'aria-label': 'Search conversations', clearLabel: 'Clear search',
+      onValueChange: setQuery, onClear: clearSearch });
 
     /* the pin filter rides with the search; both go when there is no chat at all */
     var pinLabel = pinOnly ? 'Show all' : 'Show pinned only';
@@ -204,11 +199,9 @@
     return h('div', { className: IK.cx('ik-chatlib', p && p.className) },
       /* the search row keeps the pin filter beside it, so the loading page measures like the loaded one */
       h('div', { className: 'flex gap-3' },
-        h(D.InputGroup, { size: 'md', role: 'search' },
-          h(D.InputGroupAddon, null, h(IK.Icon, { name: 'clib-search', size: 16 })),
-          h(D.InputGroupInput, {
-            type: 'search', value: '', readOnly: true, placeholder: 'Search conversations…', 'aria-label': 'Search conversations'
-          })),
+        /* the same SearchInput as the loaded page, so the row measures alike */
+        h(D.SearchInput, { size: 'md', value: '', placeholder: 'Search conversations…',
+          'aria-label': 'Search conversations', onValueChange: function () {} }),
         h(D.IconButton, { variant: 'secondary', size: 'lg', rounded: 'md', type: 'button', disabled: true,
           className: 'flex-none', 'aria-label': 'Show pinned only' }, h(IK.Icon, { name: 'pin', size: 16 }))),
       h(D.MetaRow, null, h(D.Skeleton, { className: 'h-4 w-28' })),

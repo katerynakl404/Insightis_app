@@ -50,8 +50,6 @@
   var IK = window.InsightisKit, D = window.DevartUI, R = window.React, h = IK.h;
 
   IK.defineIcons({
-    'ds-search': '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
-    'ds-clear': '<path d="M18 6 6 18M6 6l12 12"/>',
     /* the link glyph Create Connection carries, for kit parts outside Data Sources (Metrics' Connect <Source>) */
     /* a source that is connected (Metrics' library cards) — a plug, not the link glyph, which reads as a link */
     'ds-plug': '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
@@ -182,10 +180,10 @@
     function browse() { if (p.onBrowse) p.onBrowse(query.trim(), effCat); }
     return h('div', { className: IK.cx('mx-auto flex w-full max-w-3xl flex-col items-center gap-4 py-8', p.className) },
       h(D.StatusView, { surface: 'embedded', size: 'lg', className: 'p-0', title: p.title || 'Connect your first data source', description: p.description }),
-      h(D.InputGroup, { size: 'lg', role: 'search', className: 'w-full' },
-        h(D.InputGroupAddon, { align: 'inline-start' }, h(IK.Icon, { name: 'ds-search', size: 16 })),
-        h(D.InputGroupInput, { type: 'search', value: query, placeholder: 'Search ' + connectors.length + ' data sources…', 'aria-label': 'Search data sources',
-          onChange: function (e) { setQuery(e.target.value); }, onKeyDown: function (e) { if (e.key === 'Enter') browse(); } })),
+      /* DevartUI's SearchInput; Enter in the field is its own onSubmit */
+      h(D.SearchInput, { size: 'lg', className: 'w-full', value: query,
+        placeholder: 'Search ' + connectors.length + ' data sources…', 'aria-label': 'Search data sources',
+        onValueChange: setQuery, onSubmit: browse }),
       h('div', { className: 'w-full min-w-0 pb-0.5' }, h(D.FilterChips, { value: effCat, onValueChange: function (v) { if (v) setCat(v); },
         items: categories.map(function (c) { return { value: c, label: c, count: n[c] }; }) })),
       hits.length ? h('div', { className: 'ik-dsc-grid w-full', role: 'list', 'aria-label': q ? 'Matching data sources' : effCat === 'All' ? 'Popular data sources' : effCat + ' data sources' },
@@ -243,16 +241,10 @@
     }, [active]);
 
     return h('div', { className: IK.cx('flex flex-col gap-4', p.className) },
-      h(D.InputGroup, { size: 'md', role: 'search' },
-        h(D.InputGroupAddon, { align: 'inline-start' }, h(IK.Icon, { name: 'ds-search', size: 16 })),
-        h(D.InputGroupInput, {
-          type: 'search', value: query, placeholder: 'Search data sources…', 'aria-label': 'Search data sources',
-          onChange: function (e) { setQuery(e.target.value); }
-        }),
-        query ? h(D.InputGroupAddon, { align: 'inline-end' },
-          h(IK.Tip, { tip: 'Clear search' },
-            h(D.InputGroupAction, { 'aria-label': 'Clear search', onClick: function () { setQuery(''); } },
-              h(IK.Icon, { name: 'ds-clear', size: 16 })))) : null),
+      /* DevartUI's SearchInput — the glyph, the ✕ and its tooltip come with it */
+      h(D.SearchInput, { size: 'md', value: query, placeholder: 'Search data sources…',
+        'aria-label': 'Search data sources', clearLabel: 'Clear search',
+        onValueChange: setQuery, onClear: function () { setQuery(''); } }),
       p.loading ? h(IK.DsCatalogSkeleton) : h(IK.Fragment, null,
         /* 2px under the chips — the original .chip-row's own padding */
         h('div', { className: 'min-w-0 pb-0.5' },
