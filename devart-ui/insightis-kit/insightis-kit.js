@@ -30,7 +30,6 @@
     "AuthStatus/AuthStatus.js",
     "AuthTerms/AuthTerms.js",
     "BalancePopover/BalancePopover.js",
-    "BulkAction/BulkAction.js",
     "ChatChart/ChatChart.js",
     "ChatFilePreview/ChatFilePreview.js",
     "ChatHeader/ChatHeader.js",
@@ -129,7 +128,6 @@
     "AuthStatus/AuthStatus.stories.js",
     "AuthTerms/AuthTerms.stories.js",
     "BalancePopover/BalancePopover.stories.js",
-    "BulkAction/BulkAction.stories.js",
     "ChatChart/ChatChart.stories.js",
     "ChatFilePreview/ChatFilePreview.stories.js",
     "ChatHeader/ChatHeader.stories.js",
@@ -206,5 +204,5 @@
     "WsOverview/WsOverview.stories.js"
   ];
   if (me.hasAttribute('data-stories')) files = files.concat(stories);
-  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=62781e2084"><\/script>');
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + base + files[i] + '?v=b01f9cca73"><\/script>');
 })();
