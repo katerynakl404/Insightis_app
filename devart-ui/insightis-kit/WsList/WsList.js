@@ -21,8 +21,15 @@
    No Files column (user, 2026-10-20: "забери файли") — a workspace's files are on its Files tab.
    A row opens the workspace's own page (IK.wsHrefFor) — the Owner's view of it, or the read-only
    one for a workspace the person was invited to. Own and invited rows sit in one list: the role is
-   the workspace's, not the person's. Below 768px (or compact) Owner / Members / Datasets fold into one line
-   under the name.
+   the workspace's, not the person's.
+   phone   below 768px the table becomes the card stack every other list turns into (Files, Connections,
+           Datasets, Metrics) — user, 2026-12-29: "так, на картки". The card carries what the row carries:
+           the name and its mark, "You · 3 members" under it, then the Datasets cell ITSELF (the count that
+           opens them, or "+ Add Datasets" — unreachable while the column was merely hidden) with the last
+           activity at its right, and the ⋮ in the corner. Tick, tint and ⋮ are the row's, written once.
+           layout: 'table' | 'cards' forces one (the storybook); by default the viewport decides.
+   compact (the file preview takes the right of the screen) keeps the table, with Owner / Members /
+           Datasets folded into one line under the name.
    many    20 rows at a time, then IK.LoadMore under the table; a search starts over
    empty   no table: p.intro — the page gives IK.WsIntro, what a workspace is for on the person's own data and Create
            Workspace (user, 2026-10-23: the banner and the three-step StatusView did not say why); without it a StatusView
@@ -147,6 +154,36 @@
     if (!list.length && !q) return p.intro || h(D.StatusView, { size: 'lg', surface: 'embedded', withIconHalo: false, icon: h(D.EmptyStateIllustration),
       title: 'No workspaces yet', actions: p.createButton });
 
+    /* the checkbox and the ⋮ are the same in the table and on a card — written once, placed twice */
+    function cbFor(w, own, on) {
+      if (own || p.onLeave) return h(IK.Checkbox, { 'aria-label': 'Select ' + w.name, checked: on,
+        onCheckedChange: function (v) { p.onSelect(v === true ? sel.concat([w.id]) : sel.filter(function (x) { return x !== w.id; })); } });
+      /* an invited workspace can't be picked (only its Owner deletes it): its checkbox is there,
+         disabled, and says why — the column stays whole */
+      return h(IK.Tip, { tip: 'Only the owner can delete it', wrap: true },
+        h(IK.Checkbox, { 'aria-label': w.name + ' — only ' + w.owner.name + ' can delete it', checked: false, disabled: true }));
+    }
+    function menuFor(w, own, blocked) {
+      if (own) return h(D.RowMenuButton, { reveal: false },
+        item('Invite Members', 'ws-users', act(p, 'invite', w, 'members'), blocked),
+        item('Add Datasets', 'plus', act(p, 'datasets', w, 'datasets'), blocked),
+        /* no Add Files here (user, 2026-10-20: "додавання файлу забери") — the Files tab and Files' ⋮ add them */
+        h(D.DropdownMenuSeparator, null),
+        item('Edit', 'rename', function () { p.onEdit(w); }),
+        item('Delete', 'delete', function () { p.onDelete(w); }, false, true));
+      /* an invited workspace: Leave Workspace; while it is Blocked, Ask its Owner to Renew first */
+      if ((blocked && p.onRenew) || p.onLeave) return h(D.RowMenuButton, { reveal: false },
+        blocked && p.onRenew ? (w.requested ? h(D.DropdownMenuItem, { key: 'rs', disabled: true }, h(IK.Icon, { name: 'check', size: 16 }), 'Request Sent')
+          : item('Ask Owner to Renew', 'ws-send', function () { p.onRenew(w); })) : null,
+        blocked && p.onRenew && p.onLeave ? h(D.DropdownMenuSeparator, { key: 'sep' }) : null,
+        p.onLeave ? item('Leave Workspace', 'ws-leave', function () { p.onLeave(w); }, false, true) : null);
+      return null;
+    }
+    /* the whole row (or card) opens the workspace — a click on a control in it does its own thing */
+    function openOn(href) {
+      return function (e) { if (!e.target.closest('a, button, [role="img"], [role="menu"], [role="menuitem"], [role="checkbox"]')) location.assign(href); };
+    }
+
     var table = h(D.Table, { layout: 'fixed', 'aria-label': 'Workspaces' },
       h(D.TableHeader, null, h(D.TableRow, null,
         acts ? h(D.TableHead, { width: 'control' },
@@ -175,14 +212,9 @@
             return h(D.TableRow, {
               key: w.id, 'data-interactive': '', 'data-state': on ? 'selected' : undefined,
               /* the whole row opens the workspace — a click on a control in it (a link, a button, a menu) does its own thing */
-              onClick: function (e) { if (!e.target.closest('a, button, [role="img"], [role="menu"], [role="menuitem"], [role="checkbox"]')) location.assign(href); }
+              onClick: openOn(href)
             },
-              acts ? h(D.TableCell, { onClick: stop }, own || p.onLeave ? h(IK.Checkbox, { 'aria-label': 'Select ' + w.name, checked: on,
-                onCheckedChange: function (v) { p.onSelect(v === true ? sel.concat([w.id]) : sel.filter(function (x) { return x !== w.id; })); } })
-                /* an invited workspace can't be picked (only its Owner deletes it): its checkbox is there,
-                   disabled, and says why — the column stays whole */
-                : h(IK.Tip, { tip: 'Only the owner can delete it', wrap: true },
-                    h(IK.Checkbox, { 'aria-label': w.name + ' — only ' + w.owner.name + ' can delete it', checked: false, disabled: true }))) : null,
+              acts ? h(D.TableCell, { onClick: stop }, cbFor(w, own, on)) : null,
               h(D.TableCell, { className: 'max-w-0' },
                 h('div', { className: 'flex min-w-0 flex-col gap-0.5' },
                   h('div', { className: 'flex min-w-0 items-center gap-2' },
@@ -199,23 +231,41 @@
               h(D.TableCell, { className: hideCol + ' whitespace-nowrap' }, dsCell(w, own, blocked, p)),
               h(D.TableCell, { className: hideCol + ' whitespace-nowrap' }, quiet(IK.wsAgo(w.active || w.created))),
               /* the Insightis row menu: ⋮ revealed on row hover / focus / while open, always shown on a phone */
-              acts ? h(D.TableActionsCell, { reveal: !phone, onClick: stop }, own
-                ? h(D.RowMenuButton, { reveal: false },
-                    item('Invite Members', 'ws-users', act(p, 'invite', w, 'members'), blocked),
-                    item('Add Datasets', 'plus', act(p, 'datasets', w, 'datasets'), blocked),
-                    /* no Add Files here (user, 2026-10-20: "додавання файлу забери") — the Files tab and Files' ⋮ add them */
-                    h(D.DropdownMenuSeparator, null),
-                    item('Edit', 'rename', function () { p.onEdit(w); }),
-                    item('Delete', 'delete', function () { p.onDelete(w); }, false, true))
-                /* an invited workspace: Leave Workspace; while it is Blocked, Ask its Owner to Renew first */
-                : (blocked && p.onRenew) || p.onLeave ? h(D.RowMenuButton, { reveal: false },
-                    blocked && p.onRenew ? (w.requested ? h(D.DropdownMenuItem, { key: 'rs', disabled: true }, h(IK.Icon, { name: 'check', size: 16 }), 'Request Sent')
-                      : item('Ask Owner to Renew', 'ws-send', function () { p.onRenew(w); })) : null,
-                    blocked && p.onRenew && p.onLeave ? h(D.DropdownMenuSeparator, { key: 'sep' }) : null,
-                    p.onLeave ? item('Leave Workspace', 'ws-leave', function () { p.onLeave(w); }, false, true) : null)
-                : null) : null);
+              acts ? h(D.TableActionsCell, { reveal: !phone, onClick: stop }, menuFor(w, own, blocked)) : null);
           })));
-    return remaining > 0 ? h('div', { className: 'flex flex-col gap-2' }, table,
-      h(IK.LoadMore, { left: remaining, onClick: function () { setShown(shown + PAGE); } })) : table;
+
+    /* ── the card form, under 768px ─────────────────────────────────────────────────
+       Every list in the product turns into cards on a phone (Files, Connections, Datasets, Metrics);
+       this one hid its columns instead and lost them — Add Datasets among them (user, 2026-12-29:
+       "так, на картки"). The card carries what the row carries: the name and its mark, the owner and
+       the member count under it, then the Datasets cell itself — the one that opens them, or adds the
+       first — with the last activity at its right, and the ⋮ in the corner. */
+    var cards = h('div', { className: 'ik-wsl-cards', role: 'list' }, page.map(function (w) {
+      var own = w.role === 'owner', href = IK.wsHrefFor(w), on = sel.indexOf(w.id) >= 0, blocked = w.status === 'blocked';
+      var owner = own ? 'You' : w.owner.name, menu = acts ? menuFor(w, own, blocked) : null;
+      return h('div', {
+        key: w.id, role: 'listitem',
+        className: IK.cx('ik-listcard ik-wsl-card', acts && 'has-cb', on && 'is-selected'),
+        onClick: openOn(href)
+      },
+        acts ? h('span', { className: 'ik-wsl-cb', onClick: stop }, cbFor(w, own, on)) : null,
+        h('div', { className: 'ik-wsl-body' },
+          h('div', { className: 'flex min-w-0 items-center gap-2' },
+            h('span', { className: 'flex min-w-0' },
+              h(D.TruncatedTitleTooltip, { title: w.name, getTruncationTarget: function (t) { return t; } },
+                h('a', { href: href, className: IK.cx('min-w-0 truncate rounded-sm text-sm font-medium text-ink-primary', D.focusRing) }, w.name))),
+            mark(w, p)),
+          h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'flex min-w-0' },
+            fit(owner + ' · ' + plural(w.members.length, 'member', 'members'))),
+          h('div', { className: 'ik-wsl-foot', onClick: stop },
+            h('span', { className: 'flex min-w-0' }, dsCell(w, own, blocked, p)),
+            h(D.Typography, { element: 'span', textStyle: 'body12', textColor: 'secondary', className: 'shrink-0' }, IK.wsAgo(w.active || w.created)))),
+        menu ? h('span', { className: 'ik-wsl-act', onClick: stop }, menu) : null);
+    }));
+
+    /* the empty and no-match states stay the table's: they are the page's own frame, not a card */
+    var view = empty || p.layout === 'table' || (!phone && p.layout !== 'cards') ? table : cards;
+    return remaining > 0 ? h('div', { className: 'flex flex-col gap-2' }, view,
+      h(IK.LoadMore, { left: remaining, onClick: function () { setShown(shown + PAGE); } })) : view;
   };
 })();

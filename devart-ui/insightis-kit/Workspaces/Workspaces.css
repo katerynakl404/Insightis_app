@@ -11,3 +11,22 @@
 .ik-ws-line { display: flex; min-width: 0; align-items: flex-start; gap: .375rem; }
 .ik-ws-line-glyph { display: flex; flex: none; align-items: center; height: 1lh; }
 .ik-ws-line-ink { color: hsl(var(--text-ink-primary)); }
+
+/* ── The Workspaces list on a phone ───────────────────────────────────────────────
+   The card stack every other list turns into under 768px (Files, Connections, Datasets, Metrics).
+   The ground, hover tint and selected tint come from .ik-listcard (ik-core.css); here the grid,
+   the 1px rise and the press — the same recipe those four carry. */
+.ik-wsl-cards { display: flex; flex-direction: column; gap: .5rem; }
+.ik-wsl-card {
+  display: grid; grid-template-columns: 1fr auto; column-gap: .625rem; align-items: start;
+  padding: 1rem 1.125rem;
+}
+.ik-wsl-card.has-cb { grid-template-columns: auto 1fr auto; }
+.ik-wsl-card:hover { transform: translateY(-1px); }
+.ik-wsl-card:active:not(:has(button:active)) { transform: scale(.99); box-shadow: var(--shadow-rest); }
+/* an open menu or popover lifts the card above its neighbours and stops it moving under the pointer */
+.ik-wsl-card:has([aria-expanded="true"]) { z-index: 20; transform: none; }
+/* the checkbox and the ⋮ sit on the name's line, not in the middle of the card */
+.ik-wsl-cb, .ik-wsl-act { display: inline-flex; align-items: center; height: 1.25rem; }
+.ik-wsl-body { display: flex; min-width: 0; flex-direction: column; gap: .25rem; }
+.ik-wsl-foot { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: .5rem; }
