@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insightis · Workspaces</title>
 <link rel="stylesheet" href="../../../ds-bundle/styles.css">
-<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=b01f9cca73">
-<link rel="stylesheet" href="../../review-kit/review-kit.css?v=b01f9cca73">
+<link rel="stylesheet" href="../../insightis-kit/insightis-kit.css?v=62781e2084">
+<link rel="stylesheet" href="../../review-kit/review-kit.css?v=62781e2084">
 <script src="../../../ds-bundle/_vendor/react.js"></script>
 <script src="../../../ds-bundle/_ds_bundle.js"></script>
-<script src="../../insightis-kit/insightis-kit.js?v=b01f9cca73"></script>
-<script src="../../review-kit/review-kit.js?v=b01f9cca73"></script>
+<script src="../../insightis-kit/insightis-kit.js?v=62781e2084"></script>
+<script src="../../review-kit/review-kit.js?v=62781e2084"></script>
 </head>
 <style>
   /* Page layout only: File details (IK.FileDetails) splits the main column as on Files — a third
@@ -145,10 +145,11 @@
        selection and Leave / Delete once a row is ticked. */
     /* an action that can never happen is not shown: with none of the person's own rows in view there is
        nothing to select, so the line is the count alone (DevartUI MetaRow, as Chats) */
-    /* a bulk action: disabled with the reason in its tooltip when the pick holds the other kind */
+    /* a bulk action: the kit's — disabled with the reason in its tooltip when the pick holds the other
+       kind, and a glyph alone below 768px so the line stays one line */
     function bulkAct(label, icon, off, why, run) {
-      var btn = h(D.Button, { variant: 'destructiveTertiary', size: 'sm', type: 'button', disabled: off, leftSlot: h(IK.Icon, { name: icon }), onClick: off ? undefined : run }, label);
-      return off ? h(IK.Tip, { key: label, tip: why, wrap: true }, h('span', { className: 'inline-flex', tabIndex: 0 }, btn)) : h(IK.Fragment, { key: label }, btn);
+      return h(IK.BulkAction, { key: label, label: label, icon: icon, variant: 'destructiveTertiary',
+        count: sel.length, disabled: off, why: why, onClick: run });
     }
     var bar = !vis.length ? null : !mine.length ? h(D.MetaRow, null, h(D.MetaRowCount, null, plural(vis.length, 'workspace', 'workspaces'))) : h(D.ListSelectionBar, {
       title: plural(vis.length, 'workspace', 'workspaces'),
