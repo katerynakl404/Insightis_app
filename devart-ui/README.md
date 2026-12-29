@@ -290,6 +290,26 @@ loads after the custom kit, never before. An auth page has no ReviewBar: it rend
     which sharing is not (user, 2026-12-18: «чому не іконка share»). Every empty state of a tab the Owner
     can fill carries that action — the Datasets tab included.
 
+27. **The library is checked, not remembered** (locked 2026-12-29, after a kit component was written for
+    work `MetaRowAction` already did). Three habits, because the fault has three moments:
+    - **Before building anything**, read what дизайн DevartUI ships *today* —
+      `node ~/.claude/skills/kit-audit/ds-roster.mjs "<path to devart.ui.react>"` — and grep the vendored
+      bundle for the role, not the name you would give it: a hand-made copy never carries the name of
+      the part it copies (the search field inside `ChatLibrary` was `InputGroup` + a glyph + a ✕).
+      `## Kit → DevartUI` below maps the roles we already know.
+    - **When `ds-bundle/` is re-vendored**, the same commit retires what the new bundle answers: run
+      `tools/check.mjs` and clear every WARNING it prints (stale note, rebuilt shape, dead bridge), and
+      say in the commit message which notes and bridges went. A note that waits for the library
+      ("ds-candidate: X", "not in DevartUI … X") is true the day it is written and quietly false after;
+      nothing re-reads it on its own.
+    - **A bridge's guard tests the whole bundle, never `String(D.<Component>)`.** A minified component's
+      own source does not contain the strings its children render: the `filterMenu` guard looked for
+      "Clear selection" inside `FilterMenu` and never fired, so the bridge drew a copy of a menu the
+      library had been shipping for thirteen days. And when a guard DOES fire, the product deviations
+      that lived in that bridge's CSS stop applying — silently: `usePinnedHeader`'s 10px condensed band
+      and its step went that way on 2026-12-16, unnoticed until 2026-12-29. So a retired bridge's
+      deviations are written down as an ask to дизайн DevartUI, never left in dead CSS.
+
 ## Verifying a page
 
 1. `node devart-ui/tools/check.mjs` — clean.

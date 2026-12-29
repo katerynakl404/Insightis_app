@@ -4,6 +4,22 @@ Radix-based primitives styled entirely through CVA recipes over CSS-variable
 tokens. There is **no theme provider and no context to wrap** — every token is
 plain CSS cascade.
 
+## Re-vendoring this bundle
+
+This folder is a COPY of дизайн DevartUI's build (`../Design system/devart.ui.react`), so it lags
+behind that repository. Replacing it is never only a file copy — the same commit closes what the new
+bundle answers, or the prototypes keep their own copies of parts the library now ships:
+
+1. Copy the build in, and note in the commit which commit of the library it came from.
+2. `node devart-ui/tools/check.mjs` — clear every WARNING: a note that waited for the library
+   ("ds-candidate: X", "not in DevartUI … X") whose X is now exported, a shape the library has a part
+   for, a `ds-bridge/` bridge the bundle now ships.
+3. For each bridge that goes: its PRODUCT DEVIATIONS go with it. A bridge's guard turning true does
+   not keep them — it drops them, silently (`usePinnedHeader`, 2026-12-16: the 10px condensed band
+   and the stepped header stopped applying that day, and nobody saw it for thirteen). Either put the
+   deviation to дизайн DevartUI, or accept the library's behaviour — write down which.
+4. Say in the commit message which notes, bridges and deviations were retired.
+
 ## Setup
 
 - **No wrapper is required.** Render any component directly.
