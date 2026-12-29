@@ -21,12 +21,16 @@
   display: grid; grid-template-columns: 1fr auto; column-gap: .625rem; align-items: start;
   padding: 1rem 1.125rem;
 }
-.ik-wsl-card.has-cb { grid-template-columns: auto 1fr auto; }
+/* the tick column exists only while selecting — the card's own rest has no checkbox (as Files) */
+.ik-wsl-cb { display: none; }
+.ik-wsl-cards.is-editing .ik-wsl-card.has-cb { grid-template-columns: auto 1fr auto; }
+.ik-wsl-cards.is-editing .ik-wsl-cb { display: inline-flex; }
 .ik-wsl-card:hover { transform: translateY(-1px); }
 .ik-wsl-card:active:not(:has(button:active)) { transform: scale(.99); box-shadow: var(--shadow-rest); }
 /* an open menu or popover lifts the card above its neighbours and stops it moving under the pointer */
 .ik-wsl-card:has([aria-expanded="true"]) { z-index: 20; transform: none; }
 /* the checkbox and the ⋮ sit on the name's line, not in the middle of the card */
-.ik-wsl-cb, .ik-wsl-act { display: inline-flex; align-items: center; height: 1.25rem; }
+.ik-wsl-cb, .ik-wsl-act { align-items: center; height: 1.25rem; }
+.ik-wsl-act { display: inline-flex; }
 .ik-wsl-body { display: flex; min-width: 0; flex-direction: column; gap: .25rem; }
 .ik-wsl-foot { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: .5rem; }

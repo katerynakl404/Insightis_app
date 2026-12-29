@@ -27,6 +27,8 @@
            the name and its mark, "You · 3 members" under it, then the Datasets cell ITSELF (the count that
            opens them, or "+ Add Datasets" — unreachable while the column was merely hidden) with the last
            activity at its right, and the ⋮ in the corner. Tick, tint and ⋮ are the row's, written once.
+           The tick is not on the card at rest (as Files): the bar's Select all starts the selection and
+           the column slides in; Exit selection takes it away again.
            layout: 'table' | 'cards' forces one (the storybook); by default the viewport decides.
    compact (the file preview takes the right of the screen) keeps the table, with Owner / Members /
            Datasets folded into one line under the name.
@@ -240,7 +242,9 @@
        "так, на картки"). The card carries what the row carries: the name and its mark, the owner and
        the member count under it, then the Datasets cell itself — the one that opens them, or adds the
        first — with the last activity at its right, and the ⋮ in the corner. */
-    var cards = h('div', { className: 'ik-wsl-cards', role: 'list' }, page.map(function (w) {
+    /* the tick, as on Files: a card has none at rest — it slides in once the bar's Select all starts
+       the selection, and a picked card keeps its own (user, 2026-12-29: "в файлах їх не було") */
+    var cards = h('div', { className: IK.cx('ik-wsl-cards', sel.length && 'is-editing'), role: 'list' }, page.map(function (w) {
       var own = w.role === 'owner', href = IK.wsHrefFor(w), on = sel.indexOf(w.id) >= 0, blocked = w.status === 'blocked';
       var owner = own ? 'You' : w.owner.name, menu = acts ? menuFor(w, own, blocked) : null;
       return h('div', {
